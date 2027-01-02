@@ -133,3 +133,7 @@ In [F057](../photogrammetry-f057.md), the two differently exposed reproductions 
 ### F058 · Detect a montage before choosing a camera
 
 In [F058](../photogrammetry-f058.md), a horizontal mean-luma step of 89.75/255 at row 318 (97.6% of columns over 20 levels) separates an upward title view from a lower entrance shot. Inspect both sides of the strongest whole-row step: another strong transition may be a real marquee edge. Treat the verified join as a cut, not a vanishing line; record markers in the full file but never fit a single camera across the cut. Copy EXIF dates do not date exposures. Check the title against the film catalog and the local engagement against a contemporary ad. Similar lamp rows across decades do not prove the same ceiling; require a fixed shared feature and a date bridge before changing 1947 geometry. Test the composite diagram, private marker, reciprocal campaign link and unchanged camera registry.
+
+### F059 · Use held-out letter centers when the board ends are cropped
+
+In [F059](../photogrammetry-f059.md), fit only the outer name letter centers against a later frontal image; three held-out middle centers agree within 2.8 px at the chosen scale. Compare the actual letter span rather than equating cropped frame width with a surveyed marquee. The earlier photograph was already cited by F030, so the diagnostic refines the same evidence. Do not fit multiple depths from one sign face or transfer the temporary booth decoration. Keep the earlier camera comparison and add the reciprocal lettering link separately.

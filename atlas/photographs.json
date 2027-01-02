@@ -1392,7 +1392,8 @@
     "upgrade": true,
     "kind": "Photograph",
     "evidence": "https://www.incinerama.com/ctcapri.htm",
-    "related": "elm-f016"
+    "related": "elm-f016",
+    "companion": "elm-f059"
   },
   {
     "id": "elm-f031",
@@ -2199,29 +2200,31 @@
   },
   {
     "id": "elm-f059",
-    "title": "Melba — campaign front and entry depth",
-    "date": "1932 caption",
-    "place": "Elm Street",
-    "credit": "Cinema Treasures · posted by dallasmovietheaters",
+    "title": "Melba Theatre · Laugh Week campaign front",
+    "date": "1932 caption · film released November 1931",
+    "place": "1913 Elm Street · looking north at Melba",
+    "credit": "Cinema Treasures · dallasmovietheaters · photo 233648 · display attributed to Paul Short; photographer unknown",
     "source": "https://cinematreasures.org/theaters/7012/photos/233648",
     "ratio": 1.8443804034582132,
     "light": "Day",
     "seen": [
       [
         "Melba",
-        52,
-        27,
-        "Name on the marquee"
+        50.1,
+        11.5,
+        "Permanent name lettering above the temporary three-line film bill; the crest and ends are cropped."
       ]
     ],
-    "look": "Name on the marquee",
-    "caveat": "Use the photograph’s own date when reading signs and storefronts. The model represents March 2, 1947.",
+    "look": "The five name letters sit above the film bill for Local Boy Makes Good. A large promotional display and covered ticket booth occupy the approach. Compare the letters with the later F030: the three middle centers agree within 2.8 pixels at the comparison scale when the outer two are aligned.",
+    "caveat": "AFI dates the film to November 28, 1931; the contributor attributes the campaign front to Paul Short in 1932. Exact exposure, Dallas engagement and original publication remain unknown. The full canopy span and depth cannot be recovered from this crop. F030 already cited this view; relative lettering measurements support the current estimated name span but do not establish a calibrated camera or prove the temporary displays and ticket enclosure survived to March 2, 1947.",
     "rights": "No explicit reuse license verified for this upload. Trace the photographer or underlying publication.",
     "policy": "https://cinematreasures.org/terms",
     "ref": "ELM099",
     "dimensions": "640 × 347",
     "upgrade": false,
-    "kind": "Photograph"
+    "kind": "Photograph",
+    "related": "elm-f030",
+    "evidence": "https://catalog.afi.com/Film/6351-LOCAL-BOY-MAKES-GOOD"
   },
   {
     "id": "elm-f060",
