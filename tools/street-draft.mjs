@@ -9,6 +9,7 @@ import {compareStreet} from '../atlas/main-street.mjs'
 // Review only. Never allocate permanent IDs from a provisional graph limit.
 const [slug,dir='atlas/drafts']=process.argv.slice(2)
 const runs={
+ oakland:[null],
  university:[null],
  prestonrd:[null],
  good:[null],
@@ -105,7 +106,7 @@ const city=read('dallas'),osm=read('osm')
 const feet=vm.runInNewContext(fs.readFileSync('roadmap/registration.js','utf8')+';surveyFeet')
 const input=streetInputs(),{junctions}=compileStreets(input),g=input.network.graph
 const surveys=input.observations.filter(o=>o.name.toLowerCase().replace(/[. ]/g,'')===slug).sort((a,b)=>a.points[0][1]-b.points[0][1])
-assert.equal(surveys.length,slug==='griffin'?1:slug==='liveoak'?1:slug==='olive'?1:slug==='browder'?3:slug==='murphy'?2:slug==='kendall'?1:slug==='prather'?1:['brooklyn','burlington','eighth','hillcrest','marlborough','tremont','tyler','brandon','cantegral','tate','waverly','lancaster','paulus','prescott','exline','forney','fairview','marsalis','viaduct','gaston','beckley','abrams','hawkins','preston','sixth','abramsparkway','ross','maple','peak','henderson','skillman','saner','bryanparkway','lemmon','douglas','latimer','mcmillan','swiss','good','prestonrd','university','throckmorton','columbia','bishop','state','corinth','bryan','matilda','cedarsprings','colorado','colonial','lindsley','myrtle','seventh','cole','second','beacon','edgefield','jeffersonblvd','mckinney','exposition','parry','haskell','bowen','forest'].includes(slug)?0:slug==='stone'?1:slug==='lane'?1:slug==='parkavenue'?1:slug==='martin'?1:6)
+assert.equal(surveys.length,slug==='griffin'?1:slug==='liveoak'?1:slug==='olive'?1:slug==='browder'?3:slug==='murphy'?2:slug==='kendall'?1:slug==='prather'?1:['brooklyn','burlington','eighth','hillcrest','marlborough','tremont','tyler','brandon','cantegral','tate','waverly','lancaster','paulus','prescott','exline','forney','fairview','marsalis','viaduct','gaston','beckley','abrams','hawkins','preston','sixth','abramsparkway','ross','maple','peak','henderson','skillman','saner','bryanparkway','lemmon','douglas','latimer','mcmillan','swiss','good','prestonrd','university','oakland','throckmorton','columbia','bishop','state','corinth','bryan','matilda','cedarsprings','colorado','colonial','lindsley','myrtle','seventh','cole','second','beacon','edgefield','jeffersonblvd','mckinney','exposition','parry','haskell','bowen','forest'].includes(slug)?0:slug==='stone'?1:slug==='lane'?1:slug==='parkavenue'?1:slug==='martin'?1:6)
 const segments=[],gaps=[],history=[]
 const distance=([x,y],[u,v])=>Math.hypot(x-u,y-v)
 const paulSource='1941 directory p. 1323 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1331/ . Compare 1944-45 p. 1436 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3209/ and 1955 p. 1609 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1603/'
@@ -2554,6 +2555,37 @@ if(slug==='university'){
  east('preston','Eastern to Preston Road',[1421196652,207272878,39798865,-488547255,-1442307339],[-1389.615,-24640.017])
  east('hillcrest','Preston Road to Hillcrest',[488547253,-152596770],[3924.308,-24622.478])
  checkContinuousSpan('Kenwell','Hillcrest',10)
+}
+
+function pinDraftCorner(end,point,limit){
+ const i=segments.findIndex(s=>s.block.endsWith(' to '+end))
+ assert(i>=0&&segments[i+1])
+ const a=segments[i].trace,b=segments[i+1].trace
+ assert.deepEqual(a.at(-1),b[0])
+ assert(distance(a.at(-1),point)<limit,end+' displaced')
+ a[a.length-1]=b[0]=point
+}
+if(slug==='oakland'){
+ direction='Gaston southeast to Carpenter'
+ checkNamedWays(/^(North|South) Malcolm X Boulevard$/)
+ checkRoadCoverage()
+ const src='SMU Fairchild 1930 South Dallas no.38 https://digitalcollections.smu.edu/digital/collection/dmp/id/164 . Route 31. Dallas ordinance index pp.18,21,39,50,56,63,71. Name limits https://citysecretary2.dallascityhall.com/pdf/CC1997/cc111297.pdf#page=99'
+ const note='Match the registered Deep Ellum corners and Forest. Keep trace-oakland at July. Compare both faces and the rail approach with fire sheets. Do not infer March access from paving years or later freeway ramps.'
+ pavementRun('Gaston',[['Junius',63357,31449],['Indiana',103595,103594],['Elm',31590,31256,31382],['Main',31809]],src,note,true)
+ pavementRun('Main',[['Commerce',31358],['Canton',31976],['Virgil',32163,32238],['Taylor',31780],['St Louis',31844,32339],['Hall',32276],['Louise',32348,32262,32171,31757,32187,43968,43969,87443],['Dawson',32608,31791],['Hickory',31796],['Ferris',32207],['Cranfill',32516,87215,41595],['Logan',33069],['Coombs',32853],['Clarence',43700],['Park Row',88591,33383,88592,33316],['South Boulevard',68134,88593,68135,116200],['Forest',90097,33604],['Peabody',90098,33577],['Pennsylvania',90099,33881],['Birmingham',90100,33415],['Warren',90101,33723],['Twyman',34006],['Lenway',34020],['Tanner',34067,33038],['Burger',41593,41594],['Dathe',41201],['Metropolitan',41199,41200],['Casey',41198],['McDermott',44135],['Romine',34375],['Hickman',42031],['Cemetery gate',42030,106424],['Eugene',34545],['Pine',33953,104035],['Reed',34092],['Exline',33964],['Carpenter',34687,42063]],src,note)
+ pinDraftCorner('Indiana',[5316,-2935],70)
+ pinDraftCorner('Elm',[5390,-2666],78)
+ segments[2].trace=[[5316,-2935],[5351.025,-2807.681],[5390,-2666]]
+ pinDraftCorner('Main',[5420,-2396],4)
+ pinDraftCorner('Commerce',[5481,-2132],4)
+ pinDraftCorner('Canton',[5523,-1955],4)
+ pinDraftCorner('Ferris',[7280,547],72)
+ pinDraftCorner('Forest',[9634,3101],5)
+ for(const s of segments){
+  s.width=Math.max(40,...s.ids.map(id=>city.pavement.find(p=>p.sb_id===id).width_ft))
+  s.basis='Largest modern reading or 40 ft Junius proxy on divided street. March 1947 widths unknown.'
+ }
+ checkContinuousSpan('Gaston','Carpenter',41)
 }
 
 if(slug==='seventh'){

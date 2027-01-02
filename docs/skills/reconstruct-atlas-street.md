@@ -535,3 +535,7 @@ Check raw spelling separately from the visitor heading when a namesake gets a pa
 ### Check the suffix before accepting an empty result
 
 Compare the road layer with the full OSM suffix and directional names. University needs Boulevard. Use a fresh cache key for a changed query, split truncated city envelopes and run checkNamedWays before using a proxy.
+
+### Preserve a displaced registered corner
+
+Use pinDraftCorner on a shared seam and bound the move in feet. Check both approaches against the register. Oakland at Elm is about 76 feet from the modern crossing. At Canton the graph crosses near the later Clover label, so check the next block too.

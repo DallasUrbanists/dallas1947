@@ -3987,7 +3987,7 @@
       "rank": 89,
       "group": 3,
       "street": "Oakland",
-      "status": "available",
+      "status": "in-progress",
       "landmarks": [],
       "streetcars": [],
       "buses": [
@@ -4008,7 +4008,16 @@
         "Stop"
       ],
       "unconfirmed": [],
-      "jobStatus": "available"
+      "jobStatus": "complete",
+      "draft": "oakland",
+      "note": "Check IN-094, IN-077 and IN-153 against railway and fire sheets for both faces. Obtain month of 1947 work and 1948 Dawson–Logan assessments, compare the Ferris stop and South Hall curve with route 31 before adopting freeway grades. Trace the Forest assessment (index pp.18,21), cemetery gate and Carpenter p.56 to the 1947 boundary on annexation maps. Compare Gaston and Brigham with the 1997 hearing limits.",
+      "visitor": {
+        "slug": "oakland",
+        "name": "Oakland Avenue",
+        "type": "Avenue",
+        "story": "Oakland Avenue crossed Elm, Main and Commerce in Deep Ellum. Bus 31 served Ferris farther south. Beyond Forest Avenue the road passed the cemetery, then continued toward Pine and Carpenter. Today the road is called Malcolm X Boulevard.",
+        "limits": "The Elm corner has shifted. The map keeps the earlier corners and estimates the route through the later freeway interchange. The strip from Gaston to Indiana needs a check against the railroad plans. Carpenter marks the limit of this reconstruction. The later road to Brigham may reach beyond the old city line."
+      }
     },
     {
       "rank": 90,

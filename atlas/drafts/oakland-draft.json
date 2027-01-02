@@ -1,0 +1,3149 @@
+{
+  "review": [],
+  "unmatched": {
+    "pavement": [
+      35065,
+      35093,
+      42051,
+      42050,
+      41190,
+      34110,
+      35131,
+      85505,
+      34986,
+      42053,
+      42052,
+      41548,
+      41547,
+      41191,
+      41596,
+      65481,
+      31506,
+      31694
+    ],
+    "ways": [
+      566912158,
+      599487799,
+      599487881,
+      599487878,
+      599487868,
+      599487795
+    ],
+    "cbd": []
+  },
+  "target": "1947-03-02",
+  "status": "in-progress",
+  "direction": "Gaston southeast to Carpenter",
+  "units": "Atlas feet for traces. Grid offsets in metres. Grid profiles are provisional.",
+  "history": [
+    {
+      "id": "oakland-junius",
+      "sheets": "SMU Fairchild 1930 South Dallas no.38 https://digitalcollections.smu.edu/digital/collection/dmp/id/164 . Route 31. Dallas ordinance index pp.18,21,39,50,56,63,71. Name limits https://citysecretary2.dallascityhall.com/pdf/CC1997/cc111297.pdf#page=99",
+      "note": "Match the registered Deep Ellum corners and Forest. Keep trace-oakland at July. Compare both faces and the rail approach with fire sheets. Do not infer March access from paving years or later freeway ramps.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "oakland-indiana",
+      "sheets": "SMU Fairchild 1930 South Dallas no.38 https://digitalcollections.smu.edu/digital/collection/dmp/id/164 . Route 31. Dallas ordinance index pp.18,21,39,50,56,63,71. Name limits https://citysecretary2.dallascityhall.com/pdf/CC1997/cc111297.pdf#page=99",
+      "note": "Match the registered Deep Ellum corners and Forest. Keep trace-oakland at July. Compare both faces and the rail approach with fire sheets. Do not infer March access from paving years or later freeway ramps.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "oakland-elm",
+      "sheets": "SMU Fairchild 1930 South Dallas no.38 https://digitalcollections.smu.edu/digital/collection/dmp/id/164 . Route 31. Dallas ordinance index pp.18,21,39,50,56,63,71. Name limits https://citysecretary2.dallascityhall.com/pdf/CC1997/cc111297.pdf#page=99",
+      "note": "Match the registered Deep Ellum corners and Forest. Keep trace-oakland at July. Compare both faces and the rail approach with fire sheets. Do not infer March access from paving years or later freeway ramps.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "oakland-main",
+      "sheets": "SMU Fairchild 1930 South Dallas no.38 https://digitalcollections.smu.edu/digital/collection/dmp/id/164 . Route 31. Dallas ordinance index pp.18,21,39,50,56,63,71. Name limits https://citysecretary2.dallascityhall.com/pdf/CC1997/cc111297.pdf#page=99",
+      "note": "Match the registered Deep Ellum corners and Forest. Keep trace-oakland at July. Compare both faces and the rail approach with fire sheets. Do not infer March access from paving years or later freeway ramps.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "oakland-commerce",
+      "sheets": "SMU Fairchild 1930 South Dallas no.38 https://digitalcollections.smu.edu/digital/collection/dmp/id/164 . Route 31. Dallas ordinance index pp.18,21,39,50,56,63,71. Name limits https://citysecretary2.dallascityhall.com/pdf/CC1997/cc111297.pdf#page=99",
+      "note": "Match the registered Deep Ellum corners and Forest. Keep trace-oakland at July. Compare both faces and the rail approach with fire sheets. Do not infer March access from paving years or later freeway ramps.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "oakland-canton",
+      "sheets": "SMU Fairchild 1930 South Dallas no.38 https://digitalcollections.smu.edu/digital/collection/dmp/id/164 . Route 31. Dallas ordinance index pp.18,21,39,50,56,63,71. Name limits https://citysecretary2.dallascityhall.com/pdf/CC1997/cc111297.pdf#page=99",
+      "note": "Match the registered Deep Ellum corners and Forest. Keep trace-oakland at July. Compare both faces and the rail approach with fire sheets. Do not infer March access from paving years or later freeway ramps.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "oakland-virgil",
+      "sheets": "SMU Fairchild 1930 South Dallas no.38 https://digitalcollections.smu.edu/digital/collection/dmp/id/164 . Route 31. Dallas ordinance index pp.18,21,39,50,56,63,71. Name limits https://citysecretary2.dallascityhall.com/pdf/CC1997/cc111297.pdf#page=99",
+      "note": "Match the registered Deep Ellum corners and Forest. Keep trace-oakland at July. Compare both faces and the rail approach with fire sheets. Do not infer March access from paving years or later freeway ramps.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "oakland-taylor",
+      "sheets": "SMU Fairchild 1930 South Dallas no.38 https://digitalcollections.smu.edu/digital/collection/dmp/id/164 . Route 31. Dallas ordinance index pp.18,21,39,50,56,63,71. Name limits https://citysecretary2.dallascityhall.com/pdf/CC1997/cc111297.pdf#page=99",
+      "note": "Match the registered Deep Ellum corners and Forest. Keep trace-oakland at July. Compare both faces and the rail approach with fire sheets. Do not infer March access from paving years or later freeway ramps.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "oakland-st-louis",
+      "sheets": "SMU Fairchild 1930 South Dallas no.38 https://digitalcollections.smu.edu/digital/collection/dmp/id/164 . Route 31. Dallas ordinance index pp.18,21,39,50,56,63,71. Name limits https://citysecretary2.dallascityhall.com/pdf/CC1997/cc111297.pdf#page=99",
+      "note": "Match the registered Deep Ellum corners and Forest. Keep trace-oakland at July. Compare both faces and the rail approach with fire sheets. Do not infer March access from paving years or later freeway ramps.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "oakland-hall",
+      "sheets": "SMU Fairchild 1930 South Dallas no.38 https://digitalcollections.smu.edu/digital/collection/dmp/id/164 . Route 31. Dallas ordinance index pp.18,21,39,50,56,63,71. Name limits https://citysecretary2.dallascityhall.com/pdf/CC1997/cc111297.pdf#page=99",
+      "note": "Match the registered Deep Ellum corners and Forest. Keep trace-oakland at July. Compare both faces and the rail approach with fire sheets. Do not infer March access from paving years or later freeway ramps.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "oakland-louise",
+      "sheets": "SMU Fairchild 1930 South Dallas no.38 https://digitalcollections.smu.edu/digital/collection/dmp/id/164 . Route 31. Dallas ordinance index pp.18,21,39,50,56,63,71. Name limits https://citysecretary2.dallascityhall.com/pdf/CC1997/cc111297.pdf#page=99",
+      "note": "Match the registered Deep Ellum corners and Forest. Keep trace-oakland at July. Compare both faces and the rail approach with fire sheets. Do not infer March access from paving years or later freeway ramps.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "oakland-dawson",
+      "sheets": "SMU Fairchild 1930 South Dallas no.38 https://digitalcollections.smu.edu/digital/collection/dmp/id/164 . Route 31. Dallas ordinance index pp.18,21,39,50,56,63,71. Name limits https://citysecretary2.dallascityhall.com/pdf/CC1997/cc111297.pdf#page=99",
+      "note": "Match the registered Deep Ellum corners and Forest. Keep trace-oakland at July. Compare both faces and the rail approach with fire sheets. Do not infer March access from paving years or later freeway ramps.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "oakland-hickory",
+      "sheets": "SMU Fairchild 1930 South Dallas no.38 https://digitalcollections.smu.edu/digital/collection/dmp/id/164 . Route 31. Dallas ordinance index pp.18,21,39,50,56,63,71. Name limits https://citysecretary2.dallascityhall.com/pdf/CC1997/cc111297.pdf#page=99",
+      "note": "Match the registered Deep Ellum corners and Forest. Keep trace-oakland at July. Compare both faces and the rail approach with fire sheets. Do not infer March access from paving years or later freeway ramps.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "oakland-ferris",
+      "sheets": "SMU Fairchild 1930 South Dallas no.38 https://digitalcollections.smu.edu/digital/collection/dmp/id/164 . Route 31. Dallas ordinance index pp.18,21,39,50,56,63,71. Name limits https://citysecretary2.dallascityhall.com/pdf/CC1997/cc111297.pdf#page=99",
+      "note": "Match the registered Deep Ellum corners and Forest. Keep trace-oakland at July. Compare both faces and the rail approach with fire sheets. Do not infer March access from paving years or later freeway ramps.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "oakland-cranfill",
+      "sheets": "SMU Fairchild 1930 South Dallas no.38 https://digitalcollections.smu.edu/digital/collection/dmp/id/164 . Route 31. Dallas ordinance index pp.18,21,39,50,56,63,71. Name limits https://citysecretary2.dallascityhall.com/pdf/CC1997/cc111297.pdf#page=99",
+      "note": "Match the registered Deep Ellum corners and Forest. Keep trace-oakland at July. Compare both faces and the rail approach with fire sheets. Do not infer March access from paving years or later freeway ramps.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "oakland-logan",
+      "sheets": "SMU Fairchild 1930 South Dallas no.38 https://digitalcollections.smu.edu/digital/collection/dmp/id/164 . Route 31. Dallas ordinance index pp.18,21,39,50,56,63,71. Name limits https://citysecretary2.dallascityhall.com/pdf/CC1997/cc111297.pdf#page=99",
+      "note": "Match the registered Deep Ellum corners and Forest. Keep trace-oakland at July. Compare both faces and the rail approach with fire sheets. Do not infer March access from paving years or later freeway ramps.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "oakland-coombs",
+      "sheets": "SMU Fairchild 1930 South Dallas no.38 https://digitalcollections.smu.edu/digital/collection/dmp/id/164 . Route 31. Dallas ordinance index pp.18,21,39,50,56,63,71. Name limits https://citysecretary2.dallascityhall.com/pdf/CC1997/cc111297.pdf#page=99",
+      "note": "Match the registered Deep Ellum corners and Forest. Keep trace-oakland at July. Compare both faces and the rail approach with fire sheets. Do not infer March access from paving years or later freeway ramps.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "oakland-clarence",
+      "sheets": "SMU Fairchild 1930 South Dallas no.38 https://digitalcollections.smu.edu/digital/collection/dmp/id/164 . Route 31. Dallas ordinance index pp.18,21,39,50,56,63,71. Name limits https://citysecretary2.dallascityhall.com/pdf/CC1997/cc111297.pdf#page=99",
+      "note": "Match the registered Deep Ellum corners and Forest. Keep trace-oakland at July. Compare both faces and the rail approach with fire sheets. Do not infer March access from paving years or later freeway ramps.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "oakland-park-row",
+      "sheets": "SMU Fairchild 1930 South Dallas no.38 https://digitalcollections.smu.edu/digital/collection/dmp/id/164 . Route 31. Dallas ordinance index pp.18,21,39,50,56,63,71. Name limits https://citysecretary2.dallascityhall.com/pdf/CC1997/cc111297.pdf#page=99",
+      "note": "Match the registered Deep Ellum corners and Forest. Keep trace-oakland at July. Compare both faces and the rail approach with fire sheets. Do not infer March access from paving years or later freeway ramps.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "oakland-south-boulevard",
+      "sheets": "SMU Fairchild 1930 South Dallas no.38 https://digitalcollections.smu.edu/digital/collection/dmp/id/164 . Route 31. Dallas ordinance index pp.18,21,39,50,56,63,71. Name limits https://citysecretary2.dallascityhall.com/pdf/CC1997/cc111297.pdf#page=99",
+      "note": "Match the registered Deep Ellum corners and Forest. Keep trace-oakland at July. Compare both faces and the rail approach with fire sheets. Do not infer March access from paving years or later freeway ramps.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "oakland-forest",
+      "sheets": "SMU Fairchild 1930 South Dallas no.38 https://digitalcollections.smu.edu/digital/collection/dmp/id/164 . Route 31. Dallas ordinance index pp.18,21,39,50,56,63,71. Name limits https://citysecretary2.dallascityhall.com/pdf/CC1997/cc111297.pdf#page=99",
+      "note": "Match the registered Deep Ellum corners and Forest. Keep trace-oakland at July. Compare both faces and the rail approach with fire sheets. Do not infer March access from paving years or later freeway ramps.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "oakland-peabody",
+      "sheets": "SMU Fairchild 1930 South Dallas no.38 https://digitalcollections.smu.edu/digital/collection/dmp/id/164 . Route 31. Dallas ordinance index pp.18,21,39,50,56,63,71. Name limits https://citysecretary2.dallascityhall.com/pdf/CC1997/cc111297.pdf#page=99",
+      "note": "Match the registered Deep Ellum corners and Forest. Keep trace-oakland at July. Compare both faces and the rail approach with fire sheets. Do not infer March access from paving years or later freeway ramps.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "oakland-pennsylvania",
+      "sheets": "SMU Fairchild 1930 South Dallas no.38 https://digitalcollections.smu.edu/digital/collection/dmp/id/164 . Route 31. Dallas ordinance index pp.18,21,39,50,56,63,71. Name limits https://citysecretary2.dallascityhall.com/pdf/CC1997/cc111297.pdf#page=99",
+      "note": "Match the registered Deep Ellum corners and Forest. Keep trace-oakland at July. Compare both faces and the rail approach with fire sheets. Do not infer March access from paving years or later freeway ramps.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "oakland-birmingham",
+      "sheets": "SMU Fairchild 1930 South Dallas no.38 https://digitalcollections.smu.edu/digital/collection/dmp/id/164 . Route 31. Dallas ordinance index pp.18,21,39,50,56,63,71. Name limits https://citysecretary2.dallascityhall.com/pdf/CC1997/cc111297.pdf#page=99",
+      "note": "Match the registered Deep Ellum corners and Forest. Keep trace-oakland at July. Compare both faces and the rail approach with fire sheets. Do not infer March access from paving years or later freeway ramps.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "oakland-warren",
+      "sheets": "SMU Fairchild 1930 South Dallas no.38 https://digitalcollections.smu.edu/digital/collection/dmp/id/164 . Route 31. Dallas ordinance index pp.18,21,39,50,56,63,71. Name limits https://citysecretary2.dallascityhall.com/pdf/CC1997/cc111297.pdf#page=99",
+      "note": "Match the registered Deep Ellum corners and Forest. Keep trace-oakland at July. Compare both faces and the rail approach with fire sheets. Do not infer March access from paving years or later freeway ramps.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "oakland-twyman",
+      "sheets": "SMU Fairchild 1930 South Dallas no.38 https://digitalcollections.smu.edu/digital/collection/dmp/id/164 . Route 31. Dallas ordinance index pp.18,21,39,50,56,63,71. Name limits https://citysecretary2.dallascityhall.com/pdf/CC1997/cc111297.pdf#page=99",
+      "note": "Match the registered Deep Ellum corners and Forest. Keep trace-oakland at July. Compare both faces and the rail approach with fire sheets. Do not infer March access from paving years or later freeway ramps.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "oakland-lenway",
+      "sheets": "SMU Fairchild 1930 South Dallas no.38 https://digitalcollections.smu.edu/digital/collection/dmp/id/164 . Route 31. Dallas ordinance index pp.18,21,39,50,56,63,71. Name limits https://citysecretary2.dallascityhall.com/pdf/CC1997/cc111297.pdf#page=99",
+      "note": "Match the registered Deep Ellum corners and Forest. Keep trace-oakland at July. Compare both faces and the rail approach with fire sheets. Do not infer March access from paving years or later freeway ramps.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "oakland-tanner",
+      "sheets": "SMU Fairchild 1930 South Dallas no.38 https://digitalcollections.smu.edu/digital/collection/dmp/id/164 . Route 31. Dallas ordinance index pp.18,21,39,50,56,63,71. Name limits https://citysecretary2.dallascityhall.com/pdf/CC1997/cc111297.pdf#page=99",
+      "note": "Match the registered Deep Ellum corners and Forest. Keep trace-oakland at July. Compare both faces and the rail approach with fire sheets. Do not infer March access from paving years or later freeway ramps.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "oakland-burger",
+      "sheets": "SMU Fairchild 1930 South Dallas no.38 https://digitalcollections.smu.edu/digital/collection/dmp/id/164 . Route 31. Dallas ordinance index pp.18,21,39,50,56,63,71. Name limits https://citysecretary2.dallascityhall.com/pdf/CC1997/cc111297.pdf#page=99",
+      "note": "Match the registered Deep Ellum corners and Forest. Keep trace-oakland at July. Compare both faces and the rail approach with fire sheets. Do not infer March access from paving years or later freeway ramps.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "oakland-dathe",
+      "sheets": "SMU Fairchild 1930 South Dallas no.38 https://digitalcollections.smu.edu/digital/collection/dmp/id/164 . Route 31. Dallas ordinance index pp.18,21,39,50,56,63,71. Name limits https://citysecretary2.dallascityhall.com/pdf/CC1997/cc111297.pdf#page=99",
+      "note": "Match the registered Deep Ellum corners and Forest. Keep trace-oakland at July. Compare both faces and the rail approach with fire sheets. Do not infer March access from paving years or later freeway ramps.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "oakland-metropolitan",
+      "sheets": "SMU Fairchild 1930 South Dallas no.38 https://digitalcollections.smu.edu/digital/collection/dmp/id/164 . Route 31. Dallas ordinance index pp.18,21,39,50,56,63,71. Name limits https://citysecretary2.dallascityhall.com/pdf/CC1997/cc111297.pdf#page=99",
+      "note": "Match the registered Deep Ellum corners and Forest. Keep trace-oakland at July. Compare both faces and the rail approach with fire sheets. Do not infer March access from paving years or later freeway ramps.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "oakland-casey",
+      "sheets": "SMU Fairchild 1930 South Dallas no.38 https://digitalcollections.smu.edu/digital/collection/dmp/id/164 . Route 31. Dallas ordinance index pp.18,21,39,50,56,63,71. Name limits https://citysecretary2.dallascityhall.com/pdf/CC1997/cc111297.pdf#page=99",
+      "note": "Match the registered Deep Ellum corners and Forest. Keep trace-oakland at July. Compare both faces and the rail approach with fire sheets. Do not infer March access from paving years or later freeway ramps.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "oakland-mcdermott",
+      "sheets": "SMU Fairchild 1930 South Dallas no.38 https://digitalcollections.smu.edu/digital/collection/dmp/id/164 . Route 31. Dallas ordinance index pp.18,21,39,50,56,63,71. Name limits https://citysecretary2.dallascityhall.com/pdf/CC1997/cc111297.pdf#page=99",
+      "note": "Match the registered Deep Ellum corners and Forest. Keep trace-oakland at July. Compare both faces and the rail approach with fire sheets. Do not infer March access from paving years or later freeway ramps.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "oakland-romine",
+      "sheets": "SMU Fairchild 1930 South Dallas no.38 https://digitalcollections.smu.edu/digital/collection/dmp/id/164 . Route 31. Dallas ordinance index pp.18,21,39,50,56,63,71. Name limits https://citysecretary2.dallascityhall.com/pdf/CC1997/cc111297.pdf#page=99",
+      "note": "Match the registered Deep Ellum corners and Forest. Keep trace-oakland at July. Compare both faces and the rail approach with fire sheets. Do not infer March access from paving years or later freeway ramps.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "oakland-hickman",
+      "sheets": "SMU Fairchild 1930 South Dallas no.38 https://digitalcollections.smu.edu/digital/collection/dmp/id/164 . Route 31. Dallas ordinance index pp.18,21,39,50,56,63,71. Name limits https://citysecretary2.dallascityhall.com/pdf/CC1997/cc111297.pdf#page=99",
+      "note": "Match the registered Deep Ellum corners and Forest. Keep trace-oakland at July. Compare both faces and the rail approach with fire sheets. Do not infer March access from paving years or later freeway ramps.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "oakland-cemetery-gate",
+      "sheets": "SMU Fairchild 1930 South Dallas no.38 https://digitalcollections.smu.edu/digital/collection/dmp/id/164 . Route 31. Dallas ordinance index pp.18,21,39,50,56,63,71. Name limits https://citysecretary2.dallascityhall.com/pdf/CC1997/cc111297.pdf#page=99",
+      "note": "Match the registered Deep Ellum corners and Forest. Keep trace-oakland at July. Compare both faces and the rail approach with fire sheets. Do not infer March access from paving years or later freeway ramps.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "oakland-eugene",
+      "sheets": "SMU Fairchild 1930 South Dallas no.38 https://digitalcollections.smu.edu/digital/collection/dmp/id/164 . Route 31. Dallas ordinance index pp.18,21,39,50,56,63,71. Name limits https://citysecretary2.dallascityhall.com/pdf/CC1997/cc111297.pdf#page=99",
+      "note": "Match the registered Deep Ellum corners and Forest. Keep trace-oakland at July. Compare both faces and the rail approach with fire sheets. Do not infer March access from paving years or later freeway ramps.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "oakland-pine",
+      "sheets": "SMU Fairchild 1930 South Dallas no.38 https://digitalcollections.smu.edu/digital/collection/dmp/id/164 . Route 31. Dallas ordinance index pp.18,21,39,50,56,63,71. Name limits https://citysecretary2.dallascityhall.com/pdf/CC1997/cc111297.pdf#page=99",
+      "note": "Match the registered Deep Ellum corners and Forest. Keep trace-oakland at July. Compare both faces and the rail approach with fire sheets. Do not infer March access from paving years or later freeway ramps.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "oakland-reed",
+      "sheets": "SMU Fairchild 1930 South Dallas no.38 https://digitalcollections.smu.edu/digital/collection/dmp/id/164 . Route 31. Dallas ordinance index pp.18,21,39,50,56,63,71. Name limits https://citysecretary2.dallascityhall.com/pdf/CC1997/cc111297.pdf#page=99",
+      "note": "Match the registered Deep Ellum corners and Forest. Keep trace-oakland at July. Compare both faces and the rail approach with fire sheets. Do not infer March access from paving years or later freeway ramps.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "oakland-exline",
+      "sheets": "SMU Fairchild 1930 South Dallas no.38 https://digitalcollections.smu.edu/digital/collection/dmp/id/164 . Route 31. Dallas ordinance index pp.18,21,39,50,56,63,71. Name limits https://citysecretary2.dallascityhall.com/pdf/CC1997/cc111297.pdf#page=99",
+      "note": "Match the registered Deep Ellum corners and Forest. Keep trace-oakland at July. Compare both faces and the rail approach with fire sheets. Do not infer March access from paving years or later freeway ramps.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "oakland-carpenter",
+      "sheets": "SMU Fairchild 1930 South Dallas no.38 https://digitalcollections.smu.edu/digital/collection/dmp/id/164 . Route 31. Dallas ordinance index pp.18,21,39,50,56,63,71. Name limits https://citysecretary2.dallascityhall.com/pdf/CC1997/cc111297.pdf#page=99",
+      "note": "Match the registered Deep Ellum corners and Forest. Keep trace-oakland at July. Compare both faces and the rail approach with fire sheets. Do not infer March access from paving years or later freeway ramps.",
+      "measured1947WidthFt": null
+    }
+  ],
+  "segments": [
+    {
+      "id": "oakland-junius",
+      "from": "oakland-junius-start",
+      "to": "oakland-junius-end",
+      "trace": [
+        [
+          4872.091,
+          -3696.903
+        ],
+        [
+          4869.017,
+          -3673.215
+        ],
+        [
+          4868.771,
+          -3658.151
+        ],
+        [
+          4870.677,
+          -3640.322
+        ],
+        [
+          4874.058,
+          -3614.451
+        ],
+        [
+          4878.791,
+          -3589.017
+        ],
+        [
+          4886.813,
+          -3565.148
+        ],
+        [
+          4891.147,
+          -3552.194
+        ],
+        [
+          4902.704,
+          -3528.87
+        ],
+        [
+          4918.625,
+          -3505.51
+        ],
+        [
+          4932.241,
+          -3488.918
+        ],
+        [
+          4943.368,
+          -3475.928
+        ],
+        [
+          4982.341,
+          -3437.577
+        ],
+        [
+          5107.407,
+          -3316.628
+        ],
+        [
+          5129.66,
+          -3291.085
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "Largest modern reading or 40 ft Junius proxy on divided street. March 1947 widths unknown.",
+      "stationFt": [
+        0,
+        503.09
+      ],
+      "section": {
+        "block": "Gaston to Junius",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 63357,
+            "year": 2025,
+            "widthFt": 40
+          },
+          {
+            "id": 31449,
+            "year": 2025,
+            "widthFt": 40
+          }
+        ],
+        "access": [
+          {
+            "id": 1110476579,
+            "type": "tertiary"
+          },
+          {
+            "id": 1156781199,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          63357,
+          31449
+        ],
+        "ways": [
+          1110476579,
+          1156781199
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "oakland-indiana",
+      "from": "oakland-indiana-start",
+      "to": "oakland-indiana-end",
+      "trace": [
+        [
+          5129.66,
+          -3291.085
+        ],
+        [
+          5132.027,
+          -3278.495
+        ],
+        [
+          5137.897,
+          -3260.957
+        ],
+        [
+          5149.423,
+          -3239.852
+        ],
+        [
+          5158.829,
+          -3224.57
+        ],
+        [
+          5164.423,
+          -3211.289
+        ],
+        [
+          5171.431,
+          -3191.24
+        ],
+        [
+          5178.315,
+          -3168.389
+        ],
+        [
+          5199.001,
+          -3086.192
+        ],
+        [
+          5234.01,
+          -2949.525
+        ],
+        [
+          5237.421,
+          -2940.646
+        ],
+        [
+          5243.015,
+          -2932.387
+        ],
+        [
+          5316,
+          -2935
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "Largest modern reading or 40 ft Junius proxy on divided street. March 1947 widths unknown.",
+      "stationFt": [
+        503.09,
+        954.26
+      ],
+      "section": {
+        "block": "Junius to Indiana",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 103595,
+            "year": 2025,
+            "widthFt": 22
+          },
+          {
+            "id": 103594,
+            "year": 2025,
+            "widthFt": 22
+          }
+        ],
+        "access": [
+          {
+            "id": 561011811,
+            "type": "tertiary"
+          },
+          {
+            "id": 561011809,
+            "type": "tertiary"
+          },
+          {
+            "id": 144867717,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          103595,
+          103594
+        ],
+        "ways": [
+          561011811,
+          561011809,
+          144867717
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "oakland-elm",
+      "from": "oakland-elm-start",
+      "to": "oakland-elm-end",
+      "trace": [
+        [
+          5316,
+          -2935
+        ],
+        [
+          5351.025,
+          -2807.681
+        ],
+        [
+          5390,
+          -2666
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "Largest modern reading or 40 ft Junius proxy on divided street. March 1947 widths unknown.",
+      "stationFt": [
+        954.26,
+        1233.25
+      ],
+      "section": {
+        "block": "Indiana to Elm",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 31590,
+            "year": 2025,
+            "widthFt": 44
+          },
+          {
+            "id": 31256,
+            "year": 2025,
+            "widthFt": 44
+          },
+          {
+            "id": 31382,
+            "year": 2025,
+            "widthFt": 44
+          }
+        ],
+        "access": [
+          {
+            "id": 561011811,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          31590,
+          31256,
+          31382
+        ],
+        "ways": [
+          561011811
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "oakland-main",
+      "from": "oakland-main-start",
+      "to": "oakland-main-end",
+      "trace": [
+        [
+          5390,
+          -2666
+        ],
+        [
+          5324.067,
+          -2629.615
+        ],
+        [
+          5399.063,
+          -2464.202
+        ],
+        [
+          5404.841,
+          -2449.647
+        ],
+        [
+          5410.497,
+          -2428.834
+        ],
+        [
+          5414.247,
+          -2413.807
+        ],
+        [
+          5420,
+          -2396
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "Largest modern reading or 40 ft Junius proxy on divided street. March 1947 widths unknown.",
+      "stationFt": [
+        1233.25,
+        1561.61
+      ],
+      "section": {
+        "block": "Elm to Main",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 31809,
+            "year": 2025,
+            "widthFt": 44
+          }
+        ],
+        "access": [
+          {
+            "id": 561011811,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          31809
+        ],
+        "ways": [
+          561011811
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "oakland-commerce",
+      "from": "oakland-commerce-start",
+      "to": "oakland-commerce-end",
+      "trace": [
+        [
+          5420,
+          -2396
+        ],
+        [
+          5481,
+          -2132
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "Largest modern reading or 40 ft Junius proxy on divided street. March 1947 widths unknown.",
+      "stationFt": [
+        1561.61,
+        1832.57
+      ],
+      "section": {
+        "block": "Main to Commerce",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 31358,
+            "year": 2025,
+            "widthFt": 44
+          }
+        ],
+        "access": [
+          {
+            "id": 9980253,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          31358
+        ],
+        "ways": [
+          9980253
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "oakland-canton",
+      "from": "oakland-canton-start",
+      "to": "oakland-canton-end",
+      "trace": [
+        [
+          5481,
+          -2132
+        ],
+        [
+          5523,
+          -1955
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "Largest modern reading or 40 ft Junius proxy on divided street. March 1947 widths unknown.",
+      "stationFt": [
+        1832.57,
+        2014.48
+      ],
+      "section": {
+        "block": "Commerce to Canton",
+        "provisionalFt": 46,
+        "readings": [
+          {
+            "id": 31976,
+            "year": 2025,
+            "widthFt": 46
+          }
+        ],
+        "access": [
+          {
+            "id": 9980253,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          31976
+        ],
+        "ways": [
+          9980253
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "oakland-virgil",
+      "from": "oakland-virgil-start",
+      "to": "oakland-virgil-end",
+      "trace": [
+        [
+          5523,
+          -1955
+        ],
+        [
+          5560.828,
+          -1787.049
+        ],
+        [
+          5601.338,
+          -1615.487
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "Largest modern reading or 40 ft Junius proxy on divided street. March 1947 widths unknown.",
+      "stationFt": [
+        2014.48,
+        2362.92
+      ],
+      "section": {
+        "block": "Canton to Virgil",
+        "provisionalFt": 46,
+        "readings": [
+          {
+            "id": 32163,
+            "year": 2025,
+            "widthFt": 46
+          },
+          {
+            "id": 32238,
+            "year": 2025,
+            "widthFt": 46
+          }
+        ],
+        "access": [
+          {
+            "id": 9980253,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          32163,
+          32238
+        ],
+        "ways": [
+          9980253
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "oakland-taylor",
+      "from": "oakland-taylor-start",
+      "to": "oakland-taylor-end",
+      "trace": [
+        [
+          5601.338,
+          -1615.487
+        ],
+        [
+          5642.064,
+          -1439.886
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "Largest modern reading or 40 ft Junius proxy on divided street. March 1947 widths unknown.",
+      "stationFt": [
+        2362.92,
+        2543.18
+      ],
+      "section": {
+        "block": "Virgil to Taylor",
+        "provisionalFt": 46,
+        "readings": [
+          {
+            "id": 31780,
+            "year": 2025,
+            "widthFt": 46
+          }
+        ],
+        "access": [
+          {
+            "id": 9980253,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          31780
+        ],
+        "ways": [
+          9980253
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "oakland-st-louis",
+      "from": "oakland-st-louis-start",
+      "to": "oakland-st-louis-end",
+      "trace": [
+        [
+          5642.064,
+          -1439.886
+        ],
+        [
+          5683.312,
+          -1272.217
+        ],
+        [
+          5707.009,
+          -1168.588
+        ],
+        [
+          5712.941,
+          -1143.882
+        ],
+        [
+          5718.535,
+          -1125.361
+        ],
+        [
+          5728.77,
+          -1097.089
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "Largest modern reading or 40 ft Junius proxy on divided street. March 1947 widths unknown.",
+      "stationFt": [
+        2543.18,
+        2896.98
+      ],
+      "section": {
+        "block": "Taylor to St Louis",
+        "provisionalFt": 46,
+        "readings": [
+          {
+            "id": 31844,
+            "year": 2025,
+            "widthFt": 46
+          },
+          {
+            "id": 32339,
+            "year": 2025,
+            "widthFt": 46
+          }
+        ],
+        "access": [
+          {
+            "id": 9980253,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          31844,
+          32339
+        ],
+        "ways": [
+          9980253
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "oakland-hall",
+      "from": "oakland-hall-start",
+      "to": "oakland-hall-end",
+      "trace": [
+        [
+          5728.77,
+          -1097.089
+        ],
+        [
+          5743.155,
+          -1065.214
+        ],
+        [
+          5761.904,
+          -1030.647
+        ],
+        [
+          5776.381,
+          -1006.377
+        ],
+        [
+          5794.792,
+          -980.325
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "Largest modern reading or 40 ft Junius proxy on divided street. March 1947 widths unknown.",
+      "stationFt": [
+        2896.98,
+        3031.43
+      ],
+      "section": {
+        "block": "St Louis to Hall",
+        "provisionalFt": 46,
+        "readings": [
+          {
+            "id": 32276,
+            "year": 2025,
+            "widthFt": 46
+          }
+        ],
+        "access": [
+          {
+            "id": 441530564,
+            "type": "tertiary"
+          },
+          {
+            "id": 9980253,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          32276
+        ],
+        "ways": [
+          441530564,
+          9980253
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "oakland-louise",
+      "from": "oakland-louise-start",
+      "to": "oakland-louise-end",
+      "trace": [
+        [
+          5794.792,
+          -980.325
+        ],
+        [
+          5816.399,
+          -952.125
+        ],
+        [
+          5844.861,
+          -920.942
+        ],
+        [
+          5856.018,
+          -909.953
+        ],
+        [
+          5944.539,
+          -822.88
+        ],
+        [
+          5989.905,
+          -777.106
+        ],
+        [
+          6077.196,
+          -690.725
+        ],
+        [
+          6087.892,
+          -679.336
+        ],
+        [
+          6119.428,
+          -645.751
+        ],
+        [
+          6181.423,
+          -582.911
+        ],
+        [
+          6244.217,
+          -526.403
+        ],
+        [
+          6306.581,
+          -473.461
+        ],
+        [
+          6371.465,
+          -418.335
+        ],
+        [
+          6499.604,
+          -310.195
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "Largest modern reading or 40 ft Junius proxy on divided street. March 1947 widths unknown.",
+      "stationFt": [
+        3031.43,
+        4005.32
+      ],
+      "section": {
+        "block": "Hall to Louise",
+        "provisionalFt": 46,
+        "readings": [
+          {
+            "id": 32348,
+            "year": 2019,
+            "widthFt": 46
+          },
+          {
+            "id": 32262,
+            "year": 2019,
+            "widthFt": 46
+          },
+          {
+            "id": 32171,
+            "year": 2017,
+            "widthFt": 46
+          },
+          {
+            "id": 31757,
+            "year": 2017,
+            "widthFt": 46
+          },
+          {
+            "id": 32187,
+            "year": 2018,
+            "widthFt": 46
+          },
+          {
+            "id": 43968,
+            "year": 2018,
+            "widthFt": 46
+          },
+          {
+            "id": 43969,
+            "year": 2020,
+            "widthFt": 46
+          },
+          {
+            "id": 87443,
+            "year": 2025,
+            "widthFt": 46
+          }
+        ],
+        "access": [
+          {
+            "id": 464807014,
+            "type": "tertiary"
+          },
+          {
+            "id": 25849406,
+            "type": "tertiary"
+          },
+          {
+            "id": 441530563,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          32348,
+          32262,
+          32171,
+          31757,
+          32187,
+          43968,
+          43969,
+          87443
+        ],
+        "ways": [
+          464807014,
+          25849406,
+          441530563
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "oakland-dawson",
+      "from": "oakland-dawson-start",
+      "to": "oakland-dawson-end",
+      "trace": [
+        [
+          6499.604,
+          -310.195
+        ],
+        [
+          6638.04,
+          -194.631
+        ],
+        [
+          6784.375,
+          -69.826
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "Largest modern reading or 40 ft Junius proxy on divided street. March 1947 widths unknown.",
+      "stationFt": [
+        4005.32,
+        4377.98
+      ],
+      "section": {
+        "block": "Louise to Dawson",
+        "provisionalFt": 46,
+        "readings": [
+          {
+            "id": 32608,
+            "year": 2025,
+            "widthFt": 46
+          },
+          {
+            "id": 31791,
+            "year": 2025,
+            "widthFt": 46
+          }
+        ],
+        "access": [
+          {
+            "id": 464807014,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          32608,
+          31791
+        ],
+        "ways": [
+          464807014
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "oakland-hickory",
+      "from": "oakland-hickory-start",
+      "to": "oakland-hickory-end",
+      "trace": [
+        [
+          6784.375,
+          -69.826
+        ],
+        [
+          6822.304,
+          -38.133
+        ],
+        [
+          6866.748,
+          -0.764
+        ],
+        [
+          6898.652,
+          27.654
+        ],
+        [
+          6923.887,
+          52.178
+        ],
+        [
+          6954.254,
+          84.307
+        ],
+        [
+          6982.347,
+          116.437
+        ],
+        [
+          7008.965,
+          147.766
+        ],
+        [
+          7041.822,
+          190.338
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "Largest modern reading or 40 ft Junius proxy on divided street. March 1947 widths unknown.",
+      "stationFt": [
+        4377.98,
+        4745.16
+      ],
+      "section": {
+        "block": "Dawson to Hickory",
+        "provisionalFt": 46,
+        "readings": [
+          {
+            "id": 31796,
+            "year": 2023,
+            "widthFt": 46
+          }
+        ],
+        "access": [
+          {
+            "id": 25849410,
+            "type": "tertiary"
+          },
+          {
+            "id": 464807014,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          31796
+        ],
+        "ways": [
+          25849410,
+          464807014
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "oakland-ferris",
+      "from": "oakland-ferris-start",
+      "to": "oakland-ferris-end",
+      "trace": [
+        [
+          7041.822,
+          190.338
+        ],
+        [
+          7070.868,
+          232.4
+        ],
+        [
+          7280,
+          547
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "Largest modern reading or 40 ft Junius proxy on divided street. March 1947 widths unknown.",
+      "stationFt": [
+        4745.16,
+        5174.05
+      ],
+      "section": {
+        "block": "Hickory to Ferris",
+        "provisionalFt": 46,
+        "readings": [
+          {
+            "id": 32207,
+            "year": 2023,
+            "widthFt": 46
+          }
+        ],
+        "access": [
+          {
+            "id": 28029714,
+            "type": "tertiary"
+          },
+          {
+            "id": 25849410,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          32207
+        ],
+        "ways": [
+          28029714,
+          25849410
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "oakland-cranfill",
+      "from": "oakland-cranfill-start",
+      "to": "oakland-cranfill-end",
+      "trace": [
+        [
+          7280,
+          547
+        ],
+        [
+          7379.859,
+          705.861
+        ],
+        [
+          7520.047,
+          921.888
+        ],
+        [
+          7537.075,
+          947.868
+        ],
+        [
+          7558.405,
+          980.215
+        ],
+        [
+          7574.419,
+          1003.903
+        ],
+        [
+          7601.16,
+          1038.689
+        ],
+        [
+          7622.982,
+          1065.396
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "Largest modern reading or 40 ft Junius proxy on divided street. March 1947 widths unknown.",
+      "stationFt": [
+        5174.05,
+        5795.98
+      ],
+      "section": {
+        "block": "Ferris to Cranfill",
+        "provisionalFt": 46,
+        "readings": [
+          {
+            "id": 32516,
+            "year": 2023,
+            "widthFt": 46
+          },
+          {
+            "id": 87215,
+            "year": 2023,
+            "widthFt": 46
+          },
+          {
+            "id": 41595,
+            "year": 2023,
+            "widthFt": 44
+          }
+        ],
+        "access": [
+          {
+            "id": 464807013,
+            "type": "tertiary"
+          },
+          {
+            "id": 28029714,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          32516,
+          87215,
+          41595
+        ],
+        "ways": [
+          464807013,
+          28029714
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "oakland-logan",
+      "from": "oakland-logan-start",
+      "to": "oakland-logan-end",
+      "trace": [
+        [
+          7622.982,
+          1065.396
+        ],
+        [
+          7646.342,
+          1092.504
+        ],
+        [
+          7676.217,
+          1125.798
+        ],
+        [
+          7776.417,
+          1230.336
+        ],
+        [
+          7912.087,
+          1369.769
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "Largest modern reading or 40 ft Junius proxy on divided street. March 1947 widths unknown.",
+      "stationFt": [
+        5795.98,
+        6215.85
+      ],
+      "section": {
+        "block": "Cranfill to Logan",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 33069,
+            "year": 2025,
+            "widthFt": 44
+          }
+        ],
+        "access": [
+          {
+            "id": 444604840,
+            "type": "tertiary"
+          },
+          {
+            "id": 803402705,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          33069
+        ],
+        "ways": [
+          444604840,
+          803402705
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "oakland-coombs",
+      "from": "oakland-coombs-start",
+      "to": "oakland-coombs-end",
+      "trace": [
+        [
+          7912.087,
+          1369.769
+        ],
+        [
+          8154.196,
+          1617.343
+        ],
+        [
+          8225.074,
+          1689.061
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "Largest modern reading or 40 ft Junius proxy on divided street. March 1947 widths unknown.",
+      "stationFt": [
+        6215.85,
+        6662.96
+      ],
+      "section": {
+        "block": "Logan to Coombs",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 32853,
+            "year": 2025,
+            "widthFt": 44
+          }
+        ],
+        "access": [
+          {
+            "id": 444604840,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          32853
+        ],
+        "ways": [
+          444604840
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "oakland-clarence",
+      "from": "oakland-clarence-start",
+      "to": "oakland-clarence-end",
+      "trace": [
+        [
+          8225.074,
+          1689.061
+        ],
+        [
+          8425.228,
+          1895.99
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "Largest modern reading or 40 ft Junius proxy on divided street. March 1947 widths unknown.",
+      "stationFt": [
+        6662.96,
+        6950.85
+      ],
+      "section": {
+        "block": "Coombs to Clarence",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 43700,
+            "year": 2025,
+            "widthFt": 44
+          }
+        ],
+        "access": [
+          {
+            "id": 444604840,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          43700
+        ],
+        "ways": [
+          444604840
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "oakland-park-row",
+      "from": "oakland-park-row-start",
+      "to": "oakland-park-row-end",
+      "trace": [
+        [
+          8425.228,
+          1895.99
+        ],
+        [
+          8545.376,
+          2014.465
+        ],
+        [
+          8679.816,
+          2147.021
+        ],
+        [
+          8821.664,
+          2290.784
+        ],
+        [
+          8981.154,
+          2452.449
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "Largest modern reading or 40 ft Junius proxy on divided street. March 1947 widths unknown.",
+      "stationFt": [
+        6950.85,
+        7737.45
+      ],
+      "section": {
+        "block": "Clarence to Park Row",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 88591,
+            "year": 2025,
+            "widthFt": 44
+          },
+          {
+            "id": 33383,
+            "year": 2025,
+            "widthFt": 44
+          },
+          {
+            "id": 88592,
+            "year": 2025,
+            "widthFt": 44
+          },
+          {
+            "id": 33316,
+            "year": 2025,
+            "widthFt": 44
+          }
+        ],
+        "access": [
+          {
+            "id": 1443624209,
+            "type": "tertiary"
+          },
+          {
+            "id": 1443624210,
+            "type": "tertiary"
+          },
+          {
+            "id": 444604840,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          88591,
+          33383,
+          88592,
+          33316
+        ],
+        "ways": [
+          1443624209,
+          1443624210,
+          444604840
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "oakland-south-boulevard",
+      "from": "oakland-south-boulevard-start",
+      "to": "oakland-south-boulevard-end",
+      "trace": [
+        [
+          8981.154,
+          2452.449
+        ],
+        [
+          9134.774,
+          2604.108
+        ],
+        [
+          9149.22,
+          2618.371
+        ],
+        [
+          9219.883,
+          2689.179
+        ],
+        [
+          9322.91,
+          2792.408
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "Largest modern reading or 40 ft Junius proxy on divided street. March 1947 widths unknown.",
+      "stationFt": [
+        7737.45,
+        8219.5
+      ],
+      "section": {
+        "block": "Park Row to South Boulevard",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 68134,
+            "year": 2025,
+            "widthFt": 44
+          },
+          {
+            "id": 88593,
+            "year": 2025,
+            "widthFt": 44
+          },
+          {
+            "id": 68135,
+            "year": 2025,
+            "widthFt": 44
+          },
+          {
+            "id": 116200,
+            "year": 2025,
+            "widthFt": 44
+          }
+        ],
+        "access": [
+          {
+            "id": 1443624209,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          68134,
+          88593,
+          68135,
+          116200
+        ],
+        "ways": [
+          1443624209
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "oakland-forest",
+      "from": "oakland-forest-start",
+      "to": "oakland-forest-end",
+      "trace": [
+        [
+          9322.91,
+          2792.408
+        ],
+        [
+          9471.274,
+          2941.229
+        ],
+        [
+          9634,
+          3101
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "Largest modern reading or 40 ft Junius proxy on divided street. March 1947 widths unknown.",
+      "stationFt": [
+        8219.5,
+        8657.69
+      ],
+      "section": {
+        "block": "South Boulevard to Forest",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 90097,
+            "year": 2025,
+            "widthFt": 44
+          },
+          {
+            "id": 33604,
+            "year": 2025,
+            "widthFt": 44
+          }
+        ],
+        "access": [
+          {
+            "id": 1443624209,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          90097,
+          33604
+        ],
+        "ways": [
+          1443624209
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "oakland-peabody",
+      "from": "oakland-peabody-start",
+      "to": "oakland-peabody-end",
+      "trace": [
+        [
+          9634,
+          3101
+        ],
+        [
+          9790.039,
+          3256.372
+        ],
+        [
+          9928.568,
+          3394.459
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "Largest modern reading or 40 ft Junius proxy on divided street. March 1947 widths unknown.",
+      "stationFt": [
+        8657.69,
+        9073.49
+      ],
+      "section": {
+        "block": "Forest to Peabody",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 90098,
+            "year": 2025,
+            "widthFt": 44
+          },
+          {
+            "id": 33577,
+            "year": 2025,
+            "widthFt": 44
+          }
+        ],
+        "access": [
+          {
+            "id": 600897617,
+            "type": "tertiary"
+          },
+          {
+            "id": 441530192,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          90098,
+          33577
+        ],
+        "ways": [
+          600897617,
+          441530192
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "oakland-pennsylvania",
+      "from": "oakland-pennsylvania-start",
+      "to": "oakland-pennsylvania-end",
+      "trace": [
+        [
+          9928.568,
+          3394.459
+        ],
+        [
+          10045.642,
+          3510.568
+        ],
+        [
+          10160.349,
+          3624.276
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "Largest modern reading or 40 ft Junius proxy on divided street. March 1947 widths unknown.",
+      "stationFt": [
+        9073.49,
+        9399.89
+      ],
+      "section": {
+        "block": "Peabody to Pennsylvania",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 90099,
+            "year": 2025,
+            "widthFt": 44
+          },
+          {
+            "id": 33881,
+            "year": 2025,
+            "widthFt": 44
+          }
+        ],
+        "access": [
+          {
+            "id": 600897617,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          90099,
+          33881
+        ],
+        "ways": [
+          600897617
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "oakland-birmingham",
+      "from": "oakland-birmingham-start",
+      "to": "oakland-birmingham-end",
+      "trace": [
+        [
+          10160.349,
+          3624.276
+        ],
+        [
+          10271.215,
+          3734.126
+        ],
+        [
+          10386.845,
+          3851.255
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "Largest modern reading or 40 ft Junius proxy on divided street. March 1947 widths unknown.",
+      "stationFt": [
+        9399.89,
+        9720.55
+      ],
+      "section": {
+        "block": "Pennsylvania to Birmingham",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 90100,
+            "year": 2025,
+            "widthFt": 44
+          },
+          {
+            "id": 33415,
+            "year": 2025,
+            "widthFt": 44
+          }
+        ],
+        "access": [
+          {
+            "id": 1161227022,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          90100,
+          33415
+        ],
+        "ways": [
+          1161227022
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "oakland-warren",
+      "from": "oakland-warren-start",
+      "to": "oakland-warren-end",
+      "trace": [
+        [
+          10386.845,
+          3851.255
+        ],
+        [
+          10502.013,
+          3965.035
+        ],
+        [
+          10625.327,
+          4085.438
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "Largest modern reading or 40 ft Junius proxy on divided street. March 1947 widths unknown.",
+      "stationFt": [
+        9720.55,
+        10054.79
+      ],
+      "section": {
+        "block": "Birmingham to Warren",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 90101,
+            "year": 2025,
+            "widthFt": 44
+          },
+          {
+            "id": 33723,
+            "year": 2025,
+            "widthFt": 44
+          }
+        ],
+        "access": [
+          {
+            "id": 9958653,
+            "type": "tertiary"
+          },
+          {
+            "id": 1161227022,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          90101,
+          33723
+        ],
+        "ways": [
+          9958653,
+          1161227022
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "oakland-twyman",
+      "from": "oakland-twyman-start",
+      "to": "oakland-twyman-end",
+      "trace": [
+        [
+          10625.327,
+          4085.438
+        ],
+        [
+          10659.168,
+          4118.331
+        ],
+        [
+          10763.394,
+          4219.595
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "Largest modern reading or 40 ft Junius proxy on divided street. March 1947 widths unknown.",
+      "stationFt": [
+        10054.79,
+        10247.3
+      ],
+      "section": {
+        "block": "Warren to Twyman",
+        "provisionalFt": 42,
+        "readings": [
+          {
+            "id": 34006,
+            "year": 2025,
+            "widthFt": 42
+          }
+        ],
+        "access": [
+          {
+            "id": 9958653,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          34006
+        ],
+        "ways": [
+          9958653
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "oakland-lenway",
+      "from": "oakland-lenway-start",
+      "to": "oakland-lenway-end",
+      "trace": [
+        [
+          10763.394,
+          4219.595
+        ],
+        [
+          10826.28,
+          4282.07
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "Largest modern reading or 40 ft Junius proxy on divided street. March 1947 widths unknown.",
+      "stationFt": [
+        10247.3,
+        10335.94
+      ],
+      "section": {
+        "block": "Twyman to Lenway",
+        "provisionalFt": 42,
+        "readings": [
+          {
+            "id": 34020,
+            "year": 2025,
+            "widthFt": 42
+          }
+        ],
+        "access": [
+          {
+            "id": 9958653,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          34020
+        ],
+        "ways": [
+          9958653
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "oakland-tanner",
+      "from": "oakland-tanner-start",
+      "to": "oakland-tanner-end",
+      "trace": [
+        [
+          10826.28,
+          4282.07
+        ],
+        [
+          10947.197,
+          4401.6
+        ],
+        [
+          11011.927,
+          4468.005
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "Largest modern reading or 40 ft Junius proxy on divided street. March 1947 widths unknown.",
+      "stationFt": [
+        10335.94,
+        10598.7
+      ],
+      "section": {
+        "block": "Lenway to Tanner",
+        "provisionalFt": 42,
+        "readings": [
+          {
+            "id": 34067,
+            "year": 2025,
+            "widthFt": 42
+          },
+          {
+            "id": 33038,
+            "year": 2025,
+            "widthFt": 42
+          }
+        ],
+        "access": [
+          {
+            "id": 9958653,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          34067,
+          33038
+        ],
+        "ways": [
+          9958653
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "oakland-burger",
+      "from": "oakland-burger-start",
+      "to": "oakland-burger-end",
+      "trace": [
+        [
+          11011.927,
+          4468.005
+        ],
+        [
+          11132.69,
+          4587.608
+        ],
+        [
+          11177.196,
+          4632.8
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "Largest modern reading or 40 ft Junius proxy on divided street. March 1947 widths unknown.",
+      "stationFt": [
+        10598.7,
+        10832.1
+      ],
+      "section": {
+        "block": "Tanner to Burger",
+        "provisionalFt": 42,
+        "readings": [
+          {
+            "id": 41593,
+            "year": 2025,
+            "widthFt": 42
+          },
+          {
+            "id": 41594,
+            "year": 2025,
+            "widthFt": 42
+          }
+        ],
+        "access": [
+          {
+            "id": 9958653,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          41593,
+          41594
+        ],
+        "ways": [
+          9958653
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "oakland-dathe",
+      "from": "oakland-dathe-start",
+      "to": "oakland-dathe-end",
+      "trace": [
+        [
+          11177.196,
+          4632.8
+        ],
+        [
+          11341.051,
+          4792.828
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "Largest modern reading or 40 ft Junius proxy on divided street. March 1947 widths unknown.",
+      "stationFt": [
+        10832.1,
+        11061.13
+      ],
+      "section": {
+        "block": "Burger to Dathe",
+        "provisionalFt": 42,
+        "readings": [
+          {
+            "id": 41201,
+            "year": 2025,
+            "widthFt": 42
+          }
+        ],
+        "access": [
+          {
+            "id": 9958653,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          41201
+        ],
+        "ways": [
+          9958653
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "oakland-metropolitan",
+      "from": "oakland-metropolitan-start",
+      "to": "oakland-metropolitan-end",
+      "trace": [
+        [
+          11341.051,
+          4792.828
+        ],
+        [
+          11520.058,
+          4970.721
+        ],
+        [
+          11606.519,
+          5057.758
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "Largest modern reading or 40 ft Junius proxy on divided street. March 1947 widths unknown.",
+      "stationFt": [
+        11061.13,
+        11436.18
+      ],
+      "section": {
+        "block": "Dathe to Metropolitan",
+        "provisionalFt": 42,
+        "readings": [
+          {
+            "id": 41199,
+            "year": 2025,
+            "widthFt": 42
+          },
+          {
+            "id": 41200,
+            "year": 2025,
+            "widthFt": 42
+          }
+        ],
+        "access": [
+          {
+            "id": 9958653,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          41199,
+          41200
+        ],
+        "ways": [
+          9958653
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "oakland-casey",
+      "from": "oakland-casey-start",
+      "to": "oakland-casey-end",
+      "trace": [
+        [
+          11606.519,
+          5057.758
+        ],
+        [
+          11623.639,
+          5074.277
+        ],
+        [
+          11707.611,
+          5156.328
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "Largest modern reading or 40 ft Junius proxy on divided street. March 1947 widths unknown.",
+      "stationFt": [
+        11436.18,
+        11577.38
+      ],
+      "section": {
+        "block": "Metropolitan to Casey",
+        "provisionalFt": 42,
+        "readings": [
+          {
+            "id": 41198,
+            "year": 2025,
+            "widthFt": 42
+          }
+        ],
+        "access": [
+          {
+            "id": 9958653,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          41198
+        ],
+        "ways": [
+          9958653
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "oakland-mcdermott",
+      "from": "oakland-mcdermott-start",
+      "to": "oakland-mcdermott-end",
+      "trace": [
+        [
+          11707.611,
+          5156.328
+        ],
+        [
+          11917.877,
+          5368.498
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "Largest modern reading or 40 ft Junius proxy on divided street. March 1947 widths unknown.",
+      "stationFt": [
+        11577.38,
+        11876.09
+      ],
+      "section": {
+        "block": "Casey to McDermott",
+        "provisionalFt": 42,
+        "readings": [
+          {
+            "id": 44135,
+            "year": 2025,
+            "widthFt": 42
+          }
+        ],
+        "access": [
+          {
+            "id": 9958653,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          44135
+        ],
+        "ways": [
+          9958653
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "oakland-romine",
+      "from": "oakland-romine-start",
+      "to": "oakland-romine-end",
+      "trace": [
+        [
+          11917.877,
+          5368.498
+        ],
+        [
+          12013.498,
+          5464.922
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "Largest modern reading or 40 ft Junius proxy on divided street. March 1947 widths unknown.",
+      "stationFt": [
+        11876.09,
+        12011.88
+      ],
+      "section": {
+        "block": "McDermott to Romine",
+        "provisionalFt": 42,
+        "readings": [
+          {
+            "id": 34375,
+            "year": 2025,
+            "widthFt": 42
+          }
+        ],
+        "access": [
+          {
+            "id": 9958653,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          34375
+        ],
+        "ways": [
+          9958653
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "oakland-hickman",
+      "from": "oakland-hickman-start",
+      "to": "oakland-hickman-end",
+      "trace": [
+        [
+          12013.498,
+          5464.922
+        ],
+        [
+          12326.515,
+          5779.338
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "Largest modern reading or 40 ft Junius proxy on divided street. March 1947 widths unknown.",
+      "stationFt": [
+        12011.88,
+        12455.55
+      ],
+      "section": {
+        "block": "Romine to Hickman",
+        "provisionalFt": 42,
+        "readings": [
+          {
+            "id": 42031,
+            "year": 2025,
+            "widthFt": 42
+          }
+        ],
+        "access": [
+          {
+            "id": 1161227032,
+            "type": "tertiary"
+          },
+          {
+            "id": 9958653,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          42031
+        ],
+        "ways": [
+          1161227032,
+          9958653
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "oakland-cemetery-gate",
+      "from": "oakland-cemetery-gate-start",
+      "to": "oakland-cemetery-gate-end",
+      "trace": [
+        [
+          12326.515,
+          5779.338
+        ],
+        [
+          12470.73,
+          5923.974
+        ],
+        [
+          12573.174,
+          6027.421
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "Largest modern reading or 40 ft Junius proxy on divided street. March 1947 widths unknown.",
+      "stationFt": [
+        12455.55,
+        12805.38
+      ],
+      "section": {
+        "block": "Hickman to Cemetery gate",
+        "provisionalFt": 42,
+        "readings": [
+          {
+            "id": 42030,
+            "year": 2025,
+            "widthFt": 42
+          },
+          {
+            "id": 106424,
+            "year": 2025,
+            "widthFt": 42
+          }
+        ],
+        "access": [
+          {
+            "id": 1161227032,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          42030,
+          106424
+        ],
+        "ways": [
+          1161227032
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "oakland-eugene",
+      "from": "oakland-eugene-start",
+      "to": "oakland-eugene-end",
+      "trace": [
+        [
+          12573.174,
+          6027.421
+        ],
+        [
+          12629.943,
+          6084.293
+        ],
+        [
+          12655.454,
+          6108.454
+        ],
+        [
+          12685.391,
+          6134.87
+        ],
+        [
+          12716.958,
+          6162.851
+        ],
+        [
+          12749.968,
+          6191.196
+        ],
+        [
+          12776.34,
+          6217.14
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "Largest modern reading or 40 ft Junius proxy on divided street. March 1947 widths unknown.",
+      "stationFt": [
+        12805.38,
+        13083.49
+      ],
+      "section": {
+        "block": "Cemetery gate to Eugene",
+        "provisionalFt": 42,
+        "readings": [
+          {
+            "id": 34545,
+            "year": 2025,
+            "widthFt": 42
+          }
+        ],
+        "access": [
+          {
+            "id": 1161227032,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          34545
+        ],
+        "ways": [
+          1161227032
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "oakland-pine",
+      "from": "oakland-pine-start",
+      "to": "oakland-pine-end",
+      "trace": [
+        [
+          12776.34,
+          6217.14
+        ],
+        [
+          12902.912,
+          6344.092
+        ],
+        [
+          12947.633,
+          6392.596
+        ],
+        [
+          12973.943,
+          6424.034
+        ],
+        [
+          13010.765,
+          6464.896
+        ],
+        [
+          13068.242,
+          6526.389
+        ],
+        [
+          13132.019,
+          6589.192
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "Largest modern reading or 40 ft Junius proxy on divided street. March 1947 widths unknown.",
+      "stationFt": [
+        13083.49,
+        13598.41
+      ],
+      "section": {
+        "block": "Eugene to Pine",
+        "provisionalFt": 42,
+        "readings": [
+          {
+            "id": 33953,
+            "year": 2025,
+            "widthFt": 42
+          },
+          {
+            "id": 104035,
+            "year": 2025,
+            "widthFt": 42
+          }
+        ],
+        "access": [
+          {
+            "id": 1161227032,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          33953,
+          104035
+        ],
+        "ways": [
+          1161227032
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "oakland-reed",
+      "from": "oakland-reed-start",
+      "to": "oakland-reed-end",
+      "trace": [
+        [
+          13132.019,
+          6589.192
+        ],
+        [
+          13296.612,
+          6755.878
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "Largest modern reading or 40 ft Junius proxy on divided street. March 1947 widths unknown.",
+      "stationFt": [
+        13598.41,
+        13832.67
+      ],
+      "section": {
+        "block": "Pine to Reed",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 34092,
+            "year": 2025,
+            "widthFt": 44
+          }
+        ],
+        "access": [
+          {
+            "id": 1161227032,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          34092
+        ],
+        "ways": [
+          1161227032
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "oakland-exline",
+      "from": "oakland-exline-start",
+      "to": "oakland-exline-end",
+      "trace": [
+        [
+          13296.612,
+          6755.878
+        ],
+        [
+          13351.63,
+          6808.348
+        ],
+        [
+          13393.462,
+          6842.551
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "Largest modern reading or 40 ft Junius proxy on divided street. March 1947 widths unknown.",
+      "stationFt": [
+        13832.67,
+        13962.73
+      ],
+      "section": {
+        "block": "Reed to Exline",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 33964,
+            "year": 2025,
+            "widthFt": 44
+          }
+        ],
+        "access": [
+          {
+            "id": 90606989,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          33964
+        ],
+        "ways": [
+          90606989
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "oakland-carpenter",
+      "from": "oakland-carpenter-start",
+      "to": "oakland-carpenter-end",
+      "trace": [
+        [
+          13393.462,
+          6842.551
+        ],
+        [
+          13436.154,
+          6879.701
+        ],
+        [
+          13569.181,
+          7011.712
+        ],
+        [
+          13659.883,
+          7101.55
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "Largest modern reading or 40 ft Junius proxy on divided street. March 1947 widths unknown.",
+      "stationFt": [
+        13962.73,
+        14334.4
+      ],
+      "section": {
+        "block": "Exline to Carpenter",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 34687,
+            "year": 2025,
+            "widthFt": 44
+          },
+          {
+            "id": 42063,
+            "year": 2025,
+            "widthFt": 44
+          }
+        ],
+        "access": [
+          {
+            "id": 90607084,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          34687,
+          42063
+        ],
+        "ways": [
+          90607084
+        ],
+        "cbd": []
+      }
+    }
+  ],
+  "gaps": []
+}
