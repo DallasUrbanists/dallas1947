@@ -569,8 +569,12 @@
     },
     {
       "id": "elm-f052",
-      "status": "awaiting",
-      "priority": 20
+      "status": "claimed",
+      "priority": 20,
+      "claim": {
+        "owner": "tower-rear-9d203608-8b0a-4052-b30b-a637064a9281",
+        "until": "2027-01-02T04:39:45.624Z"
+      }
     },
     {
       "id": "elm-f053",
