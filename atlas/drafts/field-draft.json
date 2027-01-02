@@ -1,0 +1,1590 @@
+{
+  "review": [
+    {
+      "id": "estimate-480e0f135517e4",
+      "name": "N FIELD ST",
+      "ends": [
+        [
+          -2426,
+          -4730
+        ],
+        [
+          -2345,
+          -5049
+        ]
+      ],
+      "nearest": [
+        {
+          "end": "field-cedar-springs-end",
+          "ft": 926.08
+        },
+        {
+          "end": "field-cedar-springs-end",
+          "ft": 1194.19
+        }
+      ]
+    },
+    {
+      "id": "estimate-7d90f2d063b42f",
+      "name": "N FIELD ST",
+      "ends": [
+        [
+          -2406,
+          -4352
+        ],
+        [
+          -2343.91,
+          -5152.11
+        ]
+      ],
+      "nearest": [
+        {
+          "end": "field-cedar-springs-end",
+          "ft": 599.16
+        },
+        {
+          "end": "field-cedar-springs-end",
+          "ft": 1293.18
+        }
+      ]
+    },
+    {
+      "id": "estimate-586ebf7b4a3d96",
+      "name": "N FIELD ST",
+      "ends": [
+        [
+          -1989,
+          -3765
+        ],
+        [
+          -2345.92,
+          -4351.1
+        ]
+      ],
+      "nearest": [
+        {
+          "end": "field-cedar-springs-end",
+          "ft": 139.45
+        },
+        {
+          "end": "field-cedar-springs-end",
+          "ft": 560.47
+        }
+      ]
+    },
+    {
+      "id": "estimate-cce1b08e3528b5",
+      "name": "N FIELD ST",
+      "ends": [
+        [
+          -1462,
+          -3094
+        ],
+        [
+          -1943,
+          -3634
+        ]
+      ],
+      "nearest": [
+        {
+          "end": "field-mckinney-end",
+          "ft": 83.73
+        },
+        {
+          "end": "field-river-end",
+          "ft": 114.38
+        }
+      ]
+    },
+    {
+      "id": "estimate-91bdd1aeb46354",
+      "name": "N FIELD ST",
+      "ends": [
+        [
+          -1188,
+          -2687
+        ],
+        [
+          -1496,
+          -3047
+        ]
+      ],
+      "nearest": [
+        {
+          "end": "field-corbin-end",
+          "ft": 78.41
+        },
+        {
+          "end": "field-mckinney-end",
+          "ft": 96.25
+        }
+      ]
+    },
+    {
+      "id": "estimate-f0e4f7341a7c3d",
+      "name": "N FIELD ST",
+      "ends": [
+        [
+          -580,
+          -1673
+        ],
+        [
+          -607,
+          -1863
+        ]
+      ],
+      "nearest": [
+        {
+          "end": "field-federal-vicinity-end",
+          "ft": 50.25
+        },
+        {
+          "end": "field-patterson-end",
+          "ft": 44.88
+        }
+      ]
+    }
+  ],
+  "unmatched": {
+    "pavement": [
+      108721,
+      47123,
+      47402,
+      68583,
+      47227,
+      47479,
+      47466,
+      47467,
+      47372,
+      47447,
+      47446,
+      47292,
+      60407,
+      60408,
+      47238,
+      46923,
+      47229,
+      47328,
+      59072,
+      59073,
+      47145,
+      46424,
+      47001,
+      47144,
+      118192
+    ],
+    "ways": [
+      1032538557,
+      1032538559,
+      90307300,
+      921283114,
+      921283113,
+      419528646,
+      9972549,
+      1036829731,
+      1293059291,
+      9965110,
+      1106617378,
+      1106617377,
+      1293059290,
+      90307389,
+      1036829734,
+      1036829733,
+      1036829735,
+      419528647
+    ],
+    "cbd": []
+  },
+  "target": "1947-03-02",
+  "status": "in-progress",
+  "direction": "Young north to Cedar Springs",
+  "units": "Atlas feet for traces. Grid offsets in metres. Grid profiles are provisional.",
+  "history": [
+    {
+      "id": "dt-field-young-wood",
+      "sheets": [
+        "49",
+        "51"
+      ],
+      "note": "Young to Wood. Survey F4C, F4E, F4N. The survey also records the Lacey name on this block. 1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1163/ and 1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/4811/ . Compare 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/1551/ . Ordinance index pp.9,67–70,84,94,96,99. D35 route 26. Exclude displaced trace-field-south pending a Young plat. Zero width on 108721 is unknown.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "dt-field-wood-jackson",
+      "sheets": [
+        "7",
+        "49"
+      ],
+      "note": "Wood to Jackson. Survey E4C, E4E. 1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1163/ and 1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/4811/ . Compare 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/1551/ . Ordinance index pp.9,67–70,84,94,96,99. D35 route 26. Exclude displaced trace-field-south pending a Young plat. Zero width on 108721 is unknown.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "dt-field-jackson-commerce",
+      "sheets": [
+        "7"
+      ],
+      "note": "Jackson to Commerce. Survey D4E, D4K. 1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1163/ and 1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/4811/ . Compare 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/1551/ . Ordinance index pp.9,67–70,84,94,96,99. D35 route 26. Exclude displaced trace-field-south pending a Young plat. Zero width on 108721 is unknown.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "dt-field-commerce-main",
+      "sheets": [
+        "7"
+      ],
+      "note": "Commerce to Main. Survey C7, C8. 1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1163/ and 1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/4811/ . Compare 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/1551/ . Ordinance index pp.9,67–70,84,94,96,99. D35 route 26. Exclude displaced trace-field-south pending a Young plat. Zero width on 108721 is unknown.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "dt-field-main-elm",
+      "sheets": [
+        "4"
+      ],
+      "note": "Main to Elm. Survey B6, B7W. 1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1163/ and 1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/4811/ . Compare 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/1551/ . Ordinance index pp.9,67–70,84,94,96,99. D35 route 26. Exclude displaced trace-field-south pending a Young plat. Zero width on 108721 is unknown.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "dt-field-elm-pacific",
+      "sheets": [
+        "4"
+      ],
+      "note": "Elm to Pacific. Survey A6, A7. 1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1163/ and 1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/4811/ . Compare 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/1551/ . Ordinance index pp.9,67–70,84,94,96,99. D35 route 26. Exclude displaced trace-field-south pending a Young plat. Zero width on 108721 is unknown.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "field-federal-vicinity",
+      "sheets": "1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1163/ and 1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/4811/ . Compare 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/1551/ . Ordinance index pp.9,67–70,84,94,96,99. D35 route 26.",
+      "note": "Follow return-field in directory order. Check both faces and the Camp name on fire sheets before accepting later divided lanes or one-way rules.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "field-patterson",
+      "sheets": "1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1163/ and 1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/4811/ . Compare 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/1551/ . Ordinance index pp.9,67–70,84,94,96,99. D35 route 26.",
+      "note": "Follow return-field in directory order. Check both faces and the Camp name on fire sheets before accepting later divided lanes or one-way rules.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "field-camp",
+      "sheets": "1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1163/ and 1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/4811/ . Compare 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/1551/ . Ordinance index pp.9,67–70,84,94,96,99. D35 route 26.",
+      "note": "Follow return-field in directory order. Check both faces and the Camp name on fire sheets before accepting later divided lanes or one-way rules.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "field-ross",
+      "sheets": "1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1163/ and 1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/4811/ . Compare 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/1551/ . Ordinance index pp.9,67–70,84,94,96,99. D35 route 26.",
+      "note": "Follow return-field in directory order. Check both faces and the Camp name on fire sheets before accepting later divided lanes or one-way rules.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "field-hord",
+      "sheets": "1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1163/ and 1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/4811/ . Compare 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/1551/ . Ordinance index pp.9,67–70,84,94,96,99. D35 route 26.",
+      "note": "Follow return-field in directory order. Check both faces and the Camp name on fire sheets before accepting later divided lanes or one-way rules.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "field-corbin",
+      "sheets": "1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1163/ and 1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/4811/ . Compare 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/1551/ . Ordinance index pp.9,67–70,84,94,96,99. D35 route 26.",
+      "note": "Follow return-field in directory order. Check both faces and the Camp name on fire sheets before accepting later divided lanes or one-way rules.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "field-munger",
+      "sheets": "1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1163/ and 1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/4811/ . Compare 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/1551/ . Ordinance index pp.9,67–70,84,94,96,99. D35 route 26.",
+      "note": "Follow return-field in directory order. Check both faces and the Camp name on fire sheets before accepting later divided lanes or one-way rules.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "field-mckinney",
+      "sheets": "1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1163/ and 1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/4811/ . Compare 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/1551/ . Ordinance index pp.9,67–70,84,94,96,99. D35 route 26.",
+      "note": "Follow return-field in directory order. Check both faces and the Camp name on fire sheets before accepting later divided lanes or one-way rules.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "field-binford-vicinity",
+      "sheets": "1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1163/ and 1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/4811/ . Compare 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/1551/ . Ordinance index pp.9,67–70,84,94,96,99. D35 route 26.",
+      "note": "Use the later arm only to estimate positions beyond the bus turn. Check Binford and the River fork on Katy plans. No freeway or northern extension assumed.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "field-river",
+      "sheets": "1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1163/ and 1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/4811/ . Compare 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/1551/ . Ordinance index pp.9,67–70,84,94,96,99. D35 route 26.",
+      "note": "Use the later arm only to estimate positions beyond the bus turn. Check Binford and the River fork on Katy plans. No freeway or northern extension assumed.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "field-cedar-springs",
+      "sheets": "1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1163/ and 1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/4811/ . Compare 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/1551/ . Ordinance index pp.9,67–70,84,94,96,99. D35 route 26.",
+      "note": "Use the later arm only to estimate positions beyond the bus turn. Check Binford and the River fork on Katy plans. No freeway or northern extension assumed.",
+      "measured1947WidthFt": null
+    }
+  ],
+  "segments": [
+    {
+      "id": "dt-field-young-wood",
+      "from": "dt-field-young-wood-start",
+      "to": "dt-field-young-wood-end",
+      "trace": [
+        [
+          -98.264,
+          179.385
+        ],
+        [
+          -163.916,
+          -216.609
+        ]
+      ],
+      "ties": [
+        "IN-175",
+        "IN-190"
+      ],
+      "grid": [
+        {
+          "key": "V/7/-3",
+          "name": "Field",
+          "cl": 5.5626,
+          "cr": 5.4102,
+          "pl": 7.62,
+          "pr": 7.62,
+          "parkL": "none",
+          "parkR": "none",
+          "lanes": 2,
+          "active": true
+        }
+      ],
+      "basis": "Atlas grid curb offsets. Check paving month before adopting modern widths.",
+      "stationFt": [
+        0,
+        401.4
+      ],
+      "section": {
+        "block": "Young to Wood",
+        "provisionalFt": 36,
+        "readings": [
+          {
+            "id": 108725,
+            "year": 2025,
+            "widthFt": 40
+          }
+        ],
+        "access": [
+          {
+            "id": 282182381,
+            "type": "unclassified"
+          },
+          {
+            "id": 10013290,
+            "type": "unclassified"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          108725
+        ],
+        "ways": [
+          282182381,
+          10013290
+        ],
+        "cbd": [
+          "1020.01"
+        ]
+      }
+    },
+    {
+      "id": "dt-field-wood-jackson",
+      "from": "dt-field-wood-jackson-start",
+      "to": "dt-field-wood-jackson-end",
+      "trace": [
+        [
+          -163.916,
+          -216.609
+        ],
+        [
+          -215.584,
+          -448.864
+        ]
+      ],
+      "ties": [
+        "IN-061",
+        "IN-175"
+      ],
+      "grid": [
+        {
+          "key": "V/7/-2",
+          "name": "Field",
+          "cl": 5.5626,
+          "cr": 5.4102,
+          "pl": 7.7724,
+          "pr": 7.4676,
+          "parkL": "none",
+          "parkR": "none",
+          "lanes": 2,
+          "active": true
+        }
+      ],
+      "basis": "Atlas grid curb offsets. Check paving month before adopting modern widths.",
+      "stationFt": [
+        401.4,
+        639.33
+      ],
+      "section": {
+        "block": "Wood to Jackson",
+        "provisionalFt": 36,
+        "readings": [
+          {
+            "id": 108724,
+            "year": 2025,
+            "widthFt": 40
+          }
+        ],
+        "access": [
+          {
+            "id": 1419736801,
+            "type": "unclassified"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          108724
+        ],
+        "ways": [
+          1419736801
+        ],
+        "cbd": [
+          "1020.02"
+        ]
+      }
+    },
+    {
+      "id": "dt-field-jackson-commerce",
+      "from": "dt-field-jackson-commerce-start",
+      "to": "dt-field-jackson-commerce-end",
+      "trace": [
+        [
+          -215.584,
+          -448.864
+        ],
+        [
+          -276.903,
+          -706.189
+        ]
+      ],
+      "ties": [
+        "IN-026",
+        "IN-061"
+      ],
+      "grid": [
+        {
+          "key": "V/7/-1",
+          "name": "Field",
+          "cl": 5.4864,
+          "cr": 5.4864,
+          "pl": 7.62,
+          "pr": 7.62,
+          "parkL": "none",
+          "parkR": "none",
+          "lanes": 2,
+          "active": true
+        }
+      ],
+      "basis": "Atlas grid curb offsets. Check paving month before adopting modern widths.",
+      "stationFt": [
+        639.33,
+        903.86
+      ],
+      "section": {
+        "block": "Jackson to Commerce",
+        "provisionalFt": 36,
+        "readings": [
+          {
+            "id": 108723,
+            "year": 2025,
+            "widthFt": 48
+          }
+        ],
+        "access": [
+          {
+            "id": 825853691,
+            "type": "unclassified"
+          },
+          {
+            "id": 1434171647,
+            "type": "unclassified"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          108723
+        ],
+        "ways": [
+          825853691,
+          1434171647
+        ],
+        "cbd": [
+          "1020.03"
+        ]
+      }
+    },
+    {
+      "id": "dt-field-commerce-main",
+      "from": "dt-field-commerce-main-start",
+      "to": "dt-field-commerce-main-end",
+      "trace": [
+        [
+          -276.903,
+          -706.189
+        ],
+        [
+          -360.259,
+          -970.682
+        ]
+      ],
+      "ties": [
+        "IN-009",
+        "IN-026"
+      ],
+      "grid": [
+        {
+          "key": "V/7/0",
+          "name": "Field",
+          "cl": 5.6388,
+          "cr": 5.334,
+          "pl": 7.9248,
+          "pr": 7.3152,
+          "parkL": "none",
+          "parkR": "none",
+          "lanes": 2,
+          "active": true
+        }
+      ],
+      "basis": "Atlas grid curb offsets. Check paving month before adopting modern widths.",
+      "stationFt": [
+        903.86,
+        1181.18
+      ],
+      "section": {
+        "block": "Commerce to Main",
+        "provisionalFt": 36,
+        "readings": [
+          {
+            "id": 108722,
+            "year": 2025,
+            "widthFt": 36
+          }
+        ],
+        "access": [
+          {
+            "id": 866244139,
+            "type": "unclassified"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          108722
+        ],
+        "ways": [
+          866244139
+        ],
+        "cbd": [
+          "1020.04"
+        ]
+      }
+    },
+    {
+      "id": "dt-field-main-elm",
+      "from": "dt-field-main-elm-start",
+      "to": "dt-field-main-elm-end",
+      "trace": [
+        [
+          -360.259,
+          -970.682
+        ],
+        [
+          -432.459,
+          -1244.454
+        ]
+      ],
+      "ties": [
+        "IN-009",
+        "IN-044"
+      ],
+      "grid": [
+        {
+          "key": "V/7/1",
+          "name": "Field",
+          "cl": 5.4864,
+          "cr": 5.4864,
+          "pl": 7.62,
+          "pr": 7.62,
+          "parkL": "none",
+          "parkR": "none",
+          "lanes": 2,
+          "active": true
+        }
+      ],
+      "basis": "Atlas grid curb offsets. Check paving month before adopting modern widths.",
+      "stationFt": [
+        1181.18,
+        1464.31
+      ],
+      "section": {
+        "block": "Main to Elm",
+        "provisionalFt": 36,
+        "readings": [
+          {
+            "id": 108587,
+            "year": 2025,
+            "widthFt": 36
+          }
+        ],
+        "access": [
+          {
+            "id": 282101126,
+            "type": "unclassified"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          108587
+        ],
+        "ways": [
+          282101126
+        ],
+        "cbd": [
+          "1020.05"
+        ]
+      }
+    },
+    {
+      "id": "dt-field-elm-pacific",
+      "from": "dt-field-elm-pacific-start",
+      "to": "dt-field-elm-pacific-end",
+      "trace": [
+        [
+          -432.459,
+          -1244.454
+        ],
+        [
+          -502.814,
+          -1510.949
+        ]
+      ],
+      "ties": [
+        "IN-044",
+        "IN-206"
+      ],
+      "grid": [
+        {
+          "key": "V/7/2",
+          "name": "Field",
+          "cl": 5.4864,
+          "cr": 5.4864,
+          "pl": 7.62,
+          "pr": 7.62,
+          "parkL": "none",
+          "parkR": "none",
+          "lanes": 2,
+          "active": true
+        }
+      ],
+      "basis": "Atlas grid curb offsets. Check paving month before adopting modern widths.",
+      "stationFt": [
+        1464.31,
+        1739.94
+      ],
+      "section": {
+        "block": "Elm to Pacific",
+        "provisionalFt": 36,
+        "readings": [
+          {
+            "id": 47274,
+            "year": 2025,
+            "widthFt": 27
+          },
+          {
+            "id": 59079,
+            "year": 2025,
+            "widthFt": 27
+          }
+        ],
+        "access": [
+          {
+            "id": 765150356,
+            "type": "secondary"
+          },
+          {
+            "id": 765150355,
+            "type": "secondary"
+          },
+          {
+            "id": 282101127,
+            "type": "secondary"
+          },
+          {
+            "id": 926653134,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          47274,
+          59079
+        ],
+        "ways": [
+          765150356,
+          765150355,
+          282101127,
+          926653134
+        ],
+        "cbd": [
+          "1020.06"
+        ]
+      }
+    },
+    {
+      "id": "field-federal-vicinity",
+      "from": "field-federal-vicinity-start",
+      "to": "field-federal-vicinity-end",
+      "trace": [
+        [
+          -502.814,
+          -1510.949
+        ],
+        [
+          -537,
+          -1699
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "dt-field-elm-pacific",
+          "dt-pacific-field-akardn",
+          "dt-pacific-griffin-field",
+          "return-field"
+        ],
+        [
+          "return-field",
+          "trace-federal"
+        ]
+      ],
+      "basis": "44 ft streetcar corridor estimate from the Forest Avenue fit in roadmap/fleet.js (p52-forest). Period curbs, walks, grade, track spacing and traffic rules unknown.",
+      "stationFt": [
+        1739.94,
+        1931.07
+      ],
+      "section": {
+        "block": "Pacific to Federal vicinity",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 82482,
+            "year": 2025,
+            "widthFt": 27
+          },
+          {
+            "id": 47701,
+            "year": 2025,
+            "widthFt": 27
+          }
+        ],
+        "access": [
+          {
+            "id": 282101127,
+            "type": "secondary"
+          },
+          {
+            "id": 1032579218,
+            "type": "secondary"
+          },
+          {
+            "id": 926653135,
+            "type": "secondary"
+          },
+          {
+            "id": 926653137,
+            "type": "secondary"
+          },
+          {
+            "id": 282101128,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          82482,
+          47701
+        ],
+        "ways": [
+          282101127,
+          1032579218,
+          926653135,
+          926653137,
+          282101128
+        ],
+        "cbd": [
+          "1020.07"
+        ]
+      }
+    },
+    {
+      "id": "field-patterson",
+      "from": "field-patterson-start",
+      "to": "field-patterson-end",
+      "trace": [
+        [
+          -537,
+          -1699
+        ],
+        [
+          -563,
+          -1840
+        ],
+        [
+          -572.5,
+          -1891.704
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "return-field",
+          "trace-federal"
+        ],
+        [
+          "return-field",
+          "trace-patterson"
+        ],
+        [
+          "estimate-e55eb3314308b2",
+          "return-field"
+        ]
+      ],
+      "basis": "44 ft streetcar corridor estimate from the Forest Avenue fit in roadmap/fleet.js (p52-forest). Period curbs, walks, grade, track spacing and traffic rules unknown.",
+      "stationFt": [
+        1931.07,
+        2127.02
+      ],
+      "section": {
+        "block": "Federal vicinity to Patterson",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 83053,
+            "year": 2025,
+            "widthFt": 27
+          },
+          {
+            "id": 47780,
+            "year": 2025,
+            "widthFt": 27
+          }
+        ],
+        "access": [
+          {
+            "id": 926653137,
+            "type": "secondary"
+          },
+          {
+            "id": 282101128,
+            "type": "secondary"
+          },
+          {
+            "id": 1035054133,
+            "type": "secondary"
+          },
+          {
+            "id": 1035054132,
+            "type": "secondary"
+          },
+          {
+            "id": 90307368,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          83053,
+          47780
+        ],
+        "ways": [
+          926653137,
+          282101128,
+          1035054133,
+          1035054132,
+          90307368
+        ],
+        "cbd": [
+          "1020.08",
+          "1020.09"
+        ]
+      }
+    },
+    {
+      "id": "field-camp",
+      "from": "field-camp-start",
+      "to": "field-camp-end",
+      "trace": [
+        [
+          -572.5,
+          -1891.704
+        ],
+        [
+          -682.361,
+          -2193.666
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "estimate-e55eb3314308b2",
+          "return-field"
+        ],
+        [
+          "return-field",
+          "trace-jacinto"
+        ]
+      ],
+      "basis": "44 ft streetcar corridor estimate from the Forest Avenue fit in roadmap/fleet.js (p52-forest). Period curbs, walks, grade, track spacing and traffic rules unknown.",
+      "stationFt": [
+        2127.02,
+        2448.34
+      ],
+      "section": {
+        "block": "Patterson to Camp",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 47762,
+            "year": 2025,
+            "widthFt": 56
+          }
+        ],
+        "access": [
+          {
+            "id": 90307368,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          47762
+        ],
+        "ways": [
+          90307368
+        ],
+        "cbd": [
+          "1020.09"
+        ]
+      }
+    },
+    {
+      "id": "field-ross",
+      "from": "field-ross-start",
+      "to": "field-ross-end",
+      "trace": [
+        [
+          -682.361,
+          -2193.666
+        ],
+        [
+          -835.988,
+          -2397.012
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "return-field",
+          "trace-jacinto"
+        ],
+        [
+          "return-field",
+          "trace-ross"
+        ]
+      ],
+      "basis": "44 ft streetcar corridor estimate from the Forest Avenue fit in roadmap/fleet.js (p52-forest). Period curbs, walks, grade, track spacing and traffic rules unknown.",
+      "stationFt": [
+        2448.34,
+        2703.2
+      ],
+      "section": {
+        "block": "Camp to Ross",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 47294,
+            "year": 2025,
+            "widthFt": 56
+          }
+        ],
+        "access": [
+          {
+            "id": 599989939,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          47294
+        ],
+        "ways": [
+          599989939
+        ],
+        "cbd": [
+          "1020.10"
+        ]
+      }
+    },
+    {
+      "id": "field-hord",
+      "from": "field-hord-start",
+      "to": "field-hord-end",
+      "trace": [
+        [
+          -835.988,
+          -2397.012
+        ],
+        [
+          -985,
+          -2559
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "return-field",
+          "trace-ross"
+        ],
+        [
+          "return-field",
+          "trace-hord"
+        ]
+      ],
+      "basis": "44 ft streetcar corridor estimate from the Forest Avenue fit in roadmap/fleet.js (p52-forest). Period curbs, walks, grade, track spacing and traffic rules unknown.",
+      "stationFt": [
+        2703.2,
+        2923.3
+      ],
+      "section": {
+        "block": "Ross to Hord",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 60403,
+            "year": 2025,
+            "widthFt": 28
+          }
+        ],
+        "access": [
+          {
+            "id": 9972553,
+            "type": "secondary"
+          },
+          {
+            "id": 529662954,
+            "type": "secondary"
+          },
+          {
+            "id": 9972551,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          60403
+        ],
+        "ways": [
+          9972553,
+          529662954,
+          9972551
+        ],
+        "cbd": [
+          "1020.11"
+        ]
+      }
+    },
+    {
+      "id": "field-corbin",
+      "from": "field-corbin-start",
+      "to": "field-corbin-end",
+      "trace": [
+        [
+          -985,
+          -2559
+        ],
+        [
+          -1110,
+          -2695
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "return-field",
+          "trace-hord"
+        ],
+        [
+          "return-corbin",
+          "return-field"
+        ]
+      ],
+      "basis": "44 ft streetcar corridor estimate from the Forest Avenue fit in roadmap/fleet.js (p52-forest). Period curbs, walks, grade, track spacing and traffic rules unknown.",
+      "stationFt": [
+        2923.3,
+        3108.02
+      ],
+      "section": {
+        "block": "Hord to Corbin",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 60404,
+            "year": 2025,
+            "widthFt": 28
+          },
+          {
+            "id": 115862,
+            "year": 2025,
+            "widthFt": 28
+          }
+        ],
+        "access": [
+          {
+            "id": 529662953,
+            "type": "secondary"
+          },
+          {
+            "id": 9972551,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          60404,
+          115862
+        ],
+        "ways": [
+          529662953,
+          9972551
+        ],
+        "cbd": [
+          "1020.11"
+        ]
+      }
+    },
+    {
+      "id": "field-munger",
+      "from": "field-munger-start",
+      "to": "field-munger-end",
+      "trace": [
+        [
+          -1110,
+          -2695
+        ],
+        [
+          -1282,
+          -2885
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "return-corbin",
+          "return-field"
+        ],
+        [
+          "estimate-215b048dcd8475",
+          "return-field",
+          "return-munger"
+        ]
+      ],
+      "basis": "44 ft streetcar corridor estimate from the Forest Avenue fit in roadmap/fleet.js (p52-forest). Period curbs, walks, grade, track spacing and traffic rules unknown.",
+      "stationFt": [
+        3108.02,
+        3364.31
+      ],
+      "section": {
+        "block": "Corbin to Munger",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 60405,
+            "year": 2025,
+            "widthFt": 28
+          }
+        ],
+        "access": [
+          {
+            "id": 529662953,
+            "type": "secondary"
+          },
+          {
+            "id": 9972551,
+            "type": "secondary"
+          },
+          {
+            "id": 1105765005,
+            "type": "secondary"
+          },
+          {
+            "id": 566733323,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          60405
+        ],
+        "ways": [
+          529662953,
+          9972551,
+          1105765005,
+          566733323
+        ],
+        "cbd": [
+          "1020.11"
+        ]
+      }
+    },
+    {
+      "id": "field-mckinney",
+      "from": "field-mckinney-start",
+      "to": "field-mckinney-end",
+      "trace": [
+        [
+          -1282,
+          -2885
+        ],
+        [
+          -1535,
+          -3135
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "estimate-215b048dcd8475",
+          "return-field",
+          "return-munger"
+        ],
+        [
+          "return-field",
+          "return-mckinney",
+          "trace-cochran-east",
+          "trace-mckinney-north"
+        ]
+      ],
+      "basis": "44 ft streetcar corridor estimate from the Forest Avenue fit in roadmap/fleet.js (p52-forest). Period curbs, walks, grade, track spacing and traffic rules unknown.",
+      "stationFt": [
+        3364.31,
+        3719.99
+      ],
+      "section": {
+        "block": "Munger to McKinney",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 47115,
+            "year": 2025,
+            "widthFt": 33
+          }
+        ],
+        "access": [
+          {
+            "id": 90307338,
+            "type": "secondary"
+          },
+          {
+            "id": 566733323,
+            "type": "secondary"
+          },
+          {
+            "id": 870273256,
+            "type": "secondary"
+          },
+          {
+            "id": 1034205634,
+            "type": "secondary"
+          },
+          {
+            "id": 143940218,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          47115
+        ],
+        "ways": [
+          90307338,
+          566733323,
+          870273256,
+          1034205634,
+          143940218
+        ],
+        "cbd": [
+          "1020.12"
+        ]
+      }
+    },
+    {
+      "id": "field-binford-vicinity",
+      "from": "field-binford-vicinity-start",
+      "to": "field-binford-vicinity-end",
+      "trace": [
+        [
+          -1535,
+          -3135
+        ],
+        [
+          -1721.357,
+          -3299.489
+        ],
+        [
+          -1731,
+          -3308
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "return-field",
+          "return-mckinney",
+          "trace-cochran-east",
+          "trace-mckinney-north"
+        ],
+        [
+          "R8-087",
+          "return-field"
+        ],
+        [
+          "return-field"
+        ]
+      ],
+      "basis": "44 ft streetcar corridor estimate from the Forest Avenue fit in roadmap/fleet.js (p52-forest). Period curbs, walks, grade, track spacing and traffic rules unknown.",
+      "stationFt": [
+        3719.99,
+        3981.42
+      ],
+      "section": {
+        "block": "McKinney to Binford vicinity",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 47371,
+            "year": 2023,
+            "widthFt": 33
+          },
+          {
+            "id": 47448,
+            "year": 2023,
+            "widthFt": 33
+          },
+          {
+            "id": 47290,
+            "year": 2020,
+            "widthFt": 33
+          }
+        ],
+        "access": [
+          {
+            "id": 1034204226,
+            "type": "secondary"
+          },
+          {
+            "id": 143940218,
+            "type": "secondary"
+          },
+          {
+            "id": 9939548,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          47371,
+          47448,
+          47290
+        ],
+        "ways": [
+          1034204226,
+          143940218,
+          9939548
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "field-river",
+      "from": "field-river-start",
+      "to": "field-river-end",
+      "trace": [
+        [
+          -1731,
+          -3308
+        ],
+        [
+          -1871.805,
+          -3544.48
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "return-field"
+        ],
+        []
+      ],
+      "basis": "44 ft streetcar corridor estimate from the Forest Avenue fit in roadmap/fleet.js (p52-forest). Period curbs, walks, grade, track spacing and traffic rules unknown.",
+      "stationFt": [
+        3981.42,
+        4256.64
+      ],
+      "section": {
+        "block": "Binford vicinity to River",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 47289,
+            "year": 2020,
+            "widthFt": 33
+          },
+          {
+            "id": 46666,
+            "year": 2025,
+            "widthFt": 33
+          }
+        ],
+        "access": [
+          {
+            "id": 1034204226,
+            "type": "secondary"
+          },
+          {
+            "id": 143940217,
+            "type": "secondary"
+          },
+          {
+            "id": 971884087,
+            "type": "secondary"
+          },
+          {
+            "id": 419045307,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          47289,
+          46666
+        ],
+        "ways": [
+          1034204226,
+          143940217,
+          971884087,
+          419045307
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "field-cedar-springs",
+      "from": "field-cedar-springs-start",
+      "to": "field-cedar-springs-end",
+      "trace": [
+        [
+          -1871.805,
+          -3544.48
+        ],
+        [
+          -2009.319,
+          -3902.96
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "44 ft streetcar corridor estimate from the Forest Avenue fit in roadmap/fleet.js (p52-forest). Period curbs, walks, grade, track spacing and traffic rules unknown.",
+      "stationFt": [
+        4256.64,
+        4640.59
+      ],
+      "section": {
+        "block": "River to Cedar Springs",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 60406,
+            "year": 2025,
+            "widthFt": 33
+          },
+          {
+            "id": 47240,
+            "year": 2025,
+            "widthFt": 33
+          },
+          {
+            "id": 46866,
+            "year": 2025,
+            "widthFt": 33
+          }
+        ],
+        "access": [
+          {
+            "id": 143940217,
+            "type": "secondary"
+          },
+          {
+            "id": 441530288,
+            "type": "secondary"
+          },
+          {
+            "id": 1032538556,
+            "type": "secondary"
+          },
+          {
+            "id": 419045308,
+            "type": "secondary"
+          },
+          {
+            "id": 921283115,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          60406,
+          47240,
+          46866
+        ],
+        "ways": [
+          143940217,
+          441530288,
+          1032538556,
+          419045308,
+          921283115
+        ],
+        "cbd": []
+      }
+    }
+  ],
+  "gaps": []
+}

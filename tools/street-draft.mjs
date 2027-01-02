@@ -9,6 +9,7 @@ import {compareStreet} from '../atlas/main-street.mjs'
 // Review only. Never allocate permanent IDs from a provisional graph limit.
 const [slug,dir='atlas/drafts']=process.argv.slice(2)
 const runs={
+ field:[null],
  douglas:[null],
  lemmon:[null],
  bryanparkway:[null],
@@ -2303,6 +2304,41 @@ if(slug==='douglas'){
   s.width=30
   s.basis='Carry the 30 ft Oak Lawn reading provisionally. No Dallas pavement widths in the Park Cities. Walks, grade and flow unknown.'
  }
+}
+
+function checkRouteOrder(labels){
+ assert.deepEqual(segments.map(s=>s.block),labels.slice(1).map((end,i)=>labels[i]+' to '+end),'Check each printed crossing and the two adjacent faces')
+ checkContinuousSpan(labels[0],labels.at(-1),labels.length-1)
+}
+if(slug==='field'){
+ direction='Young north to Cedar Springs'
+ checkSurveyNames(['N FIELD ST','S FIELD ST'],['North Field Street','South Field Street'])
+ const src='1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1163/ and 1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/4811/ . Compare 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/1551/ . Ordinance index pp.9,67–70,84,94,96,99. D35 route 26.'
+ const names=['Young','Wood','Jackson','Commerce','Main','Elm','Pacific']
+ segments.forEach((s,i)=>{
+  assert.equal(s.id,'dt-field-'+names[i].toLowerCase()+'-'+names[i+1].toLowerCase())
+  const {cl,cr}=s.grid[0]
+  Object.assign(s,{block:names[i]+' to '+names[i+1],width:+((cl+cr)/.3048).toFixed(2),ids:[[108725],[108724],[108723],[108722],[108587],[47274,59079]][i],basis:'Atlas grid curb offsets. Check paving month before adopting modern widths.'})
+  history[i].note+=' '+src+' Exclude displaced trace-field-south pending a Young plat. Zero width on 108721 is unknown.'
+ })
+ const path=g.links['return-field'].map(([,b])=>g.nodes[b])
+ const to=chain('Pacific',segments.at(-1).trace.at(-1),src,'Follow return-field in directory order. Check both faces and the Camp name on fire sheets before accepting later divided lanes or one-way rules.')
+ to('Federal vicinity',path[0],[82482,47701])
+ to('Patterson',path[2],[83053,47780],[path[1]])
+ to('Camp',path[3],[47762])
+ to('Ross',path[4],[47294])
+ checkVertex('ross','field',path[4],.1)
+ to('Hord',path[5],[60403])
+ to('Corbin',path[6],[60404,115862])
+ to('Munger',path[7],[60405])
+ to('McKinney',path[8],[47115])
+ checkVertex('mckinney','field',path[8])
+ const note='Use the later arm only to estimate positions beyond the bus turn. Check Binford and the River fork on Katy plans. No freeway or northern extension assumed.'
+ to('Binford vicinity',path[10],[47371,47448,47290],[path[9]],note)
+ to('River',proxy(46666).at(-1),[47289,46666],[],note)
+ to('Cedar Springs',proxy(46866).at(-1),[60406,47240,46866],[],note)
+ checkRouteOrder([...names,'Federal vicinity','Patterson','Camp','Ross','Hord','Corbin','Munger','McKinney','Binford vicinity','River','Cedar Springs'])
+ checkTargetYear([47274,59079,108587,108722,108723,108724,108725])
 }
 
 if(slug==='seventh'){

@@ -499,3 +499,9 @@ Retain road records from each municipality on the named route. Use checkRoadSeam
 ### Check the edges of both city sheets
 
 Run the street maps browser test before releasing a new outer route. Saner lies entirely south of the aligned 1950 rasters (Y greater than 23000 feet). Check the diagram and map coverage notice on the page, the card after selecting City sheets and the hidden audit layer. A missing scan inside the mapped area still fails the image checks.
+
+### Check the complete sequence of crossings
+
+Use checkRouteOrder with an independent list of labels in directory order. Field jumps from the 600s to the 1700s across Ross without a gap. Check each intermediate street, including Camp between Patterson and Ross, before relying on the two endpoints and total count. Compare the grid offsets separately from the seven Dallas records dated only to 1947.
+
+Check the named Overpass envelope against both terminal coordinates even when the surrounding spatial queries cover the corridor. Field had 51 ways but no readings on the first three blocks until the southern bound moved below Young. Inspect access by block and keep genuine missing readings visible.

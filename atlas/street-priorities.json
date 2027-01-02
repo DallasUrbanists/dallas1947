@@ -3702,7 +3702,7 @@
       "rank": 82,
       "group": 3,
       "street": "Field",
-      "status": "available",
+      "status": "in-progress",
       "landmarks": [],
       "streetcars": [],
       "buses": [
@@ -3727,7 +3727,20 @@
         "Stop"
       ],
       "unconfirmed": [],
-      "jobStatus": "available"
+      "jobStatus": "complete",
+      "draft": "field",
+      "note": "Check the southern offset trace against the Young plat and the Pacific to Young assessment (index pp.67–70). Compare both faces at Federal, Camp and Hord with 1946 fire sheets. Check the Katy franchise (p.94), parking and traffic orders (pp.96,99), Binford crossing and extension beyond Cedar Springs against 1947 paving plans and the 1956 guide. Separate the later freeway ramps. Check completion dates for the seven 1947 pavement records.",
+      "visitor": {
+        "slug": "field",
+        "name": "Field Street",
+        "type": "Street",
+        "story": "Field Street ran south from Main to Young. North of Main it crossed Pacific, passed the tire shop at Camp and turned toward the wholesale district. The 1944–45 guide lists businesses beyond McKinney up to Cedar Springs. The house numbers jump from the 600s to the 1700s at Ross.",
+        "limits": "The six blocks from Young to Pacific follow downtown surveys. North of Pacific the map follows an estimated bus route, then uses the later street near River and Cedar Springs. The exact corners and the date Field continued farther north are uncertain. Several paving records say 1947 without giving a month.",
+        "directory": {
+          "label": "1944–45 guide through Cedar Springs and south to Young",
+          "url": "https://texashistory.unt.edu/ark:/67531/metapth806908/m1/4811/"
+        }
+      }
     },
     {
       "rank": 83,
