@@ -555,8 +555,12 @@
     },
     {
       "id": "elm-f051",
-      "status": "awaiting",
-      "priority": 20
+      "status": "claimed",
+      "priority": 20,
+      "claim": {
+        "owner": "palace-arch-e11de8b1-536e-4a0a-bdda-d7d71d0e91d8",
+        "until": "2027-01-02T03:42:17.468Z"
+      }
     },
     {
       "id": "elm-f052",
