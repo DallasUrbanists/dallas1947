@@ -1765,7 +1765,7 @@
       ]
     ],
     "look": "Start under the balcony at left. Follow a row of seats as it curves toward the far wall. Paired columns frame bays below the ribs of the dome. At the right edge, compare the half-round ornament above a doorway with the closer view.",
-    "caveat": "The two opening views show a similar arch. The tighter crop cannot tell us which doorway it frames. The Palace changed its lighting in 1928–29 and widened seats around 1952. The exact row spacing and lighting on March 2, 1947 remain unknown.",
+    "caveat": "The detail F051 has a roundel between a half-round ornament and a door head. A tentative two-level vertical comparison supports the far-right candidate in this view, but the cropped neighbor prevents unique identification. The Palace changed its lighting in 1928–29 and widened seats around 1952. The exact row spacing and lighting on March 2, 1947 remain unknown.",
     "rights": "No explicit reuse license verified for this upload. Trace the photographer or underlying publication.",
     "policy": "https://cinematreasures.org/terms",
     "ref": "ELM083",
@@ -1959,30 +1959,31 @@
   },
   {
     "id": "elm-f051",
-    "title": "Palace — arched interior ornament",
-    "date": "1921 opening group",
-    "place": "Elm Street",
-    "credit": "Cinema Treasures · posted by dallasmovietheaters",
+    "title": "Roundel and arched ornament at the Palace",
+    "date": "1921 · opening view attributed",
+    "place": "Palace Theatre · auditorium interior, exact bay unconfirmed",
+    "credit": "Cinema Treasures · dallasmovietheaters · photograph 113865 · photographer unknown",
     "source": "https://cinematreasures.org/theaters/14700/photos/113865",
     "ratio": 0.6794425087108014,
     "light": "Other",
     "seen": [
       [
         "Palace",
-        56,
-        44,
-        "Ornamental arch, gallery attribution"
+        51.8,
+        55.9,
+        "A roundel sits between the half-round ornament and the doorway head. The exact wall bay is unconfirmed."
       ]
     ],
-    "look": "Ornamental arch, gallery attribution",
-    "caveat": "Use the photograph’s own date when reading signs and storefronts. The model represents March 2, 1947.",
+    "look": "Follow the carved half-round field to the smaller circular roundel above the opening. Compare these three levels with the far right of the main-floor view. The low rail crosses in front of the columns.",
+    "caveat": "The opening attribution does not establish the March 1947 finish. The arch spring, roundel and door head at the right of the main-floor photograph have a similar vertical relationship, but the right neighboring field is cropped. No surveyed interior station or post-remodel view confirms the bay.",
     "rights": "No explicit reuse license verified for this upload. Trace the photographer or underlying publication.",
     "policy": "https://cinematreasures.org/terms",
     "ref": "ELM091",
     "dimensions": "390 × 574",
     "upgrade": false,
     "kind": "Photograph",
-    "related": "elm-f043"
+    "related": "elm-f043",
+    "evidence": "https://www.aiadallas.org/columns/the-bright-lights-of-elm-street/"
   },
   {
     "id": "elm-f052",

@@ -67,3 +67,5 @@ F045 and F048 compare the Palace lounge and colonnade at opening. The lounge mar
 [F048](photogrammetry-f048.md) links the Palace aisle to F043 while keeping the F045 lounge and F051 arch comparisons. A reciprocal companion link lets two records retain their existing related views. The public diagram and thumbnail illustrate the lamps. The private pin marks the nearest shade. No measured aisle or game camera is available.
 
 [F049](photogrammetry-f049.md) links the advertised Palace to the street banner and compares it with F046. Set advertised to true for a single named venue whose building cannot be confirmed in the frame. The marker locates the name in the private print. The public diagram and venue map do not locate the camera. Keep the location unresolved until a fixed corner is identified.
+
+[F051](photogrammetry-f051.md) shows a roundel between a decorated half-round field and the doorway. Compare the tentative far-right match in F043. The public arch diagram and small card are schematic; only the private preview carries the photographic marker. Keep the exact bay blocked pending a plan and post-remodel view.
