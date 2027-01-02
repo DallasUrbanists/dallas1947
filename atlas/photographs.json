@@ -2044,30 +2044,31 @@
   },
   {
     "id": "elm-f054",
-    "title": "Tower — entrance passage through the office building",
-    "date": "February 1937",
-    "place": "Elm Street",
-    "credit": "Cinema Treasures · posted by dallasmovietheaters",
+    "title": "Tower Theatre inner entrance doors and stair",
+    "date": "February 1937 · opening view attributed",
+    "place": "1907 Elm Street · inner passage",
+    "credit": "Cinema Treasures · dallasmovietheaters · photo 197344 · photographer unknown",
     "source": "https://cinematreasures.org/theaters/19850/photos/197344",
     "ratio": 1.4253897550111359,
     "light": "Other",
     "seen": [
       [
         "Petroleum",
-        54,
-        48,
-        "Entrance passage, gallery attribution"
+        80.5,
+        56.3,
+        "Circular light at the seam of the closed right-hand door pair."
       ]
     ],
-    "look": "Entrance passage, gallery attribution",
-    "caveat": "This opening-group view shows circular door lights, mirrored surfaces and steps farther into the Elm approach. Compare the ticket kiosk and lamp ceiling in F053. The common threshold, exact room dimensions and March 1947 finish are unresolved.",
+    "look": "The closed right-hand doors have a split circular light and low metal plates. At left one leaf stands angled; a stair rises behind the opening. Reversed lettering in the mirrored wall is a reflection, not a second storefront. Compare the separate ticket kiosk in F053.",
+    "caveat": "The contributor dates the opening to February 19, 1937, not the exact exposure. This same image informed the existing inferred entrance: circular motifs on its exterior-facing recessed glass doors are an analogy to the inner pair, not a measured threshold. The stair, separation and exact March 1947 fittings remain unresolved. No new model or calibrated camera.",
     "rights": "No explicit reuse license verified for this upload. Trace the photographer or underlying publication.",
     "policy": "https://cinematreasures.org/terms",
     "ref": "ELM094",
     "dimensions": "640 × 449",
     "upgrade": false,
     "kind": "Photograph",
-    "companion": "elm-f053"
+    "companion": "elm-f053",
+    "evidence": "https://txarchives.org/dalpub/finding_aids/07701.xml"
   },
   {
     "id": "elm-f055",
