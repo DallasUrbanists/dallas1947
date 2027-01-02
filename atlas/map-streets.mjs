@@ -8,6 +8,8 @@ const spellings={
  canton:["Canton","Canton St"],
  oakland:["Oakland","Oakland Ave","N Oakland Ave","S Oakland Ave"],
  university:["University","University Blvd","W University Blvd","E University Blvd"],
+ record:['Record'],houston:['Houston'],austin:['Austin'],market:['Market'],
+ olive:['Olive'],stpaul:['St. Paul'],mckinney:['McKinney'],bowen:['Bowen'],
  prestonrd:['Preston Road','Preston Rd'],
  good:['Good','Good St','N Good St','S Good St'],
  swiss:['Swiss','Swiss Ave'],

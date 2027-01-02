@@ -35,7 +35,7 @@ const railPages=(()=>{
   const xy=([x,y])=>[+(W/2+(x-cx)*scale).toFixed(1),+(H/2+(y-cy)*scale).toFixed(1)]
   const path=q=>'M'+q.map(xy).join('L')
   const pin=(q,radius,fill)=>`<circle cx="${xy(q)[0]}" cy="${xy(q)[1]}" r="${radius}" fill="${fill}" stroke="#fffaf0" stroke-width="2"/>`
-  context??=city.objects.filter(f=>['street','building','rail','water','park'].includes(f.type)).flatMap(f=>f.paths.map(q=>({f,q,bounds:box(q)})))
+  context??=city.worldFeatures.filter(f=>['street','building','rail','water','park'].includes(f.type)).flatMap(f=>f.paths.map(q=>({f,q,bounds:box(q)})))
   const layers={street:[],building:[],rail:[],water:[],park:[]}
   for(const {f,q,bounds:[x,y,X,Y]} of context){
    if((x-cx)*scale>W/2||(cx-X)*scale>W/2||(y-cy)*scale>H/2||(cy-Y)*scale>H/2)continue

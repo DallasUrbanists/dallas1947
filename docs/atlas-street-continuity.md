@@ -79,3 +79,9 @@ Run the [street workflow](skills/reconstruct-atlas-street.md) after changes. The
 ### Henderson Avenue
 
 The 1936 guide (scan 1623) lists cross streets between 616 and 1520 without a run of addresses. The mapped east-henderson end at Junius and estimate-58094bb1e79e23 start at Greenville are 2,582.56 feet apart. Exclude that distance pending Munger Place plats. South of Gurley the 1961 guide (scan 2418) and restore-502845f2e1f510 support an estimated connection via East Grand. Verify it on the pre-freeway aerial.
+
+## Default World Map layer
+
+The 1947 Atlas builds its Streets layer from each completed survey with mapped sections. The visitor name and explicitly reviewed streetTitle aliases identify superseded base streets. Check same-name roads and add only confirmed aliases to atlas/map-streets.mjs. Review the ends of older estimates before replacing them. Keep defensible extensions in the survey itself. Registered segments retain their object IDs. Separate paths preserve offsets, widths and documented interruptions. The shared game graph and transit paths remain independent.
+
+Run node tests/world-surveys.mjs after building. Exercise node tests/world-surveys-browser.cjs locally and with the published Atlas URL. Check section selection, original spellings, directory links and both sides of any changed intersection. A completed research job can still have provisional geometry. Findings without traces stay on the visitor page.

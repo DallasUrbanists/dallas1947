@@ -365,7 +365,7 @@ const streetPages=(()=>{
  function prepareData(){
   if(!data){
    data=city.streetRegister.streets.map(prepare)
-   base=city.objects.filter(o=>['building','street'].includes(o.type)).flatMap(o=>
+   base=city.worldFeatures.filter(o=>['building','street'].includes(o.type)).flatMap(o=>
     o.paths.filter(p=>p.length>1).map(points=>({building:o.type==='building',points,d:svgPath(points)})))
   }
  }

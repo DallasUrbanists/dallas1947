@@ -9,7 +9,7 @@ function createAtlasCards(entries,read,save){
  }
  const image=src=>()=>`<img loading="lazy" alt="" src="${esc(src)}">`
  // North-up locator plates use the same survey points as the World Map.
- const surroundings=city.objects.filter(o=>o.box&&['water','street','rail','building','park'].includes(o.type))
+ const surroundings=city.worldFeatures.filter(o=>o.box&&['water','street','rail','building','park'].includes(o.type))
  // Place readable, upright names near the closest point on each road.
  function streetNames(roads,footprints){
   const blocks=[[323,0,360,40],[135,238,225,267]]
