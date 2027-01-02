@@ -22,6 +22,10 @@
 
 <!-- planning:end -->
 
+## Workspace inventory
+
+The [CONT-06 inventory](inventory.md) maps source data, preview and review tools, unverified backups and the checks needed before any retirement. Detailed path-level evidence stays private.
+
 ## Recover from a new machine
 
 [Start here](../START-HERE.md) for the first session, then use the [recovery runbook](recovery.md) to verify remote work, active branches and deployment state. The [shared guidance](../governance/README.md) routes people and agents to the same methods.
