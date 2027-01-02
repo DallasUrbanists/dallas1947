@@ -9,6 +9,7 @@ import {compareStreet} from '../atlas/main-street.mjs'
 // Review only. Never allocate permanent IDs from a provisional graph limit.
 const [slug,dir='atlas/drafts']=process.argv.slice(2)
 const runs={
+ henderson:[null],
  peak:[null],
  maple:[null],
  ross:[null],
@@ -91,7 +92,7 @@ const city=read('dallas'),osm=read('osm')
 const feet=vm.runInNewContext(fs.readFileSync('roadmap/registration.js','utf8')+';surveyFeet')
 const input=streetInputs(),{junctions}=compileStreets(input),g=input.network.graph
 const surveys=input.observations.filter(o=>o.name.toLowerCase().replace(/[. ]/g,'')===slug).sort((a,b)=>a.points[0][1]-b.points[0][1])
-assert.equal(surveys.length,slug==='liveoak'?1:slug==='olive'?1:slug==='browder'?3:slug==='murphy'?2:slug==='kendall'?1:slug==='prather'?1:['brooklyn','burlington','eighth','hillcrest','marlborough','tremont','tyler','brandon','cantegral','tate','waverly','lancaster','paulus','prescott','exline','forney','fairview','marsalis','viaduct','gaston','beckley','abrams','hawkins','preston','sixth','abramsparkway','ross','maple','peak','throckmorton','columbia','bishop','state','corinth','bryan','matilda','cedarsprings','colorado','colonial','lindsley','myrtle','seventh','cole','second','beacon','edgefield','jeffersonblvd','mckinney','exposition','parry','haskell','bowen','forest'].includes(slug)?0:slug==='stone'?1:slug==='lane'?1:slug==='parkavenue'?1:slug==='martin'?1:6)
+assert.equal(surveys.length,slug==='liveoak'?1:slug==='olive'?1:slug==='browder'?3:slug==='murphy'?2:slug==='kendall'?1:slug==='prather'?1:['brooklyn','burlington','eighth','hillcrest','marlborough','tremont','tyler','brandon','cantegral','tate','waverly','lancaster','paulus','prescott','exline','forney','fairview','marsalis','viaduct','gaston','beckley','abrams','hawkins','preston','sixth','abramsparkway','ross','maple','peak','henderson','throckmorton','columbia','bishop','state','corinth','bryan','matilda','cedarsprings','colorado','colonial','lindsley','myrtle','seventh','cole','second','beacon','edgefield','jeffersonblvd','mckinney','exposition','parry','haskell','bowen','forest'].includes(slug)?0:slug==='stone'?1:slug==='lane'?1:slug==='parkavenue'?1:slug==='martin'?1:6)
 const segments=[],gaps=[],history=[]
 const distance=([x,y],[u,v])=>Math.hypot(x-u,y-v)
 const paulSource='1941 directory p. 1323 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1331/ . Compare 1944-45 p. 1436 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3209/ and 1955 p. 1609 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1603/'
@@ -2071,6 +2072,45 @@ if(slug==='peak'){
  for(const [i,s] of segments.entries()){
   s.width=i<change?30:i<change+14?40:36
   s.basis='Scale from later South Peak pavement or the 1929 Ross approaches. No confirmed grade, walks or access.'
+ }
+}
+
+function checkCrossingControl(id,p){
+ const line=proxy(id)
+ const d=distance(line[0],line.at(-1))
+ assert(Math.abs(distance(line[0],p)+distance(p,line.at(-1))-d)<1,'Check crossing alignment '+id)
+ assert(distance(p,line[0])>1&&distance(p,line.at(-1))>1,'Expected an interior corner')
+}
+if(slug==='henderson'){
+ direction='Beeman northwest to Junius, then Greenville toward the H&TC'
+ checkSurveyNames(['N HENDERSON AVE','S HENDERSON AVE'],['North Henderson Avenue','South Henderson Avenue'])
+ const src='1936 https://texashistory.unt.edu/ark:/67531/metapth806921/m1/1623/ and 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1447/ . Compare 1961 https://texashistory.unt.edu/ark:/67531/metapth806907/m1/2418/ . D35 routes 24 and 34. Ordinance index pp.19,23–26,43–44,48–49,54,78,113.'
+ const south='Use the directory order. Check the rail grade and both faces on Sanborn sheets. Exclude Reynolds beyond Beeman.'
+ pavementRun('Beeman',[['Jerome',45500],['Kinmore',31493,90093],['Winslow',31396],['Oleander',31284,85815]],src,south,true)
+ const cross=chain('Oleander',segments.at(-1).trace.at(-1),src,'Follow the 1961 Philip and East Grand sequence through the modern freeway cut. Check both faces against acquisition plans. The middle control comes from restore-502845f2e1f510.')
+ cross('East Grand vicinity',[14872,-5085],[31120])
+ cross('Gurley',[14555,-5326],[])
+ pavementRun('Gurley',[['Parry',41837,88589,88588,44920],['Lindsley',88587,30905],['Garland',88586,30822],['Ash',88585,30663],['Terry',88584,30249],['Santa Fe',88583,30245],['Alton',30623,30612,30607],['East Side',88580,88579,30485,30366],['Columbia',88582,88581,30309]],src,south,true,[14555,-5326])
+ const change=segments.length
+ pavementRun('Columbia',[['Reiger',43681,43679,88348],['Victor',43676,88349,44383],['Tremont east',44381,88350],['Tremont west',44378],['Worth',44376,88351,44030],['Junius',44028,88352,44352]],src,'Follow east-henderson through the two Tremont corners. Check both faces on addition plats. The 1966 works may have shifted the roadway.')
+ const restart=segments.length
+ assert(distance(segments.at(-1).trace.at(-1),[10909,-9087])<5)
+ segments.at(-1).trace[segments.at(-1).trace.length-1]=[10909,-9087]
+ pavementRun('Greenville',[['Bryan Parkway',44319],['Ross',44315,44307],['Rowena',44186],['Lewis',44301],['Monarch',92514,44299],['McMillan',44287],['Fuqua',44788,92515,44789],['Glencoe',44877,44878],['Capitol',106755,44215],['Belmont',98078,44175,98079],['Manett',44161,98080,43867],['Mission',43861,13440],['Bonita',13716],['Homer',13715,13714],['Alcott',13713,95543,95544],['Richard',13711],['Milam',13710,95545,95546],['Willis',13709],['Miller',13708,98081]],src,'Follow the 1925 inventory line. Compare bus turns with both faces on paving sheets and exclude the later Central ramps.',false,[9106,-10936])
+ chain('Miller',segments.at(-1).trace.at(-1),src,'Project to the rail corridor between the 1995 approaches. Check the H&TC plat before carrying the street to Knox.')('Railroad vicinity',[4222,-16175],[13878,98082,13652,13867])
+ checkCrossingControl(43681,[12355,-7595])
+ for(const [i,p] of [[7,[14291,-5599]],[8,[14049,-5850]],[change,[12355,-7595]],[18,[11462.889,-8512.727]],[19,[11392.103,-8584.99]],[restart+1,[9011,-11029]]]){
+  assert(distance(segments[i].trace[0],p)<(i===change?25:5),segments[i].block)
+  segments[i-1].trace[segments[i-1].trace.length-1]=segments[i].trace[0]=p
+ }
+
+ checkSplitNumbering(change,'S HENDERSON AVE','N HENDERSON AVE')
+ checkDraftSpan('Beeman','Railroad vicinity',41)
+ checkSingleUse()
+ checkTail([13647,13648,13875,13877,84785,84786])
+ for(const [i,s] of segments.entries()){
+  s.width=i<12?24:i<restart?28:i<restart+2?30:36
+  s.basis='Scale from the 1925 Terry, Columbia and Ross approaches. Walks, grade and access unknown.'
  }
 }
 

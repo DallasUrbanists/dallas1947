@@ -467,3 +467,6 @@ Use checkSurveyNames with sorted missing IDs. Verify each exception by location 
 
 ### Check every directional pavement ID
 Use checkSplitNumbering at the first section after the numbering change. Peak changes from South to North at Main. Check the crossing piece itself and each intermediate ID, then compare the street order with the reverse listing and bus turns. Leave a later branch outside the through trace.
+
+### Check an interior corner on the numbering boundary
+Use checkCrossingControl when the saved cross street meets the interior of a short crossing record. Verify both distances and the chord before moving either tip. At Columbia, keep 43681 on North Henderson and preserve the shared Columbia point on both approaches.

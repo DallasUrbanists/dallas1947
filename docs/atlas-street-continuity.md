@@ -75,3 +75,7 @@ The [review table](../tools/street-breaks.mjs) binds each retained pair to its d
 The seven registered reference streets have three additional recorded offsets. Elm crosses Carroll at two points, Jackson changes position along Pearl, and Pacific has two Hawkins controls. Preserve all three outside station totals.
 
 Run the [street workflow](skills/reconstruct-atlas-street.md) after changes. The automated checks compare the actual Atlas payload, count thumbnail breaks and test selected names on both screen sizes. They can flag a candidate connection. Historical interpretation still requires a source review.
+
+### Henderson Avenue
+
+The 1936 guide (scan 1623) lists cross streets between 616 and 1520 without a run of addresses. The mapped east-henderson end at Junius and estimate-58094bb1e79e23 start at Greenville are 2,582.56 feet apart. Exclude that distance pending Munger Place plats. South of Gurley the 1961 guide (scan 2418) and restore-502845f2e1f510 support an estimated connection via East Grand. Verify it on the pre-freeway aerial.

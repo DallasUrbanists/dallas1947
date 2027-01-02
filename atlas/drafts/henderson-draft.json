@@ -1,0 +1,3030 @@
+{
+  "review": [],
+  "unmatched": {
+    "pavement": [
+      13877,
+      13648,
+      13875,
+      13647,
+      84786,
+      84785
+    ],
+    "ways": [
+      441530176
+    ],
+    "cbd": []
+  },
+  "target": "1947-03-02",
+  "status": "in-progress",
+  "direction": "Beeman northwest to Junius, then Greenville toward the H&TC",
+  "units": "Atlas feet for traces. Grid offsets in metres. Grid profiles are provisional.",
+  "history": [
+    {
+      "id": "henderson-jerome",
+      "sheets": "1936 https://texashistory.unt.edu/ark:/67531/metapth806921/m1/1623/ and 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1447/ . Compare 1961 https://texashistory.unt.edu/ark:/67531/metapth806907/m1/2418/ . D35 routes 24 and 34. Ordinance index pp.19,23–26,43–44,48–49,54,78,113.",
+      "note": "Use the directory order. Check the rail grade and both faces on Sanborn sheets. Exclude Reynolds beyond Beeman.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "henderson-kinmore",
+      "sheets": "1936 https://texashistory.unt.edu/ark:/67531/metapth806921/m1/1623/ and 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1447/ . Compare 1961 https://texashistory.unt.edu/ark:/67531/metapth806907/m1/2418/ . D35 routes 24 and 34. Ordinance index pp.19,23–26,43–44,48–49,54,78,113.",
+      "note": "Use the directory order. Check the rail grade and both faces on Sanborn sheets. Exclude Reynolds beyond Beeman.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "henderson-winslow",
+      "sheets": "1936 https://texashistory.unt.edu/ark:/67531/metapth806921/m1/1623/ and 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1447/ . Compare 1961 https://texashistory.unt.edu/ark:/67531/metapth806907/m1/2418/ . D35 routes 24 and 34. Ordinance index pp.19,23–26,43–44,48–49,54,78,113.",
+      "note": "Use the directory order. Check the rail grade and both faces on Sanborn sheets. Exclude Reynolds beyond Beeman.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "henderson-oleander",
+      "sheets": "1936 https://texashistory.unt.edu/ark:/67531/metapth806921/m1/1623/ and 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1447/ . Compare 1961 https://texashistory.unt.edu/ark:/67531/metapth806907/m1/2418/ . D35 routes 24 and 34. Ordinance index pp.19,23–26,43–44,48–49,54,78,113.",
+      "note": "Use the directory order. Check the rail grade and both faces on Sanborn sheets. Exclude Reynolds beyond Beeman.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "henderson-east-grand-vicinity",
+      "sheets": "1936 https://texashistory.unt.edu/ark:/67531/metapth806921/m1/1623/ and 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1447/ . Compare 1961 https://texashistory.unt.edu/ark:/67531/metapth806907/m1/2418/ . D35 routes 24 and 34. Ordinance index pp.19,23–26,43–44,48–49,54,78,113.",
+      "note": "Follow the 1961 Philip and East Grand sequence through the modern freeway cut. Check both faces against acquisition plans. The middle control comes from restore-502845f2e1f510.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "henderson-gurley",
+      "sheets": "1936 https://texashistory.unt.edu/ark:/67531/metapth806921/m1/1623/ and 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1447/ . Compare 1961 https://texashistory.unt.edu/ark:/67531/metapth806907/m1/2418/ . D35 routes 24 and 34. Ordinance index pp.19,23–26,43–44,48–49,54,78,113.",
+      "note": "Follow the 1961 Philip and East Grand sequence through the modern freeway cut. Check both faces against acquisition plans. The middle control comes from restore-502845f2e1f510.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "henderson-parry",
+      "sheets": "1936 https://texashistory.unt.edu/ark:/67531/metapth806921/m1/1623/ and 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1447/ . Compare 1961 https://texashistory.unt.edu/ark:/67531/metapth806907/m1/2418/ . D35 routes 24 and 34. Ordinance index pp.19,23–26,43–44,48–49,54,78,113.",
+      "note": "Use the directory order. Check the rail grade and both faces on Sanborn sheets. Exclude Reynolds beyond Beeman.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "henderson-lindsley",
+      "sheets": "1936 https://texashistory.unt.edu/ark:/67531/metapth806921/m1/1623/ and 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1447/ . Compare 1961 https://texashistory.unt.edu/ark:/67531/metapth806907/m1/2418/ . D35 routes 24 and 34. Ordinance index pp.19,23–26,43–44,48–49,54,78,113.",
+      "note": "Use the directory order. Check the rail grade and both faces on Sanborn sheets. Exclude Reynolds beyond Beeman.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "henderson-garland",
+      "sheets": "1936 https://texashistory.unt.edu/ark:/67531/metapth806921/m1/1623/ and 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1447/ . Compare 1961 https://texashistory.unt.edu/ark:/67531/metapth806907/m1/2418/ . D35 routes 24 and 34. Ordinance index pp.19,23–26,43–44,48–49,54,78,113.",
+      "note": "Use the directory order. Check the rail grade and both faces on Sanborn sheets. Exclude Reynolds beyond Beeman.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "henderson-ash",
+      "sheets": "1936 https://texashistory.unt.edu/ark:/67531/metapth806921/m1/1623/ and 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1447/ . Compare 1961 https://texashistory.unt.edu/ark:/67531/metapth806907/m1/2418/ . D35 routes 24 and 34. Ordinance index pp.19,23–26,43–44,48–49,54,78,113.",
+      "note": "Use the directory order. Check the rail grade and both faces on Sanborn sheets. Exclude Reynolds beyond Beeman.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "henderson-terry",
+      "sheets": "1936 https://texashistory.unt.edu/ark:/67531/metapth806921/m1/1623/ and 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1447/ . Compare 1961 https://texashistory.unt.edu/ark:/67531/metapth806907/m1/2418/ . D35 routes 24 and 34. Ordinance index pp.19,23–26,43–44,48–49,54,78,113.",
+      "note": "Use the directory order. Check the rail grade and both faces on Sanborn sheets. Exclude Reynolds beyond Beeman.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "henderson-santa-fe",
+      "sheets": "1936 https://texashistory.unt.edu/ark:/67531/metapth806921/m1/1623/ and 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1447/ . Compare 1961 https://texashistory.unt.edu/ark:/67531/metapth806907/m1/2418/ . D35 routes 24 and 34. Ordinance index pp.19,23–26,43–44,48–49,54,78,113.",
+      "note": "Use the directory order. Check the rail grade and both faces on Sanborn sheets. Exclude Reynolds beyond Beeman.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "henderson-alton",
+      "sheets": "1936 https://texashistory.unt.edu/ark:/67531/metapth806921/m1/1623/ and 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1447/ . Compare 1961 https://texashistory.unt.edu/ark:/67531/metapth806907/m1/2418/ . D35 routes 24 and 34. Ordinance index pp.19,23–26,43–44,48–49,54,78,113.",
+      "note": "Use the directory order. Check the rail grade and both faces on Sanborn sheets. Exclude Reynolds beyond Beeman.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "henderson-east-side",
+      "sheets": "1936 https://texashistory.unt.edu/ark:/67531/metapth806921/m1/1623/ and 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1447/ . Compare 1961 https://texashistory.unt.edu/ark:/67531/metapth806907/m1/2418/ . D35 routes 24 and 34. Ordinance index pp.19,23–26,43–44,48–49,54,78,113.",
+      "note": "Use the directory order. Check the rail grade and both faces on Sanborn sheets. Exclude Reynolds beyond Beeman.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "henderson-columbia",
+      "sheets": "1936 https://texashistory.unt.edu/ark:/67531/metapth806921/m1/1623/ and 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1447/ . Compare 1961 https://texashistory.unt.edu/ark:/67531/metapth806907/m1/2418/ . D35 routes 24 and 34. Ordinance index pp.19,23–26,43–44,48–49,54,78,113.",
+      "note": "Use the directory order. Check the rail grade and both faces on Sanborn sheets. Exclude Reynolds beyond Beeman.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "henderson-reiger",
+      "sheets": "1936 https://texashistory.unt.edu/ark:/67531/metapth806921/m1/1623/ and 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1447/ . Compare 1961 https://texashistory.unt.edu/ark:/67531/metapth806907/m1/2418/ . D35 routes 24 and 34. Ordinance index pp.19,23–26,43–44,48–49,54,78,113.",
+      "note": "Follow east-henderson through the two Tremont corners. Check both faces on addition plats. The 1966 works may have shifted the roadway.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "henderson-victor",
+      "sheets": "1936 https://texashistory.unt.edu/ark:/67531/metapth806921/m1/1623/ and 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1447/ . Compare 1961 https://texashistory.unt.edu/ark:/67531/metapth806907/m1/2418/ . D35 routes 24 and 34. Ordinance index pp.19,23–26,43–44,48–49,54,78,113.",
+      "note": "Follow east-henderson through the two Tremont corners. Check both faces on addition plats. The 1966 works may have shifted the roadway.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "henderson-tremont-east",
+      "sheets": "1936 https://texashistory.unt.edu/ark:/67531/metapth806921/m1/1623/ and 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1447/ . Compare 1961 https://texashistory.unt.edu/ark:/67531/metapth806907/m1/2418/ . D35 routes 24 and 34. Ordinance index pp.19,23–26,43–44,48–49,54,78,113.",
+      "note": "Follow east-henderson through the two Tremont corners. Check both faces on addition plats. The 1966 works may have shifted the roadway.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "henderson-tremont-west",
+      "sheets": "1936 https://texashistory.unt.edu/ark:/67531/metapth806921/m1/1623/ and 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1447/ . Compare 1961 https://texashistory.unt.edu/ark:/67531/metapth806907/m1/2418/ . D35 routes 24 and 34. Ordinance index pp.19,23–26,43–44,48–49,54,78,113.",
+      "note": "Follow east-henderson through the two Tremont corners. Check both faces on addition plats. The 1966 works may have shifted the roadway.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "henderson-worth",
+      "sheets": "1936 https://texashistory.unt.edu/ark:/67531/metapth806921/m1/1623/ and 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1447/ . Compare 1961 https://texashistory.unt.edu/ark:/67531/metapth806907/m1/2418/ . D35 routes 24 and 34. Ordinance index pp.19,23–26,43–44,48–49,54,78,113.",
+      "note": "Follow east-henderson through the two Tremont corners. Check both faces on addition plats. The 1966 works may have shifted the roadway.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "henderson-junius",
+      "sheets": "1936 https://texashistory.unt.edu/ark:/67531/metapth806921/m1/1623/ and 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1447/ . Compare 1961 https://texashistory.unt.edu/ark:/67531/metapth806907/m1/2418/ . D35 routes 24 and 34. Ordinance index pp.19,23–26,43–44,48–49,54,78,113.",
+      "note": "Follow east-henderson through the two Tremont corners. Check both faces on addition plats. The 1966 works may have shifted the roadway.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "henderson-bryan-parkway",
+      "sheets": "1936 https://texashistory.unt.edu/ark:/67531/metapth806921/m1/1623/ and 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1447/ . Compare 1961 https://texashistory.unt.edu/ark:/67531/metapth806907/m1/2418/ . D35 routes 24 and 34. Ordinance index pp.19,23–26,43–44,48–49,54,78,113.",
+      "note": "Follow the 1925 inventory line. Compare bus turns with both faces on paving sheets and exclude the later Central ramps.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "henderson-ross",
+      "sheets": "1936 https://texashistory.unt.edu/ark:/67531/metapth806921/m1/1623/ and 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1447/ . Compare 1961 https://texashistory.unt.edu/ark:/67531/metapth806907/m1/2418/ . D35 routes 24 and 34. Ordinance index pp.19,23–26,43–44,48–49,54,78,113.",
+      "note": "Follow the 1925 inventory line. Compare bus turns with both faces on paving sheets and exclude the later Central ramps.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "henderson-rowena",
+      "sheets": "1936 https://texashistory.unt.edu/ark:/67531/metapth806921/m1/1623/ and 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1447/ . Compare 1961 https://texashistory.unt.edu/ark:/67531/metapth806907/m1/2418/ . D35 routes 24 and 34. Ordinance index pp.19,23–26,43–44,48–49,54,78,113.",
+      "note": "Follow the 1925 inventory line. Compare bus turns with both faces on paving sheets and exclude the later Central ramps.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "henderson-lewis",
+      "sheets": "1936 https://texashistory.unt.edu/ark:/67531/metapth806921/m1/1623/ and 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1447/ . Compare 1961 https://texashistory.unt.edu/ark:/67531/metapth806907/m1/2418/ . D35 routes 24 and 34. Ordinance index pp.19,23–26,43–44,48–49,54,78,113.",
+      "note": "Follow the 1925 inventory line. Compare bus turns with both faces on paving sheets and exclude the later Central ramps.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "henderson-monarch",
+      "sheets": "1936 https://texashistory.unt.edu/ark:/67531/metapth806921/m1/1623/ and 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1447/ . Compare 1961 https://texashistory.unt.edu/ark:/67531/metapth806907/m1/2418/ . D35 routes 24 and 34. Ordinance index pp.19,23–26,43–44,48–49,54,78,113.",
+      "note": "Follow the 1925 inventory line. Compare bus turns with both faces on paving sheets and exclude the later Central ramps.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "henderson-mcmillan",
+      "sheets": "1936 https://texashistory.unt.edu/ark:/67531/metapth806921/m1/1623/ and 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1447/ . Compare 1961 https://texashistory.unt.edu/ark:/67531/metapth806907/m1/2418/ . D35 routes 24 and 34. Ordinance index pp.19,23–26,43–44,48–49,54,78,113.",
+      "note": "Follow the 1925 inventory line. Compare bus turns with both faces on paving sheets and exclude the later Central ramps.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "henderson-fuqua",
+      "sheets": "1936 https://texashistory.unt.edu/ark:/67531/metapth806921/m1/1623/ and 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1447/ . Compare 1961 https://texashistory.unt.edu/ark:/67531/metapth806907/m1/2418/ . D35 routes 24 and 34. Ordinance index pp.19,23–26,43–44,48–49,54,78,113.",
+      "note": "Follow the 1925 inventory line. Compare bus turns with both faces on paving sheets and exclude the later Central ramps.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "henderson-glencoe",
+      "sheets": "1936 https://texashistory.unt.edu/ark:/67531/metapth806921/m1/1623/ and 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1447/ . Compare 1961 https://texashistory.unt.edu/ark:/67531/metapth806907/m1/2418/ . D35 routes 24 and 34. Ordinance index pp.19,23–26,43–44,48–49,54,78,113.",
+      "note": "Follow the 1925 inventory line. Compare bus turns with both faces on paving sheets and exclude the later Central ramps.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "henderson-capitol",
+      "sheets": "1936 https://texashistory.unt.edu/ark:/67531/metapth806921/m1/1623/ and 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1447/ . Compare 1961 https://texashistory.unt.edu/ark:/67531/metapth806907/m1/2418/ . D35 routes 24 and 34. Ordinance index pp.19,23–26,43–44,48–49,54,78,113.",
+      "note": "Follow the 1925 inventory line. Compare bus turns with both faces on paving sheets and exclude the later Central ramps.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "henderson-belmont",
+      "sheets": "1936 https://texashistory.unt.edu/ark:/67531/metapth806921/m1/1623/ and 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1447/ . Compare 1961 https://texashistory.unt.edu/ark:/67531/metapth806907/m1/2418/ . D35 routes 24 and 34. Ordinance index pp.19,23–26,43–44,48–49,54,78,113.",
+      "note": "Follow the 1925 inventory line. Compare bus turns with both faces on paving sheets and exclude the later Central ramps.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "henderson-manett",
+      "sheets": "1936 https://texashistory.unt.edu/ark:/67531/metapth806921/m1/1623/ and 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1447/ . Compare 1961 https://texashistory.unt.edu/ark:/67531/metapth806907/m1/2418/ . D35 routes 24 and 34. Ordinance index pp.19,23–26,43–44,48–49,54,78,113.",
+      "note": "Follow the 1925 inventory line. Compare bus turns with both faces on paving sheets and exclude the later Central ramps.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "henderson-mission",
+      "sheets": "1936 https://texashistory.unt.edu/ark:/67531/metapth806921/m1/1623/ and 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1447/ . Compare 1961 https://texashistory.unt.edu/ark:/67531/metapth806907/m1/2418/ . D35 routes 24 and 34. Ordinance index pp.19,23–26,43–44,48–49,54,78,113.",
+      "note": "Follow the 1925 inventory line. Compare bus turns with both faces on paving sheets and exclude the later Central ramps.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "henderson-bonita",
+      "sheets": "1936 https://texashistory.unt.edu/ark:/67531/metapth806921/m1/1623/ and 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1447/ . Compare 1961 https://texashistory.unt.edu/ark:/67531/metapth806907/m1/2418/ . D35 routes 24 and 34. Ordinance index pp.19,23–26,43–44,48–49,54,78,113.",
+      "note": "Follow the 1925 inventory line. Compare bus turns with both faces on paving sheets and exclude the later Central ramps.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "henderson-homer",
+      "sheets": "1936 https://texashistory.unt.edu/ark:/67531/metapth806921/m1/1623/ and 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1447/ . Compare 1961 https://texashistory.unt.edu/ark:/67531/metapth806907/m1/2418/ . D35 routes 24 and 34. Ordinance index pp.19,23–26,43–44,48–49,54,78,113.",
+      "note": "Follow the 1925 inventory line. Compare bus turns with both faces on paving sheets and exclude the later Central ramps.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "henderson-alcott",
+      "sheets": "1936 https://texashistory.unt.edu/ark:/67531/metapth806921/m1/1623/ and 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1447/ . Compare 1961 https://texashistory.unt.edu/ark:/67531/metapth806907/m1/2418/ . D35 routes 24 and 34. Ordinance index pp.19,23–26,43–44,48–49,54,78,113.",
+      "note": "Follow the 1925 inventory line. Compare bus turns with both faces on paving sheets and exclude the later Central ramps.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "henderson-richard",
+      "sheets": "1936 https://texashistory.unt.edu/ark:/67531/metapth806921/m1/1623/ and 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1447/ . Compare 1961 https://texashistory.unt.edu/ark:/67531/metapth806907/m1/2418/ . D35 routes 24 and 34. Ordinance index pp.19,23–26,43–44,48–49,54,78,113.",
+      "note": "Follow the 1925 inventory line. Compare bus turns with both faces on paving sheets and exclude the later Central ramps.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "henderson-milam",
+      "sheets": "1936 https://texashistory.unt.edu/ark:/67531/metapth806921/m1/1623/ and 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1447/ . Compare 1961 https://texashistory.unt.edu/ark:/67531/metapth806907/m1/2418/ . D35 routes 24 and 34. Ordinance index pp.19,23–26,43–44,48–49,54,78,113.",
+      "note": "Follow the 1925 inventory line. Compare bus turns with both faces on paving sheets and exclude the later Central ramps.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "henderson-willis",
+      "sheets": "1936 https://texashistory.unt.edu/ark:/67531/metapth806921/m1/1623/ and 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1447/ . Compare 1961 https://texashistory.unt.edu/ark:/67531/metapth806907/m1/2418/ . D35 routes 24 and 34. Ordinance index pp.19,23–26,43–44,48–49,54,78,113.",
+      "note": "Follow the 1925 inventory line. Compare bus turns with both faces on paving sheets and exclude the later Central ramps.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "henderson-miller",
+      "sheets": "1936 https://texashistory.unt.edu/ark:/67531/metapth806921/m1/1623/ and 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1447/ . Compare 1961 https://texashistory.unt.edu/ark:/67531/metapth806907/m1/2418/ . D35 routes 24 and 34. Ordinance index pp.19,23–26,43–44,48–49,54,78,113.",
+      "note": "Follow the 1925 inventory line. Compare bus turns with both faces on paving sheets and exclude the later Central ramps.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "henderson-railroad-vicinity",
+      "sheets": "1936 https://texashistory.unt.edu/ark:/67531/metapth806921/m1/1623/ and 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1447/ . Compare 1961 https://texashistory.unt.edu/ark:/67531/metapth806907/m1/2418/ . D35 routes 24 and 34. Ordinance index pp.19,23–26,43–44,48–49,54,78,113.",
+      "note": "Project to the rail corridor between the 1995 approaches. Check the H&TC plat before carrying the street to Knox.",
+      "measured1947WidthFt": null
+    }
+  ],
+  "segments": [
+    {
+      "id": "henderson-jerome",
+      "from": "henderson-jerome-start",
+      "to": "henderson-jerome-end",
+      "trace": [
+        [
+          17021.657,
+          -3222.096
+        ],
+        [
+          16910.915,
+          -3224.061
+        ],
+        [
+          16897.329,
+          -3225.88
+        ],
+        [
+          16884.113,
+          -3231.702
+        ],
+        [
+          16871.204,
+          -3240.98
+        ],
+        [
+          16640.037,
+          -3475.309
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "Scale from the 1925 Terry, Columbia and Ross approaches. Walks, grade and access unknown.",
+      "stationFt": [
+        0,
+        483.97
+      ],
+      "section": {
+        "block": "Beeman to Jerome",
+        "provisionalFt": 24,
+        "readings": [
+          {
+            "id": 45500,
+            "year": 2025,
+            "widthFt": 26
+          }
+        ],
+        "access": [
+          {
+            "id": 10011065,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          45500
+        ],
+        "ways": [
+          10011065
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "henderson-kinmore",
+      "from": "henderson-kinmore-start",
+      "to": "henderson-kinmore-end",
+      "trace": [
+        [
+          16640.037,
+          -3475.309
+        ],
+        [
+          16475.536,
+          -3640.613
+        ],
+        [
+          16288.199,
+          -3828.84
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "Scale from the 1925 Terry, Columbia and Ross approaches. Walks, grade and access unknown.",
+      "stationFt": [
+        483.97,
+        982.74
+      ],
+      "section": {
+        "block": "Jerome to Kinmore",
+        "provisionalFt": 24,
+        "readings": [
+          {
+            "id": 31493,
+            "year": 2025,
+            "widthFt": 26
+          },
+          {
+            "id": 90093,
+            "year": 2025,
+            "widthFt": 26
+          }
+        ],
+        "access": [
+          {
+            "id": 10011065,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          31493,
+          90093
+        ],
+        "ways": [
+          10011065
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "henderson-winslow",
+      "from": "henderson-winslow-start",
+      "to": "henderson-winslow-end",
+      "trace": [
+        [
+          16288.199,
+          -3828.84
+        ],
+        [
+          16138.729,
+          -3980.79
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "Scale from the 1925 Terry, Columbia and Ross approaches. Walks, grade and access unknown.",
+      "stationFt": [
+        982.74,
+        1195.88
+      ],
+      "section": {
+        "block": "Kinmore to Winslow",
+        "provisionalFt": 24,
+        "readings": [
+          {
+            "id": 31396,
+            "year": 2025,
+            "widthFt": 26
+          }
+        ],
+        "access": [
+          {
+            "id": 10011065,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          31396
+        ],
+        "ways": [
+          10011065
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "henderson-oleander",
+      "from": "henderson-oleander-start",
+      "to": "henderson-oleander-end",
+      "trace": [
+        [
+          16138.729,
+          -3980.79
+        ],
+        [
+          15788.459,
+          -4332.32
+        ],
+        [
+          15463.823,
+          -4658.088
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "Scale from the 1925 Terry, Columbia and Ross approaches. Walks, grade and access unknown.",
+      "stationFt": [
+        1195.88,
+        2152.04
+      ],
+      "section": {
+        "block": "Winslow to Oleander",
+        "provisionalFt": 24,
+        "readings": [
+          {
+            "id": 31284,
+            "year": 2025,
+            "widthFt": 26
+          },
+          {
+            "id": 85815,
+            "year": 2025,
+            "widthFt": 26
+          }
+        ],
+        "access": [
+          {
+            "id": 10011065,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          31284,
+          85815
+        ],
+        "ways": [
+          10011065
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "henderson-east-grand-vicinity",
+      "from": "henderson-east-grand-vicinity-start",
+      "to": "henderson-east-grand-vicinity-end",
+      "trace": [
+        [
+          15463.823,
+          -4658.088
+        ],
+        [
+          14872,
+          -5085
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [
+          "restore-4102b9f17f0152",
+          "restore-502845f2e1f510"
+        ]
+      ],
+      "basis": "Scale from the 1925 Terry, Columbia and Ross approaches. Walks, grade and access unknown.",
+      "stationFt": [
+        2152.04,
+        2881.77
+      ],
+      "section": {
+        "block": "Oleander to East Grand vicinity",
+        "provisionalFt": 24,
+        "readings": [
+          {
+            "id": 31120,
+            "year": 2025,
+            "widthFt": 26
+          }
+        ],
+        "access": [
+          {
+            "id": 10011065,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          31120
+        ],
+        "ways": [
+          10011065
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "henderson-gurley",
+      "from": "henderson-gurley-start",
+      "to": "henderson-gurley-end",
+      "trace": [
+        [
+          14872,
+          -5085
+        ],
+        [
+          14555,
+          -5326
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "restore-4102b9f17f0152",
+          "restore-502845f2e1f510"
+        ],
+        [
+          "estimate-a0966a5ddc9075",
+          "restore-502845f2e1f510",
+          "restore-a3622481c32840"
+        ]
+      ],
+      "basis": "Scale from the 1925 Terry, Columbia and Ross approaches. Walks, grade and access unknown.",
+      "stationFt": [
+        2881.77,
+        3279.98
+      ],
+      "section": {
+        "block": "East Grand vicinity to Gurley",
+        "provisionalFt": 24,
+        "readings": [],
+        "access": []
+      },
+      "comparison": {
+        "pavement": [],
+        "ways": [],
+        "cbd": []
+      }
+    },
+    {
+      "id": "henderson-parry",
+      "from": "henderson-parry-start",
+      "to": "henderson-parry-end",
+      "trace": [
+        [
+          14555,
+          -5326
+        ],
+        [
+          14432.1,
+          -5453.06
+        ],
+        [
+          14416.363,
+          -5469.325
+        ],
+        [
+          14313.335,
+          -5575.646
+        ],
+        [
+          14291,
+          -5599
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "estimate-a0966a5ddc9075",
+          "restore-502845f2e1f510",
+          "restore-a3622481c32840"
+        ],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "Scale from the 1925 Terry, Columbia and Ross approaches. Walks, grade and access unknown.",
+      "stationFt": [
+        3279.98,
+        3659.75
+      ],
+      "section": {
+        "block": "Gurley to Parry",
+        "provisionalFt": 24,
+        "readings": [
+          {
+            "id": 41837,
+            "year": 2025,
+            "widthFt": 24
+          },
+          {
+            "id": 88589,
+            "year": 2025,
+            "widthFt": 24
+          },
+          {
+            "id": 88588,
+            "year": 2025,
+            "widthFt": 24
+          },
+          {
+            "id": 44920,
+            "year": 2025,
+            "widthFt": 22
+          }
+        ],
+        "access": [
+          {
+            "id": 10011064,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          41837,
+          88589,
+          88588,
+          44920
+        ],
+        "ways": [
+          10011064
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "henderson-lindsley",
+      "from": "henderson-lindsley-start",
+      "to": "henderson-lindsley-end",
+      "trace": [
+        [
+          14291,
+          -5599
+        ],
+        [
+          14162.421,
+          -5731.199
+        ],
+        [
+          14049,
+          -5850
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "Scale from the 1925 Terry, Columbia and Ross approaches. Walks, grade and access unknown.",
+      "stationFt": [
+        3659.75,
+        4008.41
+      ],
+      "section": {
+        "block": "Parry to Lindsley",
+        "provisionalFt": 24,
+        "readings": [
+          {
+            "id": 88587,
+            "year": 2025,
+            "widthFt": 24
+          },
+          {
+            "id": 30905,
+            "year": 2025,
+            "widthFt": 24
+          }
+        ],
+        "access": [
+          {
+            "id": 10011064,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          88587,
+          30905
+        ],
+        "ways": [
+          10011064
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "henderson-garland",
+      "from": "henderson-garland-start",
+      "to": "henderson-garland-end",
+      "trace": [
+        [
+          14049,
+          -5850
+        ],
+        [
+          13907.095,
+          -5992.927
+        ],
+        [
+          13777.757,
+          -6124.282
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "Scale from the 1925 Terry, Columbia and Ross approaches. Walks, grade and access unknown.",
+      "stationFt": [
+        4008.41,
+        4394.17
+      ],
+      "section": {
+        "block": "Lindsley to Garland",
+        "provisionalFt": 24,
+        "readings": [
+          {
+            "id": 88586,
+            "year": 2025,
+            "widthFt": 24
+          },
+          {
+            "id": 30822,
+            "year": 2025,
+            "widthFt": 24
+          }
+        ],
+        "access": [
+          {
+            "id": 10011064,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          88586,
+          30822
+        ],
+        "ways": [
+          10011064
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "henderson-ash",
+      "from": "henderson-ash-start",
+      "to": "henderson-ash-end",
+      "trace": [
+        [
+          13777.757,
+          -6124.282
+        ],
+        [
+          13652.783,
+          -6253.963
+        ],
+        [
+          13528.517,
+          -6380.734
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "Scale from the 1925 Terry, Columbia and Ross approaches. Walks, grade and access unknown.",
+      "stationFt": [
+        4394.17,
+        4751.78
+      ],
+      "section": {
+        "block": "Garland to Ash",
+        "provisionalFt": 24,
+        "readings": [
+          {
+            "id": 88585,
+            "year": 2025,
+            "widthFt": 24
+          },
+          {
+            "id": 30663,
+            "year": 2025,
+            "widthFt": 24
+          }
+        ],
+        "access": [
+          {
+            "id": 10011064,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          88585,
+          30663
+        ],
+        "ways": [
+          10011064
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "henderson-terry",
+      "from": "henderson-terry-start",
+      "to": "henderson-terry-end",
+      "trace": [
+        [
+          13528.517,
+          -6380.734
+        ],
+        [
+          13396.505,
+          -6516.273
+        ],
+        [
+          13300.7,
+          -6615.317
+        ],
+        [
+          13280.967,
+          -6636.967
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "Scale from the 1925 Terry, Columbia and Ross approaches. Walks, grade and access unknown.",
+      "stationFt": [
+        4751.78,
+        5108.08
+      ],
+      "section": {
+        "block": "Ash to Terry",
+        "provisionalFt": 24,
+        "readings": [
+          {
+            "id": 88584,
+            "year": 2025,
+            "widthFt": 24
+          },
+          {
+            "id": 30249,
+            "year": 2025,
+            "widthFt": 24
+          }
+        ],
+        "access": [
+          {
+            "id": 10011064,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          88584,
+          30249
+        ],
+        "ways": [
+          10011064
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "henderson-santa-fe",
+      "from": "henderson-santa-fe-start",
+      "to": "henderson-santa-fe-end",
+      "trace": [
+        [
+          13280.967,
+          -6636.967
+        ],
+        [
+          13146.834,
+          -6775.6
+        ],
+        [
+          13033.203,
+          -6893.456
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "Scale from the 1925 Terry, Columbia and Ross approaches. Walks, grade and access unknown.",
+      "stationFt": [
+        5108.08,
+        5464.69
+      ],
+      "section": {
+        "block": "Terry to Santa Fe",
+        "provisionalFt": 24,
+        "readings": [
+          {
+            "id": 88583,
+            "year": 2025,
+            "widthFt": 24
+          },
+          {
+            "id": 30245,
+            "year": 2025,
+            "widthFt": 24
+          }
+        ],
+        "access": [
+          {
+            "id": 10011064,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          88583,
+          30245
+        ],
+        "ways": [
+          10011064
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "henderson-alton",
+      "from": "henderson-alton-start",
+      "to": "henderson-alton-end",
+      "trace": [
+        [
+          13033.203,
+          -6893.456
+        ],
+        [
+          13017.865,
+          -6906.664
+        ],
+        [
+          13000.499,
+          -6921.546
+        ],
+        [
+          12988.389,
+          -6933.954
+        ],
+        [
+          12965.306,
+          -6959.17
+        ],
+        [
+          12854.902,
+          -7072.986
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "Scale from the 1925 Terry, Columbia and Ross approaches. Walks, grade and access unknown.",
+      "stationFt": [
+        5464.69,
+        5717.89
+      ],
+      "section": {
+        "block": "Santa Fe to Alton",
+        "provisionalFt": 28,
+        "readings": [
+          {
+            "id": 30623,
+            "year": 2025,
+            "widthFt": 28
+          },
+          {
+            "id": 30612,
+            "year": 2025,
+            "widthFt": 28
+          },
+          {
+            "id": 30607,
+            "year": 2025,
+            "widthFt": 28
+          }
+        ],
+        "access": [
+          {
+            "id": 10011064,
+            "type": "residential"
+          },
+          {
+            "id": 1476018644,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          30623,
+          30612,
+          30607
+        ],
+        "ways": [
+          10011064,
+          1476018644
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "henderson-east-side",
+      "from": "henderson-east-side-start",
+      "to": "henderson-east-side-end",
+      "trace": [
+        [
+          12854.902,
+          -7072.986
+        ],
+        [
+          12814.637,
+          -7115.522
+        ],
+        [
+          12731.404,
+          -7203.541
+        ],
+        [
+          12666.858,
+          -7271.729
+        ],
+        [
+          12604.647,
+          -7336.134
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "Scale from the 1925 Terry, Columbia and Ross approaches. Walks, grade and access unknown.",
+      "stationFt": [
+        5717.89,
+        6081.04
+      ],
+      "section": {
+        "block": "Alton to East Side",
+        "provisionalFt": 28,
+        "readings": [
+          {
+            "id": 88580,
+            "year": 2025,
+            "widthFt": 28
+          },
+          {
+            "id": 88579,
+            "year": 2025,
+            "widthFt": 28
+          },
+          {
+            "id": 30485,
+            "year": 2025,
+            "widthFt": 28
+          },
+          {
+            "id": 30366,
+            "year": 2025,
+            "widthFt": 28
+          }
+        ],
+        "access": [
+          {
+            "id": 1476018644,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          88580,
+          88579,
+          30485,
+          30366
+        ],
+        "ways": [
+          1476018644
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "henderson-columbia",
+      "from": "henderson-columbia-start",
+      "to": "henderson-columbia-end",
+      "trace": [
+        [
+          12604.647,
+          -7336.134
+        ],
+        [
+          12521.444,
+          -7421.605
+        ],
+        [
+          12486.405,
+          -7457.592
+        ],
+        [
+          12355,
+          -7595
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "Scale from the 1925 Terry, Columbia and Ross approaches. Walks, grade and access unknown.",
+      "stationFt": [
+        6081.04,
+        6440.68
+      ],
+      "section": {
+        "block": "East Side to Columbia",
+        "provisionalFt": 28,
+        "readings": [
+          {
+            "id": 88582,
+            "year": 2025,
+            "widthFt": 28
+          },
+          {
+            "id": 88581,
+            "year": 2025,
+            "widthFt": 28
+          },
+          {
+            "id": 30309,
+            "year": 2025,
+            "widthFt": 28
+          }
+        ],
+        "access": [
+          {
+            "id": 1476018644,
+            "type": "residential"
+          },
+          {
+            "id": 1061624779,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          88582,
+          88581,
+          30309
+        ],
+        "ways": [
+          1476018644,
+          1061624779
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "henderson-reiger",
+      "from": "henderson-reiger-start",
+      "to": "henderson-reiger-end",
+      "trace": [
+        [
+          12355,
+          -7595
+        ],
+        [
+          12336.32,
+          -7612.816
+        ],
+        [
+          12182.117,
+          -7772.116
+        ],
+        [
+          12000.896,
+          -7959.325
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "Scale from the 1925 Terry, Columbia and Ross approaches. Walks, grade and access unknown.",
+      "stationFt": [
+        6440.68,
+        6948.76
+      ],
+      "section": {
+        "block": "Columbia to Reiger",
+        "provisionalFt": 28,
+        "readings": [
+          {
+            "id": 43681,
+            "year": 2011,
+            "widthFt": null
+          },
+          {
+            "id": 43679,
+            "year": 2025,
+            "widthFt": 28
+          },
+          {
+            "id": 88348,
+            "year": 2025,
+            "widthFt": 28
+          }
+        ],
+        "access": [
+          {
+            "id": 1061624779,
+            "type": "residential"
+          },
+          {
+            "id": 9991352,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          43681,
+          43679,
+          88348
+        ],
+        "ways": [
+          1061624779,
+          9991352
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "henderson-victor",
+      "from": "henderson-victor-start",
+      "to": "henderson-victor-end",
+      "trace": [
+        [
+          12000.896,
+          -7959.325
+        ],
+        [
+          11806.981,
+          -8159.05
+        ],
+        [
+          11693.81,
+          -8275.596
+        ],
+        [
+          11647.214,
+          -8323.044
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "Scale from the 1925 Terry, Columbia and Ross approaches. Walks, grade and access unknown.",
+      "stationFt": [
+        6948.76,
+        7456.09
+      ],
+      "section": {
+        "block": "Reiger to Victor",
+        "provisionalFt": 28,
+        "readings": [
+          {
+            "id": 43676,
+            "year": 2025,
+            "widthFt": 28
+          },
+          {
+            "id": 88349,
+            "year": 2025,
+            "widthFt": 28
+          },
+          {
+            "id": 44383,
+            "year": 2025,
+            "widthFt": 28
+          }
+        ],
+        "access": [
+          {
+            "id": 9991352,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          43676,
+          88349,
+          44383
+        ],
+        "ways": [
+          9991352
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "henderson-tremont-east",
+      "from": "henderson-tremont-east-start",
+      "to": "henderson-tremont-east-end",
+      "trace": [
+        [
+          11647.214,
+          -8323.044
+        ],
+        [
+          11520.519,
+          -8453.453
+        ],
+        [
+          11462.889,
+          -8512.727
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "Scale from the 1925 Terry, Columbia and Ross approaches. Walks, grade and access unknown.",
+      "stationFt": [
+        7456.09,
+        7720.58
+      ],
+      "section": {
+        "block": "Victor to Tremont east",
+        "provisionalFt": 28,
+        "readings": [
+          {
+            "id": 44381,
+            "year": 2025,
+            "widthFt": 28
+          },
+          {
+            "id": 88350,
+            "year": 2025,
+            "widthFt": 28
+          }
+        ],
+        "access": [
+          {
+            "id": 9991352,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          44381,
+          88350
+        ],
+        "ways": [
+          9991352
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "henderson-tremont-west",
+      "from": "henderson-tremont-west-start",
+      "to": "henderson-tremont-west-end",
+      "trace": [
+        [
+          11462.889,
+          -8512.727
+        ],
+        [
+          11392.103,
+          -8584.99
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "Scale from the 1925 Terry, Columbia and Ross approaches. Walks, grade and access unknown.",
+      "stationFt": [
+        7720.58,
+        7821.73
+      ],
+      "section": {
+        "block": "Tremont east to Tremont west",
+        "provisionalFt": 28,
+        "readings": [
+          {
+            "id": 44378,
+            "year": 2025,
+            "widthFt": 28
+          }
+        ],
+        "access": [
+          {
+            "id": 9991352,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          44378
+        ],
+        "ways": [
+          9991352
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "henderson-worth",
+      "from": "henderson-worth-start",
+      "to": "henderson-worth-end",
+      "trace": [
+        [
+          11392.103,
+          -8584.99
+        ],
+        [
+          11263.626,
+          -8719.62
+        ],
+        [
+          11230.4,
+          -8754.406
+        ],
+        [
+          11135.794,
+          -8851.631
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "Scale from the 1925 Terry, Columbia and Ross approaches. Walks, grade and access unknown.",
+      "stationFt": [
+        7821.73,
+        8191.59
+      ],
+      "section": {
+        "block": "Tremont west to Worth",
+        "provisionalFt": 28,
+        "readings": [
+          {
+            "id": 44376,
+            "year": 2025,
+            "widthFt": 32
+          },
+          {
+            "id": 88351,
+            "year": 2025,
+            "widthFt": 32
+          },
+          {
+            "id": 44030,
+            "year": 2025,
+            "widthFt": 28
+          }
+        ],
+        "access": [
+          {
+            "id": 9991352,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          44376,
+          88351,
+          44030
+        ],
+        "ways": [
+          9991352
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "henderson-junius",
+      "from": "henderson-junius-start",
+      "to": "henderson-junius-end",
+      "trace": [
+        [
+          11135.794,
+          -8851.631
+        ],
+        [
+          11019.642,
+          -8971.197
+        ],
+        [
+          10974.921,
+          -9017.953
+        ],
+        [
+          10909,
+          -9087
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "Scale from the 1925 Terry, Columbia and Ross approaches. Walks, grade and access unknown.",
+      "stationFt": [
+        8191.59,
+        8518.45
+      ],
+      "section": {
+        "block": "Worth to Junius",
+        "provisionalFt": 28,
+        "readings": [
+          {
+            "id": 44028,
+            "year": 2025,
+            "widthFt": 28
+          },
+          {
+            "id": 88352,
+            "year": 2025,
+            "widthFt": 28
+          },
+          {
+            "id": 44352,
+            "year": 2025,
+            "widthFt": 28
+          }
+        ],
+        "access": [
+          {
+            "id": 9991352,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          44028,
+          88352,
+          44352
+        ],
+        "ways": [
+          9991352
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "henderson-bryan-parkway",
+      "from": "henderson-bryan-parkway-start",
+      "to": "henderson-bryan-parkway-end",
+      "trace": [
+        [
+          9106,
+          -10936
+        ],
+        [
+          9011,
+          -11029
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "estimate-58094bb1e79e23",
+          "estimate-a007d0838abda2"
+        ],
+        []
+      ],
+      "basis": "Scale from the 1925 Terry, Columbia and Ross approaches. Walks, grade and access unknown.",
+      "stationFt": [
+        8518.45,
+        8651.39
+      ],
+      "section": {
+        "block": "Greenville to Bryan Parkway",
+        "provisionalFt": 30,
+        "readings": [
+          {
+            "id": 44319,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 569258006,
+            "type": "tertiary"
+          },
+          {
+            "id": 9991350,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          44319
+        ],
+        "ways": [
+          569258006,
+          9991350
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "henderson-ross",
+      "from": "henderson-ross-start",
+      "to": "henderson-ross-end",
+      "trace": [
+        [
+          9011,
+          -11029
+        ],
+        [
+          8948.728,
+          -11092.71
+        ],
+        [
+          8715.87,
+          -11330.751
+        ],
+        [
+          8451.723,
+          -11600.52
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "Scale from the 1925 Terry, Columbia and Ross approaches. Walks, grade and access unknown.",
+      "stationFt": [
+        8651.39,
+        9451.03
+      ],
+      "section": {
+        "block": "Bryan Parkway to Ross",
+        "provisionalFt": 30,
+        "readings": [
+          {
+            "id": 44315,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 44307,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 569258006,
+            "type": "tertiary"
+          },
+          {
+            "id": 569258003,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          44315,
+          44307
+        ],
+        "ways": [
+          569258006,
+          569258003
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "henderson-rowena",
+      "from": "henderson-rowena-start",
+      "to": "henderson-rowena-end",
+      "trace": [
+        [
+          8451.723,
+          -11600.52
+        ],
+        [
+          8318.297,
+          -11737.916
+        ],
+        [
+          8204.512,
+          -11852.715
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "Scale from the 1925 Terry, Columbia and Ross approaches. Walks, grade and access unknown.",
+      "stationFt": [
+        9451.03,
+        9804.19
+      ],
+      "section": {
+        "block": "Ross to Rowena",
+        "provisionalFt": 36,
+        "readings": [
+          {
+            "id": 44186,
+            "year": 2025,
+            "widthFt": 36
+          }
+        ],
+        "access": [
+          {
+            "id": 1436964462,
+            "type": "tertiary"
+          },
+          {
+            "id": 569258000,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          44186
+        ],
+        "ways": [
+          1436964462,
+          569258000
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "henderson-lewis",
+      "from": "henderson-lewis-start",
+      "to": "henderson-lewis-end",
+      "trace": [
+        [
+          8204.512,
+          -11852.715
+        ],
+        [
+          7960.712,
+          -12102.108
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "Scale from the 1925 Terry, Columbia and Ross approaches. Walks, grade and access unknown.",
+      "stationFt": [
+        9804.19,
+        10152.95
+      ],
+      "section": {
+        "block": "Rowena to Lewis",
+        "provisionalFt": 36,
+        "readings": [
+          {
+            "id": 44301,
+            "year": 2025,
+            "widthFt": 36
+          }
+        ],
+        "access": [
+          {
+            "id": 599521363,
+            "type": "tertiary"
+          },
+          {
+            "id": 1424696831,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          44301
+        ],
+        "ways": [
+          599521363,
+          1424696831
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "henderson-monarch",
+      "from": "henderson-monarch-start",
+      "to": "henderson-monarch-end",
+      "trace": [
+        [
+          7960.712,
+          -12102.108
+        ],
+        [
+          7885.316,
+          -12178.883
+        ],
+        [
+          7784.686,
+          -12283.494
+        ],
+        [
+          7776.817,
+          -12291.863
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "Scale from the 1925 Terry, Columbia and Ross approaches. Walks, grade and access unknown.",
+      "stationFt": [
+        10152.95,
+        10417.2
+      ],
+      "section": {
+        "block": "Lewis to Monarch",
+        "provisionalFt": 36,
+        "readings": [
+          {
+            "id": 92514,
+            "year": 2025,
+            "widthFt": 36
+          },
+          {
+            "id": 44299,
+            "year": 2025,
+            "widthFt": 36
+          }
+        ],
+        "access": [
+          {
+            "id": 819719120,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          92514,
+          44299
+        ],
+        "ways": [
+          819719120
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "henderson-mcmillan",
+      "from": "henderson-mcmillan-start",
+      "to": "henderson-mcmillan-end",
+      "trace": [
+        [
+          7776.817,
+          -12291.863
+        ],
+        [
+          7700.96,
+          -12370.203
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "Scale from the 1925 Terry, Columbia and Ross approaches. Walks, grade and access unknown.",
+      "stationFt": [
+        10417.2,
+        10526.25
+      ],
+      "section": {
+        "block": "Monarch to McMillan",
+        "provisionalFt": 36,
+        "readings": [
+          {
+            "id": 44287,
+            "year": 2025,
+            "widthFt": 36
+          }
+        ],
+        "access": [
+          {
+            "id": 819719120,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          44287
+        ],
+        "ways": [
+          819719120
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "henderson-fuqua",
+      "from": "henderson-fuqua-start",
+      "to": "henderson-fuqua-end",
+      "trace": [
+        [
+          7700.96,
+          -12370.203
+        ],
+        [
+          7669.179,
+          -12401.823
+        ],
+        [
+          7525.118,
+          -12547.806
+        ],
+        [
+          7512.178,
+          -12561.196
+        ],
+        [
+          7292.261,
+          -12785.155
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "Scale from the 1925 Terry, Columbia and Ross approaches. Walks, grade and access unknown.",
+      "stationFt": [
+        10526.25,
+        11108.68
+      ],
+      "section": {
+        "block": "McMillan to Fuqua",
+        "provisionalFt": 36,
+        "readings": [
+          {
+            "id": 44788,
+            "year": 2023,
+            "widthFt": 36
+          },
+          {
+            "id": 92515,
+            "year": 2023,
+            "widthFt": 36
+          },
+          {
+            "id": 44789,
+            "year": 2023,
+            "widthFt": 36
+          }
+        ],
+        "access": [
+          {
+            "id": 819719120,
+            "type": "tertiary"
+          },
+          {
+            "id": 569292228,
+            "type": "tertiary"
+          },
+          {
+            "id": 1571943400,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          44788,
+          92515,
+          44789
+        ],
+        "ways": [
+          819719120,
+          569292228,
+          1571943400
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "henderson-glencoe",
+      "from": "henderson-glencoe-start",
+      "to": "henderson-glencoe-end",
+      "trace": [
+        [
+          7292.261,
+          -12785.155
+        ],
+        [
+          7058.296,
+          -13026.543
+        ],
+        [
+          7016.925,
+          -13069.188
+        ],
+        [
+          6861.4,
+          -13227.869
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "Scale from the 1925 Terry, Columbia and Ross approaches. Walks, grade and access unknown.",
+      "stationFt": [
+        11108.68,
+        11726.45
+      ],
+      "section": {
+        "block": "Fuqua to Glencoe",
+        "provisionalFt": 36,
+        "readings": [
+          {
+            "id": 44877,
+            "year": 2023,
+            "widthFt": 36
+          },
+          {
+            "id": 44878,
+            "year": 2023,
+            "widthFt": 36
+          }
+        ],
+        "access": [
+          {
+            "id": 1571943400,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          44877,
+          44878
+        ],
+        "ways": [
+          1571943400
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "henderson-capitol",
+      "from": "henderson-capitol-start",
+      "to": "henderson-capitol-end",
+      "trace": [
+        [
+          6861.4,
+          -13227.869
+        ],
+        [
+          6834.322,
+          -13255.887
+        ],
+        [
+          6542.543,
+          -13557.858
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "Scale from the 1925 Terry, Columbia and Ross approaches. Walks, grade and access unknown.",
+      "stationFt": [
+        11726.45,
+        12185.32
+      ],
+      "section": {
+        "block": "Glencoe to Capitol",
+        "provisionalFt": 36,
+        "readings": [
+          {
+            "id": 106755,
+            "year": 2023,
+            "widthFt": 36
+          },
+          {
+            "id": 44215,
+            "year": 2023,
+            "widthFt": 36
+          }
+        ],
+        "access": [
+          {
+            "id": 1571943400,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          106755,
+          44215
+        ],
+        "ways": [
+          1571943400
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "henderson-belmont",
+      "from": "henderson-belmont-start",
+      "to": "henderson-belmont-end",
+      "trace": [
+        [
+          6542.543,
+          -13557.858
+        ],
+        [
+          6506.95,
+          -13593.881
+        ],
+        [
+          6378.319,
+          -13724.108
+        ],
+        [
+          6208.962,
+          -13895.561
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "Scale from the 1925 Terry, Columbia and Ross approaches. Walks, grade and access unknown.",
+      "stationFt": [
+        12185.32,
+        12659.99
+      ],
+      "section": {
+        "block": "Capitol to Belmont",
+        "provisionalFt": 36,
+        "readings": [
+          {
+            "id": 98078,
+            "year": 2025,
+            "widthFt": 36
+          },
+          {
+            "id": 44175,
+            "year": 2025,
+            "widthFt": 36
+          },
+          {
+            "id": 98079,
+            "year": 2025,
+            "widthFt": 36
+          }
+        ],
+        "access": [
+          {
+            "id": 569292227,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          98078,
+          44175,
+          98079
+        ],
+        "ways": [
+          569292227
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "henderson-manett",
+      "from": "henderson-manett-start",
+      "to": "henderson-manett-end",
+      "trace": [
+        [
+          6208.962,
+          -13895.561
+        ],
+        [
+          6052.3,
+          -14059.664
+        ],
+        [
+          5965.316,
+          -14150.812
+        ],
+        [
+          5887.585,
+          -14231.19
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "Scale from the 1925 Terry, Columbia and Ross approaches. Walks, grade and access unknown.",
+      "stationFt": [
+        12659.99,
+        13124.68
+      ],
+      "section": {
+        "block": "Belmont to Manett",
+        "provisionalFt": 36,
+        "readings": [
+          {
+            "id": 44161,
+            "year": 2025,
+            "widthFt": 36
+          },
+          {
+            "id": 98080,
+            "year": 2025,
+            "widthFt": 36
+          },
+          {
+            "id": 43867,
+            "year": 2025,
+            "widthFt": 36
+          }
+        ],
+        "access": [
+          {
+            "id": 569258019,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          44161,
+          98080,
+          43867
+        ],
+        "ways": [
+          569258019
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "henderson-mission",
+      "from": "henderson-mission-start",
+      "to": "henderson-mission-end",
+      "trace": [
+        [
+          5887.585,
+          -14231.19
+        ],
+        [
+          5636.531,
+          -14489.207
+        ],
+        [
+          5517.121,
+          -14612.921
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "Scale from the 1925 Terry, Columbia and Ross approaches. Walks, grade and access unknown.",
+      "stationFt": [
+        13124.68,
+        13656.62
+      ],
+      "section": {
+        "block": "Manett to Mission",
+        "provisionalFt": 36,
+        "readings": [
+          {
+            "id": 43861,
+            "year": 2025,
+            "widthFt": 36
+          },
+          {
+            "id": 13440,
+            "year": 2025,
+            "widthFt": 36
+          }
+        ],
+        "access": [
+          {
+            "id": 569258019,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          43861,
+          13440
+        ],
+        "ways": [
+          569258019
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "henderson-bonita",
+      "from": "henderson-bonita-start",
+      "to": "henderson-bonita-end",
+      "trace": [
+        [
+          5517.121,
+          -14612.921
+        ],
+        [
+          5405.21,
+          -14728.593
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "Scale from the 1925 Terry, Columbia and Ross approaches. Walks, grade and access unknown.",
+      "stationFt": [
+        13656.62,
+        13817.57
+      ],
+      "section": {
+        "block": "Mission to Bonita",
+        "provisionalFt": 36,
+        "readings": [
+          {
+            "id": 13716,
+            "year": 2025,
+            "widthFt": 36
+          }
+        ],
+        "access": [
+          {
+            "id": 569258019,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          13716
+        ],
+        "ways": [
+          569258019
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "henderson-homer",
+      "from": "henderson-homer-start",
+      "to": "henderson-homer-end",
+      "trace": [
+        [
+          5405.21,
+          -14728.593
+        ],
+        [
+          5362.21,
+          -14772.512
+        ],
+        [
+          5286.907,
+          -14849.033
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "Scale from the 1925 Terry, Columbia and Ross approaches. Walks, grade and access unknown.",
+      "stationFt": [
+        13817.57,
+        13986.39
+      ],
+      "section": {
+        "block": "Bonita to Homer",
+        "provisionalFt": 36,
+        "readings": [
+          {
+            "id": 13715,
+            "year": 2025,
+            "widthFt": 36
+          },
+          {
+            "id": 13714,
+            "year": 2025,
+            "widthFt": 36
+          }
+        ],
+        "access": [
+          {
+            "id": 569258019,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          13715,
+          13714
+        ],
+        "ways": [
+          569258019
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "henderson-alcott",
+      "from": "henderson-alcott-start",
+      "to": "henderson-alcott-end",
+      "trace": [
+        [
+          5286.907,
+          -14849.033
+        ],
+        [
+          5189.503,
+          -14947.858
+        ],
+        [
+          5171.892,
+          -14966.124
+        ],
+        [
+          5055.555,
+          -15086.927
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "Scale from the 1925 Terry, Columbia and Ross approaches. Walks, grade and access unknown.",
+      "stationFt": [
+        13986.39,
+        14318.24
+      ],
+      "section": {
+        "block": "Homer to Alcott",
+        "provisionalFt": 36,
+        "readings": [
+          {
+            "id": 13713,
+            "year": 2025,
+            "widthFt": 36
+          },
+          {
+            "id": 95543,
+            "year": 2025,
+            "widthFt": 36
+          },
+          {
+            "id": 95544,
+            "year": 2025,
+            "widthFt": 36
+          }
+        ],
+        "access": [
+          {
+            "id": 569258019,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          13713,
+          95543,
+          95544
+        ],
+        "ways": [
+          569258019
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "henderson-richard",
+      "from": "henderson-richard-start",
+      "to": "henderson-richard-end",
+      "trace": [
+        [
+          5055.555,
+          -15086.927
+        ],
+        [
+          5012.862,
+          -15131.028
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "Scale from the 1925 Terry, Columbia and Ross approaches. Walks, grade and access unknown.",
+      "stationFt": [
+        14318.24,
+        14379.62
+      ],
+      "section": {
+        "block": "Alcott to Richard",
+        "provisionalFt": 36,
+        "readings": [
+          {
+            "id": 13711,
+            "year": 2025,
+            "widthFt": 36
+          }
+        ],
+        "access": [
+          {
+            "id": 569258019,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          13711
+        ],
+        "ways": [
+          569258019
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "henderson-milam",
+      "from": "henderson-milam-start",
+      "to": "henderson-milam-end",
+      "trace": [
+        [
+          5012.862,
+          -15131.028
+        ],
+        [
+          4928.491,
+          -15218.028
+        ],
+        [
+          4847.778,
+          -15301.28
+        ],
+        [
+          4798.139,
+          -15352.622
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "Scale from the 1925 Terry, Columbia and Ross approaches. Walks, grade and access unknown.",
+      "stationFt": [
+        14379.62,
+        14688.18
+      ],
+      "section": {
+        "block": "Richard to Milam",
+        "provisionalFt": 36,
+        "readings": [
+          {
+            "id": 13710,
+            "year": 2025,
+            "widthFt": 36
+          },
+          {
+            "id": 95545,
+            "year": 2025,
+            "widthFt": 36
+          },
+          {
+            "id": 95546,
+            "year": 2025,
+            "widthFt": 36
+          }
+        ],
+        "access": [
+          {
+            "id": 569258019,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          13710,
+          95545,
+          95546
+        ],
+        "ways": [
+          569258019
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "henderson-willis",
+      "from": "henderson-willis-start",
+      "to": "henderson-willis-end",
+      "trace": [
+        [
+          4798.139,
+          -15352.622
+        ],
+        [
+          4649.929,
+          -15504.535
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "Scale from the 1925 Terry, Columbia and Ross approaches. Walks, grade and access unknown.",
+      "stationFt": [
+        14688.18,
+        14900.41
+      ],
+      "section": {
+        "block": "Milam to Willis",
+        "provisionalFt": 36,
+        "readings": [
+          {
+            "id": 13709,
+            "year": 2025,
+            "widthFt": 36
+          }
+        ],
+        "access": [
+          {
+            "id": 569258019,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          13709
+        ],
+        "ways": [
+          569258019
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "henderson-miller",
+      "from": "henderson-miller-start",
+      "to": "henderson-miller-end",
+      "trace": [
+        [
+          4649.929,
+          -15504.535
+        ],
+        [
+          4629.459,
+          -15535.646
+        ],
+        [
+          4610.156,
+          -15565.264
+        ],
+        [
+          4591.623,
+          -15597.794
+        ],
+        [
+          4540.477,
+          -15697.202
+        ],
+        [
+          4444.519,
+          -15886.12
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "Scale from the 1925 Terry, Columbia and Ross approaches. Walks, grade and access unknown.",
+      "stationFt": [
+        14900.41,
+        15334.13
+      ],
+      "section": {
+        "block": "Willis to Miller",
+        "provisionalFt": 36,
+        "readings": [
+          {
+            "id": 13708,
+            "year": 2025,
+            "widthFt": 36
+          },
+          {
+            "id": 98081,
+            "year": 2025,
+            "widthFt": 36
+          }
+        ],
+        "access": [
+          {
+            "id": 574438225,
+            "type": "tertiary"
+          },
+          {
+            "id": 441530331,
+            "type": "tertiary"
+          },
+          {
+            "id": 1317802540,
+            "type": "tertiary"
+          },
+          {
+            "id": 569258017,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          13708,
+          98081
+        ],
+        "ways": [
+          574438225,
+          441530331,
+          1317802540,
+          569258017
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "henderson-railroad-vicinity",
+      "from": "henderson-railroad-vicinity-start",
+      "to": "henderson-railroad-vicinity-end",
+      "trace": [
+        [
+          4444.519,
+          -15886.12
+        ],
+        [
+          4222,
+          -16175
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "Scale from the 1925 Terry, Columbia and Ross approaches. Walks, grade and access unknown.",
+      "stationFt": [
+        15334.13,
+        15698.78
+      ],
+      "section": {
+        "block": "Miller to Railroad vicinity",
+        "provisionalFt": 36,
+        "readings": [
+          {
+            "id": 13878,
+            "year": 2025,
+            "widthFt": 22
+          },
+          {
+            "id": 98082,
+            "year": 2023,
+            "widthFt": 22
+          },
+          {
+            "id": 13652,
+            "year": 2025,
+            "widthFt": 22
+          },
+          {
+            "id": 13867,
+            "year": 2025,
+            "widthFt": 22
+          }
+        ],
+        "access": [
+          {
+            "id": 1317802540,
+            "type": "tertiary"
+          },
+          {
+            "id": 913459310,
+            "type": "tertiary"
+          },
+          {
+            "id": 569258017,
+            "type": "tertiary"
+          },
+          {
+            "id": 441530327,
+            "type": "tertiary"
+          },
+          {
+            "id": 569273294,
+            "type": "tertiary"
+          },
+          {
+            "id": 441530323,
+            "type": "tertiary"
+          },
+          {
+            "id": 441530177,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          13878,
+          98082,
+          13652,
+          13867
+        ],
+        "ways": [
+          1317802540,
+          913459310,
+          569258017,
+          441530327,
+          569273294,
+          441530323,
+          441530177
+        ],
+        "cbd": []
+      }
+    }
+  ],
+  "gaps": [
+    {
+      "from": "henderson-junius-end",
+      "to": "henderson-bryan-parkway-start",
+      "ft": 2582.56,
+      "kind": "separate runs",
+      "source": "1936 scan 1623, east-henderson and estimate-58094bb1e79e23",
+      "reason": "Listings jump from 616 to 1520. Check both ends and the intervening Munger Place plats before drawing a connection."
+    }
+  ]
+}

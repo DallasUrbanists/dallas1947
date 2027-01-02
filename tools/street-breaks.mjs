@@ -3,6 +3,9 @@ import assert from 'node:assert/strict'
 // Review in travel order. A gap measures the separation of the saved controls,
 // never mileage on the street. See docs/atlas-street-continuity.md for the plates.
 const reviewed={
+ henderson:[
+  ['henderson-junius','henderson-bryan-parkway',2582.56,'separate runs','1936 scan 1623, east-henderson and estimate-58094bb1e79e23','Listings jump from 616 to 1520. Check both ends and the intervening Munger Place plats before drawing a connection.']
+ ],
  hawkins:[
   ['hawkins-pacific-south','hawkins-miranda',71.57,'offset','RD-007 IN-215 and IN-224, D405, D290/14','The rail approaches disagree. Check a dated crossing plan before adding a transfer or merging the corners.']
  ],

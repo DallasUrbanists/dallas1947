@@ -3408,7 +3408,7 @@
       "rank": 75,
       "group": 3,
       "street": "Henderson",
-      "status": "available",
+      "status": "in-progress",
       "landmarks": [],
       "streetcars": [],
       "buses": [
@@ -3431,7 +3431,20 @@
         "Stop"
       ],
       "unconfirmed": [],
-      "jobStatus": "available"
+      "jobStatus": "complete",
+      "draft": "henderson",
+      "note": "Check Reynolds at Beeman and the Santa Fe crossing on railroad plats. Compare the Gurley to Oleander fit via restore-502845f2e1f510 with pre-freeway acquisition maps for Philip and East Grand. Inspect the offset at Tremont and both faces on the Munger Place plats from Junius through Gaston and Live Oak to Greenville. Check the 1936 address jump against the 1946 aerial and the 1955 alley action (index p.113). Locate the H&TC right of way past Miller on rail plans before joining Knox.",
+      "visitor": {
+        "slug": "henderson",
+        "name": "Henderson Avenue",
+        "type": "Avenue",
+        "story": "Henderson was numbered in two directions from Columbia. South Henderson ran to Beeman. The old guide gives the rest of that road a different name, Reynolds. To the north the guide points to the Houston and Texas Central railroad. Buses served the Ross and Capitol stretches.",
+        "limits": "Between Junius and Greenville, the 1936 guide names crossings but jumps from 616 to 1520. The map leaves that stretch open. South of Gurley it estimates the road across land later taken for the freeway. At the north end the old railroad line is approximate. The crossing grades and widths are unknown.",
+        "directory": {
+          "label": "1936 guide, both directions from Columbia",
+          "url": "https://texashistory.unt.edu/ark:/67531/metapth806921/m1/1623/"
+        }
+      }
     },
     {
       "rank": 76,
