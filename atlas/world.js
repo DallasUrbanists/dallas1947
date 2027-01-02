@@ -129,6 +129,36 @@ function worldComparison(root,bar){
  return {paint,capture:()=>({mode,percent}),restore:s=>{position(s.percent);choose(s.mode)}}
 }
 
+// Build the default Atlas layer from the same coordinates as the visitor pages.
+// Keep city.objects intact for register indices, transit fits and source review.
+function surveyedWorldStreets(city,inventory){
+ const registered=new Set(city.streetRegister.streets.flatMap(r=>r.segments.map(s=>String(s.object))))
+ const surveys=new Map(),features=[],search=[]
+ for(const row of inventory.streets){
+  if(row.jobStatus!=='complete'||row.roadId||!row.sections?.length)continue
+  const {name,slug}=row.visitor
+  const aliases=new Set([row.street])
+  surveys.set(name,aliases)
+  search.push({type:'street',name,paths:row.sections.map(s=>s.points),
+   atlasKey:'streets/progress-'+slug,surveyAliases:aliases})
+  // Each trace stands alone. Joining endpoints here would bridge offsets and
+  // rail breaks. Widths are the provisional estimates in the street survey.
+  for(const [i,s] of row.sections.entries()){
+   features.push({id:'survey-'+slug+'-'+i,type:'street',name,label:name,
+    width:s.provisionalFt,paths:[s.points],network:true,blockRoute:'progress-'+slug,
+    blockRange:s.block+' · provisional',surveySection:true})
+  }
+ }
+ const base=city.objects.filter(f=>{
+  if(f.type!=='street'||registered.has(String(f.id)))return true
+  const aliases=surveys.get(f.streetTitle||f.name)
+  if(!aliases)return true
+  aliases.add(f.name)
+  return false
+ })
+ return {features:base.concat(features),search}
+}
+
 function createWorldMap(entries,card){
  // The register and original search terms use the source name. Apply
  // the reviewed title to interactive selections after the index is built.
@@ -168,7 +198,8 @@ function createWorldMap(entries,card){
   if(line.type==='route')key='routes/'+(line.service?pamphletId(line.service):'drt-'+line.line)
   if(!entries.has(key))return ''
   const link=card(key).replace('<a ','<a '+attr+' ').replace('<strong>','<h2>').replace('</strong>','</h2>')
-  return (f.parent?'<b>'+esc(f.name)+'</b>':'')+link+evidenceLink(mapEvidence(f))
+  const context=f.surveySection?'<p>'+esc(f.blockRange)+'</p>':f.parent?'<b>'+esc(f.name)+'</b>':''
+  return context+link+evidenceLink(mapEvidence(f))
  }
  const api=map.connect({ink:worldInk,describe,paint:comparison.paint,get full(){return mode==='page'},resetSearch(){search.value=''},
   boundary(on){extent.style.display=on?'':'none';if(on&&extent.getAttribute('d')!==outline.getAttribute('d'))extent.setAttribute('d',outline.getAttribute('d'))}})

@@ -621,7 +621,9 @@ function openMap(inset=null,$=s=>scope.querySelector(s)){
  const input=$('#gmSearch'),tip=$('#gmTip'),menu=$('#gmLayers')
  const visible=Object.fromEntries(Object.keys(groups).map(k=>[k,k!=='focus'&&k!=='offset']))
  const items=[],index=new Map(),platforms=new Map()
- const {objects:features,places,locators,tapers}=city
+ const {places,locators,tapers}=city
+ const surveys=!inset&&typeof surveyedWorldStreets==='function'?surveyedWorldStreets(city,streetPriorities):null
+ const features=surveys?.features||city.objects
  const allRoutes=atlasNetwork(city,linesCatalog.services)
  let scene=null,pin=null,returnBoard=null,meetDay=null,following=false
  function add(f){
@@ -632,9 +634,11 @@ function openMap(inset=null,$=s=>scope.querySelector(s)){
   if(f.id!=null)index.set(f.id,f)
   if(f.type==='rail'&&typeof railPages!=='undefined')f.railTerms=railPages.terms(f)
   f.terms=normalize([f.name,f.address,f.railTerms,f.line?'Route '+f.line:'',f.from,f.to,...(f.service?.points||[])].join(' '))
+  if(f.surveyAliases)f.terms+=' '+normalize([...f.surveyAliases].join(' '))
   items.push(f)
  }
  features.forEach(add)
+ surveys?.search.forEach(add)
  // Multiple registered blocks share a street name. Distinguish their
  // endpoints in search without changing map labels or survey geometry.
  for(const road of city.streetRegister?.streets||[])for(const block of road.segments){
@@ -1302,7 +1306,7 @@ function openMap(inset=null,$=s=>scope.querySelector(s)){
   selected=null;queue()
   const seen=new Set(),results=[]
   for(const f of items){
-   if(!f.terms.includes(q))continue
+   if(f.surveySection||!f.terms.includes(q))continue
    if(f.platform&&seen.has(f.platform))continue
    if(f.platform)seen.add(f.platform)
    const score=String(f.line)===q||'route '+f.line===q?5:normalize(f.name)===q?4:normalize(f.name).startsWith(q)?3:1
