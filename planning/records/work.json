@@ -1,0 +1,112 @@
+[
+  {
+    "id": "CONT-01",
+    "status": "done",
+    "outcome": "Consolidate current decisions, plans and requirements.",
+    "acceptance": "The repository index leads to the controlling product boundaries, evidence rules, Alpha gates, open questions and continuation plan.",
+    "requirements": [
+      "REQ-PLAN-001"
+    ],
+    "dependsOn": [],
+    "evidence": "https://github.com/DallasUrbanists/dallas1947/pull/1"
+  },
+  {
+    "id": "CONT-02",
+    "status": "done",
+    "outcome": "Define persistent requirement, decision, initiative and work IDs with structured records.",
+    "acceptance": "Validate them by inserting and splitting work without breaking references.",
+    "requirements": [
+      "REQ-PLAN-001"
+    ],
+    "dependsOn": [
+      "CONT-01"
+    ],
+    "evidence": "tests/planning.mjs"
+  },
+  {
+    "id": "CONT-03",
+    "status": "planned",
+    "outcome": "Establish the root recovery guide, assistant entry points and handoff process.",
+    "acceptance": "A new session identifies the last tested checkpoint and next action.",
+    "requirements": [
+      "REQ-PLAN-002"
+    ],
+    "dependsOn": [
+      "CONT-02"
+    ]
+  },
+  {
+    "id": "CONT-04",
+    "status": "planned",
+    "outcome": "Reconcile instructions and active automations, preserving in-flight work.",
+    "acceptance": "Demonstrate a job that checkpoints safely and submits for review.",
+    "requirements": [
+      "REQ-GOV-001"
+    ],
+    "dependsOn": [
+      "CONT-03"
+    ]
+  },
+  {
+    "id": "CONT-05",
+    "status": "planned",
+    "outcome": "Enforce PR integrity checks and independent contributor review with the owner exception.",
+    "acceptance": "Verify recovery of a pushed unfinished branch.",
+    "requirements": [
+      "REQ-GOV-002"
+    ],
+    "dependsOn": [
+      "CONT-04"
+    ]
+  },
+  {
+    "id": "CONT-06",
+    "status": "planned",
+    "outcome": "Inventory repositories, worktrees, original research, untracked material, temporary builds and backups.",
+    "acceptance": "Identify the only copies and all active users before cleanup.",
+    "requirements": [
+      "REQ-PLAN-003"
+    ],
+    "dependsOn": [
+      "CONT-05"
+    ]
+  },
+  {
+    "id": "CONT-07",
+    "status": "planned",
+    "outcome": "Establish stable preview addresses, shared caches and retention rules.",
+    "acceptance": "A failed update leaves the last good preview intact.",
+    "requirements": [
+      "REQ-PLAN-003"
+    ],
+    "dependsOn": [
+      "CONT-06"
+    ]
+  },
+  {
+    "id": "CONT-08",
+    "status": "planned",
+    "outcome": "Retire redundant artifacts only after review, appropriate authorization and restore checks.",
+    "acceptance": "Account for reclaimed space and retained exceptions.",
+    "requirements": [
+      "REQ-PLAN-003"
+    ],
+    "dependsOn": [
+      "CONT-06",
+      "CONT-07"
+    ]
+  },
+  {
+    "id": "CONT-09",
+    "status": "planned",
+    "outcome": "Rehearse full recovery on a clean machine and resolve missing dependencies or undocumented assumptions.",
+    "acceptance": "A new maintainer reproduces a preview and identifies the next test without the original device or chat history.",
+    "requirements": [
+      "REQ-PLAN-002"
+    ],
+    "dependsOn": [
+      "CONT-05",
+      "CONT-08"
+    ]
+  }
+]
