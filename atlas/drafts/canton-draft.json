@@ -1,0 +1,1844 @@
+{
+  "review": [],
+  "unmatched": {
+    "pavement": [
+      41591,
+      67581,
+      67574,
+      41743,
+      43667,
+      44054,
+      45090,
+      42458,
+      31985,
+      32131,
+      42221,
+      42440,
+      42220,
+      41620,
+      42443,
+      31863,
+      42442,
+      41622,
+      42441,
+      41621,
+      42439,
+      42010,
+      42447,
+      108271,
+      42325,
+      42322,
+      42321,
+      101718,
+      47600,
+      47935,
+      48597,
+      48686
+    ],
+    "ways": [
+      236867113,
+      1029529621,
+      91330301,
+      419045305
+    ],
+    "cbd": []
+  },
+  "target": "1947-03-02",
+  "status": "in-progress",
+  "direction": "South return via Horton to Commerce",
+  "units": "Atlas feet for traces. Grid offsets in metres. Grid profiles are provisional.",
+  "history": [
+    {
+      "id": "canton-horton",
+      "sheets": "Dallas ordinance index pp.5,33,38,43,46,47,50,58. 1946 https://icegroup.org/members/tdindustries/ . Route 31. AL-001 and IN-160.",
+      "note": "Follow return-canton and trace-canton-park, interpolate to Pearl, then use estimates e2c5bb2d4b6a98 and e7f9df118f1ed0. Check both faces, railway access and western bend. Exclude AL-001 and modern ramps.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "canton-west-bend",
+      "sheets": "Dallas ordinance index pp.5,33,38,43,46,47,50,58. 1946 https://icegroup.org/members/tdindustries/ . Route 31. AL-001 and IN-160.",
+      "note": "Follow return-canton and trace-canton-park, interpolate to Pearl, then use estimates e2c5bb2d4b6a98 and e7f9df118f1ed0. Check both faces, railway access and western bend. Exclude AL-001 and modern ramps.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "canton-akard",
+      "sheets": "Dallas ordinance index pp.5,33,38,43,46,47,50,58. 1946 https://icegroup.org/members/tdindustries/ . Route 31. AL-001 and IN-160.",
+      "note": "Follow return-canton and trace-canton-park, interpolate to Pearl, then use estimates e2c5bb2d4b6a98 and e7f9df118f1ed0. Check both faces, railway access and western bend. Exclude AL-001 and modern ramps.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "canton-browder",
+      "sheets": "Dallas ordinance index pp.5,33,38,43,46,47,50,58. 1946 https://icegroup.org/members/tdindustries/ . Route 31. AL-001 and IN-160.",
+      "note": "Follow return-canton and trace-canton-park, interpolate to Pearl, then use estimates e2c5bb2d4b6a98 and e7f9df118f1ed0. Check both faces, railway access and western bend. Exclude AL-001 and modern ramps.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "canton-ervay",
+      "sheets": "Dallas ordinance index pp.5,33,38,43,46,47,50,58. 1946 https://icegroup.org/members/tdindustries/ . Route 31. AL-001 and IN-160.",
+      "note": "Follow return-canton and trace-canton-park, interpolate to Pearl, then use estimates e2c5bb2d4b6a98 and e7f9df118f1ed0. Check both faces, railway access and western bend. Exclude AL-001 and modern ramps.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "canton-st-paul",
+      "sheets": "Dallas ordinance index pp.5,33,38,43,46,47,50,58. 1946 https://icegroup.org/members/tdindustries/ . Route 31. AL-001 and IN-160.",
+      "note": "Follow return-canton and trace-canton-park, interpolate to Pearl, then use estimates e2c5bb2d4b6a98 and e7f9df118f1ed0. Check both faces, railway access and western bend. Exclude AL-001 and modern ramps.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "canton-marilla",
+      "sheets": "Dallas ordinance index pp.5,33,38,43,46,47,50,58. 1946 https://icegroup.org/members/tdindustries/ . Route 31. AL-001 and IN-160.",
+      "note": "Follow return-canton and trace-canton-park, interpolate to Pearl, then use estimates e2c5bb2d4b6a98 and e7f9df118f1ed0. Check both faces, railway access and western bend. Exclude AL-001 and modern ramps.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "canton-park",
+      "sheets": "Dallas ordinance index pp.5,33,38,43,46,47,50,58. 1946 https://icegroup.org/members/tdindustries/ . Route 31. AL-001 and IN-160.",
+      "note": "Follow return-canton and trace-canton-park, interpolate to Pearl, then use estimates e2c5bb2d4b6a98 and e7f9df118f1ed0. Check both faces, railway access and western bend. Exclude AL-001 and modern ramps.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "canton-harwood",
+      "sheets": "Dallas ordinance index pp.5,33,38,43,46,47,50,58. 1946 https://icegroup.org/members/tdindustries/ . Route 31. AL-001 and IN-160.",
+      "note": "Follow return-canton and trace-canton-park, interpolate to Pearl, then use estimates e2c5bb2d4b6a98 and e7f9df118f1ed0. Check both faces, railway access and western bend. Exclude AL-001 and modern ramps.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "canton-pearl",
+      "sheets": "Dallas ordinance index pp.5,33,38,43,46,47,50,58. 1946 https://icegroup.org/members/tdindustries/ . Route 31. AL-001 and IN-160.",
+      "note": "Follow return-canton and trace-canton-park, interpolate to Pearl, then use estimates e2c5bb2d4b6a98 and e7f9df118f1ed0. Check both faces, railway access and western bend. Exclude AL-001 and modern ramps.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "canton-armitage",
+      "sheets": "Dallas ordinance index pp.5,33,38,43,46,47,50,58. 1946 https://icegroup.org/members/tdindustries/ . Route 31. AL-001 and IN-160.",
+      "note": "Follow return-canton and trace-canton-park, interpolate to Pearl, then use estimates e2c5bb2d4b6a98 and e7f9df118f1ed0. Check both faces, railway access and western bend. Exclude AL-001 and modern ramps.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "canton-preston",
+      "sheets": "Dallas ordinance index pp.5,33,38,43,46,47,50,58. 1946 https://icegroup.org/members/tdindustries/ . Route 31. AL-001 and IN-160.",
+      "note": "Follow return-canton and trace-canton-park, interpolate to Pearl, then use estimates e2c5bb2d4b6a98 and e7f9df118f1ed0. Check both faces, railway access and western bend. Exclude AL-001 and modern ramps.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "canton-hawkins",
+      "sheets": "Dallas ordinance index pp.5,33,38,43,46,47,50,58. 1946 https://icegroup.org/members/tdindustries/ . Route 31. AL-001 and IN-160.",
+      "note": "Follow return-canton and trace-canton-park, interpolate to Pearl, then use estimates e2c5bb2d4b6a98 and e7f9df118f1ed0. Check both faces, railway access and western bend. Exclude AL-001 and modern ramps.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "canton-latimer",
+      "sheets": "Dallas ordinance index pp.5,33,38,43,46,47,50,58. 1946 https://icegroup.org/members/tdindustries/ . Route 31. AL-001 and IN-160.",
+      "note": "Follow return-canton and trace-canton-park, interpolate to Pearl, then use estimates e2c5bb2d4b6a98 and e7f9df118f1ed0. Check both faces, railway access and western bend. Exclude AL-001 and modern ramps.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "canton-henry",
+      "sheets": "Dallas ordinance index pp.5,33,38,43,46,47,50,58. 1946 https://icegroup.org/members/tdindustries/ . Route 31. AL-001 and IN-160.",
+      "note": "Follow return-canton and trace-canton-park, interpolate to Pearl, then use estimates e2c5bb2d4b6a98 and e7f9df118f1ed0. Check both faces, railway access and western bend. Exclude AL-001 and modern ramps.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "canton-crowdus",
+      "sheets": "Dallas ordinance index pp.5,33,38,43,46,47,50,58. 1946 https://icegroup.org/members/tdindustries/ . Route 31. AL-001 and IN-160.",
+      "note": "Follow return-canton and trace-canton-park, interpolate to Pearl, then use estimates e2c5bb2d4b6a98 and e7f9df118f1ed0. Check both faces, railway access and western bend. Exclude AL-001 and modern ramps.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "canton-oakland",
+      "sheets": "Dallas ordinance index pp.5,33,38,43,46,47,50,58. 1946 https://icegroup.org/members/tdindustries/ . Route 31. AL-001 and IN-160.",
+      "note": "Follow return-canton and trace-canton-park, interpolate to Pearl, then use estimates e2c5bb2d4b6a98 and e7f9df118f1ed0. Check both faces, railway access and western bend. Exclude AL-001 and modern ramps.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "canton-walton",
+      "sheets": "Dallas ordinance index pp.5,33,38,43,46,47,50,58. 1946 https://icegroup.org/members/tdindustries/ . Route 31. AL-001 and IN-160.",
+      "note": "Follow return-canton and trace-canton-park, interpolate to Pearl, then use estimates e2c5bb2d4b6a98 and e7f9df118f1ed0. Check both faces, railway access and western bend. Exclude AL-001 and modern ramps.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "canton-hall",
+      "sheets": "Dallas ordinance index pp.5,33,38,43,46,47,50,58. 1946 https://icegroup.org/members/tdindustries/ . Route 31. AL-001 and IN-160.",
+      "note": "Follow return-canton and trace-canton-park, interpolate to Pearl, then use estimates e2c5bb2d4b6a98 and e7f9df118f1ed0. Check both faces, railway access and western bend. Exclude AL-001 and modern ramps.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "canton-murray",
+      "sheets": "Dallas ordinance index pp.5,33,38,43,46,47,50,58. 1946 https://icegroup.org/members/tdindustries/ . Route 31. AL-001 and IN-160.",
+      "note": "Follow return-canton and trace-canton-park, interpolate to Pearl, then use estimates e2c5bb2d4b6a98 and e7f9df118f1ed0. Check both faces, railway access and western bend. Exclude AL-001 and modern ramps.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "canton-trunk",
+      "sheets": "Dallas ordinance index pp.5,33,38,43,46,47,50,58. 1946 https://icegroup.org/members/tdindustries/ . Route 31. AL-001 and IN-160.",
+      "note": "Follow return-canton and trace-canton-park, interpolate to Pearl, then use estimates e2c5bb2d4b6a98 and e7f9df118f1ed0. Check both faces, railway access and western bend. Exclude AL-001 and modern ramps.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "canton-second",
+      "sheets": "Dallas ordinance index pp.5,33,38,43,46,47,50,58. 1946 https://icegroup.org/members/tdindustries/ . Route 31. AL-001 and IN-160.",
+      "note": "Follow return-canton and trace-canton-park, interpolate to Pearl, then use estimates e2c5bb2d4b6a98 and e7f9df118f1ed0. Check both faces, railway access and western bend. Exclude AL-001 and modern ramps.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "canton-exposition",
+      "sheets": "Dallas ordinance index pp.5,33,38,43,46,47,50,58. 1946 https://icegroup.org/members/tdindustries/ . Route 31. AL-001 and IN-160.",
+      "note": "Follow return-canton and trace-canton-park, interpolate to Pearl, then use estimates e2c5bb2d4b6a98 and e7f9df118f1ed0. Check both faces, railway access and western bend. Exclude AL-001 and modern ramps.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "canton-commerce",
+      "sheets": "Dallas ordinance index pp.5,33,38,43,46,47,50,58. 1946 https://icegroup.org/members/tdindustries/ . Route 31. AL-001 and IN-160.",
+      "note": "Follow return-canton and trace-canton-park, interpolate to Pearl, then use estimates e2c5bb2d4b6a98 and e7f9df118f1ed0. Check both faces, railway access and western bend. Exclude AL-001 and modern ramps.",
+      "measured1947WidthFt": null
+    }
+  ],
+  "segments": [
+    {
+      "id": "canton-horton",
+      "from": "canton-horton-start",
+      "to": "canton-horton-end",
+      "trace": [
+        [
+          -455,
+          1550
+        ],
+        [
+          -193,
+          1572
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "return-canton",
+          "return-south-link"
+        ],
+        [
+          "return-canton",
+          "return-horton"
+        ]
+      ],
+      "basis": "1926 Hall and Murray paving widths carried along the approach. Divided readings represent one arm.",
+      "stationFt": [
+        0,
+        262.92
+      ],
+      "section": {
+        "block": "South return to Horton",
+        "provisionalFt": 50,
+        "readings": [],
+        "access": []
+      },
+      "comparison": {
+        "pavement": [],
+        "ways": [],
+        "cbd": []
+      }
+    },
+    {
+      "id": "canton-west-bend",
+      "from": "canton-west-bend-start",
+      "to": "canton-west-bend-end",
+      "trace": [
+        [
+          -193,
+          1572
+        ],
+        [
+          624,
+          1399
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "return-canton",
+          "return-horton"
+        ],
+        [
+          "estimate-1d06ca3a156fcc",
+          "return-canton"
+        ]
+      ],
+      "basis": "1926 Hall and Murray paving widths carried along the approach. Divided readings represent one arm.",
+      "stationFt": [
+        262.92,
+        1098.04
+      ],
+      "section": {
+        "block": "Horton to West bend",
+        "provisionalFt": 50,
+        "readings": [
+          {
+            "id": 48531,
+            "year": 2025,
+            "widthFt": 36
+          }
+        ],
+        "access": [
+          {
+            "id": 870418173,
+            "type": "secondary"
+          },
+          {
+            "id": 1597616099,
+            "type": "construction"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          48531
+        ],
+        "ways": [
+          870418173,
+          1597616099
+        ],
+        "cbd": [
+          "1007.01"
+        ]
+      }
+    },
+    {
+      "id": "canton-akard",
+      "from": "canton-akard-start",
+      "to": "canton-akard-end",
+      "trace": [
+        [
+          624,
+          1399
+        ],
+        [
+          898,
+          1136
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "estimate-1d06ca3a156fcc",
+          "return-canton"
+        ],
+        [
+          "return-akard",
+          "return-canton",
+          "trace-akard-south"
+        ]
+      ],
+      "basis": "1926 Hall and Murray paving widths carried along the approach. Divided readings represent one arm.",
+      "stationFt": [
+        1098.04,
+        1477.83
+      ],
+      "section": {
+        "block": "West bend to Akard",
+        "provisionalFt": 50,
+        "readings": [
+          {
+            "id": 47890,
+            "year": 2025,
+            "widthFt": 36
+          }
+        ],
+        "access": [
+          {
+            "id": 870418173,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          47890
+        ],
+        "ways": [
+          870418173
+        ],
+        "cbd": [
+          "1007.01"
+        ]
+      }
+    },
+    {
+      "id": "canton-browder",
+      "from": "canton-browder-start",
+      "to": "canton-browder-end",
+      "trace": [
+        [
+          898,
+          1136
+        ],
+        [
+          1145,
+          895
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "return-akard",
+          "return-canton",
+          "trace-akard-south"
+        ],
+        [
+          "return-browder",
+          "return-canton",
+          "trace-browder-south"
+        ]
+      ],
+      "basis": "1926 Hall and Murray paving widths carried along the approach. Divided readings represent one arm.",
+      "stationFt": [
+        1477.83,
+        1822.93
+      ],
+      "section": {
+        "block": "Akard to Browder",
+        "provisionalFt": 50,
+        "readings": [
+          {
+            "id": 61551,
+            "year": 2009,
+            "widthFt": null
+          },
+          {
+            "id": 42108,
+            "year": 2025,
+            "widthFt": 50
+          },
+          {
+            "id": 87908,
+            "year": 2025,
+            "widthFt": 50
+          }
+        ],
+        "access": [
+          {
+            "id": 9973792,
+            "type": "secondary"
+          },
+          {
+            "id": 870418173,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          61551,
+          42108,
+          87908
+        ],
+        "ways": [
+          9973792,
+          870418173
+        ],
+        "cbd": [
+          "1007.02",
+          "1007.01"
+        ]
+      }
+    },
+    {
+      "id": "canton-ervay",
+      "from": "canton-ervay-start",
+      "to": "canton-ervay-end",
+      "trace": [
+        [
+          1145,
+          895
+        ],
+        [
+          1475,
+          571
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "return-browder",
+          "return-canton",
+          "trace-browder-south"
+        ],
+        [
+          "return-canton",
+          "return-ervay",
+          "trace-canton-park",
+          "trace-ervay-south"
+        ]
+      ],
+      "basis": "1926 Hall and Murray paving widths carried along the approach. Divided readings represent one arm.",
+      "stationFt": [
+        1822.93,
+        2285.4
+      ],
+      "section": {
+        "block": "Browder to Ervay",
+        "provisionalFt": 50,
+        "readings": [
+          {
+            "id": 32529,
+            "year": 2025,
+            "widthFt": 50
+          },
+          {
+            "id": 32924,
+            "year": 2025,
+            "widthFt": 50
+          }
+        ],
+        "access": [
+          {
+            "id": 9973792,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          32529,
+          32924
+        ],
+        "ways": [
+          9973792
+        ],
+        "cbd": [
+          "1007.03"
+        ]
+      }
+    },
+    {
+      "id": "canton-st-paul",
+      "from": "canton-st-paul-start",
+      "to": "canton-st-paul-end",
+      "trace": [
+        [
+          1475,
+          571
+        ],
+        [
+          1794,
+          255
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "return-canton",
+          "return-ervay",
+          "trace-canton-park",
+          "trace-ervay-south"
+        ],
+        [
+          "trace-canton-park",
+          "trace-paul-south"
+        ]
+      ],
+      "basis": "1926 Hall and Murray paving widths carried along the approach. Divided readings represent one arm.",
+      "stationFt": [
+        2285.4,
+        2734.41
+      ],
+      "section": {
+        "block": "Ervay to St Paul",
+        "provisionalFt": 50,
+        "readings": [
+          {
+            "id": 32875,
+            "year": 2025,
+            "widthFt": 50
+          }
+        ],
+        "access": [
+          {
+            "id": 9973792,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          32875
+        ],
+        "ways": [
+          9973792
+        ],
+        "cbd": [
+          "1007.04"
+        ]
+      }
+    },
+    {
+      "id": "canton-marilla",
+      "from": "canton-marilla-start",
+      "to": "canton-marilla-end",
+      "trace": [
+        [
+          1794,
+          255
+        ],
+        [
+          2049,
+          7
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "trace-canton-park",
+          "trace-paul-south"
+        ],
+        [
+          "trace-canton-park",
+          "trace-marilla-east"
+        ]
+      ],
+      "basis": "1926 Hall and Murray paving widths carried along the approach. Divided readings represent one arm.",
+      "stationFt": [
+        2734.41,
+        3090.12
+      ],
+      "section": {
+        "block": "St Paul to Marilla",
+        "provisionalFt": 50,
+        "readings": [
+          {
+            "id": 32578,
+            "year": 2025,
+            "widthFt": 50
+          },
+          {
+            "id": 32602,
+            "year": 2025,
+            "widthFt": 50
+          }
+        ],
+        "access": [
+          {
+            "id": 9973792,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          32578,
+          32602
+        ],
+        "ways": [
+          9973792
+        ],
+        "cbd": [
+          "1007.05"
+        ]
+      }
+    },
+    {
+      "id": "canton-park",
+      "from": "canton-park-start",
+      "to": "canton-park-end",
+      "trace": [
+        [
+          2049,
+          7
+        ],
+        [
+          2101,
+          -45
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "trace-canton-park",
+          "trace-marilla-east"
+        ],
+        [
+          "trace-canton-park",
+          "trace-park-south"
+        ]
+      ],
+      "basis": "1926 Hall and Murray paving widths carried along the approach. Divided readings represent one arm.",
+      "stationFt": [
+        3090.12,
+        3163.66
+      ],
+      "section": {
+        "block": "Marilla to Park",
+        "provisionalFt": 50,
+        "readings": [
+          {
+            "id": 32632,
+            "year": 2025,
+            "widthFt": 50
+          }
+        ],
+        "access": [
+          {
+            "id": 9973792,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          32632
+        ],
+        "ways": [
+          9973792
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "canton-harwood",
+      "from": "canton-harwood-start",
+      "to": "canton-harwood-end",
+      "trace": [
+        [
+          2101,
+          -45
+        ],
+        [
+          2369,
+          -342
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "trace-canton-park",
+          "trace-park-south"
+        ],
+        [
+          "trace-canton-park",
+          "trace-harwood-south"
+        ]
+      ],
+      "basis": "1926 Hall and Murray paving widths carried along the approach. Divided readings represent one arm.",
+      "stationFt": [
+        3163.66,
+        3563.7
+      ],
+      "section": {
+        "block": "Park to Harwood",
+        "provisionalFt": 50,
+        "readings": [
+          {
+            "id": 32552,
+            "year": 2025,
+            "widthFt": 50
+          }
+        ],
+        "access": [
+          {
+            "id": 9973792,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          32552
+        ],
+        "ways": [
+          9973792
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "canton-pearl",
+      "from": "canton-pearl-start",
+      "to": "canton-pearl-end",
+      "trace": [
+        [
+          2369,
+          -342
+        ],
+        [
+          2610,
+          -840
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "trace-canton-park",
+          "trace-harwood-south"
+        ],
+        []
+      ],
+      "basis": "1926 Hall and Murray paving widths carried along the approach. Divided readings represent one arm.",
+      "stationFt": [
+        3563.7,
+        4116.95
+      ],
+      "section": {
+        "block": "Harwood to Pearl",
+        "provisionalFt": 50,
+        "readings": [],
+        "access": [
+          {
+            "id": 90310327,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [],
+        "ways": [
+          90310327
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "canton-armitage",
+      "from": "canton-armitage-start",
+      "to": "canton-armitage-end",
+      "trace": [
+        [
+          2610,
+          -840
+        ],
+        [
+          2782,
+          -847
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "1926 Hall and Murray paving widths carried along the approach. Divided readings represent one arm.",
+      "stationFt": [
+        4116.95,
+        4289.09
+      ],
+      "section": {
+        "block": "Pearl to Armitage",
+        "provisionalFt": 50,
+        "readings": [
+          {
+            "id": 68770,
+            "year": 2025,
+            "widthFt": 28
+          }
+        ],
+        "access": [
+          {
+            "id": 9973785,
+            "type": "secondary"
+          },
+          {
+            "id": 1032550583,
+            "type": "secondary"
+          },
+          {
+            "id": 90310327,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          68770
+        ],
+        "ways": [
+          9973785,
+          1032550583,
+          90310327
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "canton-preston",
+      "from": "canton-preston-start",
+      "to": "canton-preston-end",
+      "trace": [
+        [
+          2782,
+          -847
+        ],
+        [
+          3041.595,
+          -948.741
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "1926 Hall and Murray paving widths carried along the approach. Divided readings represent one arm.",
+      "stationFt": [
+        4289.09,
+        4567.91
+      ],
+      "section": {
+        "block": "Armitage to Preston",
+        "provisionalFt": 50,
+        "readings": [
+          {
+            "id": 68044,
+            "year": 2025,
+            "widthFt": 28
+          }
+        ],
+        "access": [
+          {
+            "id": 9973785,
+            "type": "secondary"
+          },
+          {
+            "id": 419047218,
+            "type": "secondary"
+          },
+          {
+            "id": 1072289449,
+            "type": "secondary"
+          },
+          {
+            "id": 90310327,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          68044
+        ],
+        "ways": [
+          9973785,
+          419047218,
+          1072289449,
+          90310327
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "canton-hawkins",
+      "from": "canton-hawkins-start",
+      "to": "canton-hawkins-end",
+      "trace": [
+        [
+          3041.595,
+          -948.741
+        ],
+        [
+          3462.65027544863,
+          -1227.7402312586592
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "1926 Hall and Murray paving widths carried along the approach. Divided readings represent one arm.",
+      "stationFt": [
+        4567.91,
+        5073.02
+      ],
+      "section": {
+        "block": "Preston to Hawkins",
+        "provisionalFt": 50,
+        "readings": [
+          {
+            "id": 67577,
+            "year": 2006,
+            "widthFt": 28
+          },
+          {
+            "id": 42323,
+            "year": 2025,
+            "widthFt": 56
+          }
+        ],
+        "access": [
+          {
+            "id": 10009352,
+            "type": "secondary"
+          },
+          {
+            "id": 601405797,
+            "type": "secondary"
+          },
+          {
+            "id": 601405798,
+            "type": "secondary"
+          },
+          {
+            "id": 601405793,
+            "type": "secondary"
+          },
+          {
+            "id": 1148686752,
+            "type": "secondary"
+          },
+          {
+            "id": 600019936,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          67577,
+          42323
+        ],
+        "ways": [
+          10009352,
+          601405797,
+          601405798,
+          601405793,
+          1148686752,
+          600019936
+        ],
+        "cbd": [
+          "1007.09"
+        ]
+      }
+    },
+    {
+      "id": "canton-latimer",
+      "from": "canton-latimer-start",
+      "to": "canton-latimer-end",
+      "trace": [
+        [
+          3462.65027544863,
+          -1227.7402312586592
+        ],
+        [
+          3601,
+          -1328
+        ],
+        [
+          4189.956,
+          -1531.747
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [
+          "estimate-a78710254ff588",
+          "estimate-e2c5bb2d4b6a98"
+        ],
+        [
+          "bus-hickory-2",
+          "estimate-e2c5bb2d4b6a98"
+        ]
+      ],
+      "basis": "1926 Hall and Murray paving widths carried along the approach. Divided readings represent one arm.",
+      "stationFt": [
+        5073.02,
+        5867.08
+      ],
+      "section": {
+        "block": "Hawkins to Latimer",
+        "provisionalFt": 50,
+        "readings": [
+          {
+            "id": 42324,
+            "year": 2025,
+            "widthFt": 56
+          },
+          {
+            "id": 32309,
+            "year": 2025,
+            "widthFt": 28
+          },
+          {
+            "id": 108270,
+            "year": 2025,
+            "widthFt": 28
+          },
+          {
+            "id": 42444,
+            "year": 2025,
+            "widthFt": 28
+          }
+        ],
+        "access": [
+          {
+            "id": 1034404002,
+            "type": "secondary"
+          },
+          {
+            "id": 1029580410,
+            "type": "secondary"
+          },
+          {
+            "id": 91320167,
+            "type": "secondary"
+          },
+          {
+            "id": 91320164,
+            "type": "secondary"
+          },
+          {
+            "id": 10009352,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          42324,
+          32309,
+          108270,
+          42444
+        ],
+        "ways": [
+          1034404002,
+          1029580410,
+          91320167,
+          91320164,
+          10009352
+        ],
+        "cbd": [
+          "1007.10",
+          "1007.09"
+        ]
+      }
+    },
+    {
+      "id": "canton-henry",
+      "from": "canton-henry-start",
+      "to": "canton-henry-end",
+      "trace": [
+        [
+          4189.956,
+          -1531.747
+        ],
+        [
+          4446,
+          -1553
+        ],
+        [
+          4609,
+          -1557
+        ],
+        [
+          4725,
+          -1585
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "bus-hickory-2",
+          "estimate-e2c5bb2d4b6a98"
+        ],
+        [
+          "estimate-e2c5bb2d4b6a98"
+        ],
+        [
+          "estimate-e7f9df118f1ed0"
+        ],
+        [
+          "estimate-e7f9df118f1ed0",
+          "trace-henry"
+        ]
+      ],
+      "basis": "1926 Hall and Murray paving widths carried along the approach. Divided readings represent one arm.",
+      "stationFt": [
+        5867.08,
+        6406.38
+      ],
+      "section": {
+        "block": "Latimer to Henry",
+        "provisionalFt": 50,
+        "readings": [
+          {
+            "id": 42450,
+            "year": 2025,
+            "widthFt": 25
+          },
+          {
+            "id": 42610,
+            "year": 2023,
+            "widthFt": 25
+          },
+          {
+            "id": 42611,
+            "year": 2018,
+            "widthFt": 25
+          },
+          {
+            "id": 42460,
+            "year": 2023,
+            "widthFt": 25
+          },
+          {
+            "id": 42459,
+            "year": 2023,
+            "widthFt": 25
+          }
+        ],
+        "access": [
+          {
+            "id": 419048478,
+            "type": "secondary"
+          },
+          {
+            "id": 419048480,
+            "type": "secondary"
+          },
+          {
+            "id": 601405790,
+            "type": "secondary"
+          },
+          {
+            "id": 601405789,
+            "type": "secondary"
+          },
+          {
+            "id": 1029580410,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          42450,
+          42610,
+          42611,
+          42460,
+          42459
+        ],
+        "ways": [
+          419048478,
+          419048480,
+          601405790,
+          601405789,
+          1029580410
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "canton-crowdus",
+      "from": "canton-crowdus-start",
+      "to": "canton-crowdus-end",
+      "trace": [
+        [
+          4725,
+          -1585
+        ],
+        [
+          5167,
+          -1692
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "estimate-e7f9df118f1ed0",
+          "trace-henry"
+        ],
+        [
+          "estimate-e7f9df118f1ed0",
+          "trace-south-17"
+        ]
+      ],
+      "basis": "1926 Hall and Murray paving widths carried along the approach. Divided readings represent one arm.",
+      "stationFt": [
+        6406.38,
+        6861.15
+      ],
+      "section": {
+        "block": "Henry to Crowdus",
+        "provisionalFt": 50,
+        "readings": [
+          {
+            "id": 31859,
+            "year": 2025,
+            "widthFt": 50
+          }
+        ],
+        "access": [
+          {
+            "id": 419048483,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          31859
+        ],
+        "ways": [
+          419048483
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "canton-oakland",
+      "from": "canton-oakland-start",
+      "to": "canton-oakland-end",
+      "trace": [
+        [
+          5167,
+          -1692
+        ],
+        [
+          5563,
+          -1785
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "estimate-e7f9df118f1ed0",
+          "trace-south-17"
+        ],
+        [
+          "estimate-e7f9df118f1ed0",
+          "trace-south-16"
+        ]
+      ],
+      "basis": "1926 Hall and Murray paving widths carried along the approach. Divided readings represent one arm.",
+      "stationFt": [
+        6861.15,
+        7267.92
+      ],
+      "section": {
+        "block": "Crowdus to Oakland",
+        "provisionalFt": 50,
+        "readings": [
+          {
+            "id": 32234,
+            "year": 2025,
+            "widthFt": 50
+          }
+        ],
+        "access": [
+          {
+            "id": 419048479,
+            "type": "secondary"
+          },
+          {
+            "id": 419048483,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          32234
+        ],
+        "ways": [
+          419048479,
+          419048483
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "canton-walton",
+      "from": "canton-walton-start",
+      "to": "canton-walton-end",
+      "trace": [
+        [
+          5563,
+          -1785
+        ],
+        [
+          6048,
+          -1896
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "estimate-e7f9df118f1ed0",
+          "trace-south-16"
+        ],
+        [
+          "estimate-e7f9df118f1ed0",
+          "trace-south-15"
+        ]
+      ],
+      "basis": "1926 Hall and Murray paving widths carried along the approach. Divided readings represent one arm.",
+      "stationFt": [
+        7267.92,
+        7765.46
+      ],
+      "section": {
+        "block": "Oakland to Walton",
+        "provisionalFt": 50,
+        "readings": [
+          {
+            "id": 31868,
+            "year": 2025,
+            "widthFt": 50
+          }
+        ],
+        "access": [
+          {
+            "id": 419048484,
+            "type": "secondary"
+          },
+          {
+            "id": 419048477,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          31868
+        ],
+        "ways": [
+          419048484,
+          419048477
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "canton-hall",
+      "from": "canton-hall-start",
+      "to": "canton-hall-end",
+      "trace": [
+        [
+          6048,
+          -1896
+        ],
+        [
+          6587,
+          -2047
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "estimate-e7f9df118f1ed0",
+          "trace-south-15"
+        ],
+        [
+          "estimate-beb47968ad6490",
+          "estimate-e7f9df118f1ed0"
+        ]
+      ],
+      "basis": "1926 Hall and Murray paving widths carried along the approach. Divided readings represent one arm.",
+      "stationFt": [
+        7765.46,
+        8325.22
+      ],
+      "section": {
+        "block": "Walton to Hall",
+        "provisionalFt": 50,
+        "readings": [
+          {
+            "id": 31368,
+            "year": 2025,
+            "widthFt": 50
+          }
+        ],
+        "access": [
+          {
+            "id": 419048482,
+            "type": "secondary"
+          },
+          {
+            "id": 419048484,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          31368
+        ],
+        "ways": [
+          419048482,
+          419048484
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "canton-murray",
+      "from": "canton-murray-start",
+      "to": "canton-murray-end",
+      "trace": [
+        [
+          6587,
+          -2047
+        ],
+        [
+          6901,
+          -2130
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "estimate-beb47968ad6490",
+          "estimate-e7f9df118f1ed0"
+        ],
+        [
+          "estimate-4d773f45a084f2",
+          "estimate-e7f9df118f1ed0"
+        ]
+      ],
+      "basis": "1926 Hall and Murray paving widths carried along the approach. Divided readings represent one arm.",
+      "stationFt": [
+        8325.22,
+        8650
+      ],
+      "section": {
+        "block": "Hall to Murray",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 32050,
+            "year": 2025,
+            "widthFt": 40
+          }
+        ],
+        "access": [
+          {
+            "id": 91320160,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          32050
+        ],
+        "ways": [
+          91320160
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "canton-trunk",
+      "from": "canton-trunk-start",
+      "to": "canton-trunk-end",
+      "trace": [
+        [
+          6901,
+          -2130
+        ],
+        [
+          7519.65,
+          -2255.996
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "estimate-4d773f45a084f2",
+          "estimate-e7f9df118f1ed0"
+        ],
+        [
+          "R14-092",
+          "estimate-e7f9df118f1ed0"
+        ]
+      ],
+      "basis": "1926 Hall and Murray paving widths carried along the approach. Divided readings represent one arm.",
+      "stationFt": [
+        8650,
+        9281.35
+      ],
+      "section": {
+        "block": "Murray to Trunk",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 110667,
+            "year": 2025,
+            "widthFt": 40
+          },
+          {
+            "id": 44660,
+            "year": 2025,
+            "widthFt": 40
+          }
+        ],
+        "access": [
+          {
+            "id": 91320160,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          110667,
+          44660
+        ],
+        "ways": [
+          91320160
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "canton-second",
+      "from": "canton-second-start",
+      "to": "canton-second-end",
+      "trace": [
+        [
+          7519.65,
+          -2255.996
+        ],
+        [
+          7783,
+          -2317
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "R14-092",
+          "estimate-e7f9df118f1ed0"
+        ],
+        [
+          "estimate-40ae0b9e42e384",
+          "estimate-e7f9df118f1ed0"
+        ]
+      ],
+      "basis": "1926 Hall and Murray paving widths carried along the approach. Divided readings represent one arm.",
+      "stationFt": [
+        9281.35,
+        9551.67
+      ],
+      "section": {
+        "block": "Trunk to Second",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 44637,
+            "year": 2025,
+            "widthFt": 20
+          }
+        ],
+        "access": [
+          {
+            "id": 1034492955,
+            "type": "secondary"
+          },
+          {
+            "id": 90607017,
+            "type": "secondary"
+          },
+          {
+            "id": 72277423,
+            "type": "secondary"
+          },
+          {
+            "id": 91320160,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          44637
+        ],
+        "ways": [
+          1034492955,
+          90607017,
+          72277423,
+          91320160
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "canton-exposition",
+      "from": "canton-exposition-start",
+      "to": "canton-exposition-end",
+      "trace": [
+        [
+          7783,
+          -2317
+        ],
+        [
+          7874,
+          -2381
+        ],
+        [
+          8014,
+          -2551
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "estimate-40ae0b9e42e384",
+          "estimate-e7f9df118f1ed0"
+        ],
+        [
+          "estimate-e7f9df118f1ed0"
+        ],
+        [
+          "car-commerce-4",
+          "car-link-1",
+          "estimate-71897c836ce0bd",
+          "estimate-e4df1755e088d7"
+        ]
+      ],
+      "basis": "1926 Hall and Murray paving widths carried along the approach. Divided readings represent one arm.",
+      "stationFt": [
+        9551.67,
+        9883.15
+      ],
+      "section": {
+        "block": "Second to Exposition",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 44402,
+            "year": 2025,
+            "widthFt": 20
+          },
+          {
+            "id": 43672,
+            "year": 2025,
+            "widthFt": 20
+          },
+          {
+            "id": 31265,
+            "year": 2006,
+            "widthFt": 20
+          }
+        ],
+        "access": [
+          {
+            "id": 1034492958,
+            "type": "secondary"
+          },
+          {
+            "id": 599937562,
+            "type": "secondary"
+          },
+          {
+            "id": 1034492954,
+            "type": "secondary"
+          },
+          {
+            "id": 419048481,
+            "type": "secondary"
+          },
+          {
+            "id": 1034492955,
+            "type": "secondary"
+          },
+          {
+            "id": 441530135,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          44402,
+          43672,
+          31265
+        ],
+        "ways": [
+          1034492958,
+          599937562,
+          1034492954,
+          419048481,
+          1034492955,
+          441530135
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "canton-commerce",
+      "from": "canton-commerce-start",
+      "to": "canton-commerce-end",
+      "trace": [
+        [
+          8014,
+          -2551
+        ],
+        [
+          8030,
+          -2580
+        ],
+        [
+          8041,
+          -2599
+        ],
+        [
+          8047,
+          -2614
+        ],
+        [
+          8065,
+          -2655
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "car-commerce-4",
+          "car-link-1",
+          "estimate-71897c836ce0bd",
+          "estimate-e4df1755e088d7"
+        ],
+        [],
+        [],
+        [],
+        [
+          "estimate-079f9b69562f24",
+          "estimate-71897c836ce0bd"
+        ]
+      ],
+      "basis": "1926 Hall and Murray paving widths carried along the approach. Divided readings represent one arm.",
+      "stationFt": [
+        9883.15,
+        9999.16
+      ],
+      "section": {
+        "block": "Exposition to Commerce",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 41742,
+            "year": 2025,
+            "widthFt": 20
+          }
+        ],
+        "access": [
+          {
+            "id": 599937561,
+            "type": "secondary"
+          },
+          {
+            "id": 90990575,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          41742
+        ],
+        "ways": [
+          599937561,
+          90990575
+        ],
+        "cbd": []
+      }
+    }
+  ],
+  "gaps": []
+}

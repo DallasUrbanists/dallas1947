@@ -4023,7 +4023,7 @@
       "rank": 90,
       "group": 3,
       "street": "Canton",
-      "status": "available",
+      "status": "in-progress",
       "landmarks": [],
       "streetcars": [],
       "buses": [
@@ -4043,7 +4043,16 @@
         "Stop"
       ],
       "unconfirmed": [],
-      "jobStatus": "available"
+      "jobStatus": "complete",
+      "draft": "canton",
+      "note": "Check Mary abandonment p.5 and Marion p.58 against the Horton return and later Lamar approach. Compare Harwood–Pearl p.33 and Pearl–Preston p.43 with H&TC spur plans pp.38,47,50 for both faces and grade. Verify route 31 offsets at Hawkins and Latimer. Compare 1926 paving and 1987 split with fire sheets at IN-160 and AL-001 before extending to Main.",
+      "visitor": {
+        "slug": "canton",
+        "name": "Canton Street",
+        "type": "Street",
+        "story": "In 1946 an automotive shop on Canton gave a new Dallas business, TDIndustries, its start. The street crossed Akard and Ervay on the way to the market district. Bus 31 used the short stretch from Hawkins to Latimer. In Deep Ellum, Clover Alley ran a block closer to Commerce than Canton did.",
+        "limits": "The map follows the older bend by Horton and ends at Commerce near Exposition. The western approach changed. Tracks, market construction and freeway ramps obscure the line near Pearl and Latimer. The newer divided road to Main needs separate evidence."
+      }
     },
     {
       "rank": 91,

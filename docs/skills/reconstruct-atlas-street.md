@@ -539,3 +539,7 @@ Compare the road layer with the full OSM suffix and directional names. Universit
 ### Preserve a displaced registered corner
 
 Use pinDraftCorner on a shared seam and bound the move in feet. Check both approaches against the register. Oakland at Elm is about 76 feet from the modern crossing. At Canton the graph crosses near the later Clover label, so check the next block too.
+
+### Check the registered feature type before using a graph name
+
+AL-001 assigns trace-canton-east to Clover Alley. Compare both corners against the transverse road and use the southern crossing for Canton. Carry this check to bus links named for a route instead of its street.

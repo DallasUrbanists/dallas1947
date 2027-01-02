@@ -67,6 +67,12 @@
       "measured1947WidthFt": null
     },
     {
+      "id": "oakland-clover",
+      "sheets": "SMU Fairchild 1930 South Dallas no.38 https://digitalcollections.smu.edu/digital/collection/dmp/id/164 . Route 31. Dallas ordinance index pp.18,21,39,50,56,63,71. Name limits https://citysecretary2.dallascityhall.com/pdf/CC1997/cc111297.pdf#page=99",
+      "note": "Match the registered Deep Ellum corners and Forest. Keep trace-oakland at July. Compare both faces and the rail approach with fire sheets. Do not infer March access from paving years or later freeway ramps.",
+      "measured1947WidthFt": null
+    },
+    {
       "id": "oakland-canton",
       "sheets": "SMU Fairchild 1930 South Dallas no.38 https://digitalcollections.smu.edu/digital/collection/dmp/id/164 . Route 31. Dallas ordinance index pp.18,21,39,50,56,63,71. Name limits https://citysecretary2.dallascityhall.com/pdf/CC1997/cc111297.pdf#page=99",
       "note": "Match the registered Deep Ellum corners and Forest. Keep trace-oakland at July. Compare both faces and the rail approach with fire sheets. Do not infer March access from paving years or later freeway ramps.",
@@ -730,9 +736,9 @@
       }
     },
     {
-      "id": "oakland-canton",
-      "from": "oakland-canton-start",
-      "to": "oakland-canton-end",
+      "id": "oakland-clover",
+      "from": "oakland-clover-start",
+      "to": "oakland-clover-end",
       "trace": [
         [
           5481,
@@ -754,7 +760,7 @@
         2014.48
       ],
       "section": {
-        "block": "Commerce to Canton",
+        "block": "Commerce to Clover",
         "provisionalFt": 46,
         "readings": [
           {
@@ -781,17 +787,64 @@
       }
     },
     {
-      "id": "oakland-virgil",
-      "from": "oakland-virgil-start",
-      "to": "oakland-virgil-end",
+      "id": "oakland-canton",
+      "from": "oakland-canton-start",
+      "to": "oakland-canton-end",
       "trace": [
         [
           5523,
           -1955
         ],
         [
-          5560.828,
-          -1787.049
+          5563,
+          -1785
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "Largest modern reading or 40 ft Junius proxy on divided street. March 1947 widths unknown.",
+      "stationFt": [
+        2014.48,
+        2189.12
+      ],
+      "section": {
+        "block": "Clover to Canton",
+        "provisionalFt": 46,
+        "readings": [
+          {
+            "id": 32163,
+            "year": 2025,
+            "widthFt": 46
+          }
+        ],
+        "access": [
+          {
+            "id": 9980253,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          32163
+        ],
+        "ways": [
+          9980253
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "oakland-virgil",
+      "from": "oakland-virgil-start",
+      "to": "oakland-virgil-end",
+      "trace": [
+        [
+          5563,
+          -1785
         ],
         [
           5601.338,
@@ -801,23 +854,17 @@
       "ties": [],
       "graphTies": [
         [],
-        [],
         []
       ],
       "basis": "Largest modern reading or 40 ft Junius proxy on divided street. March 1947 widths unknown.",
       "stationFt": [
-        2014.48,
+        2189.12,
         2362.92
       ],
       "section": {
         "block": "Canton to Virgil",
         "provisionalFt": 46,
         "readings": [
-          {
-            "id": 32163,
-            "year": 2025,
-            "widthFt": 46
-          },
           {
             "id": 32238,
             "year": 2025,
@@ -833,7 +880,6 @@
       },
       "comparison": {
         "pavement": [
-          32163,
           32238
         ],
         "ways": [
@@ -935,7 +981,7 @@
       "basis": "Largest modern reading or 40 ft Junius proxy on divided street. March 1947 widths unknown.",
       "stationFt": [
         2543.18,
-        2896.98
+        2896.97
       ],
       "section": {
         "block": "Taylor to St Louis",
@@ -1006,7 +1052,7 @@
       ],
       "basis": "Largest modern reading or 40 ft Junius proxy on divided street. March 1947 widths unknown.",
       "stationFt": [
-        2896.98,
+        2896.97,
         3031.43
       ],
       "section": {
@@ -1731,7 +1777,7 @@
       "basis": "Largest modern reading or 40 ft Junius proxy on divided street. March 1947 widths unknown.",
       "stationFt": [
         6950.85,
-        7737.45
+        7737.44
       ],
       "section": {
         "block": "Clarence to Park Row",
@@ -1824,8 +1870,8 @@
       ],
       "basis": "Largest modern reading or 40 ft Junius proxy on divided street. March 1947 widths unknown.",
       "stationFt": [
-        7737.45,
-        8219.5
+        7737.44,
+        8219.49
       ],
       "section": {
         "block": "Park Row to South Boulevard",
@@ -1898,7 +1944,7 @@
       ],
       "basis": "Largest modern reading or 40 ft Junius proxy on divided street. March 1947 widths unknown.",
       "stationFt": [
-        8219.5,
+        8219.49,
         8657.69
       ],
       "section": {
@@ -1961,7 +2007,7 @@
       "basis": "Largest modern reading or 40 ft Junius proxy on divided street. March 1947 widths unknown.",
       "stationFt": [
         8657.69,
-        9073.49
+        9073.48
       ],
       "section": {
         "block": "Forest to Peabody",
@@ -2027,7 +2073,7 @@
       ],
       "basis": "Largest modern reading or 40 ft Junius proxy on divided street. March 1947 widths unknown.",
       "stationFt": [
-        9073.49,
+        9073.48,
         9399.89
       ],
       "section": {
@@ -2388,7 +2434,7 @@
       "basis": "Largest modern reading or 40 ft Junius proxy on divided street. March 1947 widths unknown.",
       "stationFt": [
         10598.7,
-        10832.1
+        10832.09
       ],
       "section": {
         "block": "Tanner to Burger",
@@ -2444,7 +2490,7 @@
       ],
       "basis": "Largest modern reading or 40 ft Junius proxy on divided street. March 1947 widths unknown.",
       "stationFt": [
-        10832.1,
+        10832.09,
         11061.13
       ],
       "section": {
@@ -2563,7 +2609,7 @@
       "basis": "Largest modern reading or 40 ft Junius proxy on divided street. March 1947 widths unknown.",
       "stationFt": [
         11436.18,
-        11577.38
+        11577.37
       ],
       "section": {
         "block": "Metropolitan to Casey",
@@ -2613,8 +2659,8 @@
       ],
       "basis": "Largest modern reading or 40 ft Junius proxy on divided street. March 1947 widths unknown.",
       "stationFt": [
-        11577.38,
-        11876.09
+        11577.37,
+        11876.08
       ],
       "section": {
         "block": "Casey to McDermott",
@@ -2664,7 +2710,7 @@
       ],
       "basis": "Largest modern reading or 40 ft Junius proxy on divided street. March 1947 widths unknown.",
       "stationFt": [
-        11876.09,
+        11876.08,
         12011.88
       ],
       "section": {
@@ -3109,7 +3155,7 @@
       "basis": "Largest modern reading or 40 ft Junius proxy on divided street. March 1947 widths unknown.",
       "stationFt": [
         13962.73,
-        14334.4
+        14334.39
       ],
       "section": {
         "block": "Exline to Carpenter",
