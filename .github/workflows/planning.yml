@@ -1,39 +1,20 @@
 name: Planning records
 on:
   pull_request:
-    paths:
-      - 'START-HERE.md'
-      - 'AGENTS.md'
-      - 'CLAUDE.md'
-      - 'CONTRIBUTING.md'
-      - '.github/copilot-instructions.md'
-      - 'governance/**'
-      - '.agents/skills/**'
-      - 'docs/**'
-      - 'tools/recovery.mjs'
-      - 'tools/automations.mjs'
-      - 'tools/visual-evidence.mjs'
-      - 'tools/job-runs.mjs'
-      - 'research/runs/**'
-      - 'tests/automations.mjs'
-      - 'tests/recovery.mjs'
-      - 'planning/**'
-      - 'tools/planning.mjs'
-      - 'tests/planning.mjs'
-      - '.github/workflows/planning.yml'
-      - 'package.json'
+    types: [opened, synchronize, reopened, ready_for_review]
 permissions:
   contents: read
 jobs:
   validate:
+    name: Dallas 1947 / technical
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           fetch-depth: 2
           persist-credentials: false
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: 24
       - name: Validate run history with the target parent's reader
@@ -58,3 +39,5 @@ jobs:
         run: node --test tests/recovery.mjs
       - name: Exercise offline job checkpoints and review retries
         run: node --test tests/automations.mjs
+      - name: Exercise owner sign-off, independent review, visual evidence and branch recovery
+        run: node --test tests/review-gate.mjs

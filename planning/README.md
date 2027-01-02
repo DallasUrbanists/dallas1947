@@ -35,6 +35,7 @@ For a fresh session, [start here](../START-HERE.md) and read the [handoff proced
 | DEC-010 | accepted | Different approval paths hidden in individual task prompts | Use shared contributor policy, technical validation for everyone, and independent review for contributors with a personal owner exception. | Preserve independent checks and the owner’s editorial authority. |
 | DEC-011 | accepted | Implicit release readiness | Require all Closed Beta gates for the same candidate and keep unknowns open. | Make release readiness measurable without averaging away missing neighborhoods or unmet goals. |
 | DEC-012 | accepted | Screenshots and interactive previews at the contributor's discretion | Require current visual evidence in PRs for visible changes. Allow drafts and research to continue while evidence is pending. | Review visible results directly in GitHub and preserve the comparison that informed acceptance. |
+| DEC-013 | accepted | Owner exception without a revision-specific sign-off. A backup reviewer was contemplated. | Hexel is the sole approver for now. Require Hexel's explicit sign-off on the exact head for personal and scheduled PRs and independent Hexel approval for other contributors. | The owner and automation can share a GitHub identity. Authorship alone does not express human approval. |
 
 <!-- planning:end -->
 

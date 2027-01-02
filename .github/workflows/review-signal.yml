@@ -1,0 +1,11 @@
+name: Review state changed
+on:
+  pull_request_review:
+    types: [submitted, dismissed, edited]
+permissions: {}
+jobs:
+  signal:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - run: echo 'Request a fresh check by the trusted main workflow.'

@@ -318,10 +318,11 @@
     "status": "accepted",
     "scope": "Governance",
     "owner": "Project owner",
-    "outcome": "Enforce independent contributor review with the owner exception and technical checks.",
-    "acceptance": "Test both contributor and owner PRs. Confirm agents cannot inherit owner bypass.",
+    "outcome": "Require independent Hexel approval for contributor PRs, an explicit exact-head Hexel sign-off for owner and scheduled PRs, and technical checks for everyone.",
+    "acceptance": "Test both paths, invalidate stale approvals and deny implicit sign-off from authorship or automation. Verify the main rules and their bypass scope.",
     "decisions": [
-      "DEC-010"
+      "DEC-010",
+      "DEC-013"
     ]
   },
   {
