@@ -523,3 +523,11 @@ Use checkOffsetPair on the original tips before adopting a shared corner. Swiss 
 ### Check the name change inside a later through road
 
 Use checkSurveyLimit with the last selected ID and first excluded ID. At Good the Cochran reverse listing places the name change beyond the church. Test the shared end of 62333 and 62334 without assuming the freeway service road exactly follows Cochran. Compare both sides of a jurisdiction boundary in the same way.
+
+### Check a rural route by distance
+
+Use checkMileage on the full polyline between the named crossing and a candidate turnaround. On Preston Road the south edge of Belt Line to the end of 106397 measures about 2,112 ft. Five feet tests the saved geometry. The directory rounds to tenths of a mile, so the historical turn is much less precise. Keep the next segment separate and verify the crossing side.
+
+Split long contour queries by axis leg as on Preston Road when a response stops inside a coordinate. Replay every leg and retain the common vertex only once in the terrain layer.
+
+Check raw spelling separately from the visitor heading when a namesake gets a page. The graph retains Preston Rd while the World Map shows Preston Road. Require both the Road and Street search results and test each direct link.

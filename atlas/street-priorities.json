@@ -3911,7 +3911,7 @@
       "rank": 87,
       "group": 3,
       "street": "Preston Rd",
-      "status": "available",
+      "status": "in-progress",
       "landmarks": [],
       "streetcars": [],
       "buses": [
@@ -3932,7 +3932,20 @@
         "Stop"
       ],
       "unconfirmed": [],
-      "jobStatus": "available"
+      "jobStatus": "complete",
+      "draft": "prestonrd",
+      "note": "Check the Oak Lawn fork, Turtle Creek bridges and both faces on Highland Park and University Park plats and route 32 sheets. Compare 1956 (806926/1736) and obtain the missing 1942–43 continuation. Compare Preston Hollow records 1991-110 and assessment index pp.83,87,105. Use county mail maps and SH 289 plans before the 1958 widening to locate Northaven, Alpha, both Belt Line references, White Rock Creek and the route beyond the turn toward the county line. Keep downtown Preston Street, Preston Parkway and the later freeway separate.",
+      "visitor": {
+        "slug": "prestonrd",
+        "name": "Preston Road",
+        "type": "Road",
+        "story": "At Armstrong Parkway, Oak Lawn became Preston Road. The 1942–43 directory lists the Highland Park pump station and the shops at Highland Park Village. Farther north, the 1944–45 mail directions take a carrier four-tenths of a mile beyond Belt Line before turning back.",
+        "limits": "The highway continued north. The map stops near the carrier’s turn, using the later road to estimate its location. The Park Cities blocks have estimated widths. Farther out, the map follows one side of the later divided road. The creek crossings and the shape of the road before widening remain uncertain.",
+        "directory": {
+          "label": "1944–45 rural mail directions north of Dallas",
+          "url": "https://texashistory.unt.edu/ark:/67531/metapth806908/m1/38/"
+        }
+      }
     },
     {
       "rank": 88,

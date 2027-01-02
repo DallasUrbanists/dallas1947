@@ -9,6 +9,7 @@ import {compareStreet} from '../atlas/main-street.mjs'
 // Review only. Never allocate permanent IDs from a provisional graph limit.
 const [slug,dir='atlas/drafts']=process.argv.slice(2)
 const runs={
+ prestonrd:[null],
  good:[null],
  swiss:[null],
  mcmillan:[null],
@@ -103,7 +104,7 @@ const city=read('dallas'),osm=read('osm')
 const feet=vm.runInNewContext(fs.readFileSync('roadmap/registration.js','utf8')+';surveyFeet')
 const input=streetInputs(),{junctions}=compileStreets(input),g=input.network.graph
 const surveys=input.observations.filter(o=>o.name.toLowerCase().replace(/[. ]/g,'')===slug).sort((a,b)=>a.points[0][1]-b.points[0][1])
-assert.equal(surveys.length,slug==='griffin'?1:slug==='liveoak'?1:slug==='olive'?1:slug==='browder'?3:slug==='murphy'?2:slug==='kendall'?1:slug==='prather'?1:['brooklyn','burlington','eighth','hillcrest','marlborough','tremont','tyler','brandon','cantegral','tate','waverly','lancaster','paulus','prescott','exline','forney','fairview','marsalis','viaduct','gaston','beckley','abrams','hawkins','preston','sixth','abramsparkway','ross','maple','peak','henderson','skillman','saner','bryanparkway','lemmon','douglas','latimer','mcmillan','swiss','good','throckmorton','columbia','bishop','state','corinth','bryan','matilda','cedarsprings','colorado','colonial','lindsley','myrtle','seventh','cole','second','beacon','edgefield','jeffersonblvd','mckinney','exposition','parry','haskell','bowen','forest'].includes(slug)?0:slug==='stone'?1:slug==='lane'?1:slug==='parkavenue'?1:slug==='martin'?1:6)
+assert.equal(surveys.length,slug==='griffin'?1:slug==='liveoak'?1:slug==='olive'?1:slug==='browder'?3:slug==='murphy'?2:slug==='kendall'?1:slug==='prather'?1:['brooklyn','burlington','eighth','hillcrest','marlborough','tremont','tyler','brandon','cantegral','tate','waverly','lancaster','paulus','prescott','exline','forney','fairview','marsalis','viaduct','gaston','beckley','abrams','hawkins','preston','sixth','abramsparkway','ross','maple','peak','henderson','skillman','saner','bryanparkway','lemmon','douglas','latimer','mcmillan','swiss','good','prestonrd','throckmorton','columbia','bishop','state','corinth','bryan','matilda','cedarsprings','colorado','colonial','lindsley','myrtle','seventh','cole','second','beacon','edgefield','jeffersonblvd','mckinney','exposition','parry','haskell','bowen','forest'].includes(slug)?0:slug==='stone'?1:slug==='lane'?1:slug==='parkavenue'?1:slug==='martin'?1:6)
 const segments=[],gaps=[],history=[]
 const distance=([x,y],[u,v])=>Math.hypot(x-u,y-v)
 const paulSource='1941 directory p. 1323 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1331/ . Compare 1944-45 p. 1436 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3209/ and 1955 p. 1609 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1603/'
@@ -2492,6 +2493,42 @@ if(slug==='good'){
  checkSurveyLimit(62333,62334)
  checkTargetYear([])
  checkRouteOrder(['Commerce','Main','Elm','Pacific','Floyd vicinity','Miranda','Swiss','Florence','Live Oak','Bryan vicinity','San Jacinto','Ross','Flora','Wade vicinity','Munger vicinity','Cochran vicinity'])
+}
+
+function checkMileage(section,miles,toleranceFt){
+ const ft=section.trace.slice(1).reduce((sum,p,i)=>sum+distance(section.trace[i],p),0)
+ assert(Math.abs(ft-5280*miles)<=toleranceFt,'Check the route distance of '+ft+' ft')
+}
+if(slug==='prestonrd'){
+ direction='Armstrong Parkway north past Belt Line'
+ checkSurveyNames(['PRESTON RD'],['Preston Road'])
+ const src='1942-43 https://texashistory.unt.edu/ark:/67531/metapth806914/m1/1291/ and 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/1736/ . Rural directions https://texashistory.unt.edu/ark:/67531/metapth806908/m1/38/ . D35 route 32. https://www.dot.state.tx.us/tpp/hwy/SH/SH0289.htm order 016701. Dallas Municipal Archives 1991-110.'
+ const rows=[['Bordeaux',111040,110446],['Willow Wood',110417,110764],['Arcady',110621],['Lorraine',110335],['Belclaire',110089],['Versailles',109670],['Beverly',109328],['Edmondson',109412,423021],['Livingston',109205],['Mockingbird',147604,147605,147599],['Potomac',107664],['San Carlos',107587,107407],['Normandy',107610,107693],['Shenandoah',107616,107507],['Stanhope',107473],['Windsor',107293,107205,107118],['McFarlin',106862],['University',147828],['Emerson',106595],['Glenwick',106356,106403],['Druid',106313],['Grassmere',106174,106052],['Hyer',105998],['Lovers',105867],['Amherst',105748],['Stanford',105496],['Purdue',105218],['Hanover',105299],['Bryn Mawr',104519],['Southwestern',104723],['Greenbrier',104570],['Caruth',104513],['Colgate',104310,147477]]
+ let start='Armstrong Parkway'
+ for(const [end,...ids] of rows){
+  const path=[]
+  for(const id of ids){
+   const line=city.city.find(r=>r.SEGMENT_ID===id).geometry.map(p=>feet(p).map(x=>+x.toFixed(3)))
+   if(path.length||segments.length)assert.deepEqual(line[0],path.at(-1)??segments.at(-1).trace.at(-1))
+   path.push(...line.slice(path.length?1:0))
+  }
+  reach(end.toLowerCase().replaceAll(' ','-'),start+' to '+end,path,30,src,'Dallas road IDs '+ids.join(', ')+'. Use the Park Cities alignment. Check both faces, creek bridges, Village entrances and intermediate labels against town plats and route 32 sheets.',[])
+  segments.at(-1).basis='Borrow the 30 ft Douglas working width pending local plans. No Dallas pavement readings here. Grade, walks and access unknown.'
+  start=end
+ }
+ checkRoadSeam(147477,segments.at(-1).trace.at(-2),proxy(105225)[0])
+ const outer=[["Marquette",105225],["Sherry",105224,105223,105222,105221],["Luther",105220,105219,105218],["Berkshire",105044],["Northwest Highway",19720],["Averill",19593,19556],["Del Norte",18886],["Northwood",18948],["DeLoache",19574],["Woodland",19444,90129],["Park",18883,19299],["Walnut Hill",19344,19322,18941,18602,18984,18607,19177,19110,18516,18612,18541,18514],["Royal",24248,18702,24242,24240,18730,18682,18640,90132,18625,18381,18499,18341,88494,18445,18437,88495,18134,17825,88496,88497,18325,17588,18198,22613,22612],["Northaven",17573,22576,22577,22741,17698,100632,17729,100634,17113,17101,100635,22673,118837,22674],["Forest",17543,100639,17494,100641,17432,100643,17070,100645,22671,22672,22668,22669],["Willow",17128,17023,112175,16829,88484,16845],["McShann",16858,88483,16720,88482,16619,88481,16535,16552,16331,22882,16480,103625,16295],["Alpha",88485,16396,103628,112176,112178,16376,16269,107907,16266,107901,107903,107904,16253,16217,16101,23212,105711,112181,84070,112182,112184,16125],["Spring Valley",24687,112185,24127,24121,105713,24117,105715],["Belt Line",15987,15973,15972,103629,15953,15970,15947,112188,104008,15928,107445,27327,82400,83156,83169],["Mail turnaround vicinity",15800,83191,22044,21962,15819,112190,15746,106397]]
+ pavementRun('Colgate',outer,src,'Follow one later pavement chain through Preston Hollow. Treat intermediate names as locators. Verify both faces and the creek crossings with county plans. Exclude modern ramps, freeway grades and opposing lanes. The rural carrier turned back 0.4 mile north of Belt Line. The highway continued.')
+ for(const s of segments.slice(rows.length)){
+  s.width=city.pavement.find(p=>p.sb_id===s.ids.at(-1)).width_ft
+  s.basis='Final Dallas pavement reading, one arm where divided. Zero median readings unknown. Check 1958 and later widening plans for former curbs, grade and access.'
+ }
+ checkSurveyLimit(106397,103631)
+ checkMileage(segments.at(-1),0.4,5)
+ checkOffsetPair(proxy(19593).at(-1),proxy(19594).at(-1),42,45)
+ checkTargetYear([])
+ checkNarrowReadings([])
+ checkContinuousSpan('Armstrong Parkway','Mail turnaround vicinity',54)
 }
 
 if(slug==='seventh'){

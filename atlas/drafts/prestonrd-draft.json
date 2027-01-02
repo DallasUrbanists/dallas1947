@@ -1,0 +1,6617 @@
+{
+  "review": [],
+  "unmatched": {
+    "pavement": [
+      26919,
+      23991,
+      106823,
+      14389,
+      103241,
+      14410,
+      14164,
+      14476,
+      106821,
+      106819,
+      112214,
+      23994,
+      83603,
+      14576,
+      26918,
+      14154,
+      83967,
+      14388,
+      103242,
+      14409,
+      14162,
+      106817,
+      14475,
+      106822,
+      106820,
+      112215,
+      112216,
+      14369,
+      83513,
+      22246,
+      106818,
+      14618,
+      14204,
+      14720,
+      14719,
+      26077,
+      14748,
+      26076,
+      105726,
+      105724,
+      105725,
+      105723,
+      14306,
+      14638,
+      112212,
+      14631,
+      112213,
+      14629,
+      112211,
+      14860,
+      14858,
+      14893,
+      14881,
+      14960,
+      14956,
+      106815,
+      106816,
+      14978,
+      14949,
+      112210,
+      112209,
+      14935,
+      14930,
+      15107,
+      15103,
+      15131,
+      15129,
+      15170,
+      15204,
+      105722,
+      105721,
+      15062,
+      15263,
+      15301,
+      104398,
+      14995,
+      112179,
+      107215,
+      22812,
+      107905,
+      107900,
+      107902,
+      22809,
+      107906,
+      104397,
+      22813,
+      107446,
+      83025,
+      23210,
+      15958,
+      112180,
+      105712,
+      83849,
+      107447,
+      15952,
+      104009,
+      15941,
+      112187,
+      103630,
+      15971,
+      27310,
+      112183,
+      23214,
+      22806,
+      112177,
+      103627,
+      107448,
+      22571,
+      16231,
+      103626,
+      16364,
+      86787,
+      16523,
+      16498,
+      16553,
+      15954,
+      83431,
+      16533,
+      16617,
+      16718,
+      112186,
+      15985,
+      16856,
+      107449,
+      16846,
+      16044,
+      105716,
+      22657,
+      16011,
+      15963,
+      105714,
+      108677,
+      112174,
+      100637,
+      15358,
+      118838,
+      22530,
+      100636,
+      22496,
+      22675,
+      22739,
+      100633,
+      22667,
+      22573,
+      22587,
+      22677,
+      22574,
+      100631,
+      24066,
+      18141,
+      18196,
+      18241,
+      18500,
+      90135,
+      17399,
+      18313,
+      18438,
+      18446,
+      90134,
+      18133,
+      17826,
+      18579,
+      17785,
+      18626,
+      90133,
+      22531,
+      18641,
+      90130,
+      18681,
+      22662,
+      18692,
+      18750,
+      100638,
+      18695,
+      22663,
+      15534,
+      18512,
+      94032,
+      22724,
+      88491,
+      18953,
+      18705,
+      112194,
+      18540,
+      19158,
+      21609,
+      88490,
+      19178,
+      21610,
+      15796,
+      21607,
+      100640,
+      88489,
+      15574,
+      21608,
+      18603,
+      18939,
+      88488,
+      19323,
+      19316,
+      19295,
+      18881,
+      22726,
+      21963,
+      19147,
+      100642,
+      19572,
+      88486,
+      22728,
+      108678,
+      18949,
+      88487,
+      18887,
+      22733,
+      100644,
+      19594,
+      19737,
+      22729,
+      15417,
+      15579,
+      22730,
+      94031,
+      22732,
+      15508,
+      15593,
+      15592,
+      15270,
+      105718,
+      15418,
+      103240,
+      15276,
+      21964,
+      85913,
+      85912,
+      106398,
+      85911,
+      85169,
+      85910,
+      15290,
+      105720,
+      112195,
+      105717,
+      85919,
+      15570,
+      15663,
+      103239,
+      15656,
+      103634,
+      15278,
+      15779,
+      15748,
+      103632,
+      85917,
+      85916,
+      106396,
+      15613,
+      85915,
+      15744,
+      85914,
+      105719,
+      15289,
+      85920,
+      15571,
+      27295,
+      27297,
+      103633,
+      15716,
+      103631
+    ],
+    "ways": [
+      419323417,
+      1316060271,
+      419323341,
+      1316060272,
+      419323409,
+      419323388,
+      419323299,
+      1055325060,
+      419323312,
+      419323358,
+      1560295851,
+      191792410,
+      1064020953,
+      419325514,
+      1316060269,
+      1316060268,
+      419325523,
+      1316060273,
+      419325524,
+      1316060274,
+      419323369,
+      419323308,
+      419323401,
+      191792414,
+      971953378,
+      419323398,
+      419325513,
+      1561091685,
+      39706728,
+      419323352,
+      39706721,
+      419325521,
+      419325511,
+      419325522,
+      1561091686,
+      801280172,
+      567035937,
+      992391855,
+      933775585,
+      15189383,
+      1316083572,
+      917557251,
+      1560295868,
+      917557250,
+      917557249,
+      1064318195,
+      419325517,
+      917557247,
+      917557246,
+      983909652,
+      419325520,
+      187131607,
+      917557245,
+      191792395,
+      191792415,
+      987659301,
+      599989863,
+      917557244,
+      39706722,
+      419325515,
+      917557221,
+      1316083571,
+      933775586,
+      992391854,
+      917557222,
+      917557223,
+      917557224,
+      917557225,
+      917557227,
+      917557228,
+      1316083573,
+      1316083576,
+      1316083575,
+      1316083574,
+      917557229,
+      1018505929,
+      917557243,
+      917557230,
+      917557242,
+      917557232,
+      917557233,
+      917557241,
+      917557240,
+      917557234,
+      917557235,
+      917557239,
+      1168587517,
+      1168587518,
+      419003115,
+      419003120,
+      419003116,
+      419003122,
+      419003141,
+      419003126,
+      917557237,
+      1062020874,
+      419003124,
+      1062020868,
+      419003128,
+      942879872,
+      1062020869,
+      942879871,
+      942879870,
+      1062020870,
+      1062020871,
+      942879869,
+      1148626482,
+      942879868,
+      15189327,
+      1316083577,
+      1316083578,
+      1012364345,
+      1012364344,
+      1062020872,
+      1012364347,
+      1012364342,
+      820402811,
+      1014281307,
+      15189252,
+      1014281306,
+      419003125,
+      820402809,
+      1014281308,
+      1014281309,
+      1168587515,
+      1168587514,
+      1014281310,
+      1014281312,
+      611577364,
+      1014281311,
+      611577363,
+      1014281314,
+      1014281313,
+      1014281315,
+      1168587512,
+      1316083580,
+      1168587513,
+      1316083579,
+      600561296,
+      1168587511,
+      1316083582,
+      1316083581,
+      600561284,
+      28198715,
+      931417964,
+      912266728,
+      600561298,
+      1168587510,
+      912266727,
+      28198706,
+      1168587507,
+      28198696,
+      1034150976,
+      419317935,
+      1168587509,
+      600561295,
+      912266729,
+      1168587508,
+      1168587525,
+      1168587548,
+      1168587526,
+      1168587521,
+      1168587522,
+      419317936,
+      1168587524,
+      1168587547,
+      1168587551,
+      935259144,
+      1168587552,
+      1168587545,
+      1168587546,
+      571959516,
+      571959532,
+      441530421,
+      1168587523,
+      935259145,
+      1168587550,
+      441530432,
+      441530424,
+      419317934,
+      1059591525,
+      1168587520,
+      1168587519,
+      571963164,
+      935259146,
+      935259147,
+      1168587549,
+      28198701,
+      935259148,
+      571959547,
+      571959563,
+      571959489,
+      441530417,
+      441530428,
+      419317931,
+      599564490,
+      571962311,
+      985462757,
+      9937974,
+      9944564,
+      9941288,
+      950043439,
+      1076529414,
+      704371291
+    ],
+    "cbd": []
+  },
+  "target": "1947-03-02",
+  "status": "in-progress",
+  "direction": "Armstrong Parkway north past Belt Line",
+  "units": "Atlas feet for traces. Grid offsets in metres. Grid profiles are provisional.",
+  "history": [
+    {
+      "id": "prestonrd-bordeaux",
+      "sheets": "1942-43 https://texashistory.unt.edu/ark:/67531/metapth806914/m1/1291/ and 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/1736/ . Rural directions https://texashistory.unt.edu/ark:/67531/metapth806908/m1/38/ . D35 route 32. https://www.dot.state.tx.us/tpp/hwy/SH/SH0289.htm order 016701. Dallas Municipal Archives 1991-110.",
+      "note": "Dallas road IDs 111040, 110446. Use the Park Cities alignment. Check both faces, creek bridges, Village entrances and intermediate labels against town plats and route 32 sheets.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "prestonrd-willow-wood",
+      "sheets": "1942-43 https://texashistory.unt.edu/ark:/67531/metapth806914/m1/1291/ and 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/1736/ . Rural directions https://texashistory.unt.edu/ark:/67531/metapth806908/m1/38/ . D35 route 32. https://www.dot.state.tx.us/tpp/hwy/SH/SH0289.htm order 016701. Dallas Municipal Archives 1991-110.",
+      "note": "Dallas road IDs 110417, 110764. Use the Park Cities alignment. Check both faces, creek bridges, Village entrances and intermediate labels against town plats and route 32 sheets.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "prestonrd-arcady",
+      "sheets": "1942-43 https://texashistory.unt.edu/ark:/67531/metapth806914/m1/1291/ and 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/1736/ . Rural directions https://texashistory.unt.edu/ark:/67531/metapth806908/m1/38/ . D35 route 32. https://www.dot.state.tx.us/tpp/hwy/SH/SH0289.htm order 016701. Dallas Municipal Archives 1991-110.",
+      "note": "Dallas road IDs 110621. Use the Park Cities alignment. Check both faces, creek bridges, Village entrances and intermediate labels against town plats and route 32 sheets.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "prestonrd-lorraine",
+      "sheets": "1942-43 https://texashistory.unt.edu/ark:/67531/metapth806914/m1/1291/ and 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/1736/ . Rural directions https://texashistory.unt.edu/ark:/67531/metapth806908/m1/38/ . D35 route 32. https://www.dot.state.tx.us/tpp/hwy/SH/SH0289.htm order 016701. Dallas Municipal Archives 1991-110.",
+      "note": "Dallas road IDs 110335. Use the Park Cities alignment. Check both faces, creek bridges, Village entrances and intermediate labels against town plats and route 32 sheets.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "prestonrd-belclaire",
+      "sheets": "1942-43 https://texashistory.unt.edu/ark:/67531/metapth806914/m1/1291/ and 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/1736/ . Rural directions https://texashistory.unt.edu/ark:/67531/metapth806908/m1/38/ . D35 route 32. https://www.dot.state.tx.us/tpp/hwy/SH/SH0289.htm order 016701. Dallas Municipal Archives 1991-110.",
+      "note": "Dallas road IDs 110089. Use the Park Cities alignment. Check both faces, creek bridges, Village entrances and intermediate labels against town plats and route 32 sheets.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "prestonrd-versailles",
+      "sheets": "1942-43 https://texashistory.unt.edu/ark:/67531/metapth806914/m1/1291/ and 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/1736/ . Rural directions https://texashistory.unt.edu/ark:/67531/metapth806908/m1/38/ . D35 route 32. https://www.dot.state.tx.us/tpp/hwy/SH/SH0289.htm order 016701. Dallas Municipal Archives 1991-110.",
+      "note": "Dallas road IDs 109670. Use the Park Cities alignment. Check both faces, creek bridges, Village entrances and intermediate labels against town plats and route 32 sheets.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "prestonrd-beverly",
+      "sheets": "1942-43 https://texashistory.unt.edu/ark:/67531/metapth806914/m1/1291/ and 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/1736/ . Rural directions https://texashistory.unt.edu/ark:/67531/metapth806908/m1/38/ . D35 route 32. https://www.dot.state.tx.us/tpp/hwy/SH/SH0289.htm order 016701. Dallas Municipal Archives 1991-110.",
+      "note": "Dallas road IDs 109328. Use the Park Cities alignment. Check both faces, creek bridges, Village entrances and intermediate labels against town plats and route 32 sheets.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "prestonrd-edmondson",
+      "sheets": "1942-43 https://texashistory.unt.edu/ark:/67531/metapth806914/m1/1291/ and 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/1736/ . Rural directions https://texashistory.unt.edu/ark:/67531/metapth806908/m1/38/ . D35 route 32. https://www.dot.state.tx.us/tpp/hwy/SH/SH0289.htm order 016701. Dallas Municipal Archives 1991-110.",
+      "note": "Dallas road IDs 109412, 423021. Use the Park Cities alignment. Check both faces, creek bridges, Village entrances and intermediate labels against town plats and route 32 sheets.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "prestonrd-livingston",
+      "sheets": "1942-43 https://texashistory.unt.edu/ark:/67531/metapth806914/m1/1291/ and 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/1736/ . Rural directions https://texashistory.unt.edu/ark:/67531/metapth806908/m1/38/ . D35 route 32. https://www.dot.state.tx.us/tpp/hwy/SH/SH0289.htm order 016701. Dallas Municipal Archives 1991-110.",
+      "note": "Dallas road IDs 109205. Use the Park Cities alignment. Check both faces, creek bridges, Village entrances and intermediate labels against town plats and route 32 sheets.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "prestonrd-mockingbird",
+      "sheets": "1942-43 https://texashistory.unt.edu/ark:/67531/metapth806914/m1/1291/ and 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/1736/ . Rural directions https://texashistory.unt.edu/ark:/67531/metapth806908/m1/38/ . D35 route 32. https://www.dot.state.tx.us/tpp/hwy/SH/SH0289.htm order 016701. Dallas Municipal Archives 1991-110.",
+      "note": "Dallas road IDs 147604, 147605, 147599. Use the Park Cities alignment. Check both faces, creek bridges, Village entrances and intermediate labels against town plats and route 32 sheets.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "prestonrd-potomac",
+      "sheets": "1942-43 https://texashistory.unt.edu/ark:/67531/metapth806914/m1/1291/ and 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/1736/ . Rural directions https://texashistory.unt.edu/ark:/67531/metapth806908/m1/38/ . D35 route 32. https://www.dot.state.tx.us/tpp/hwy/SH/SH0289.htm order 016701. Dallas Municipal Archives 1991-110.",
+      "note": "Dallas road IDs 107664. Use the Park Cities alignment. Check both faces, creek bridges, Village entrances and intermediate labels against town plats and route 32 sheets.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "prestonrd-san-carlos",
+      "sheets": "1942-43 https://texashistory.unt.edu/ark:/67531/metapth806914/m1/1291/ and 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/1736/ . Rural directions https://texashistory.unt.edu/ark:/67531/metapth806908/m1/38/ . D35 route 32. https://www.dot.state.tx.us/tpp/hwy/SH/SH0289.htm order 016701. Dallas Municipal Archives 1991-110.",
+      "note": "Dallas road IDs 107587, 107407. Use the Park Cities alignment. Check both faces, creek bridges, Village entrances and intermediate labels against town plats and route 32 sheets.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "prestonrd-normandy",
+      "sheets": "1942-43 https://texashistory.unt.edu/ark:/67531/metapth806914/m1/1291/ and 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/1736/ . Rural directions https://texashistory.unt.edu/ark:/67531/metapth806908/m1/38/ . D35 route 32. https://www.dot.state.tx.us/tpp/hwy/SH/SH0289.htm order 016701. Dallas Municipal Archives 1991-110.",
+      "note": "Dallas road IDs 107610, 107693. Use the Park Cities alignment. Check both faces, creek bridges, Village entrances and intermediate labels against town plats and route 32 sheets.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "prestonrd-shenandoah",
+      "sheets": "1942-43 https://texashistory.unt.edu/ark:/67531/metapth806914/m1/1291/ and 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/1736/ . Rural directions https://texashistory.unt.edu/ark:/67531/metapth806908/m1/38/ . D35 route 32. https://www.dot.state.tx.us/tpp/hwy/SH/SH0289.htm order 016701. Dallas Municipal Archives 1991-110.",
+      "note": "Dallas road IDs 107616, 107507. Use the Park Cities alignment. Check both faces, creek bridges, Village entrances and intermediate labels against town plats and route 32 sheets.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "prestonrd-stanhope",
+      "sheets": "1942-43 https://texashistory.unt.edu/ark:/67531/metapth806914/m1/1291/ and 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/1736/ . Rural directions https://texashistory.unt.edu/ark:/67531/metapth806908/m1/38/ . D35 route 32. https://www.dot.state.tx.us/tpp/hwy/SH/SH0289.htm order 016701. Dallas Municipal Archives 1991-110.",
+      "note": "Dallas road IDs 107473. Use the Park Cities alignment. Check both faces, creek bridges, Village entrances and intermediate labels against town plats and route 32 sheets.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "prestonrd-windsor",
+      "sheets": "1942-43 https://texashistory.unt.edu/ark:/67531/metapth806914/m1/1291/ and 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/1736/ . Rural directions https://texashistory.unt.edu/ark:/67531/metapth806908/m1/38/ . D35 route 32. https://www.dot.state.tx.us/tpp/hwy/SH/SH0289.htm order 016701. Dallas Municipal Archives 1991-110.",
+      "note": "Dallas road IDs 107293, 107205, 107118. Use the Park Cities alignment. Check both faces, creek bridges, Village entrances and intermediate labels against town plats and route 32 sheets.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "prestonrd-mcfarlin",
+      "sheets": "1942-43 https://texashistory.unt.edu/ark:/67531/metapth806914/m1/1291/ and 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/1736/ . Rural directions https://texashistory.unt.edu/ark:/67531/metapth806908/m1/38/ . D35 route 32. https://www.dot.state.tx.us/tpp/hwy/SH/SH0289.htm order 016701. Dallas Municipal Archives 1991-110.",
+      "note": "Dallas road IDs 106862. Use the Park Cities alignment. Check both faces, creek bridges, Village entrances and intermediate labels against town plats and route 32 sheets.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "prestonrd-university",
+      "sheets": "1942-43 https://texashistory.unt.edu/ark:/67531/metapth806914/m1/1291/ and 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/1736/ . Rural directions https://texashistory.unt.edu/ark:/67531/metapth806908/m1/38/ . D35 route 32. https://www.dot.state.tx.us/tpp/hwy/SH/SH0289.htm order 016701. Dallas Municipal Archives 1991-110.",
+      "note": "Dallas road IDs 147828. Use the Park Cities alignment. Check both faces, creek bridges, Village entrances and intermediate labels against town plats and route 32 sheets.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "prestonrd-emerson",
+      "sheets": "1942-43 https://texashistory.unt.edu/ark:/67531/metapth806914/m1/1291/ and 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/1736/ . Rural directions https://texashistory.unt.edu/ark:/67531/metapth806908/m1/38/ . D35 route 32. https://www.dot.state.tx.us/tpp/hwy/SH/SH0289.htm order 016701. Dallas Municipal Archives 1991-110.",
+      "note": "Dallas road IDs 106595. Use the Park Cities alignment. Check both faces, creek bridges, Village entrances and intermediate labels against town plats and route 32 sheets.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "prestonrd-glenwick",
+      "sheets": "1942-43 https://texashistory.unt.edu/ark:/67531/metapth806914/m1/1291/ and 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/1736/ . Rural directions https://texashistory.unt.edu/ark:/67531/metapth806908/m1/38/ . D35 route 32. https://www.dot.state.tx.us/tpp/hwy/SH/SH0289.htm order 016701. Dallas Municipal Archives 1991-110.",
+      "note": "Dallas road IDs 106356, 106403. Use the Park Cities alignment. Check both faces, creek bridges, Village entrances and intermediate labels against town plats and route 32 sheets.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "prestonrd-druid",
+      "sheets": "1942-43 https://texashistory.unt.edu/ark:/67531/metapth806914/m1/1291/ and 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/1736/ . Rural directions https://texashistory.unt.edu/ark:/67531/metapth806908/m1/38/ . D35 route 32. https://www.dot.state.tx.us/tpp/hwy/SH/SH0289.htm order 016701. Dallas Municipal Archives 1991-110.",
+      "note": "Dallas road IDs 106313. Use the Park Cities alignment. Check both faces, creek bridges, Village entrances and intermediate labels against town plats and route 32 sheets.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "prestonrd-grassmere",
+      "sheets": "1942-43 https://texashistory.unt.edu/ark:/67531/metapth806914/m1/1291/ and 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/1736/ . Rural directions https://texashistory.unt.edu/ark:/67531/metapth806908/m1/38/ . D35 route 32. https://www.dot.state.tx.us/tpp/hwy/SH/SH0289.htm order 016701. Dallas Municipal Archives 1991-110.",
+      "note": "Dallas road IDs 106174, 106052. Use the Park Cities alignment. Check both faces, creek bridges, Village entrances and intermediate labels against town plats and route 32 sheets.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "prestonrd-hyer",
+      "sheets": "1942-43 https://texashistory.unt.edu/ark:/67531/metapth806914/m1/1291/ and 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/1736/ . Rural directions https://texashistory.unt.edu/ark:/67531/metapth806908/m1/38/ . D35 route 32. https://www.dot.state.tx.us/tpp/hwy/SH/SH0289.htm order 016701. Dallas Municipal Archives 1991-110.",
+      "note": "Dallas road IDs 105998. Use the Park Cities alignment. Check both faces, creek bridges, Village entrances and intermediate labels against town plats and route 32 sheets.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "prestonrd-lovers",
+      "sheets": "1942-43 https://texashistory.unt.edu/ark:/67531/metapth806914/m1/1291/ and 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/1736/ . Rural directions https://texashistory.unt.edu/ark:/67531/metapth806908/m1/38/ . D35 route 32. https://www.dot.state.tx.us/tpp/hwy/SH/SH0289.htm order 016701. Dallas Municipal Archives 1991-110.",
+      "note": "Dallas road IDs 105867. Use the Park Cities alignment. Check both faces, creek bridges, Village entrances and intermediate labels against town plats and route 32 sheets.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "prestonrd-amherst",
+      "sheets": "1942-43 https://texashistory.unt.edu/ark:/67531/metapth806914/m1/1291/ and 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/1736/ . Rural directions https://texashistory.unt.edu/ark:/67531/metapth806908/m1/38/ . D35 route 32. https://www.dot.state.tx.us/tpp/hwy/SH/SH0289.htm order 016701. Dallas Municipal Archives 1991-110.",
+      "note": "Dallas road IDs 105748. Use the Park Cities alignment. Check both faces, creek bridges, Village entrances and intermediate labels against town plats and route 32 sheets.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "prestonrd-stanford",
+      "sheets": "1942-43 https://texashistory.unt.edu/ark:/67531/metapth806914/m1/1291/ and 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/1736/ . Rural directions https://texashistory.unt.edu/ark:/67531/metapth806908/m1/38/ . D35 route 32. https://www.dot.state.tx.us/tpp/hwy/SH/SH0289.htm order 016701. Dallas Municipal Archives 1991-110.",
+      "note": "Dallas road IDs 105496. Use the Park Cities alignment. Check both faces, creek bridges, Village entrances and intermediate labels against town plats and route 32 sheets.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "prestonrd-purdue",
+      "sheets": "1942-43 https://texashistory.unt.edu/ark:/67531/metapth806914/m1/1291/ and 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/1736/ . Rural directions https://texashistory.unt.edu/ark:/67531/metapth806908/m1/38/ . D35 route 32. https://www.dot.state.tx.us/tpp/hwy/SH/SH0289.htm order 016701. Dallas Municipal Archives 1991-110.",
+      "note": "Dallas road IDs 105218. Use the Park Cities alignment. Check both faces, creek bridges, Village entrances and intermediate labels against town plats and route 32 sheets.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "prestonrd-hanover",
+      "sheets": "1942-43 https://texashistory.unt.edu/ark:/67531/metapth806914/m1/1291/ and 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/1736/ . Rural directions https://texashistory.unt.edu/ark:/67531/metapth806908/m1/38/ . D35 route 32. https://www.dot.state.tx.us/tpp/hwy/SH/SH0289.htm order 016701. Dallas Municipal Archives 1991-110.",
+      "note": "Dallas road IDs 105299. Use the Park Cities alignment. Check both faces, creek bridges, Village entrances and intermediate labels against town plats and route 32 sheets.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "prestonrd-bryn-mawr",
+      "sheets": "1942-43 https://texashistory.unt.edu/ark:/67531/metapth806914/m1/1291/ and 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/1736/ . Rural directions https://texashistory.unt.edu/ark:/67531/metapth806908/m1/38/ . D35 route 32. https://www.dot.state.tx.us/tpp/hwy/SH/SH0289.htm order 016701. Dallas Municipal Archives 1991-110.",
+      "note": "Dallas road IDs 104519. Use the Park Cities alignment. Check both faces, creek bridges, Village entrances and intermediate labels against town plats and route 32 sheets.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "prestonrd-southwestern",
+      "sheets": "1942-43 https://texashistory.unt.edu/ark:/67531/metapth806914/m1/1291/ and 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/1736/ . Rural directions https://texashistory.unt.edu/ark:/67531/metapth806908/m1/38/ . D35 route 32. https://www.dot.state.tx.us/tpp/hwy/SH/SH0289.htm order 016701. Dallas Municipal Archives 1991-110.",
+      "note": "Dallas road IDs 104723. Use the Park Cities alignment. Check both faces, creek bridges, Village entrances and intermediate labels against town plats and route 32 sheets.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "prestonrd-greenbrier",
+      "sheets": "1942-43 https://texashistory.unt.edu/ark:/67531/metapth806914/m1/1291/ and 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/1736/ . Rural directions https://texashistory.unt.edu/ark:/67531/metapth806908/m1/38/ . D35 route 32. https://www.dot.state.tx.us/tpp/hwy/SH/SH0289.htm order 016701. Dallas Municipal Archives 1991-110.",
+      "note": "Dallas road IDs 104570. Use the Park Cities alignment. Check both faces, creek bridges, Village entrances and intermediate labels against town plats and route 32 sheets.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "prestonrd-caruth",
+      "sheets": "1942-43 https://texashistory.unt.edu/ark:/67531/metapth806914/m1/1291/ and 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/1736/ . Rural directions https://texashistory.unt.edu/ark:/67531/metapth806908/m1/38/ . D35 route 32. https://www.dot.state.tx.us/tpp/hwy/SH/SH0289.htm order 016701. Dallas Municipal Archives 1991-110.",
+      "note": "Dallas road IDs 104513. Use the Park Cities alignment. Check both faces, creek bridges, Village entrances and intermediate labels against town plats and route 32 sheets.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "prestonrd-colgate",
+      "sheets": "1942-43 https://texashistory.unt.edu/ark:/67531/metapth806914/m1/1291/ and 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/1736/ . Rural directions https://texashistory.unt.edu/ark:/67531/metapth806908/m1/38/ . D35 route 32. https://www.dot.state.tx.us/tpp/hwy/SH/SH0289.htm order 016701. Dallas Municipal Archives 1991-110.",
+      "note": "Dallas road IDs 104310, 147477. Use the Park Cities alignment. Check both faces, creek bridges, Village entrances and intermediate labels against town plats and route 32 sheets.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "prestonrd-marquette",
+      "sheets": "1942-43 https://texashistory.unt.edu/ark:/67531/metapth806914/m1/1291/ and 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/1736/ . Rural directions https://texashistory.unt.edu/ark:/67531/metapth806908/m1/38/ . D35 route 32. https://www.dot.state.tx.us/tpp/hwy/SH/SH0289.htm order 016701. Dallas Municipal Archives 1991-110.",
+      "note": "Follow one later pavement chain through Preston Hollow. Treat intermediate names as locators. Verify both faces and the creek crossings with county plans. Exclude modern ramps, freeway grades and opposing lanes. The rural carrier turned back 0.4 mile north of Belt Line. The highway continued.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "prestonrd-sherry",
+      "sheets": "1942-43 https://texashistory.unt.edu/ark:/67531/metapth806914/m1/1291/ and 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/1736/ . Rural directions https://texashistory.unt.edu/ark:/67531/metapth806908/m1/38/ . D35 route 32. https://www.dot.state.tx.us/tpp/hwy/SH/SH0289.htm order 016701. Dallas Municipal Archives 1991-110.",
+      "note": "Follow one later pavement chain through Preston Hollow. Treat intermediate names as locators. Verify both faces and the creek crossings with county plans. Exclude modern ramps, freeway grades and opposing lanes. The rural carrier turned back 0.4 mile north of Belt Line. The highway continued.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "prestonrd-luther",
+      "sheets": "1942-43 https://texashistory.unt.edu/ark:/67531/metapth806914/m1/1291/ and 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/1736/ . Rural directions https://texashistory.unt.edu/ark:/67531/metapth806908/m1/38/ . D35 route 32. https://www.dot.state.tx.us/tpp/hwy/SH/SH0289.htm order 016701. Dallas Municipal Archives 1991-110.",
+      "note": "Follow one later pavement chain through Preston Hollow. Treat intermediate names as locators. Verify both faces and the creek crossings with county plans. Exclude modern ramps, freeway grades and opposing lanes. The rural carrier turned back 0.4 mile north of Belt Line. The highway continued.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "prestonrd-berkshire",
+      "sheets": "1942-43 https://texashistory.unt.edu/ark:/67531/metapth806914/m1/1291/ and 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/1736/ . Rural directions https://texashistory.unt.edu/ark:/67531/metapth806908/m1/38/ . D35 route 32. https://www.dot.state.tx.us/tpp/hwy/SH/SH0289.htm order 016701. Dallas Municipal Archives 1991-110.",
+      "note": "Follow one later pavement chain through Preston Hollow. Treat intermediate names as locators. Verify both faces and the creek crossings with county plans. Exclude modern ramps, freeway grades and opposing lanes. The rural carrier turned back 0.4 mile north of Belt Line. The highway continued.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "prestonrd-northwest-highway",
+      "sheets": "1942-43 https://texashistory.unt.edu/ark:/67531/metapth806914/m1/1291/ and 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/1736/ . Rural directions https://texashistory.unt.edu/ark:/67531/metapth806908/m1/38/ . D35 route 32. https://www.dot.state.tx.us/tpp/hwy/SH/SH0289.htm order 016701. Dallas Municipal Archives 1991-110.",
+      "note": "Follow one later pavement chain through Preston Hollow. Treat intermediate names as locators. Verify both faces and the creek crossings with county plans. Exclude modern ramps, freeway grades and opposing lanes. The rural carrier turned back 0.4 mile north of Belt Line. The highway continued.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "prestonrd-averill",
+      "sheets": "1942-43 https://texashistory.unt.edu/ark:/67531/metapth806914/m1/1291/ and 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/1736/ . Rural directions https://texashistory.unt.edu/ark:/67531/metapth806908/m1/38/ . D35 route 32. https://www.dot.state.tx.us/tpp/hwy/SH/SH0289.htm order 016701. Dallas Municipal Archives 1991-110.",
+      "note": "Follow one later pavement chain through Preston Hollow. Treat intermediate names as locators. Verify both faces and the creek crossings with county plans. Exclude modern ramps, freeway grades and opposing lanes. The rural carrier turned back 0.4 mile north of Belt Line. The highway continued.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "prestonrd-del-norte",
+      "sheets": "1942-43 https://texashistory.unt.edu/ark:/67531/metapth806914/m1/1291/ and 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/1736/ . Rural directions https://texashistory.unt.edu/ark:/67531/metapth806908/m1/38/ . D35 route 32. https://www.dot.state.tx.us/tpp/hwy/SH/SH0289.htm order 016701. Dallas Municipal Archives 1991-110.",
+      "note": "Follow one later pavement chain through Preston Hollow. Treat intermediate names as locators. Verify both faces and the creek crossings with county plans. Exclude modern ramps, freeway grades and opposing lanes. The rural carrier turned back 0.4 mile north of Belt Line. The highway continued.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "prestonrd-northwood",
+      "sheets": "1942-43 https://texashistory.unt.edu/ark:/67531/metapth806914/m1/1291/ and 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/1736/ . Rural directions https://texashistory.unt.edu/ark:/67531/metapth806908/m1/38/ . D35 route 32. https://www.dot.state.tx.us/tpp/hwy/SH/SH0289.htm order 016701. Dallas Municipal Archives 1991-110.",
+      "note": "Follow one later pavement chain through Preston Hollow. Treat intermediate names as locators. Verify both faces and the creek crossings with county plans. Exclude modern ramps, freeway grades and opposing lanes. The rural carrier turned back 0.4 mile north of Belt Line. The highway continued.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "prestonrd-deloache",
+      "sheets": "1942-43 https://texashistory.unt.edu/ark:/67531/metapth806914/m1/1291/ and 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/1736/ . Rural directions https://texashistory.unt.edu/ark:/67531/metapth806908/m1/38/ . D35 route 32. https://www.dot.state.tx.us/tpp/hwy/SH/SH0289.htm order 016701. Dallas Municipal Archives 1991-110.",
+      "note": "Follow one later pavement chain through Preston Hollow. Treat intermediate names as locators. Verify both faces and the creek crossings with county plans. Exclude modern ramps, freeway grades and opposing lanes. The rural carrier turned back 0.4 mile north of Belt Line. The highway continued.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "prestonrd-woodland",
+      "sheets": "1942-43 https://texashistory.unt.edu/ark:/67531/metapth806914/m1/1291/ and 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/1736/ . Rural directions https://texashistory.unt.edu/ark:/67531/metapth806908/m1/38/ . D35 route 32. https://www.dot.state.tx.us/tpp/hwy/SH/SH0289.htm order 016701. Dallas Municipal Archives 1991-110.",
+      "note": "Follow one later pavement chain through Preston Hollow. Treat intermediate names as locators. Verify both faces and the creek crossings with county plans. Exclude modern ramps, freeway grades and opposing lanes. The rural carrier turned back 0.4 mile north of Belt Line. The highway continued.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "prestonrd-park",
+      "sheets": "1942-43 https://texashistory.unt.edu/ark:/67531/metapth806914/m1/1291/ and 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/1736/ . Rural directions https://texashistory.unt.edu/ark:/67531/metapth806908/m1/38/ . D35 route 32. https://www.dot.state.tx.us/tpp/hwy/SH/SH0289.htm order 016701. Dallas Municipal Archives 1991-110.",
+      "note": "Follow one later pavement chain through Preston Hollow. Treat intermediate names as locators. Verify both faces and the creek crossings with county plans. Exclude modern ramps, freeway grades and opposing lanes. The rural carrier turned back 0.4 mile north of Belt Line. The highway continued.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "prestonrd-walnut-hill",
+      "sheets": "1942-43 https://texashistory.unt.edu/ark:/67531/metapth806914/m1/1291/ and 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/1736/ . Rural directions https://texashistory.unt.edu/ark:/67531/metapth806908/m1/38/ . D35 route 32. https://www.dot.state.tx.us/tpp/hwy/SH/SH0289.htm order 016701. Dallas Municipal Archives 1991-110.",
+      "note": "Follow one later pavement chain through Preston Hollow. Treat intermediate names as locators. Verify both faces and the creek crossings with county plans. Exclude modern ramps, freeway grades and opposing lanes. The rural carrier turned back 0.4 mile north of Belt Line. The highway continued.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "prestonrd-royal",
+      "sheets": "1942-43 https://texashistory.unt.edu/ark:/67531/metapth806914/m1/1291/ and 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/1736/ . Rural directions https://texashistory.unt.edu/ark:/67531/metapth806908/m1/38/ . D35 route 32. https://www.dot.state.tx.us/tpp/hwy/SH/SH0289.htm order 016701. Dallas Municipal Archives 1991-110.",
+      "note": "Follow one later pavement chain through Preston Hollow. Treat intermediate names as locators. Verify both faces and the creek crossings with county plans. Exclude modern ramps, freeway grades and opposing lanes. The rural carrier turned back 0.4 mile north of Belt Line. The highway continued.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "prestonrd-northaven",
+      "sheets": "1942-43 https://texashistory.unt.edu/ark:/67531/metapth806914/m1/1291/ and 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/1736/ . Rural directions https://texashistory.unt.edu/ark:/67531/metapth806908/m1/38/ . D35 route 32. https://www.dot.state.tx.us/tpp/hwy/SH/SH0289.htm order 016701. Dallas Municipal Archives 1991-110.",
+      "note": "Follow one later pavement chain through Preston Hollow. Treat intermediate names as locators. Verify both faces and the creek crossings with county plans. Exclude modern ramps, freeway grades and opposing lanes. The rural carrier turned back 0.4 mile north of Belt Line. The highway continued.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "prestonrd-forest",
+      "sheets": "1942-43 https://texashistory.unt.edu/ark:/67531/metapth806914/m1/1291/ and 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/1736/ . Rural directions https://texashistory.unt.edu/ark:/67531/metapth806908/m1/38/ . D35 route 32. https://www.dot.state.tx.us/tpp/hwy/SH/SH0289.htm order 016701. Dallas Municipal Archives 1991-110.",
+      "note": "Follow one later pavement chain through Preston Hollow. Treat intermediate names as locators. Verify both faces and the creek crossings with county plans. Exclude modern ramps, freeway grades and opposing lanes. The rural carrier turned back 0.4 mile north of Belt Line. The highway continued.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "prestonrd-willow",
+      "sheets": "1942-43 https://texashistory.unt.edu/ark:/67531/metapth806914/m1/1291/ and 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/1736/ . Rural directions https://texashistory.unt.edu/ark:/67531/metapth806908/m1/38/ . D35 route 32. https://www.dot.state.tx.us/tpp/hwy/SH/SH0289.htm order 016701. Dallas Municipal Archives 1991-110.",
+      "note": "Follow one later pavement chain through Preston Hollow. Treat intermediate names as locators. Verify both faces and the creek crossings with county plans. Exclude modern ramps, freeway grades and opposing lanes. The rural carrier turned back 0.4 mile north of Belt Line. The highway continued.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "prestonrd-mcshann",
+      "sheets": "1942-43 https://texashistory.unt.edu/ark:/67531/metapth806914/m1/1291/ and 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/1736/ . Rural directions https://texashistory.unt.edu/ark:/67531/metapth806908/m1/38/ . D35 route 32. https://www.dot.state.tx.us/tpp/hwy/SH/SH0289.htm order 016701. Dallas Municipal Archives 1991-110.",
+      "note": "Follow one later pavement chain through Preston Hollow. Treat intermediate names as locators. Verify both faces and the creek crossings with county plans. Exclude modern ramps, freeway grades and opposing lanes. The rural carrier turned back 0.4 mile north of Belt Line. The highway continued.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "prestonrd-alpha",
+      "sheets": "1942-43 https://texashistory.unt.edu/ark:/67531/metapth806914/m1/1291/ and 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/1736/ . Rural directions https://texashistory.unt.edu/ark:/67531/metapth806908/m1/38/ . D35 route 32. https://www.dot.state.tx.us/tpp/hwy/SH/SH0289.htm order 016701. Dallas Municipal Archives 1991-110.",
+      "note": "Follow one later pavement chain through Preston Hollow. Treat intermediate names as locators. Verify both faces and the creek crossings with county plans. Exclude modern ramps, freeway grades and opposing lanes. The rural carrier turned back 0.4 mile north of Belt Line. The highway continued.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "prestonrd-spring-valley",
+      "sheets": "1942-43 https://texashistory.unt.edu/ark:/67531/metapth806914/m1/1291/ and 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/1736/ . Rural directions https://texashistory.unt.edu/ark:/67531/metapth806908/m1/38/ . D35 route 32. https://www.dot.state.tx.us/tpp/hwy/SH/SH0289.htm order 016701. Dallas Municipal Archives 1991-110.",
+      "note": "Follow one later pavement chain through Preston Hollow. Treat intermediate names as locators. Verify both faces and the creek crossings with county plans. Exclude modern ramps, freeway grades and opposing lanes. The rural carrier turned back 0.4 mile north of Belt Line. The highway continued.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "prestonrd-belt-line",
+      "sheets": "1942-43 https://texashistory.unt.edu/ark:/67531/metapth806914/m1/1291/ and 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/1736/ . Rural directions https://texashistory.unt.edu/ark:/67531/metapth806908/m1/38/ . D35 route 32. https://www.dot.state.tx.us/tpp/hwy/SH/SH0289.htm order 016701. Dallas Municipal Archives 1991-110.",
+      "note": "Follow one later pavement chain through Preston Hollow. Treat intermediate names as locators. Verify both faces and the creek crossings with county plans. Exclude modern ramps, freeway grades and opposing lanes. The rural carrier turned back 0.4 mile north of Belt Line. The highway continued.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "prestonrd-mail-turnaround-vicinity",
+      "sheets": "1942-43 https://texashistory.unt.edu/ark:/67531/metapth806914/m1/1291/ and 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/1736/ . Rural directions https://texashistory.unt.edu/ark:/67531/metapth806908/m1/38/ . D35 route 32. https://www.dot.state.tx.us/tpp/hwy/SH/SH0289.htm order 016701. Dallas Municipal Archives 1991-110.",
+      "note": "Follow one later pavement chain through Preston Hollow. Treat intermediate names as locators. Verify both faces and the creek crossings with county plans. Exclude modern ramps, freeway grades and opposing lanes. The rural carrier turned back 0.4 mile north of Belt Line. The highway continued.",
+      "measured1947WidthFt": null
+    }
+  ],
+  "segments": [
+    {
+      "id": "prestonrd-bordeaux",
+      "from": "prestonrd-bordeaux-start",
+      "to": "prestonrd-bordeaux-end",
+      "trace": [
+        [
+          -837.101,
+          -16680.546
+        ],
+        [
+          -892.303,
+          -16770.384
+        ],
+        [
+          -957.833,
+          -16887.04
+        ],
+        [
+          -1015.064,
+          -17003.44
+        ],
+        [
+          -1035.473,
+          -17054.126
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "Borrow the 30 ft Douglas working width pending local plans. No Dallas pavement readings here. Grade, walks and access unknown.",
+      "stationFt": [
+        0,
+        423.59
+      ],
+      "section": {
+        "block": "Armstrong Parkway to Bordeaux",
+        "provisionalFt": 30,
+        "readings": [],
+        "access": [
+          {
+            "id": 754832757,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [],
+        "ways": [
+          754832757
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "prestonrd-willow-wood",
+      "from": "prestonrd-willow-wood-start",
+      "to": "prestonrd-willow-wood-end",
+      "trace": [
+        [
+          -1035.473,
+          -17054.126
+        ],
+        [
+          -1053.638,
+          -17110.489
+        ],
+        [
+          -1082.683,
+          -17222.632
+        ],
+        [
+          -1105.613,
+          -17334.484
+        ],
+        [
+          -1165.364,
+          -17613.86
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "Borrow the 30 ft Douglas working width pending local plans. No Dallas pavement readings here. Grade, walks and access unknown.",
+      "stationFt": [
+        423.59,
+        998.53
+      ],
+      "section": {
+        "block": "Bordeaux to Willow Wood",
+        "provisionalFt": 30,
+        "readings": [],
+        "access": [
+          {
+            "id": 754832757,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [],
+        "ways": [
+          754832757
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "prestonrd-arcady",
+      "from": "prestonrd-arcady-start",
+      "to": "prestonrd-arcady-end",
+      "trace": [
+        [
+          -1165.364,
+          -17613.86
+        ],
+        [
+          -1234.459,
+          -17945.086
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "Borrow the 30 ft Douglas working width pending local plans. No Dallas pavement readings here. Grade, walks and access unknown.",
+      "stationFt": [
+        998.53,
+        1336.88
+      ],
+      "section": {
+        "block": "Willow Wood to Arcady",
+        "provisionalFt": 30,
+        "readings": [],
+        "access": [
+          {
+            "id": 754832757,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [],
+        "ways": [
+          754832757
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "prestonrd-lorraine",
+      "from": "prestonrd-lorraine-start",
+      "to": "prestonrd-lorraine-end",
+      "trace": [
+        [
+          -1234.459,
+          -17945.086
+        ],
+        [
+          -1363.981,
+          -18554.341
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "Borrow the 30 ft Douglas working width pending local plans. No Dallas pavement readings here. Grade, walks and access unknown.",
+      "stationFt": [
+        1336.88,
+        1959.75
+      ],
+      "section": {
+        "block": "Arcady to Lorraine",
+        "provisionalFt": 30,
+        "readings": [],
+        "access": [
+          {
+            "id": 754832757,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [],
+        "ways": [
+          754832757
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "prestonrd-belclaire",
+      "from": "prestonrd-belclaire-start",
+      "to": "prestonrd-belclaire-end",
+      "trace": [
+        [
+          -1363.981,
+          -18554.341
+        ],
+        [
+          -1422.595,
+          -18832.479
+        ],
+        [
+          -1428.281,
+          -18866.864
+        ],
+        [
+          -1429.081,
+          -18892.444
+        ],
+        [
+          -1427.636,
+          -18925.41
+        ],
+        [
+          -1425.392,
+          -19140.309
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "Borrow the 30 ft Douglas working width pending local plans. No Dallas pavement readings here. Grade, walks and access unknown.",
+      "stationFt": [
+        1959.75,
+        2552.35
+      ],
+      "section": {
+        "block": "Lorraine to Belclaire",
+        "provisionalFt": 30,
+        "readings": [],
+        "access": [
+          {
+            "id": 754832757,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [],
+        "ways": [
+          754832757
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "prestonrd-versailles",
+      "from": "prestonrd-versailles-start",
+      "to": "prestonrd-versailles-end",
+      "trace": [
+        [
+          -1425.392,
+          -19140.309
+        ],
+        [
+          -1425.146,
+          -19532.082
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "Borrow the 30 ft Douglas working width pending local plans. No Dallas pavement readings here. Grade, walks and access unknown.",
+      "stationFt": [
+        2552.35,
+        2944.13
+      ],
+      "section": {
+        "block": "Belclaire to Versailles",
+        "provisionalFt": 30,
+        "readings": [],
+        "access": [
+          {
+            "id": 754832757,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [],
+        "ways": [
+          754832757
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "prestonrd-beverly",
+      "from": "prestonrd-beverly-start",
+      "to": "prestonrd-beverly-end",
+      "trace": [
+        [
+          -1425.146,
+          -19532.082
+        ],
+        [
+          -1420.474,
+          -19923.346
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "Borrow the 30 ft Douglas working width pending local plans. No Dallas pavement readings here. Grade, walks and access unknown.",
+      "stationFt": [
+        2944.13,
+        3335.42
+      ],
+      "section": {
+        "block": "Versailles to Beverly",
+        "provisionalFt": 30,
+        "readings": [],
+        "access": [
+          {
+            "id": 754832757,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [],
+        "ways": [
+          754832757
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "prestonrd-edmondson",
+      "from": "prestonrd-edmondson-start",
+      "to": "prestonrd-edmondson-end",
+      "trace": [
+        [
+          -1420.474,
+          -19923.346
+        ],
+        [
+          -1417.278,
+          -20330.22
+        ],
+        [
+          -1415.864,
+          -20518.301
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "Borrow the 30 ft Douglas working width pending local plans. No Dallas pavement readings here. Grade, walks and access unknown.",
+      "stationFt": [
+        3335.42,
+        3930.39
+      ],
+      "section": {
+        "block": "Beverly to Edmondson",
+        "provisionalFt": 30,
+        "readings": [],
+        "access": [
+          {
+            "id": 1156125716,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [],
+        "ways": [
+          1156125716
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "prestonrd-livingston",
+      "from": "prestonrd-livingston-start",
+      "to": "prestonrd-livingston-end",
+      "trace": [
+        [
+          -1415.864,
+          -20518.301
+        ],
+        [
+          -1413.405,
+          -20861.389
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "Borrow the 30 ft Douglas working width pending local plans. No Dallas pavement readings here. Grade, walks and access unknown.",
+      "stationFt": [
+        3930.39,
+        4273.49
+      ],
+      "section": {
+        "block": "Edmondson to Livingston",
+        "provisionalFt": 30,
+        "readings": [],
+        "access": [
+          {
+            "id": 1156125716,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [],
+        "ways": [
+          1156125716
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "prestonrd-mockingbird",
+      "from": "prestonrd-mockingbird-start",
+      "to": "prestonrd-mockingbird-end",
+      "trace": [
+        [
+          -1413.405,
+          -20861.389
+        ],
+        [
+          -1414.358,
+          -21051.836
+        ],
+        [
+          -1415.618,
+          -21313.601
+        ],
+        [
+          -1416.356,
+          -21462.603
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "Borrow the 30 ft Douglas working width pending local plans. No Dallas pavement readings here. Grade, walks and access unknown.",
+      "stationFt": [
+        4273.49,
+        4874.71
+      ],
+      "section": {
+        "block": "Livingston to Mockingbird",
+        "provisionalFt": 30,
+        "readings": [],
+        "access": [
+          {
+            "id": 1156125718,
+            "type": "secondary"
+          },
+          {
+            "id": 1156125711,
+            "type": "secondary"
+          },
+          {
+            "id": 1156125717,
+            "type": "secondary"
+          },
+          {
+            "id": 1355762366,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [],
+        "ways": [
+          1156125718,
+          1156125711,
+          1156125717,
+          1355762366
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "prestonrd-potomac",
+      "from": "prestonrd-potomac-start",
+      "to": "prestonrd-potomac-end",
+      "trace": [
+        [
+          -1416.356,
+          -21462.603
+        ],
+        [
+          -1416.202,
+          -21466.06
+        ],
+        [
+          -1412.514,
+          -21547.966
+        ],
+        [
+          -1408.487,
+          -21637.477
+        ],
+        [
+          -1406.766,
+          -21821.592
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "Borrow the 30 ft Douglas working width pending local plans. No Dallas pavement readings here. Grade, walks and access unknown.",
+      "stationFt": [
+        4874.71,
+        5233.88
+      ],
+      "section": {
+        "block": "Mockingbird to Potomac",
+        "provisionalFt": 30,
+        "readings": [],
+        "access": [
+          {
+            "id": 680543127,
+            "type": "secondary"
+          },
+          {
+            "id": 754832758,
+            "type": "secondary"
+          },
+          {
+            "id": 1156125712,
+            "type": "secondary"
+          },
+          {
+            "id": 827985347,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [],
+        "ways": [
+          680543127,
+          754832758,
+          1156125712,
+          827985347
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "prestonrd-san-carlos",
+      "from": "prestonrd-san-carlos-start",
+      "to": "prestonrd-san-carlos-end",
+      "trace": [
+        [
+          -1406.766,
+          -21821.592
+        ],
+        [
+          -1404.184,
+          -22055.23
+        ],
+        [
+          -1402.34,
+          -22190.187
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "Borrow the 30 ft Douglas working width pending local plans. No Dallas pavement readings here. Grade, walks and access unknown.",
+      "stationFt": [
+        5233.88,
+        5602.5
+      ],
+      "section": {
+        "block": "Potomac to San Carlos",
+        "provisionalFt": 30,
+        "readings": [],
+        "access": [
+          {
+            "id": 827985348,
+            "type": "secondary"
+          },
+          {
+            "id": 1156125677,
+            "type": "secondary"
+          },
+          {
+            "id": 764182254,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [],
+        "ways": [
+          827985348,
+          1156125677,
+          764182254
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "prestonrd-normandy",
+      "from": "prestonrd-normandy-start",
+      "to": "prestonrd-normandy-end",
+      "trace": [
+        [
+          -1402.34,
+          -22190.187
+        ],
+        [
+          -1402.063,
+          -22489.466
+        ],
+        [
+          -1402.186,
+          -22553.397
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "Borrow the 30 ft Douglas working width pending local plans. No Dallas pavement readings here. Grade, walks and access unknown.",
+      "stationFt": [
+        5602.5,
+        5965.71
+      ],
+      "section": {
+        "block": "San Carlos to Normandy",
+        "provisionalFt": 30,
+        "readings": [],
+        "access": [
+          {
+            "id": 419088198,
+            "type": "secondary"
+          },
+          {
+            "id": 1156125680,
+            "type": "secondary"
+          },
+          {
+            "id": 827985348,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [],
+        "ways": [
+          419088198,
+          1156125680,
+          827985348
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "prestonrd-shenandoah",
+      "from": "prestonrd-shenandoah-start",
+      "to": "prestonrd-shenandoah-end",
+      "trace": [
+        [
+          -1402.186,
+          -22553.397
+        ],
+        [
+          -1398.252,
+          -22878.511
+        ],
+        [
+          -1397.668,
+          -22931.853
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "Borrow the 30 ft Douglas working width pending local plans. No Dallas pavement readings here. Grade, walks and access unknown.",
+      "stationFt": [
+        5965.71,
+        6344.2
+      ],
+      "section": {
+        "block": "Normandy to Shenandoah",
+        "provisionalFt": 30,
+        "readings": [],
+        "access": [
+          {
+            "id": 419088198,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [],
+        "ways": [
+          419088198
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "prestonrd-stanhope",
+      "from": "prestonrd-stanhope-start",
+      "to": "prestonrd-stanhope-end",
+      "trace": [
+        [
+          -1397.668,
+          -22931.853
+        ],
+        [
+          -1395.793,
+          -23167.71
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "Borrow the 30 ft Douglas working width pending local plans. No Dallas pavement readings here. Grade, walks and access unknown.",
+      "stationFt": [
+        6344.2,
+        6580.06
+      ],
+      "section": {
+        "block": "Shenandoah to Stanhope",
+        "provisionalFt": 30,
+        "readings": [],
+        "access": [
+          {
+            "id": 419088198,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [],
+        "ways": [
+          419088198
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "prestonrd-windsor",
+      "from": "prestonrd-windsor-start",
+      "to": "prestonrd-windsor-end",
+      "trace": [
+        [
+          -1395.793,
+          -23167.71
+        ],
+        [
+          -1395.763,
+          -23235.098
+        ],
+        [
+          -1392.013,
+          -23535.177
+        ],
+        [
+          -1392.32,
+          -23639.934
+        ],
+        [
+          -1391.582,
+          -23795.559
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "Borrow the 30 ft Douglas working width pending local plans. No Dallas pavement readings here. Grade, walks and access unknown.",
+      "stationFt": [
+        6580.06,
+        7207.94
+      ],
+      "section": {
+        "block": "Stanhope to Windsor",
+        "provisionalFt": 30,
+        "readings": [],
+        "access": [
+          {
+            "id": 419088198,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [],
+        "ways": [
+          419088198
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "prestonrd-mcfarlin",
+      "from": "prestonrd-mcfarlin-start",
+      "to": "prestonrd-mcfarlin-end",
+      "trace": [
+        [
+          -1391.582,
+          -23795.559
+        ],
+        [
+          -1387.587,
+          -24202.76
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "Borrow the 30 ft Douglas working width pending local plans. No Dallas pavement readings here. Grade, walks and access unknown.",
+      "stationFt": [
+        7207.94,
+        7615.16
+      ],
+      "section": {
+        "block": "Windsor to McFarlin",
+        "provisionalFt": 30,
+        "readings": [],
+        "access": [
+          {
+            "id": 419088198,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [],
+        "ways": [
+          419088198
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "prestonrd-university",
+      "from": "prestonrd-university-start",
+      "to": "prestonrd-university-end",
+      "trace": [
+        [
+          -1387.587,
+          -24202.76
+        ],
+        [
+          -1387.341,
+          -24228.849
+        ],
+        [
+          -1389.615,
+          -24640.017
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "Borrow the 30 ft Douglas working width pending local plans. No Dallas pavement readings here. Grade, walks and access unknown.",
+      "stationFt": [
+        7615.16,
+        8052.42
+      ],
+      "section": {
+        "block": "McFarlin to University",
+        "provisionalFt": 30,
+        "readings": [],
+        "access": [
+          {
+            "id": 1156125679,
+            "type": "secondary"
+          },
+          {
+            "id": 419088182,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [],
+        "ways": [
+          1156125679,
+          419088182
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "prestonrd-emerson",
+      "from": "prestonrd-emerson-start",
+      "to": "prestonrd-emerson-end",
+      "trace": [
+        [
+          -1389.615,
+          -24640.017
+        ],
+        [
+          -1381.439,
+          -25010.176
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "Borrow the 30 ft Douglas working width pending local plans. No Dallas pavement readings here. Grade, walks and access unknown.",
+      "stationFt": [
+        8052.42,
+        8422.67
+      ],
+      "section": {
+        "block": "University to Emerson",
+        "provisionalFt": 30,
+        "readings": [],
+        "access": [
+          {
+            "id": 1156125681,
+            "type": "secondary"
+          },
+          {
+            "id": 419088177,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [],
+        "ways": [
+          1156125681,
+          419088177
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "prestonrd-glenwick",
+      "from": "prestonrd-glenwick-start",
+      "to": "prestonrd-glenwick-end",
+      "trace": [
+        [
+          -1381.439,
+          -25010.176
+        ],
+        [
+          -1379.288,
+          -25185.159
+        ],
+        [
+          -1377.444,
+          -25370.039
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "Borrow the 30 ft Douglas working width pending local plans. No Dallas pavement readings here. Grade, walks and access unknown.",
+      "stationFt": [
+        8422.67,
+        8782.56
+      ],
+      "section": {
+        "block": "Emerson to Glenwick",
+        "provisionalFt": 30,
+        "readings": [],
+        "access": [
+          {
+            "id": 1156125678,
+            "type": "secondary"
+          },
+          {
+            "id": 1156125681,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [],
+        "ways": [
+          1156125678,
+          1156125681
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "prestonrd-druid",
+      "from": "prestonrd-druid-start",
+      "to": "prestonrd-druid-end",
+      "trace": [
+        [
+          -1377.444,
+          -25370.039
+        ],
+        [
+          -1374.524,
+          -25721.459
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "Borrow the 30 ft Douglas working width pending local plans. No Dallas pavement readings here. Grade, walks and access unknown.",
+      "stationFt": [
+        8782.56,
+        9133.99
+      ],
+      "section": {
+        "block": "Glenwick to Druid",
+        "provisionalFt": 30,
+        "readings": [],
+        "access": [
+          {
+            "id": 419088171,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [],
+        "ways": [
+          419088171
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "prestonrd-grassmere",
+      "from": "prestonrd-grassmere-start",
+      "to": "prestonrd-grassmere-end",
+      "trace": [
+        [
+          -1374.524,
+          -25721.459
+        ],
+        [
+          -1372.219,
+          -26060.29
+        ],
+        [
+          -1370.067,
+          -26246.953
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "Borrow the 30 ft Douglas working width pending local plans. No Dallas pavement readings here. Grade, walks and access unknown.",
+      "stationFt": [
+        9133.99,
+        9659.5
+      ],
+      "section": {
+        "block": "Druid to Grassmere",
+        "provisionalFt": 30,
+        "readings": [],
+        "access": [
+          {
+            "id": 419088171,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [],
+        "ways": [
+          419088171
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "prestonrd-hyer",
+      "from": "prestonrd-hyer-start",
+      "to": "prestonrd-hyer-end",
+      "trace": [
+        [
+          -1370.067,
+          -26246.953
+        ],
+        [
+          -1368.838,
+          -26419.061
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "Borrow the 30 ft Douglas working width pending local plans. No Dallas pavement readings here. Grade, walks and access unknown.",
+      "stationFt": [
+        9659.5,
+        9831.62
+      ],
+      "section": {
+        "block": "Grassmere to Hyer",
+        "provisionalFt": 30,
+        "readings": [],
+        "access": [
+          {
+            "id": 419088171,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [],
+        "ways": [
+          419088171
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "prestonrd-lovers",
+      "from": "prestonrd-lovers-start",
+      "to": "prestonrd-lovers-end",
+      "trace": [
+        [
+          -1368.838,
+          -26419.061
+        ],
+        [
+          -1367.116,
+          -26758.547
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "Borrow the 30 ft Douglas working width pending local plans. No Dallas pavement readings here. Grade, walks and access unknown.",
+      "stationFt": [
+        9831.62,
+        10171.11
+      ],
+      "section": {
+        "block": "Hyer to Lovers",
+        "provisionalFt": 30,
+        "readings": [],
+        "access": [
+          {
+            "id": 419088171,
+            "type": "secondary"
+          },
+          {
+            "id": 419088192,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [],
+        "ways": [
+          419088171,
+          419088192
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "prestonrd-amherst",
+      "from": "prestonrd-amherst-start",
+      "to": "prestonrd-amherst-end",
+      "trace": [
+        [
+          -1367.116,
+          -26758.547
+        ],
+        [
+          -1368.069,
+          -26812.835
+        ],
+        [
+          -1371.235,
+          -27105.637
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "Borrow the 30 ft Douglas working width pending local plans. No Dallas pavement readings here. Grade, walks and access unknown.",
+      "stationFt": [
+        10171.11,
+        10518.22
+      ],
+      "section": {
+        "block": "Lovers to Amherst",
+        "provisionalFt": 30,
+        "readings": [],
+        "access": [
+          {
+            "id": 569622404,
+            "type": "secondary"
+          },
+          {
+            "id": 419088187,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [],
+        "ways": [
+          569622404,
+          419088187
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "prestonrd-stanford",
+      "from": "prestonrd-stanford-start",
+      "to": "prestonrd-stanford-end",
+      "trace": [
+        [
+          -1371.235,
+          -27105.637
+        ],
+        [
+          -1368.653,
+          -27444.432
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "Borrow the 30 ft Douglas working width pending local plans. No Dallas pavement readings here. Grade, walks and access unknown.",
+      "stationFt": [
+        10518.22,
+        10857.03
+      ],
+      "section": {
+        "block": "Amherst to Stanford",
+        "provisionalFt": 30,
+        "readings": [],
+        "access": [
+          {
+            "id": 569622404,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [],
+        "ways": [
+          569622404
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "prestonrd-purdue",
+      "from": "prestonrd-purdue-start",
+      "to": "prestonrd-purdue-end",
+      "trace": [
+        [
+          -1368.653,
+          -27444.432
+        ],
+        [
+          -1365.672,
+          -27786.137
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "Borrow the 30 ft Douglas working width pending local plans. No Dallas pavement readings here. Grade, walks and access unknown.",
+      "stationFt": [
+        10857.03,
+        11198.74
+      ],
+      "section": {
+        "block": "Stanford to Purdue",
+        "provisionalFt": 30,
+        "readings": [],
+        "access": [
+          {
+            "id": 569622402,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [],
+        "ways": [
+          569622402
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "prestonrd-hanover",
+      "from": "prestonrd-hanover-start",
+      "to": "prestonrd-hanover-end",
+      "trace": [
+        [
+          -1365.672,
+          -27786.137
+        ],
+        [
+          -1363.643,
+          -28132.646
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "Borrow the 30 ft Douglas working width pending local plans. No Dallas pavement readings here. Grade, walks and access unknown.",
+      "stationFt": [
+        11198.74,
+        11545.26
+      ],
+      "section": {
+        "block": "Purdue to Hanover",
+        "provisionalFt": 30,
+        "readings": [],
+        "access": [
+          {
+            "id": 1156125695,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [],
+        "ways": [
+          1156125695
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "prestonrd-bryn-mawr",
+      "from": "prestonrd-bryn-mawr-start",
+      "to": "prestonrd-bryn-mawr-end",
+      "trace": [
+        [
+          -1363.643,
+          -28132.646
+        ],
+        [
+          -1361.922,
+          -28484.758
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "Borrow the 30 ft Douglas working width pending local plans. No Dallas pavement readings here. Grade, walks and access unknown.",
+      "stationFt": [
+        11545.26,
+        11897.38
+      ],
+      "section": {
+        "block": "Hanover to Bryn Mawr",
+        "provisionalFt": 30,
+        "readings": [],
+        "access": [
+          {
+            "id": 569622401,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [],
+        "ways": [
+          569622401
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "prestonrd-southwestern",
+      "from": "prestonrd-southwestern-start",
+      "to": "prestonrd-southwestern-end",
+      "trace": [
+        [
+          -1361.922,
+          -28484.758
+        ],
+        [
+          -1358.172,
+          -28628.812
+        ],
+        [
+          -1355.621,
+          -28676.951
+        ],
+        [
+          -1351.779,
+          -28791.933
+        ],
+        [
+          -1349.566,
+          -28855.172
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "Borrow the 30 ft Douglas working width pending local plans. No Dallas pavement readings here. Grade, walks and access unknown.",
+      "stationFt": [
+        11897.38,
+        12268.01
+      ],
+      "section": {
+        "block": "Bryn Mawr to Southwestern",
+        "provisionalFt": 30,
+        "readings": [],
+        "access": [
+          {
+            "id": 569624461,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [],
+        "ways": [
+          569624461
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "prestonrd-greenbrier",
+      "from": "prestonrd-greenbrier-start",
+      "to": "prestonrd-greenbrier-end",
+      "trace": [
+        [
+          -1349.566,
+          -28855.172
+        ],
+        [
+          -1346.031,
+          -29217.509
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "Borrow the 30 ft Douglas working width pending local plans. No Dallas pavement readings here. Grade, walks and access unknown.",
+      "stationFt": [
+        12268.01,
+        12630.36
+      ],
+      "section": {
+        "block": "Southwestern to Greenbrier",
+        "provisionalFt": 30,
+        "readings": [],
+        "access": [
+          {
+            "id": 569624461,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [],
+        "ways": [
+          569624461
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "prestonrd-caruth",
+      "from": "prestonrd-caruth-start",
+      "to": "prestonrd-caruth-end",
+      "trace": [
+        [
+          -1346.031,
+          -29217.509
+        ],
+        [
+          -1345.693,
+          -29565.837
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "Borrow the 30 ft Douglas working width pending local plans. No Dallas pavement readings here. Grade, walks and access unknown.",
+      "stationFt": [
+        12630.36,
+        12978.69
+      ],
+      "section": {
+        "block": "Greenbrier to Caruth",
+        "provisionalFt": 30,
+        "readings": [],
+        "access": [
+          {
+            "id": 569624461,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [],
+        "ways": [
+          569624461
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "prestonrd-colgate",
+      "from": "prestonrd-colgate-start",
+      "to": "prestonrd-colgate-end",
+      "trace": [
+        [
+          -1345.693,
+          -29565.837
+        ],
+        [
+          -1349.136,
+          -29799.875
+        ],
+        [
+          -1349.812,
+          -29917.985
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "Borrow the 30 ft Douglas working width pending local plans. No Dallas pavement readings here. Grade, walks and access unknown.",
+      "stationFt": [
+        12978.69,
+        13330.87
+      ],
+      "section": {
+        "block": "Caruth to Colgate",
+        "provisionalFt": 30,
+        "readings": [],
+        "access": [
+          {
+            "id": 569606254,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [],
+        "ways": [
+          569606254
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "prestonrd-marquette",
+      "from": "prestonrd-marquette-start",
+      "to": "prestonrd-marquette-end",
+      "trace": [
+        [
+          -1349.812,
+          -29917.985
+        ],
+        [
+          -1351.933,
+          -30079.541
+        ],
+        [
+          -1345.417,
+          -30239.423
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "Final Dallas pavement reading, one arm where divided. Zero median readings unknown. Check 1958 and later widening plans for former curbs, grade and access.",
+      "stationFt": [
+        13330.87,
+        13652.45
+      ],
+      "section": {
+        "block": "Colgate to Marquette",
+        "provisionalFt": 66,
+        "readings": [
+          {
+            "id": 105225,
+            "year": null,
+            "widthFt": 66
+          }
+        ],
+        "access": [
+          {
+            "id": 569606258,
+            "type": "secondary"
+          },
+          {
+            "id": 1032598559,
+            "type": "secondary"
+          },
+          {
+            "id": 569606254,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          105225
+        ],
+        "ways": [
+          569606258,
+          1032598559,
+          569606254
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "prestonrd-sherry",
+      "from": "prestonrd-sherry-start",
+      "to": "prestonrd-sherry-end",
+      "trace": [
+        [
+          -1345.417,
+          -30239.423
+        ],
+        [
+          -1341.697,
+          -30457.233
+        ],
+        [
+          -1338.409,
+          -30584.149
+        ],
+        [
+          -1338.101,
+          -30636.473
+        ],
+        [
+          -1337.241,
+          -30767.428
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "Final Dallas pavement reading, one arm where divided. Zero median readings unknown. Check 1958 and later widening plans for former curbs, grade and access.",
+      "stationFt": [
+        13652.45,
+        14180.53
+      ],
+      "section": {
+        "block": "Marquette to Sherry",
+        "provisionalFt": 66,
+        "readings": [
+          {
+            "id": 105224,
+            "year": null,
+            "widthFt": 66
+          },
+          {
+            "id": 105223,
+            "year": null,
+            "widthFt": 66
+          },
+          {
+            "id": 105222,
+            "year": null,
+            "widthFt": 66
+          },
+          {
+            "id": 105221,
+            "year": null,
+            "widthFt": 66
+          }
+        ],
+        "access": [
+          {
+            "id": 1032598558,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          105224,
+          105223,
+          105222,
+          105221
+        ],
+        "ways": [
+          1032598558
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "prestonrd-luther",
+      "from": "prestonrd-luther-start",
+      "to": "prestonrd-luther-end",
+      "trace": [
+        [
+          -1337.241,
+          -30767.428
+        ],
+        [
+          -1335.366,
+          -30986.62
+        ],
+        [
+          -1333.368,
+          -31069.908
+        ],
+        [
+          -1333.46,
+          -31087.774
+        ],
+        [
+          -1333.214,
+          -31302.345
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "Final Dallas pavement reading, one arm where divided. Zero median readings unknown. Check 1958 and later widening plans for former curbs, grade and access.",
+      "stationFt": [
+        14180.53,
+        14715.48
+      ],
+      "section": {
+        "block": "Sherry to Luther",
+        "provisionalFt": 66,
+        "readings": [
+          {
+            "id": 105220,
+            "year": null,
+            "widthFt": 66
+          },
+          {
+            "id": 105219,
+            "year": null,
+            "widthFt": 66
+          },
+          {
+            "id": 105218,
+            "year": null,
+            "widthFt": 66
+          }
+        ],
+        "access": [
+          {
+            "id": 1411954701,
+            "type": "secondary"
+          },
+          {
+            "id": 1032598558,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          105220,
+          105219,
+          105218
+        ],
+        "ways": [
+          1411954701,
+          1032598558
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "prestonrd-berkshire",
+      "from": "prestonrd-berkshire-start",
+      "to": "prestonrd-berkshire-end",
+      "trace": [
+        [
+          -1333.214,
+          -31302.345
+        ],
+        [
+          -1333.091,
+          -31598.022
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "Final Dallas pavement reading, one arm where divided. Zero median readings unknown. Check 1958 and later widening plans for former curbs, grade and access.",
+      "stationFt": [
+        14715.48,
+        15011.16
+      ],
+      "section": {
+        "block": "Luther to Berkshire",
+        "provisionalFt": 66,
+        "readings": [
+          {
+            "id": 105044,
+            "year": null,
+            "widthFt": 66
+          }
+        ],
+        "access": [
+          {
+            "id": 419322160,
+            "type": "secondary"
+          },
+          {
+            "id": 1597620145,
+            "type": "secondary"
+          },
+          {
+            "id": 1411954701,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          105044
+        ],
+        "ways": [
+          419322160,
+          1597620145,
+          1411954701
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "prestonrd-northwest-highway",
+      "from": "prestonrd-northwest-highway-start",
+      "to": "prestonrd-northwest-highway-end",
+      "trace": [
+        [
+          -1333.091,
+          -31598.022
+        ],
+        [
+          -1349.75,
+          -31637.283
+        ],
+        [
+          -1345.97,
+          -31958.903
+        ],
+        [
+          -1346.523,
+          -31981.535
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "Final Dallas pavement reading, one arm where divided. Zero median readings unknown. Check 1958 and later widening plans for former curbs, grade and access.",
+      "stationFt": [
+        15011.16,
+        15398.09
+      ],
+      "section": {
+        "block": "Berkshire to Northwest Highway",
+        "provisionalFt": 33,
+        "readings": [
+          {
+            "id": 19720,
+            "year": 2010,
+            "widthFt": 33
+          }
+        ],
+        "access": [
+          {
+            "id": 922422574,
+            "type": "secondary"
+          },
+          {
+            "id": 1159750401,
+            "type": "secondary"
+          },
+          {
+            "id": 1192241212,
+            "type": "secondary"
+          },
+          {
+            "id": 419322161,
+            "type": "secondary"
+          },
+          {
+            "id": 419322159,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          19720
+        ],
+        "ways": [
+          922422574,
+          1159750401,
+          1192241212,
+          419322161,
+          419322159
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "prestonrd-averill",
+      "from": "prestonrd-averill-start",
+      "to": "prestonrd-averill-end",
+      "trace": [
+        [
+          -1346.523,
+          -31981.535
+        ],
+        [
+          -1350.365,
+          -32028.583
+        ],
+        [
+          -1345.048,
+          -32524.385
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "Final Dallas pavement reading, one arm where divided. Zero median readings unknown. Check 1958 and later widening plans for former curbs, grade and access.",
+      "stationFt": [
+        15398.09,
+        15941.13
+      ],
+      "section": {
+        "block": "Northwest Highway to Averill",
+        "provisionalFt": 33,
+        "readings": [
+          {
+            "id": 19593,
+            "year": null,
+            "widthFt": null
+          },
+          {
+            "id": 19556,
+            "year": 2012,
+            "widthFt": 33
+          }
+        ],
+        "access": [
+          {
+            "id": 569608031,
+            "type": "primary"
+          },
+          {
+            "id": 569608032,
+            "type": "primary"
+          },
+          {
+            "id": 419321392,
+            "type": "primary"
+          },
+          {
+            "id": 419321388,
+            "type": "primary"
+          },
+          {
+            "id": 419321391,
+            "type": "primary"
+          },
+          {
+            "id": 419321633,
+            "type": "primary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          19593,
+          19556
+        ],
+        "ways": [
+          569608031,
+          569608032,
+          419321392,
+          419321388,
+          419321391,
+          419321633
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "prestonrd-del-norte",
+      "from": "prestonrd-del-norte-start",
+      "to": "prestonrd-del-norte-end",
+      "trace": [
+        [
+          -1345.048,
+          -32524.385
+        ],
+        [
+          -1344.556,
+          -33064.288
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "Final Dallas pavement reading, one arm where divided. Zero median readings unknown. Check 1958 and later widening plans for former curbs, grade and access.",
+      "stationFt": [
+        15941.13,
+        16481.03
+      ],
+      "section": {
+        "block": "Averill to Del Norte",
+        "provisionalFt": 33,
+        "readings": [
+          {
+            "id": 18886,
+            "year": 2012,
+            "widthFt": 33
+          }
+        ],
+        "access": [
+          {
+            "id": 419321387,
+            "type": "primary"
+          },
+          {
+            "id": 419321392,
+            "type": "primary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          18886
+        ],
+        "ways": [
+          419321387,
+          419321392
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "prestonrd-northwood",
+      "from": "prestonrd-northwood-start",
+      "to": "prestonrd-northwood-end",
+      "trace": [
+        [
+          -1344.556,
+          -33064.288
+        ],
+        [
+          -1342.958,
+          -33447.11
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "Final Dallas pavement reading, one arm where divided. Zero median readings unknown. Check 1958 and later widening plans for former curbs, grade and access.",
+      "stationFt": [
+        16481.03,
+        16863.85
+      ],
+      "section": {
+        "block": "Del Norte to Northwood",
+        "provisionalFt": 33,
+        "readings": [
+          {
+            "id": 18948,
+            "year": 2012,
+            "widthFt": 33
+          }
+        ],
+        "access": [
+          {
+            "id": 419321387,
+            "type": "primary"
+          },
+          {
+            "id": 419321392,
+            "type": "primary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          18948
+        ],
+        "ways": [
+          419321387,
+          419321392
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "prestonrd-deloache",
+      "from": "prestonrd-deloache-start",
+      "to": "prestonrd-deloache-end",
+      "trace": [
+        [
+          -1342.958,
+          -33447.11
+        ],
+        [
+          -1338.378,
+          -33868.393
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "Final Dallas pavement reading, one arm where divided. Zero median readings unknown. Check 1958 and later widening plans for former curbs, grade and access.",
+      "stationFt": [
+        16863.85,
+        17285.16
+      ],
+      "section": {
+        "block": "Northwood to DeLoache",
+        "provisionalFt": 33,
+        "readings": [
+          {
+            "id": 19574,
+            "year": 2012,
+            "widthFt": 33
+          }
+        ],
+        "access": [
+          {
+            "id": 419321387,
+            "type": "primary"
+          },
+          {
+            "id": 419321392,
+            "type": "primary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          19574
+        ],
+        "ways": [
+          419321387,
+          419321392
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "prestonrd-woodland",
+      "from": "prestonrd-woodland-start",
+      "to": "prestonrd-woodland-end",
+      "trace": [
+        [
+          -1338.378,
+          -33868.393
+        ],
+        [
+          -1337.21,
+          -34128.92
+        ],
+        [
+          -1335.981,
+          -34401.709
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "Final Dallas pavement reading, one arm where divided. Zero median readings unknown. Check 1958 and later widening plans for former curbs, grade and access.",
+      "stationFt": [
+        17285.16,
+        17818.48
+      ],
+      "section": {
+        "block": "DeLoache to Woodland",
+        "provisionalFt": 33,
+        "readings": [
+          {
+            "id": 19444,
+            "year": 2012,
+            "widthFt": 33
+          },
+          {
+            "id": 90129,
+            "year": 2012,
+            "widthFt": 33
+          }
+        ],
+        "access": [
+          {
+            "id": 419321387,
+            "type": "primary"
+          },
+          {
+            "id": 419321392,
+            "type": "primary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          19444,
+          90129
+        ],
+        "ways": [
+          419321387,
+          419321392
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "prestonrd-park",
+      "from": "prestonrd-park-start",
+      "to": "prestonrd-park-end",
+      "trace": [
+        [
+          -1335.981,
+          -34401.709
+        ],
+        [
+          -1335.642,
+          -34553.259
+        ],
+        [
+          -1337.241,
+          -34880.701
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "Final Dallas pavement reading, one arm where divided. Zero median readings unknown. Check 1958 and later widening plans for former curbs, grade and access.",
+      "stationFt": [
+        17818.48,
+        18297.48
+      ],
+      "section": {
+        "block": "Woodland to Park",
+        "provisionalFt": 33,
+        "readings": [
+          {
+            "id": 18883,
+            "year": 2012,
+            "widthFt": 33
+          },
+          {
+            "id": 19299,
+            "year": 2012,
+            "widthFt": 33
+          }
+        ],
+        "access": [
+          {
+            "id": 419321387,
+            "type": "primary"
+          },
+          {
+            "id": 419321392,
+            "type": "primary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          18883,
+          19299
+        ],
+        "ways": [
+          419321387,
+          419321392
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "prestonrd-walnut-hill",
+      "from": "prestonrd-walnut-hill-start",
+      "to": "prestonrd-walnut-hill-end",
+      "trace": [
+        [
+          -1337.241,
+          -34880.701
+        ],
+        [
+          -1336.011,
+          -35050.335
+        ],
+        [
+          -1330.51,
+          -35309.771
+        ],
+        [
+          -1330.233,
+          -35435.195
+        ],
+        [
+          -1328.02,
+          -35733.018
+        ],
+        [
+          -1327.221,
+          -35818.672
+        ],
+        [
+          -1326.206,
+          -35954.03
+        ],
+        [
+          -1324.67,
+          -36157.685
+        ],
+        [
+          -1324.577,
+          -36192.834
+        ],
+        [
+          -1320.397,
+          -36487.637
+        ],
+        [
+          -1319.906,
+          -36583.516
+        ],
+        [
+          -1321.227,
+          -36795.722
+        ],
+        [
+          -1319.444,
+          -36957.46
+        ],
+        [
+          -1317.908,
+          -37260.45
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "Final Dallas pavement reading, one arm where divided. Zero median readings unknown. Check 1958 and later widening plans for former curbs, grade and access.",
+      "stationFt": [
+        18297.48,
+        20677.36
+      ],
+      "section": {
+        "block": "Park to Walnut Hill",
+        "provisionalFt": 33,
+        "readings": [
+          {
+            "id": 19344,
+            "year": 2012,
+            "widthFt": 33
+          },
+          {
+            "id": 19322,
+            "year": 2012,
+            "widthFt": 33
+          },
+          {
+            "id": 18941,
+            "year": 2012,
+            "widthFt": 33
+          },
+          {
+            "id": 18602,
+            "year": 2012,
+            "widthFt": 33
+          },
+          {
+            "id": 18984,
+            "year": 2012,
+            "widthFt": 33
+          },
+          {
+            "id": 18607,
+            "year": 2012,
+            "widthFt": 33
+          },
+          {
+            "id": 19177,
+            "year": 2012,
+            "widthFt": 33
+          },
+          {
+            "id": 19110,
+            "year": 2012,
+            "widthFt": 33
+          },
+          {
+            "id": 18516,
+            "year": 2012,
+            "widthFt": 33
+          },
+          {
+            "id": 18612,
+            "year": 2012,
+            "widthFt": 33
+          },
+          {
+            "id": 18541,
+            "year": 2012,
+            "widthFt": 33
+          },
+          {
+            "id": 18514,
+            "year": 2012,
+            "widthFt": 33
+          }
+        ],
+        "access": [
+          {
+            "id": 970433873,
+            "type": "primary"
+          },
+          {
+            "id": 9984911,
+            "type": "primary"
+          },
+          {
+            "id": 419321389,
+            "type": "primary"
+          },
+          {
+            "id": 61980692,
+            "type": "primary"
+          },
+          {
+            "id": 1156144458,
+            "type": "primary"
+          },
+          {
+            "id": 419321390,
+            "type": "primary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          19344,
+          19322,
+          18941,
+          18602,
+          18984,
+          18607,
+          19177,
+          19110,
+          18516,
+          18612,
+          18541,
+          18514
+        ],
+        "ways": [
+          970433873,
+          9984911,
+          419321389,
+          61980692,
+          1156144458,
+          419321390
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "prestonrd-royal",
+      "from": "prestonrd-royal-start",
+      "to": "prestonrd-royal-end",
+      "trace": [
+        [
+          -1317.908,
+          -37260.45
+        ],
+        [
+          -1317.631,
+          -37304.841
+        ],
+        [
+          -1316.186,
+          -37662.375
+        ],
+        [
+          -1312.59,
+          -37883.496
+        ],
+        [
+          -1311.176,
+          -38098.576
+        ],
+        [
+          -1308.441,
+          -38461.313
+        ],
+        [
+          -1307.857,
+          -38684.435
+        ],
+        [
+          -1306.75,
+          -38829.108
+        ],
+        [
+          -1306.474,
+          -38928.115
+        ],
+        [
+          -1305.06,
+          -39165.719
+        ],
+        [
+          -1306.412,
+          -39415.949
+        ],
+        [
+          -1307.211,
+          -39558.074
+        ],
+        [
+          -1307.519,
+          -39655.845
+        ],
+        [
+          -1304.783,
+          -39850.986
+        ],
+        [
+          -1303.554,
+          -39924.45
+        ],
+        [
+          -1303.554,
+          -40041.578
+        ],
+        [
+          -1302.632,
+          -40233.08
+        ],
+        [
+          -1302.939,
+          -40377.498
+        ],
+        [
+          -1302.14,
+          -40423.418
+        ],
+        [
+          -1301.556,
+          -40609.171
+        ],
+        [
+          -1301.31,
+          -40893.131
+        ],
+        [
+          -1300.972,
+          -41047.955
+        ],
+        [
+          -1301.003,
+          -41409.309
+        ],
+        [
+          -1300.48,
+          -41784.6
+        ],
+        [
+          -1298.943,
+          -41989.783
+        ],
+        [
+          -1298.144,
+          -42208.357
+        ],
+        [
+          -1296.669,
+          -42638.809
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "Final Dallas pavement reading, one arm where divided. Zero median readings unknown. Check 1958 and later widening plans for former curbs, grade and access.",
+      "stationFt": [
+        20677.36,
+        26055.84
+      ],
+      "section": {
+        "block": "Walnut Hill to Royal",
+        "provisionalFt": 33,
+        "readings": [
+          {
+            "id": 24248,
+            "year": null,
+            "widthFt": null
+          },
+          {
+            "id": 18702,
+            "year": 2012,
+            "widthFt": 33
+          },
+          {
+            "id": 24242,
+            "year": 2012,
+            "widthFt": 33
+          },
+          {
+            "id": 24240,
+            "year": 2012,
+            "widthFt": 33
+          },
+          {
+            "id": 18730,
+            "year": 2012,
+            "widthFt": 33
+          },
+          {
+            "id": 18682,
+            "year": 2012,
+            "widthFt": 33
+          },
+          {
+            "id": 18640,
+            "year": 2012,
+            "widthFt": 33
+          },
+          {
+            "id": 90132,
+            "year": 2012,
+            "widthFt": 33
+          },
+          {
+            "id": 18625,
+            "year": 2012,
+            "widthFt": 33
+          },
+          {
+            "id": 18381,
+            "year": 2012,
+            "widthFt": 33
+          },
+          {
+            "id": 18499,
+            "year": 2012,
+            "widthFt": 33
+          },
+          {
+            "id": 18341,
+            "year": 2012,
+            "widthFt": 33
+          },
+          {
+            "id": 88494,
+            "year": 2012,
+            "widthFt": 33
+          },
+          {
+            "id": 18445,
+            "year": 2012,
+            "widthFt": 33
+          },
+          {
+            "id": 18437,
+            "year": 2012,
+            "widthFt": 33
+          },
+          {
+            "id": 88495,
+            "year": 2012,
+            "widthFt": 33
+          },
+          {
+            "id": 18134,
+            "year": 2008,
+            "widthFt": 33
+          },
+          {
+            "id": 17825,
+            "year": 2012,
+            "widthFt": 33
+          },
+          {
+            "id": 88496,
+            "year": 2012,
+            "widthFt": 33
+          },
+          {
+            "id": 88497,
+            "year": 2012,
+            "widthFt": 33
+          },
+          {
+            "id": 18325,
+            "year": 2012,
+            "widthFt": 33
+          },
+          {
+            "id": 17588,
+            "year": 2012,
+            "widthFt": 33
+          },
+          {
+            "id": 18198,
+            "year": 2012,
+            "widthFt": 33
+          },
+          {
+            "id": 22613,
+            "year": 2012,
+            "widthFt": 33
+          },
+          {
+            "id": 22612,
+            "year": 2012,
+            "widthFt": 33
+          }
+        ],
+        "access": [
+          {
+            "id": 419219286,
+            "type": "primary"
+          },
+          {
+            "id": 970433908,
+            "type": "primary"
+          },
+          {
+            "id": 970433890,
+            "type": "primary"
+          },
+          {
+            "id": 970433892,
+            "type": "primary"
+          },
+          {
+            "id": 419219250,
+            "type": "primary"
+          },
+          {
+            "id": 419219246,
+            "type": "primary"
+          },
+          {
+            "id": 970433887,
+            "type": "primary"
+          },
+          {
+            "id": 1527632957,
+            "type": "primary"
+          },
+          {
+            "id": 419219296,
+            "type": "primary"
+          },
+          {
+            "id": 970433889,
+            "type": "primary"
+          },
+          {
+            "id": 419219267,
+            "type": "primary"
+          },
+          {
+            "id": 970433891,
+            "type": "primary"
+          },
+          {
+            "id": 419219297,
+            "type": "primary"
+          },
+          {
+            "id": 419219298,
+            "type": "primary"
+          },
+          {
+            "id": 1076342732,
+            "type": "primary"
+          },
+          {
+            "id": 970433894,
+            "type": "primary"
+          },
+          {
+            "id": 419219253,
+            "type": "primary"
+          },
+          {
+            "id": 419219259,
+            "type": "primary"
+          },
+          {
+            "id": 1527632958,
+            "type": "primary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          24248,
+          18702,
+          24242,
+          24240,
+          18730,
+          18682,
+          18640,
+          90132,
+          18625,
+          18381,
+          18499,
+          18341,
+          88494,
+          18445,
+          18437,
+          88495,
+          18134,
+          17825,
+          88496,
+          88497,
+          18325,
+          17588,
+          18198,
+          22613,
+          22612
+        ],
+        "ways": [
+          419219286,
+          970433908,
+          970433890,
+          970433892,
+          419219250,
+          419219246,
+          970433887,
+          1527632957,
+          419219296,
+          970433889,
+          419219267,
+          970433891,
+          419219297,
+          419219298,
+          1076342732,
+          970433894,
+          419219253,
+          419219259,
+          1527632958
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "prestonrd-northaven",
+      "from": "prestonrd-northaven-start",
+      "to": "prestonrd-northaven-end",
+      "trace": [
+        [
+          -1296.669,
+          -42638.809
+        ],
+        [
+          -1296.607,
+          -42682.836
+        ],
+        [
+          -1295.747,
+          -43109.941
+        ],
+        [
+          -1295.655,
+          -43316.471
+        ],
+        [
+          -1294.118,
+          -43531.951
+        ],
+        [
+          -1294.333,
+          -43752.381
+        ],
+        [
+          -1293.718,
+          -43970.845
+        ],
+        [
+          -1293.78,
+          -44188.691
+        ],
+        [
+          -1293.165,
+          -44342.751
+        ],
+        [
+          -1292.858,
+          -44407.701
+        ],
+        [
+          -1293.042,
+          -44495.065
+        ],
+        [
+          -1293.011,
+          -44656.112
+        ],
+        [
+          -1294.272,
+          -44834.624
+        ],
+        [
+          -1294.149,
+          -44871.447
+        ],
+        [
+          -1294.948,
+          -44930.102
+        ],
+        [
+          -1310.07,
+          -45348.183
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "Final Dallas pavement reading, one arm where divided. Zero median readings unknown. Check 1958 and later widening plans for former curbs, grade and access.",
+      "stationFt": [
+        26055.84,
+        28765.5
+      ],
+      "section": {
+        "block": "Royal to Northaven",
+        "provisionalFt": 30,
+        "readings": [
+          {
+            "id": 17573,
+            "year": null,
+            "widthFt": null
+          },
+          {
+            "id": 22576,
+            "year": 2012,
+            "widthFt": 30
+          },
+          {
+            "id": 22577,
+            "year": 2012,
+            "widthFt": 30
+          },
+          {
+            "id": 22741,
+            "year": 2012,
+            "widthFt": 30
+          },
+          {
+            "id": 17698,
+            "year": 2012,
+            "widthFt": 30
+          },
+          {
+            "id": 100632,
+            "year": 2012,
+            "widthFt": 30
+          },
+          {
+            "id": 17729,
+            "year": 2012,
+            "widthFt": 30
+          },
+          {
+            "id": 100634,
+            "year": 2012,
+            "widthFt": 30
+          },
+          {
+            "id": 17113,
+            "year": 2008,
+            "widthFt": 30
+          },
+          {
+            "id": 17101,
+            "year": 2012,
+            "widthFt": 30
+          },
+          {
+            "id": 100635,
+            "year": 2012,
+            "widthFt": 30
+          },
+          {
+            "id": 22673,
+            "year": 2008,
+            "widthFt": 30
+          },
+          {
+            "id": 118837,
+            "year": 2008,
+            "widthFt": 30
+          },
+          {
+            "id": 22674,
+            "year": 2008,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 1161859335,
+            "type": "primary"
+          },
+          {
+            "id": 1161859346,
+            "type": "primary"
+          },
+          {
+            "id": 1161859336,
+            "type": "primary"
+          },
+          {
+            "id": 1161859344,
+            "type": "primary"
+          },
+          {
+            "id": 970433883,
+            "type": "primary"
+          },
+          {
+            "id": 419219292,
+            "type": "primary"
+          },
+          {
+            "id": 970433882,
+            "type": "primary"
+          },
+          {
+            "id": 419226916,
+            "type": "primary"
+          },
+          {
+            "id": 970433881,
+            "type": "primary"
+          },
+          {
+            "id": 970433880,
+            "type": "primary"
+          },
+          {
+            "id": 1161859343,
+            "type": "primary"
+          },
+          {
+            "id": 970433907,
+            "type": "primary"
+          },
+          {
+            "id": 419219275,
+            "type": "primary"
+          },
+          {
+            "id": 1161859333,
+            "type": "primary"
+          },
+          {
+            "id": 1161859334,
+            "type": "primary"
+          },
+          {
+            "id": 970433906,
+            "type": "primary"
+          },
+          {
+            "id": 970433884,
+            "type": "primary"
+          },
+          {
+            "id": 122836853,
+            "type": "primary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          17573,
+          22576,
+          22577,
+          22741,
+          17698,
+          100632,
+          17729,
+          100634,
+          17113,
+          17101,
+          100635,
+          22673,
+          118837,
+          22674
+        ],
+        "ways": [
+          1161859335,
+          1161859346,
+          1161859336,
+          1161859344,
+          970433883,
+          419219292,
+          970433882,
+          419226916,
+          970433881,
+          970433880,
+          1161859343,
+          970433907,
+          419219275,
+          1161859333,
+          1161859334,
+          970433906,
+          970433884,
+          122836853
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "prestonrd-forest",
+      "from": "prestonrd-forest-start",
+      "to": "prestonrd-forest-end",
+      "trace": [
+        [
+          -1310.07,
+          -45348.183
+        ],
+        [
+          -1316.494,
+          -45511.813
+        ],
+        [
+          -1318.768,
+          -45570.54
+        ],
+        [
+          -1320.828,
+          -45631.488
+        ],
+        [
+          -1325.5,
+          -45774.487
+        ],
+        [
+          -1332.63,
+          -45994.698
+        ],
+        [
+          -1339.116,
+          -46177.321
+        ],
+        [
+          -1345.509,
+          -46358.926
+        ],
+        [
+          -1351.871,
+          -46537.729
+        ],
+        [
+          -1354.084,
+          -46676.144
+        ],
+        [
+          -1355.16,
+          -46735.89
+        ],
+        [
+          -1361.276,
+          -46901.085
+        ],
+        [
+          -1367.516,
+          -47067.189
+        ],
+        [
+          -1371.911,
+          -47217.065
+        ],
+        [
+          -1369.883,
+          -47317.128
+        ],
+        [
+          -1367.116,
+          -47459.326
+        ],
+        [
+          -1362.076,
+          -47596.867
+        ],
+        [
+          -1350.273,
+          -47744.633
+        ],
+        [
+          -1329.772,
+          -47962.369
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "Final Dallas pavement reading, one arm where divided. Zero median readings unknown. Check 1958 and later widening plans for former curbs, grade and access.",
+      "stationFt": [
+        28765.5,
+        31382.32
+      ],
+      "section": {
+        "block": "Northaven to Forest",
+        "provisionalFt": 30,
+        "readings": [
+          {
+            "id": 17543,
+            "year": 2008,
+            "widthFt": 30
+          },
+          {
+            "id": 100639,
+            "year": 2008,
+            "widthFt": 30
+          },
+          {
+            "id": 17494,
+            "year": 2008,
+            "widthFt": 30
+          },
+          {
+            "id": 100641,
+            "year": 2008,
+            "widthFt": 30
+          },
+          {
+            "id": 17432,
+            "year": 2008,
+            "widthFt": 30
+          },
+          {
+            "id": 100643,
+            "year": 2008,
+            "widthFt": 30
+          },
+          {
+            "id": 17070,
+            "year": 2008,
+            "widthFt": 30
+          },
+          {
+            "id": 100645,
+            "year": 2008,
+            "widthFt": 30
+          },
+          {
+            "id": 22671,
+            "year": 2009,
+            "widthFt": 30
+          },
+          {
+            "id": 22672,
+            "year": 2008,
+            "widthFt": 30
+          },
+          {
+            "id": 22668,
+            "year": 2008,
+            "widthFt": 30
+          },
+          {
+            "id": 22669,
+            "year": 2008,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 1161859345,
+            "type": "primary"
+          },
+          {
+            "id": 1161859340,
+            "type": "primary"
+          },
+          {
+            "id": 1161859339,
+            "type": "primary"
+          },
+          {
+            "id": 1161859348,
+            "type": "primary"
+          },
+          {
+            "id": 419226920,
+            "type": "primary"
+          },
+          {
+            "id": 1161859347,
+            "type": "primary"
+          },
+          {
+            "id": 1161859352,
+            "type": "primary"
+          },
+          {
+            "id": 1161859351,
+            "type": "primary"
+          },
+          {
+            "id": 1161859369,
+            "type": "primary"
+          },
+          {
+            "id": 1161859370,
+            "type": "primary"
+          },
+          {
+            "id": 1161859358,
+            "type": "primary"
+          },
+          {
+            "id": 1161859357,
+            "type": "primary"
+          },
+          {
+            "id": 1161859341,
+            "type": "primary"
+          },
+          {
+            "id": 1161859362,
+            "type": "primary"
+          },
+          {
+            "id": 1161859361,
+            "type": "primary"
+          },
+          {
+            "id": 1161859364,
+            "type": "primary"
+          },
+          {
+            "id": 1161859363,
+            "type": "primary"
+          },
+          {
+            "id": 1161859337,
+            "type": "primary"
+          },
+          {
+            "id": 1161859368,
+            "type": "primary"
+          },
+          {
+            "id": 1161859338,
+            "type": "primary"
+          },
+          {
+            "id": 1161859342,
+            "type": "primary"
+          },
+          {
+            "id": 1161859349,
+            "type": "primary"
+          },
+          {
+            "id": 1161859350,
+            "type": "primary"
+          },
+          {
+            "id": 1161859367,
+            "type": "primary"
+          },
+          {
+            "id": 1161859353,
+            "type": "primary"
+          },
+          {
+            "id": 1161859366,
+            "type": "primary"
+          },
+          {
+            "id": 1161859354,
+            "type": "primary"
+          },
+          {
+            "id": 1161859355,
+            "type": "primary"
+          },
+          {
+            "id": 1161859365,
+            "type": "primary"
+          },
+          {
+            "id": 1161859356,
+            "type": "primary"
+          },
+          {
+            "id": 1161859359,
+            "type": "primary"
+          },
+          {
+            "id": 1161859360,
+            "type": "primary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          17543,
+          100639,
+          17494,
+          100641,
+          17432,
+          100643,
+          17070,
+          100645,
+          22671,
+          22672,
+          22668,
+          22669
+        ],
+        "ways": [
+          1161859345,
+          1161859340,
+          1161859339,
+          1161859348,
+          419226920,
+          1161859347,
+          1161859352,
+          1161859351,
+          1161859369,
+          1161859370,
+          1161859358,
+          1161859357,
+          1161859341,
+          1161859362,
+          1161859361,
+          1161859364,
+          1161859363,
+          1161859337,
+          1161859368,
+          1161859338,
+          1161859342,
+          1161859349,
+          1161859350,
+          1161859367,
+          1161859353,
+          1161859366,
+          1161859354,
+          1161859355,
+          1161859365,
+          1161859356,
+          1161859359,
+          1161859360
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "prestonrd-willow",
+      "from": "prestonrd-willow-start",
+      "to": "prestonrd-willow-end",
+      "trace": [
+        [
+          -1329.772,
+          -47962.369
+        ],
+        [
+          -1325.745,
+          -48016.403
+        ],
+        [
+          -1293.995,
+          -48362.512
+        ],
+        [
+          -1288.37,
+          -48417.855
+        ],
+        [
+          -1279.303,
+          -48505.51
+        ],
+        [
+          -1268.453,
+          -48622.056
+        ],
+        [
+          -1233.475,
+          -48995.236
+        ],
+        [
+          -1227.666,
+          -49066.881
+        ],
+        [
+          -1220.166,
+          -49169.345
+        ],
+        [
+          -1211.622,
+          -49363.613
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "Final Dallas pavement reading, one arm where divided. Zero median readings unknown. Check 1958 and later widening plans for former curbs, grade and access.",
+      "stationFt": [
+        31382.32,
+        32788.76
+      ],
+      "section": {
+        "block": "Forest to Willow",
+        "provisionalFt": 30,
+        "readings": [
+          {
+            "id": 17128,
+            "year": null,
+            "widthFt": null
+          },
+          {
+            "id": 17023,
+            "year": 2009,
+            "widthFt": 30
+          },
+          {
+            "id": 112175,
+            "year": 2009,
+            "widthFt": 30
+          },
+          {
+            "id": 16829,
+            "year": 2010,
+            "widthFt": 30
+          },
+          {
+            "id": 88484,
+            "year": 2010,
+            "widthFt": 30
+          },
+          {
+            "id": 16845,
+            "year": 2010,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 1065437640,
+            "type": "primary"
+          },
+          {
+            "id": 1065494271,
+            "type": "primary"
+          },
+          {
+            "id": 9984907,
+            "type": "primary"
+          },
+          {
+            "id": 1065437637,
+            "type": "primary"
+          },
+          {
+            "id": 1065437636,
+            "type": "primary"
+          },
+          {
+            "id": 1065494272,
+            "type": "primary"
+          },
+          {
+            "id": 1065437635,
+            "type": "primary"
+          },
+          {
+            "id": 1065494273,
+            "type": "primary"
+          },
+          {
+            "id": 1065437634,
+            "type": "primary"
+          },
+          {
+            "id": 600934415,
+            "type": "primary"
+          },
+          {
+            "id": 1065494274,
+            "type": "primary"
+          },
+          {
+            "id": 942867837,
+            "type": "primary"
+          },
+          {
+            "id": 419226919,
+            "type": "primary"
+          },
+          {
+            "id": 600934416,
+            "type": "primary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          17128,
+          17023,
+          112175,
+          16829,
+          88484,
+          16845
+        ],
+        "ways": [
+          1065437640,
+          1065494271,
+          9984907,
+          1065437637,
+          1065437636,
+          1065494272,
+          1065437635,
+          1065494273,
+          1065437634,
+          600934415,
+          1065494274,
+          942867837,
+          419226919,
+          600934416
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "prestonrd-mcshann",
+      "from": "prestonrd-mcshann-start",
+      "to": "prestonrd-mcshann-end",
+      "trace": [
+        [
+          -1211.622,
+          -49363.613
+        ],
+        [
+          -1208.056,
+          -49540.779
+        ],
+        [
+          -1207.196,
+          -49726.641
+        ],
+        [
+          -1205.044,
+          -49907.336
+        ],
+        [
+          -1205.874,
+          -50091.015
+        ],
+        [
+          -1204.368,
+          -50274.367
+        ],
+        [
+          -1202.432,
+          -50481.733
+        ],
+        [
+          -1201.325,
+          -50702.963
+        ],
+        [
+          -1199.389,
+          -50926.485
+        ],
+        [
+          -1196.838,
+          -51181.118
+        ],
+        [
+          -1194.348,
+          -51314.547
+        ],
+        [
+          -1193.057,
+          -51537.669
+        ],
+        [
+          -1190.783,
+          -51852.157
+        ],
+        [
+          -1184.82,
+          -52331.767
+        ],
+        [
+          -1184.635,
+          -52387.111
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "Final Dallas pavement reading, one arm where divided. Zero median readings unknown. Check 1958 and later widening plans for former curbs, grade and access.",
+      "stationFt": [
+        32788.76,
+        35812.42
+      ],
+      "section": {
+        "block": "Willow to McShann",
+        "provisionalFt": 30,
+        "readings": [
+          {
+            "id": 16858,
+            "year": 2008,
+            "widthFt": 30
+          },
+          {
+            "id": 88483,
+            "year": 2008,
+            "widthFt": 30
+          },
+          {
+            "id": 16720,
+            "year": 2008,
+            "widthFt": 30
+          },
+          {
+            "id": 88482,
+            "year": 2008,
+            "widthFt": 30
+          },
+          {
+            "id": 16619,
+            "year": 2008,
+            "widthFt": 30
+          },
+          {
+            "id": 88481,
+            "year": 2008,
+            "widthFt": 30
+          },
+          {
+            "id": 16535,
+            "year": 2008,
+            "widthFt": 30
+          },
+          {
+            "id": 16552,
+            "year": 2008,
+            "widthFt": 30
+          },
+          {
+            "id": 16331,
+            "year": 2008,
+            "widthFt": 30
+          },
+          {
+            "id": 22882,
+            "year": 2008,
+            "widthFt": 30
+          },
+          {
+            "id": 16480,
+            "year": 2008,
+            "widthFt": 30
+          },
+          {
+            "id": 103625,
+            "year": 2008,
+            "widthFt": 30
+          },
+          {
+            "id": 16295,
+            "year": 2008,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 1065444841,
+            "type": "primary"
+          },
+          {
+            "id": 922389452,
+            "type": "primary"
+          },
+          {
+            "id": 1065444836,
+            "type": "primary"
+          },
+          {
+            "id": 1065444838,
+            "type": "primary"
+          },
+          {
+            "id": 1077910637,
+            "type": "primary"
+          },
+          {
+            "id": 1065444835,
+            "type": "primary"
+          },
+          {
+            "id": 1065444834,
+            "type": "primary"
+          },
+          {
+            "id": 1065444833,
+            "type": "primary"
+          },
+          {
+            "id": 942867838,
+            "type": "primary"
+          },
+          {
+            "id": 1074104663,
+            "type": "primary"
+          },
+          {
+            "id": 1074104662,
+            "type": "primary"
+          },
+          {
+            "id": 1074104661,
+            "type": "primary"
+          },
+          {
+            "id": 1074104660,
+            "type": "primary"
+          },
+          {
+            "id": 1065437641,
+            "type": "primary"
+          },
+          {
+            "id": 1290873637,
+            "type": "primary"
+          },
+          {
+            "id": 1065437638,
+            "type": "primary"
+          },
+          {
+            "id": 419226918,
+            "type": "primary"
+          },
+          {
+            "id": 1065510512,
+            "type": "primary"
+          },
+          {
+            "id": 1065510513,
+            "type": "primary"
+          },
+          {
+            "id": 1065510514,
+            "type": "primary"
+          },
+          {
+            "id": 1065510515,
+            "type": "primary"
+          },
+          {
+            "id": 1065510517,
+            "type": "primary"
+          },
+          {
+            "id": 1065510511,
+            "type": "primary"
+          },
+          {
+            "id": 1065510518,
+            "type": "primary"
+          },
+          {
+            "id": 922389454,
+            "type": "primary"
+          },
+          {
+            "id": 1074107917,
+            "type": "primary"
+          },
+          {
+            "id": 1074107919,
+            "type": "primary"
+          },
+          {
+            "id": 922389453,
+            "type": "primary"
+          },
+          {
+            "id": 1065494268,
+            "type": "primary"
+          },
+          {
+            "id": 1065494269,
+            "type": "primary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          16858,
+          88483,
+          16720,
+          88482,
+          16619,
+          88481,
+          16535,
+          16552,
+          16331,
+          22882,
+          16480,
+          103625,
+          16295
+        ],
+        "ways": [
+          1065444841,
+          922389452,
+          1065444836,
+          1065444838,
+          1077910637,
+          1065444835,
+          1065444834,
+          1065444833,
+          942867838,
+          1074104663,
+          1074104662,
+          1074104661,
+          1074104660,
+          1065437641,
+          1290873637,
+          1065437638,
+          419226918,
+          1065510512,
+          1065510513,
+          1065510514,
+          1065510515,
+          1065510517,
+          1065510511,
+          1065510518,
+          922389454,
+          1074107917,
+          1074107919,
+          922389453,
+          1065494268,
+          1065494269
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "prestonrd-alpha",
+      "from": "prestonrd-alpha-start",
+      "to": "prestonrd-alpha-end",
+      "trace": [
+        [
+          -1184.635,
+          -52387.111
+        ],
+        [
+          -1183.806,
+          -52562.749
+        ],
+        [
+          -1182.914,
+          -52742.716
+        ],
+        [
+          -1180.978,
+          -53108.364
+        ],
+        [
+          -1180.425,
+          -53210.901
+        ],
+        [
+          -1179.81,
+          -53344.112
+        ],
+        [
+          -1182.115,
+          -53472.12
+        ],
+        [
+          -1189.307,
+          -53616.356
+        ],
+        [
+          -1194.01,
+          -53651.105
+        ],
+        [
+          -1193.764,
+          -53738.869
+        ],
+        [
+          -1194.594,
+          -53789.41
+        ],
+        [
+          -1194.901,
+          -53844.026
+        ],
+        [
+          -1195.147,
+          -53865.349
+        ],
+        [
+          -1194.84,
+          -53919.892
+        ],
+        [
+          -1195.055,
+          -53951.257
+        ],
+        [
+          -1195.332,
+          -54010.967
+        ],
+        [
+          -1194.686,
+          -54148.181
+        ],
+        [
+          -1182.453,
+          -54249.517
+        ],
+        [
+          -1175.783,
+          -54485.775
+        ],
+        [
+          -1176.429,
+          -54762.676
+        ],
+        [
+          -1177.843,
+          -55096.522
+        ],
+        [
+          -1178.365,
+          -55219.29
+        ],
+        [
+          -1179.287,
+          -55433.169
+        ],
+        [
+          -1178.734,
+          -55842.918
+        ],
+        [
+          -1178.673,
+          -55894.295
+        ],
+        [
+          -1178.58,
+          -55952.223
+        ],
+        [
+          -1183.191,
+          -56113.342
+        ],
+        [
+          -1185.926,
+          -56145.944
+        ],
+        [
+          -1192.658,
+          -56226.795
+        ],
+        [
+          -1200.926,
+          -56341.776
+        ],
+        [
+          -1209.501,
+          -56462.616
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "Final Dallas pavement reading, one arm where divided. Zero median readings unknown. Check 1958 and later widening plans for former curbs, grade and access.",
+      "stationFt": [
+        35812.42,
+        39890.37
+      ],
+      "section": {
+        "block": "McShann to Alpha",
+        "provisionalFt": 33,
+        "readings": [
+          {
+            "id": 88485,
+            "year": 2008,
+            "widthFt": 30
+          },
+          {
+            "id": 16396,
+            "year": 2008,
+            "widthFt": 30
+          },
+          {
+            "id": 103628,
+            "year": 2008,
+            "widthFt": 30
+          },
+          {
+            "id": 112176,
+            "year": 2008,
+            "widthFt": 30
+          },
+          {
+            "id": 112178,
+            "year": 2008,
+            "widthFt": 30
+          },
+          {
+            "id": 16376,
+            "year": 2008,
+            "widthFt": 30
+          },
+          {
+            "id": 16269,
+            "year": 2008,
+            "widthFt": 30
+          },
+          {
+            "id": 107907,
+            "year": 2008,
+            "widthFt": 30
+          },
+          {
+            "id": 16266,
+            "year": 2006,
+            "widthFt": 30
+          },
+          {
+            "id": 107901,
+            "year": 2006,
+            "widthFt": 30
+          },
+          {
+            "id": 107903,
+            "year": 2006,
+            "widthFt": 30
+          },
+          {
+            "id": 107904,
+            "year": 2006,
+            "widthFt": 33
+          },
+          {
+            "id": 16253,
+            "year": 2006,
+            "widthFt": 33
+          },
+          {
+            "id": 16217,
+            "year": 2008,
+            "widthFt": 33
+          },
+          {
+            "id": 16101,
+            "year": 2008,
+            "widthFt": 33
+          },
+          {
+            "id": 23212,
+            "year": 2008,
+            "widthFt": 33
+          },
+          {
+            "id": 105711,
+            "year": 2008,
+            "widthFt": 33
+          },
+          {
+            "id": 112181,
+            "year": 2008,
+            "widthFt": 33
+          },
+          {
+            "id": 84070,
+            "year": 2008,
+            "widthFt": 33
+          },
+          {
+            "id": 112182,
+            "year": 2008,
+            "widthFt": 33
+          },
+          {
+            "id": 112184,
+            "year": 2008,
+            "widthFt": 33
+          },
+          {
+            "id": 16125,
+            "year": 2008,
+            "widthFt": 33
+          }
+        ],
+        "access": [
+          {
+            "id": 571656617,
+            "type": "primary"
+          },
+          {
+            "id": 1089805413,
+            "type": "primary"
+          },
+          {
+            "id": 420246842,
+            "type": "primary"
+          },
+          {
+            "id": 1089805412,
+            "type": "primary"
+          },
+          {
+            "id": 39550603,
+            "type": "primary"
+          },
+          {
+            "id": 430785276,
+            "type": "primary"
+          },
+          {
+            "id": 934287101,
+            "type": "primary"
+          },
+          {
+            "id": 571656619,
+            "type": "primary"
+          },
+          {
+            "id": 934287102,
+            "type": "primary"
+          },
+          {
+            "id": 871210120,
+            "type": "primary"
+          },
+          {
+            "id": 934287100,
+            "type": "primary"
+          },
+          {
+            "id": 39550602,
+            "type": "primary"
+          },
+          {
+            "id": 571656618,
+            "type": "primary"
+          },
+          {
+            "id": 600934353,
+            "type": "primary"
+          },
+          {
+            "id": 765322896,
+            "type": "primary"
+          },
+          {
+            "id": 912696291,
+            "type": "primary"
+          },
+          {
+            "id": 765322897,
+            "type": "primary"
+          },
+          {
+            "id": 915046043,
+            "type": "primary"
+          },
+          {
+            "id": 1065444842,
+            "type": "primary"
+          },
+          {
+            "id": 419319895,
+            "type": "primary"
+          },
+          {
+            "id": 1065444839,
+            "type": "primary"
+          },
+          {
+            "id": 571656620,
+            "type": "primary"
+          },
+          {
+            "id": 1034718039,
+            "type": "primary"
+          },
+          {
+            "id": 1316083588,
+            "type": "primary"
+          },
+          {
+            "id": 571656621,
+            "type": "primary"
+          },
+          {
+            "id": 1316083587,
+            "type": "primary"
+          },
+          {
+            "id": 1034506971,
+            "type": "primary"
+          },
+          {
+            "id": 571656616,
+            "type": "primary"
+          },
+          {
+            "id": 874722918,
+            "type": "primary"
+          },
+          {
+            "id": 1316083590,
+            "type": "primary"
+          },
+          {
+            "id": 1316083591,
+            "type": "primary"
+          },
+          {
+            "id": 1047804387,
+            "type": "primary"
+          },
+          {
+            "id": 912674197,
+            "type": "primary"
+          },
+          {
+            "id": 765322899,
+            "type": "primary"
+          },
+          {
+            "id": 765322898,
+            "type": "primary"
+          },
+          {
+            "id": 1316083589,
+            "type": "primary"
+          },
+          {
+            "id": 1065510509,
+            "type": "primary"
+          },
+          {
+            "id": 1528191906,
+            "type": "primary"
+          },
+          {
+            "id": 1065510510,
+            "type": "primary"
+          },
+          {
+            "id": 1316083592,
+            "type": "primary"
+          },
+          {
+            "id": 419319892,
+            "type": "primary"
+          },
+          {
+            "id": 122836854,
+            "type": "primary"
+          },
+          {
+            "id": 419319894,
+            "type": "primary"
+          },
+          {
+            "id": 420246843,
+            "type": "primary"
+          },
+          {
+            "id": 600934352,
+            "type": "primary"
+          },
+          {
+            "id": 179307011,
+            "type": "primary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          88485,
+          16396,
+          103628,
+          112176,
+          112178,
+          16376,
+          16269,
+          107907,
+          16266,
+          107901,
+          107903,
+          107904,
+          16253,
+          16217,
+          16101,
+          23212,
+          105711,
+          112181,
+          84070,
+          112182,
+          112184,
+          16125
+        ],
+        "ways": [
+          571656617,
+          1089805413,
+          420246842,
+          1089805412,
+          39550603,
+          430785276,
+          934287101,
+          571656619,
+          934287102,
+          871210120,
+          934287100,
+          39550602,
+          571656618,
+          600934353,
+          765322896,
+          912696291,
+          765322897,
+          915046043,
+          1065444842,
+          419319895,
+          1065444839,
+          571656620,
+          1034718039,
+          1316083588,
+          571656621,
+          1316083587,
+          1034506971,
+          571656616,
+          874722918,
+          1316083590,
+          1316083591,
+          1047804387,
+          912674197,
+          765322899,
+          765322898,
+          1316083589,
+          1065510509,
+          1528191906,
+          1065510510,
+          1316083592,
+          419319892,
+          122836854,
+          419319894,
+          420246843,
+          600934352,
+          179307011
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "prestonrd-spring-valley",
+      "from": "prestonrd-spring-valley-start",
+      "to": "prestonrd-spring-valley-end",
+      "trace": [
+        [
+          -1209.501,
+          -56462.616
+        ],
+        [
+          -1212.083,
+          -56496.2
+        ],
+        [
+          -1222.963,
+          -56685.956
+        ],
+        [
+          -1240.913,
+          -56888.556
+        ],
+        [
+          -1255.298,
+          -57041.852
+        ],
+        [
+          -1270.174,
+          -57258.315
+        ],
+        [
+          -1272.08,
+          -57327.013
+        ],
+        [
+          -1278.842,
+          -57571.057
+        ],
+        [
+          -1276.813,
+          -57667.845
+        ],
+        [
+          -1273.678,
+          -57818.231
+        ],
+        [
+          -1267.777,
+          -57918.839
+        ],
+        [
+          -1249.366,
+          -58146.291
+        ],
+        [
+          -1208.948,
+          -58589.66
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "Final Dallas pavement reading, one arm where divided. Zero median readings unknown. Check 1958 and later widening plans for former curbs, grade and access.",
+      "stationFt": [
+        39890.37,
+        42022.73
+      ],
+      "section": {
+        "block": "Alpha to Spring Valley",
+        "provisionalFt": 33,
+        "readings": [
+          {
+            "id": 24687,
+            "year": 2008,
+            "widthFt": 33
+          },
+          {
+            "id": 112185,
+            "year": 2008,
+            "widthFt": 33
+          },
+          {
+            "id": 24127,
+            "year": 2008,
+            "widthFt": 33
+          },
+          {
+            "id": 24121,
+            "year": 2008,
+            "widthFt": 33
+          },
+          {
+            "id": 105713,
+            "year": 2008,
+            "widthFt": 33
+          },
+          {
+            "id": 24117,
+            "year": 2008,
+            "widthFt": 33
+          },
+          {
+            "id": 105715,
+            "year": 2008,
+            "widthFt": 33
+          }
+        ],
+        "access": [
+          {
+            "id": 600934412,
+            "type": "primary"
+          },
+          {
+            "id": 419319896,
+            "type": "primary"
+          },
+          {
+            "id": 934193329,
+            "type": "primary"
+          },
+          {
+            "id": 419318453,
+            "type": "primary"
+          },
+          {
+            "id": 934193330,
+            "type": "primary"
+          },
+          {
+            "id": 913409591,
+            "type": "primary"
+          },
+          {
+            "id": 1036540079,
+            "type": "primary"
+          },
+          {
+            "id": 764167465,
+            "type": "primary"
+          },
+          {
+            "id": 827987337,
+            "type": "primary"
+          },
+          {
+            "id": 600934411,
+            "type": "primary"
+          },
+          {
+            "id": 764167464,
+            "type": "primary"
+          },
+          {
+            "id": 934276625,
+            "type": "primary"
+          },
+          {
+            "id": 419319893,
+            "type": "primary"
+          },
+          {
+            "id": 934276626,
+            "type": "primary"
+          },
+          {
+            "id": 419318456,
+            "type": "primary"
+          },
+          {
+            "id": 764167467,
+            "type": "primary"
+          },
+          {
+            "id": 1034147958,
+            "type": "primary"
+          },
+          {
+            "id": 1034720404,
+            "type": "primary"
+          },
+          {
+            "id": 1034720403,
+            "type": "primary"
+          },
+          {
+            "id": 827987336,
+            "type": "primary"
+          },
+          {
+            "id": 1034147957,
+            "type": "primary"
+          },
+          {
+            "id": 764167466,
+            "type": "primary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          24687,
+          112185,
+          24127,
+          24121,
+          105713,
+          24117,
+          105715
+        ],
+        "ways": [
+          600934412,
+          419319896,
+          934193329,
+          419318453,
+          934193330,
+          913409591,
+          1036540079,
+          764167465,
+          827987337,
+          600934411,
+          764167464,
+          934276625,
+          419319893,
+          934276626,
+          419318456,
+          764167467,
+          1034147958,
+          1034720404,
+          1034720403,
+          827987336,
+          1034147957,
+          764167466
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "prestonrd-belt-line",
+      "from": "prestonrd-belt-line-start",
+      "to": "prestonrd-belt-line-end",
+      "trace": [
+        [
+          -1208.948,
+          -58589.66
+        ],
+        [
+          -1203.846,
+          -58637.545
+        ],
+        [
+          -1194.871,
+          -58725.891
+        ],
+        [
+          -1191.889,
+          -58758.457
+        ],
+        [
+          -1185.435,
+          -58851.461
+        ],
+        [
+          -1180.025,
+          -58980.488
+        ],
+        [
+          -1178.519,
+          -59291.337
+        ],
+        [
+          -1178.396,
+          -59669.902
+        ],
+        [
+          -1178.365,
+          -59807.916
+        ],
+        [
+          -1177.75,
+          -59904.813
+        ],
+        [
+          -1178.488,
+          -60310.996
+        ],
+        [
+          -1177.628,
+          -60692.472
+        ],
+        [
+          -1177.351,
+          -60994.625
+        ],
+        [
+          -1177.044,
+          -61309.732
+        ],
+        [
+          -1176.521,
+          -61568.658
+        ],
+        [
+          -1175.63,
+          -62006.679
+        ],
+        [
+          -1175.63,
+          -62681.43
+        ],
+        [
+          -1176.244,
+          -62992.752
+        ],
+        [
+          -1176.951,
+          -63087.03
+        ],
+        [
+          -1179.964,
+          -63177.668
+        ],
+        [
+          -1181.685,
+          -63240.108
+        ],
+        [
+          -1181.838,
+          -63245.238
+        ],
+        [
+          -1185.834,
+          -63320.303
+        ],
+        [
+          -1190.752,
+          -63384.234
+        ],
+        [
+          -1196.5,
+          -63442.962
+        ],
+        [
+          -1203.661,
+          -63505.438
+        ],
+        [
+          -1213.159,
+          -63577.92
+        ],
+        [
+          -1216.908,
+          -63606.629
+        ],
+        [
+          -1229.879,
+          -63678.092
+        ],
+        [
+          -1246.446,
+          -63757.814
+        ],
+        [
+          -1280.409,
+          -63912.057
+        ],
+        [
+          -1309.732,
+          -64030.568
+        ],
+        [
+          -1318.092,
+          -64071.029
+        ],
+        [
+          -1338.962,
+          -64154.682
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "Final Dallas pavement reading, one arm where divided. Zero median readings unknown. Check 1958 and later widening plans for former curbs, grade and access.",
+      "stationFt": [
+        42022.73,
+        47604.44
+      ],
+      "section": {
+        "block": "Spring Valley to Belt Line",
+        "provisionalFt": 33,
+        "readings": [
+          {
+            "id": 15987,
+            "year": null,
+            "widthFt": null
+          },
+          {
+            "id": 15973,
+            "year": 2008,
+            "widthFt": 33
+          },
+          {
+            "id": 15972,
+            "year": 2008,
+            "widthFt": 33
+          },
+          {
+            "id": 103629,
+            "year": 2008,
+            "widthFt": 33
+          },
+          {
+            "id": 15953,
+            "year": 2008,
+            "widthFt": 33
+          },
+          {
+            "id": 15970,
+            "year": 2008,
+            "widthFt": 33
+          },
+          {
+            "id": 15947,
+            "year": 2008,
+            "widthFt": 33
+          },
+          {
+            "id": 112188,
+            "year": 2008,
+            "widthFt": 33
+          },
+          {
+            "id": 104008,
+            "year": 2008,
+            "widthFt": 33
+          },
+          {
+            "id": 15928,
+            "year": 2008,
+            "widthFt": 33
+          },
+          {
+            "id": 107445,
+            "year": 2008,
+            "widthFt": 38
+          },
+          {
+            "id": 27327,
+            "year": 2008,
+            "widthFt": 33
+          },
+          {
+            "id": 82400,
+            "year": 2008,
+            "widthFt": 33
+          },
+          {
+            "id": 83156,
+            "year": 2008,
+            "widthFt": 33
+          },
+          {
+            "id": 83169,
+            "year": 2008,
+            "widthFt": 33
+          }
+        ],
+        "access": [
+          {
+            "id": 1014035452,
+            "type": "primary"
+          },
+          {
+            "id": 571647939,
+            "type": "primary"
+          },
+          {
+            "id": 1014035454,
+            "type": "primary"
+          },
+          {
+            "id": 1137098198,
+            "type": "primary"
+          },
+          {
+            "id": 913417817,
+            "type": "primary"
+          },
+          {
+            "id": 713650603,
+            "type": "primary"
+          },
+          {
+            "id": 713650602,
+            "type": "primary"
+          },
+          {
+            "id": 571647944,
+            "type": "primary"
+          },
+          {
+            "id": 1014035458,
+            "type": "primary"
+          },
+          {
+            "id": 571647940,
+            "type": "primary"
+          },
+          {
+            "id": 1316083584,
+            "type": "primary"
+          },
+          {
+            "id": 1014035457,
+            "type": "primary"
+          },
+          {
+            "id": 1041423622,
+            "type": "primary"
+          },
+          {
+            "id": 1014035451,
+            "type": "primary"
+          },
+          {
+            "id": 24267618,
+            "type": "primary"
+          },
+          {
+            "id": 1316083585,
+            "type": "primary"
+          },
+          {
+            "id": 179307019,
+            "type": "primary"
+          },
+          {
+            "id": 871198592,
+            "type": "primary"
+          },
+          {
+            "id": 571647949,
+            "type": "primary"
+          },
+          {
+            "id": 871198591,
+            "type": "primary"
+          },
+          {
+            "id": 571647942,
+            "type": "primary"
+          },
+          {
+            "id": 932370532,
+            "type": "primary"
+          },
+          {
+            "id": 1014035448,
+            "type": "primary"
+          },
+          {
+            "id": 1014035447,
+            "type": "primary"
+          },
+          {
+            "id": 571645486,
+            "type": "primary"
+          },
+          {
+            "id": 571645488,
+            "type": "primary"
+          },
+          {
+            "id": 419317937,
+            "type": "primary"
+          },
+          {
+            "id": 1316083583,
+            "type": "primary"
+          },
+          {
+            "id": 1014035455,
+            "type": "primary"
+          },
+          {
+            "id": 915718727,
+            "type": "primary"
+          },
+          {
+            "id": 915718725,
+            "type": "primary"
+          },
+          {
+            "id": 571647935,
+            "type": "primary"
+          },
+          {
+            "id": 1034152564,
+            "type": "primary"
+          },
+          {
+            "id": 419318452,
+            "type": "primary"
+          },
+          {
+            "id": 571647945,
+            "type": "primary"
+          },
+          {
+            "id": 571647936,
+            "type": "primary"
+          },
+          {
+            "id": 571647943,
+            "type": "primary"
+          },
+          {
+            "id": 571647947,
+            "type": "primary"
+          },
+          {
+            "id": 1014035456,
+            "type": "primary"
+          },
+          {
+            "id": 1168587589,
+            "type": "primary"
+          },
+          {
+            "id": 571645484,
+            "type": "primary"
+          },
+          {
+            "id": 179307000,
+            "type": "primary"
+          },
+          {
+            "id": 1014035453,
+            "type": "primary"
+          },
+          {
+            "id": 571647948,
+            "type": "primary"
+          },
+          {
+            "id": 704371362,
+            "type": "primary"
+          },
+          {
+            "id": 420239612,
+            "type": "primary"
+          },
+          {
+            "id": 1316083586,
+            "type": "primary"
+          },
+          {
+            "id": 1014035449,
+            "type": "primary"
+          },
+          {
+            "id": 419318455,
+            "type": "primary"
+          },
+          {
+            "id": 419319897,
+            "type": "primary"
+          },
+          {
+            "id": 1042630765,
+            "type": "primary"
+          },
+          {
+            "id": 1014035450,
+            "type": "primary"
+          },
+          {
+            "id": 600019886,
+            "type": "primary"
+          },
+          {
+            "id": 1014035445,
+            "type": "primary"
+          },
+          {
+            "id": 1014035444,
+            "type": "primary"
+          },
+          {
+            "id": 1227207216,
+            "type": "primary"
+          },
+          {
+            "id": 1014035446,
+            "type": "primary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          15987,
+          15973,
+          15972,
+          103629,
+          15953,
+          15970,
+          15947,
+          112188,
+          104008,
+          15928,
+          107445,
+          27327,
+          82400,
+          83156,
+          83169
+        ],
+        "ways": [
+          1014035452,
+          571647939,
+          1014035454,
+          1137098198,
+          913417817,
+          713650603,
+          713650602,
+          571647944,
+          1014035458,
+          571647940,
+          1316083584,
+          1014035457,
+          1041423622,
+          1014035451,
+          24267618,
+          1316083585,
+          179307019,
+          871198592,
+          571647949,
+          871198591,
+          571647942,
+          932370532,
+          1014035448,
+          1014035447,
+          571645486,
+          571645488,
+          419317937,
+          1316083583,
+          1014035455,
+          915718727,
+          915718725,
+          571647935,
+          1034152564,
+          419318452,
+          571647945,
+          571647936,
+          571647943,
+          571647947,
+          1014035456,
+          1168587589,
+          571645484,
+          179307000,
+          1014035453,
+          571647948,
+          704371362,
+          420239612,
+          1316083586,
+          1014035449,
+          419318455,
+          419319897,
+          1042630765,
+          1014035450,
+          600019886,
+          1014035445,
+          1014035444,
+          1227207216,
+          1014035446
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "prestonrd-mail-turnaround-vicinity",
+      "from": "prestonrd-mail-turnaround-vicinity-start",
+      "to": "prestonrd-mail-turnaround-vicinity-end",
+      "trace": [
+        [
+          -1338.962,
+          -64154.682
+        ],
+        [
+          -1353.193,
+          -64210.317
+        ],
+        [
+          -1383.407,
+          -64357.646
+        ],
+        [
+          -1397.207,
+          -64423.578
+        ],
+        [
+          -1414.942,
+          -64514.217
+        ],
+        [
+          -1422.78,
+          -64554.096
+        ],
+        [
+          -1429.665,
+          -64589.064
+        ],
+        [
+          -1439.285,
+          -64649.029
+        ],
+        [
+          -1446.815,
+          -64708.448
+        ],
+        [
+          -1453.792,
+          -64768.376
+        ],
+        [
+          -1458.956,
+          -64810.767
+        ],
+        [
+          -1467.962,
+          -64877.099
+        ],
+        [
+          -1474.785,
+          -64959.078
+        ],
+        [
+          -1482.346,
+          -65107.207
+        ],
+        [
+          -1484.959,
+          -65187.985
+        ],
+        [
+          -1486.588,
+          -65231.94
+        ],
+        [
+          -1485.973,
+          -65339.062
+        ],
+        [
+          -1484.314,
+          -65505.348
+        ],
+        [
+          -1481.455,
+          -65795.276
+        ],
+        [
+          -1476.937,
+          -66254.182
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "Final Dallas pavement reading, one arm where divided. Zero median readings unknown. Check 1958 and later widening plans for former curbs, grade and access.",
+      "stationFt": [
+        47604.44,
+        49716.55
+      ],
+      "section": {
+        "block": "Belt Line to Mail turnaround vicinity",
+        "provisionalFt": 33,
+        "readings": [
+          {
+            "id": 15800,
+            "year": null,
+            "widthFt": null
+          },
+          {
+            "id": 83191,
+            "year": 2008,
+            "widthFt": 33
+          },
+          {
+            "id": 22044,
+            "year": 2008,
+            "widthFt": 33
+          },
+          {
+            "id": 21962,
+            "year": 2008,
+            "widthFt": 33
+          },
+          {
+            "id": 15819,
+            "year": 2008,
+            "widthFt": 33
+          },
+          {
+            "id": 112190,
+            "year": 2008,
+            "widthFt": 33
+          },
+          {
+            "id": 15746,
+            "year": 2008,
+            "widthFt": 33
+          },
+          {
+            "id": 106397,
+            "year": 2008,
+            "widthFt": 33
+          }
+        ],
+        "access": [
+          {
+            "id": 1014035444,
+            "type": "primary"
+          },
+          {
+            "id": 179307029,
+            "type": "primary"
+          },
+          {
+            "id": 1227207215,
+            "type": "primary"
+          },
+          {
+            "id": 9984909,
+            "type": "primary"
+          },
+          {
+            "id": 571962309,
+            "type": "primary"
+          },
+          {
+            "id": 968441124,
+            "type": "primary"
+          },
+          {
+            "id": 571962308,
+            "type": "primary"
+          },
+          {
+            "id": 1014035443,
+            "type": "primary"
+          },
+          {
+            "id": 939313155,
+            "type": "primary"
+          },
+          {
+            "id": 571963165,
+            "type": "primary"
+          },
+          {
+            "id": 571962310,
+            "type": "primary"
+          },
+          {
+            "id": 985462756,
+            "type": "primary"
+          },
+          {
+            "id": 1042636096,
+            "type": "primary"
+          },
+          {
+            "id": 571963168,
+            "type": "primary"
+          },
+          {
+            "id": 571963167,
+            "type": "primary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          15800,
+          83191,
+          22044,
+          21962,
+          15819,
+          112190,
+          15746,
+          106397
+        ],
+        "ways": [
+          1014035444,
+          179307029,
+          1227207215,
+          9984909,
+          571962309,
+          968441124,
+          571962308,
+          1014035443,
+          939313155,
+          571963165,
+          571962310,
+          985462756,
+          1042636096,
+          571963168,
+          571963167
+        ],
+        "cbd": []
+      }
+    }
+  ],
+  "gaps": []
+}

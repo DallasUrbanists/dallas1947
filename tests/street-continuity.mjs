@@ -16,7 +16,12 @@ const city=embedded('city')
 const roads=city.objects.filter(x=>x.type==='street').map(f=>({...f,name:f.streetTitle||f.name}))
 const rows=embedded('streetPriorities').streets.filter(r=>r.draft)
 if(rows.some(r=>r.draft==='preston')){
- assert(roads.some(f=>f.name==='Preston Rd'))
+ const raw=city.objects.filter(f=>f.type==='street'&&f.name==='Preston Rd')
+ assert(raw.length)
+ if(rows.some(r=>r.draft==='prestonrd')){
+  assert(raw.every(f=>f.streetTitle==='Preston Road'))
+  assert(roads.some(f=>f.name==='Preston Road'))
+ }else assert(roads.some(f=>f.name==='Preston Rd'))
  assert(roads.some(f=>f.name==='Preston Street'))
 }
 const distance=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1])
