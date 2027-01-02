@@ -1,0 +1,1276 @@
+{
+  "review": [],
+  "unmatched": {
+    "pavement": [
+      10903,
+      9152,
+      92454,
+      92455,
+      88278,
+      88277,
+      10904,
+      9168,
+      92453,
+      9362,
+      9388,
+      92452,
+      9488,
+      92451,
+      9566,
+      9339,
+      92450
+    ],
+    "ways": [
+      441530204,
+      560993524,
+      560993523,
+      91242515,
+      1092925245,
+      1098881278
+    ],
+    "cbd": []
+  },
+  "target": "1947-03-02",
+  "status": "in-progress",
+  "direction": "Henderson north to McCommas",
+  "units": "Atlas feet for traces. Grid offsets in metres. Grid profiles are provisional.",
+  "history": [
+    {
+      "id": "mcmillan-madera",
+      "sheets": "1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3144/ . Compare apartments in 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1846/ . Ordinance index pp.44,47,49,56,98. D35 route 34.",
+      "note": "Use the Dallas alignment and 36 ft inspected width as proxies. Check both faces on assessment plats. The 1925 year repeats beyond the printed limit. Exclude Longview through Mockingbird and zero 10904 pending dated opening records.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "mcmillan-sears",
+      "sheets": "1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3144/ . Compare apartments in 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1846/ . Ordinance index pp.44,47,49,56,98. D35 route 34.",
+      "note": "Use the Dallas alignment and 36 ft inspected width as proxies. Check both faces on assessment plats. The 1925 year repeats beyond the printed limit. Exclude Longview through Mockingbird and zero 10904 pending dated opening records.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "mcmillan-melrose",
+      "sheets": "1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3144/ . Compare apartments in 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1846/ . Ordinance index pp.44,47,49,56,98. D35 route 34.",
+      "note": "Use the Dallas alignment and 36 ft inspected width as proxies. Check both faces on assessment plats. The 1925 year repeats beyond the printed limit. Exclude Longview through Mockingbird and zero 10904 pending dated opening records.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "mcmillan-richmond",
+      "sheets": "1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3144/ . Compare apartments in 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1846/ . Ordinance index pp.44,47,49,56,98. D35 route 34.",
+      "note": "Use the Dallas alignment and 36 ft inspected width as proxies. Check both faces on assessment plats. The 1925 year repeats beyond the printed limit. Exclude Longview through Mockingbird and zero 10904 pending dated opening records.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "mcmillan-belmont",
+      "sheets": "1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3144/ . Compare apartments in 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1846/ . Ordinance index pp.44,47,49,56,98. D35 route 34.",
+      "note": "Use the Dallas alignment and 36 ft inspected width as proxies. Check both faces on assessment plats. The 1925 year repeats beyond the printed limit. Exclude Longview through Mockingbird and zero 10904 pending dated opening records.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "mcmillan-bonita",
+      "sheets": "1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3144/ . Compare apartments in 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1846/ . Ordinance index pp.44,47,49,56,98. D35 route 34.",
+      "note": "Use the Dallas alignment and 36 ft inspected width as proxies. Check both faces on assessment plats. The 1925 year repeats beyond the printed limit. Exclude Longview through Mockingbird and zero 10904 pending dated opening records.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "mcmillan-richard",
+      "sheets": "1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3144/ . Compare apartments in 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1846/ . Ordinance index pp.44,47,49,56,98. D35 route 34.",
+      "note": "Use the Dallas alignment and 36 ft inspected width as proxies. Check both faces on assessment plats. The 1925 year repeats beyond the printed limit. Exclude Longview through Mockingbird and zero 10904 pending dated opening records.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "mcmillan-willis",
+      "sheets": "1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3144/ . Compare apartments in 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1846/ . Ordinance index pp.44,47,49,56,98. D35 route 34.",
+      "note": "Use the Dallas alignment and 36 ft inspected width as proxies. Check both faces on assessment plats. The 1925 year repeats beyond the printed limit. Exclude Longview through Mockingbird and zero 10904 pending dated opening records.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "mcmillan-miller",
+      "sheets": "1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3144/ . Compare apartments in 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1846/ . Ordinance index pp.44,47,49,56,98. D35 route 34.",
+      "note": "Use the Dallas alignment and 36 ft inspected width as proxies. Check both faces on assessment plats. The 1925 year repeats beyond the printed limit. Exclude Longview through Mockingbird and zero 10904 pending dated opening records.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "mcmillan-vickery",
+      "sheets": "1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3144/ . Compare apartments in 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1846/ . Ordinance index pp.44,47,49,56,98. D35 route 34.",
+      "note": "Use the Dallas alignment and 36 ft inspected width as proxies. Check both faces on assessment plats. The 1925 year repeats beyond the printed limit. Exclude Longview through Mockingbird and zero 10904 pending dated opening records.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "mcmillan-goodwin",
+      "sheets": "1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3144/ . Compare apartments in 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1846/ . Ordinance index pp.44,47,49,56,98. D35 route 34.",
+      "note": "Use the Dallas alignment and 36 ft inspected width as proxies. Check both faces on assessment plats. The 1925 year repeats beyond the printed limit. Exclude Longview through Mockingbird and zero 10904 pending dated opening records.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "mcmillan-vanderbilt",
+      "sheets": "1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3144/ . Compare apartments in 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1846/ . Ordinance index pp.44,47,49,56,98. D35 route 34.",
+      "note": "Use the Dallas alignment and 36 ft inspected width as proxies. Check both faces on assessment plats. The 1925 year repeats beyond the printed limit. Exclude Longview through Mockingbird and zero 10904 pending dated opening records. The short bus-vickery-4 link lies within the block. Use the complete pavement to Vanderbilt and verify the turn on service sheets.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "mcmillan-ridgedale",
+      "sheets": "1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3144/ . Compare apartments in 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1846/ . Ordinance index pp.44,47,49,56,98. D35 route 34.",
+      "note": "Use the Dallas alignment and 36 ft inspected width as proxies. Check both faces on assessment plats. The 1925 year repeats beyond the printed limit. Exclude Longview through Mockingbird and zero 10904 pending dated opening records.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "mcmillan-monticello",
+      "sheets": "1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3144/ . Compare apartments in 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1846/ . Ordinance index pp.44,47,49,56,98. D35 route 34.",
+      "note": "Use the Dallas alignment and 36 ft inspected width as proxies. Check both faces on assessment plats. The 1925 year repeats beyond the printed limit. Exclude Longview through Mockingbird and zero 10904 pending dated opening records.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "mcmillan-merrimac",
+      "sheets": "1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3144/ . Compare apartments in 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1846/ . Ordinance index pp.44,47,49,56,98. D35 route 34.",
+      "note": "Use the Dallas alignment and 36 ft inspected width as proxies. Check both faces on assessment plats. The 1925 year repeats beyond the printed limit. Exclude Longview through Mockingbird and zero 10904 pending dated opening records.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "mcmillan-mercedes",
+      "sheets": "1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3144/ . Compare apartments in 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1846/ . Ordinance index pp.44,47,49,56,98. D35 route 34.",
+      "note": "Use the Dallas alignment and 36 ft inspected width as proxies. Check both faces on assessment plats. The 1925 year repeats beyond the printed limit. Exclude Longview through Mockingbird and zero 10904 pending dated opening records.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "mcmillan-morningside",
+      "sheets": "1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3144/ . Compare apartments in 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1846/ . Ordinance index pp.44,47,49,56,98. D35 route 34.",
+      "note": "Use the Dallas alignment and 36 ft inspected width as proxies. Check both faces on assessment plats. The 1925 year repeats beyond the printed limit. Exclude Longview through Mockingbird and zero 10904 pending dated opening records.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "mcmillan-mccommas",
+      "sheets": "1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3144/ . Compare apartments in 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1846/ . Ordinance index pp.44,47,49,56,98. D35 route 34.",
+      "note": "Use the Dallas alignment and 36 ft inspected width as proxies. Check both faces on assessment plats. The 1925 year repeats beyond the printed limit. Exclude Longview through Mockingbird and zero 10904 pending dated opening records.",
+      "measured1947WidthFt": null
+    }
+  ],
+  "segments": [
+    {
+      "id": "mcmillan-madera",
+      "from": "mcmillan-madera-start",
+      "to": "mcmillan-madera-end",
+      "trace": [
+        [
+          7700.96,
+          -12370.203
+        ],
+        [
+          7700.069,
+          -12695.935
+        ],
+        [
+          7699.577,
+          -12884.053
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "Later Dallas pavement on this block. March 1947 curbs, grade, sidewalks and access unknown.",
+      "stationFt": [
+        0,
+        513.85
+      ],
+      "section": {
+        "block": "Henderson to Madera",
+        "provisionalFt": 36,
+        "readings": [
+          {
+            "id": 29036,
+            "year": 2025,
+            "widthFt": 36
+          },
+          {
+            "id": 117663,
+            "year": 2025,
+            "widthFt": 36
+          }
+        ],
+        "access": [
+          {
+            "id": 1571943401,
+            "type": "tertiary"
+          },
+          {
+            "id": 1571943402,
+            "type": "tertiary"
+          },
+          {
+            "id": 1092925244,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          29036,
+          117663
+        ],
+        "ways": [
+          1571943401,
+          1571943402,
+          1092925244
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "mcmillan-sears",
+      "from": "mcmillan-sears-start",
+      "to": "mcmillan-sears-end",
+      "trace": [
+        [
+          7699.577,
+          -12884.053
+        ],
+        [
+          7699.577,
+          -13024.032
+        ],
+        [
+          7698.747,
+          -13425.048
+        ],
+        [
+          7699.085,
+          -13473.951
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "Later Dallas pavement on this block. March 1947 curbs, grade, sidewalks and access unknown.",
+      "stationFt": [
+        513.85,
+        1103.75
+      ],
+      "section": {
+        "block": "Madera to Sears",
+        "provisionalFt": 36,
+        "readings": [
+          {
+            "id": 29101,
+            "year": 2025,
+            "widthFt": 36
+          },
+          {
+            "id": 41369,
+            "year": 2025,
+            "widthFt": 36
+          },
+          {
+            "id": 41370,
+            "year": 2025,
+            "widthFt": 36
+          }
+        ],
+        "access": [
+          {
+            "id": 1571943401,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          29101,
+          41369,
+          41370
+        ],
+        "ways": [
+          1571943401
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "mcmillan-melrose",
+      "from": "mcmillan-melrose-start",
+      "to": "mcmillan-melrose-end",
+      "trace": [
+        [
+          7699.085,
+          -13473.951
+        ],
+        [
+          7699.392,
+          -13724.581
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "Later Dallas pavement on this block. March 1947 curbs, grade, sidewalks and access unknown.",
+      "stationFt": [
+        1103.75,
+        1354.38
+      ],
+      "section": {
+        "block": "Sears to Melrose",
+        "provisionalFt": 36,
+        "readings": [
+          {
+            "id": 28710,
+            "year": 2025,
+            "widthFt": 36
+          }
+        ],
+        "access": [
+          {
+            "id": 1571943401,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          28710
+        ],
+        "ways": [
+          1571943401
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "mcmillan-richmond",
+      "from": "mcmillan-richmond-start",
+      "to": "mcmillan-richmond-end",
+      "trace": [
+        [
+          7699.392,
+          -13724.581
+        ],
+        [
+          7698.225,
+          -13908.951
+        ],
+        [
+          7698.778,
+          -14083.388
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "Later Dallas pavement on this block. March 1947 curbs, grade, sidewalks and access unknown.",
+      "stationFt": [
+        1354.38,
+        1713.19
+      ],
+      "section": {
+        "block": "Melrose to Richmond",
+        "provisionalFt": 36,
+        "readings": [
+          {
+            "id": 28666,
+            "year": 2025,
+            "widthFt": 36
+          },
+          {
+            "id": 92435,
+            "year": 2025,
+            "widthFt": 36
+          }
+        ],
+        "access": [
+          {
+            "id": 1092925243,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          28666,
+          92435
+        ],
+        "ways": [
+          1092925243
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "mcmillan-belmont",
+      "from": "mcmillan-belmont-start",
+      "to": "mcmillan-belmont-end",
+      "trace": [
+        [
+          7698.778,
+          -14083.388
+        ],
+        [
+          7699.116,
+          -14256.442
+        ],
+        [
+          7699.3,
+          -14432.917
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "Later Dallas pavement on this block. March 1947 curbs, grade, sidewalks and access unknown.",
+      "stationFt": [
+        1713.19,
+        2062.72
+      ],
+      "section": {
+        "block": "Richmond to Belmont",
+        "provisionalFt": 36,
+        "readings": [
+          {
+            "id": 28616,
+            "year": 2025,
+            "widthFt": 36
+          },
+          {
+            "id": 92436,
+            "year": 2025,
+            "widthFt": 36
+          }
+        ],
+        "access": [
+          {
+            "id": 1098881275,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          28616,
+          92436
+        ],
+        "ways": [
+          1098881275
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "mcmillan-bonita",
+      "from": "mcmillan-bonita-start",
+      "to": "mcmillan-bonita-end",
+      "trace": [
+        [
+          7699.3,
+          -14432.917
+        ],
+        [
+          7699.515,
+          -14607.135
+        ],
+        [
+          7699.884,
+          -14779.68
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "Later Dallas pavement on this block. March 1947 curbs, grade, sidewalks and access unknown.",
+      "stationFt": [
+        2062.72,
+        2409.49
+      ],
+      "section": {
+        "block": "Belmont to Bonita",
+        "provisionalFt": 36,
+        "readings": [
+          {
+            "id": 10558,
+            "year": 2025,
+            "widthFt": 36
+          },
+          {
+            "id": 92437,
+            "year": 2025,
+            "widthFt": 36
+          }
+        ],
+        "access": [
+          {
+            "id": 9966135,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          10558,
+          92437
+        ],
+        "ways": [
+          9966135
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "mcmillan-richard",
+      "from": "mcmillan-richard-start",
+      "to": "mcmillan-richard-end",
+      "trace": [
+        [
+          7699.884,
+          -14779.68
+        ],
+        [
+          7699.976,
+          -14954.881
+        ],
+        [
+          7698.993,
+          -15144.163
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "Later Dallas pavement on this block. March 1947 curbs, grade, sidewalks and access unknown.",
+      "stationFt": [
+        2409.49,
+        2773.97
+      ],
+      "section": {
+        "block": "Bonita to Richard",
+        "provisionalFt": 36,
+        "readings": [
+          {
+            "id": 10537,
+            "year": 2025,
+            "widthFt": 36
+          },
+          {
+            "id": 92438,
+            "year": 2025,
+            "widthFt": 36
+          }
+        ],
+        "access": [
+          {
+            "id": 9966135,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          10537,
+          92438
+        ],
+        "ways": [
+          9966135
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "mcmillan-willis",
+      "from": "mcmillan-willis-start",
+      "to": "mcmillan-willis-end",
+      "trace": [
+        [
+          7698.993,
+          -15144.163
+        ],
+        [
+          7699.208,
+          -15331.99
+        ],
+        [
+          7700.007,
+          -15520.545
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "Later Dallas pavement on this block. March 1947 curbs, grade, sidewalks and access unknown.",
+      "stationFt": [
+        2773.97,
+        3150.36
+      ],
+      "section": {
+        "block": "Richard to Willis",
+        "provisionalFt": 36,
+        "readings": [
+          {
+            "id": 10489,
+            "year": 2025,
+            "widthFt": 36
+          },
+          {
+            "id": 92439,
+            "year": 2025,
+            "widthFt": 36
+          }
+        ],
+        "access": [
+          {
+            "id": 9966135,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          10489,
+          92439
+        ],
+        "ways": [
+          9966135
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "mcmillan-miller",
+      "from": "mcmillan-miller-start",
+      "to": "mcmillan-miller-end",
+      "trace": [
+        [
+          7700.007,
+          -15520.545
+        ],
+        [
+          7699.761,
+          -15709.027
+        ],
+        [
+          7699.7,
+          -15902.13
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "Later Dallas pavement on this block. March 1947 curbs, grade, sidewalks and access unknown.",
+      "stationFt": [
+        3150.36,
+        3531.94
+      ],
+      "section": {
+        "block": "Willis to Miller",
+        "provisionalFt": 36,
+        "readings": [
+          {
+            "id": 10374,
+            "year": 2025,
+            "widthFt": 36
+          },
+          {
+            "id": 92440,
+            "year": 2025,
+            "widthFt": 36
+          }
+        ],
+        "access": [
+          {
+            "id": 1098881276,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          10374,
+          92440
+        ],
+        "ways": [
+          1098881276
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "mcmillan-vickery",
+      "from": "mcmillan-vickery-start",
+      "to": "mcmillan-vickery-end",
+      "trace": [
+        [
+          7699.7,
+          -15902.13
+        ],
+        [
+          7699.7,
+          -16096.652
+        ],
+        [
+          7698.686,
+          -16302.09
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "Later Dallas pavement on this block. March 1947 curbs, grade, sidewalks and access unknown.",
+      "stationFt": [
+        3531.94,
+        3931.9
+      ],
+      "section": {
+        "block": "Miller to Vickery",
+        "provisionalFt": 36,
+        "readings": [
+          {
+            "id": 10063,
+            "year": 2025,
+            "widthFt": 36
+          },
+          {
+            "id": 92441,
+            "year": 2025,
+            "widthFt": 36
+          }
+        ],
+        "access": [
+          {
+            "id": 1098881276,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          10063,
+          92441
+        ],
+        "ways": [
+          1098881276
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "mcmillan-goodwin",
+      "from": "mcmillan-goodwin-start",
+      "to": "mcmillan-goodwin-end",
+      "trace": [
+        [
+          7698.686,
+          -16302.09
+        ],
+        [
+          7700.315,
+          -16506.874
+        ],
+        [
+          7700.438,
+          -16700.559
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "Later Dallas pavement on this block. March 1947 curbs, grade, sidewalks and access unknown.",
+      "stationFt": [
+        3931.9,
+        4330.38
+      ],
+      "section": {
+        "block": "Vickery to Goodwin",
+        "provisionalFt": 36,
+        "readings": [
+          {
+            "id": 9991,
+            "year": 2025,
+            "widthFt": 36
+          },
+          {
+            "id": 92442,
+            "year": 2025,
+            "widthFt": 36
+          }
+        ],
+        "access": [
+          {
+            "id": 1098881276,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          9991,
+          92442
+        ],
+        "ways": [
+          1098881276
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "mcmillan-vanderbilt",
+      "from": "mcmillan-vanderbilt-start",
+      "to": "mcmillan-vanderbilt-end",
+      "trace": [
+        [
+          7700.438,
+          -16700.559
+        ],
+        [
+          7700.038,
+          -16892.898
+        ],
+        [
+          7701.452,
+          -17068.972
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "Later Dallas pavement on this block. March 1947 curbs, grade, sidewalks and access unknown.",
+      "stationFt": [
+        4330.38,
+        4698.8
+      ],
+      "section": {
+        "block": "Goodwin to Vanderbilt",
+        "provisionalFt": 36,
+        "readings": [
+          {
+            "id": 10152,
+            "year": 2025,
+            "widthFt": 36
+          },
+          {
+            "id": 92443,
+            "year": 2025,
+            "widthFt": 36
+          }
+        ],
+        "access": [
+          {
+            "id": 1098881277,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          10152,
+          92443
+        ],
+        "ways": [
+          1098881277
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "mcmillan-ridgedale",
+      "from": "mcmillan-ridgedale-start",
+      "to": "mcmillan-ridgedale-end",
+      "trace": [
+        [
+          7701.452,
+          -17068.972
+        ],
+        [
+          7701.882,
+          -17249.485
+        ],
+        [
+          7702.374,
+          -17425.086
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "Later Dallas pavement on this block. March 1947 curbs, grade, sidewalks and access unknown.",
+      "stationFt": [
+        4698.8,
+        5054.91
+      ],
+      "section": {
+        "block": "Vanderbilt to Ridgedale",
+        "provisionalFt": 36,
+        "readings": [
+          {
+            "id": 10100,
+            "year": 2025,
+            "widthFt": 36
+          },
+          {
+            "id": 92444,
+            "year": 2025,
+            "widthFt": 36
+          }
+        ],
+        "access": [
+          {
+            "id": 1098881277,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          10100,
+          92444
+        ],
+        "ways": [
+          1098881277
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "mcmillan-monticello",
+      "from": "mcmillan-monticello-start",
+      "to": "mcmillan-monticello-end",
+      "trace": [
+        [
+          7702.374,
+          -17425.086
+        ],
+        [
+          7704.402,
+          -17602.543
+        ],
+        [
+          7706.493,
+          -17780.837
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "Later Dallas pavement on this block. March 1947 curbs, grade, sidewalks and access unknown.",
+      "stationFt": [
+        5054.91,
+        5410.69
+      ],
+      "section": {
+        "block": "Ridgedale to Monticello",
+        "provisionalFt": 36,
+        "readings": [
+          {
+            "id": 9945,
+            "year": 2025,
+            "widthFt": 36
+          },
+          {
+            "id": 92445,
+            "year": 2025,
+            "widthFt": 36
+          }
+        ],
+        "access": [
+          {
+            "id": 1098881277,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          9945,
+          92445
+        ],
+        "ways": [
+          1098881277
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "mcmillan-merrimac",
+      "from": "mcmillan-merrimac-start",
+      "to": "mcmillan-merrimac-end",
+      "trace": [
+        [
+          7706.493,
+          -17780.837
+        ],
+        [
+          7706.738,
+          -17955.601
+        ],
+        [
+          7707.538,
+          -18111.809
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "Later Dallas pavement on this block. March 1947 curbs, grade, sidewalks and access unknown.",
+      "stationFt": [
+        5410.69,
+        5741.66
+      ],
+      "section": {
+        "block": "Monticello to Merrimac",
+        "provisionalFt": 36,
+        "readings": [
+          {
+            "id": 9616,
+            "year": 2025,
+            "widthFt": 36
+          },
+          {
+            "id": 92446,
+            "year": 2025,
+            "widthFt": 36
+          }
+        ],
+        "access": [
+          {
+            "id": 1098881277,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          9616,
+          92446
+        ],
+        "ways": [
+          1098881277
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "mcmillan-mercedes",
+      "from": "mcmillan-mercedes-start",
+      "to": "mcmillan-mercedes-end",
+      "trace": [
+        [
+          7707.538,
+          -18111.809
+        ],
+        [
+          7708.06,
+          -18265.178
+        ],
+        [
+          7708.675,
+          -18423.022
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "Later Dallas pavement on this block. March 1947 curbs, grade, sidewalks and access unknown.",
+      "stationFt": [
+        5741.66,
+        6052.88
+      ],
+      "section": {
+        "block": "Merrimac to Mercedes",
+        "provisionalFt": 36,
+        "readings": [
+          {
+            "id": 9602,
+            "year": 2025,
+            "widthFt": 36
+          },
+          {
+            "id": 92448,
+            "year": 2025,
+            "widthFt": 36
+          }
+        ],
+        "access": [
+          {
+            "id": 91242645,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          9602,
+          92448
+        ],
+        "ways": [
+          91242645
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "mcmillan-morningside",
+      "from": "mcmillan-morningside-start",
+      "to": "mcmillan-morningside-end",
+      "trace": [
+        [
+          7708.675,
+          -18423.022
+        ],
+        [
+          7709.197,
+          -18575.736
+        ],
+        [
+          7710.089,
+          -18731.907
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "Later Dallas pavement on this block. March 1947 curbs, grade, sidewalks and access unknown.",
+      "stationFt": [
+        6052.88,
+        6361.77
+      ],
+      "section": {
+        "block": "Mercedes to Morningside",
+        "provisionalFt": 36,
+        "readings": [
+          {
+            "id": 9737,
+            "year": 2025,
+            "widthFt": 36
+          },
+          {
+            "id": 92447,
+            "year": 2025,
+            "widthFt": 36
+          }
+        ],
+        "access": [
+          {
+            "id": 91242645,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          9737,
+          92447
+        ],
+        "ways": [
+          91242645
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "mcmillan-mccommas",
+      "from": "mcmillan-mccommas-start",
+      "to": "mcmillan-mccommas-end",
+      "trace": [
+        [
+          7710.089,
+          -18731.907
+        ],
+        [
+          7711.011,
+          -18886.331
+        ],
+        [
+          7711.349,
+          -19040.464
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "Later Dallas pavement on this block. March 1947 curbs, grade, sidewalks and access unknown.",
+      "stationFt": [
+        6361.77,
+        6670.33
+      ],
+      "section": {
+        "block": "Morningside to McCommas",
+        "provisionalFt": 36,
+        "readings": [
+          {
+            "id": 9564,
+            "year": 2025,
+            "widthFt": 36
+          },
+          {
+            "id": 92449,
+            "year": 2025,
+            "widthFt": 36
+          }
+        ],
+        "access": [
+          {
+            "id": 91242645,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          9564,
+          92449
+        ],
+        "ways": [
+          91242645
+        ],
+        "cbd": []
+      }
+    }
+  ],
+  "gaps": []
+}

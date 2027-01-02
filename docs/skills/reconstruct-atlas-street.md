@@ -509,3 +509,9 @@ Check the named Overpass envelope against both terminal coordinates even when th
 ### Compare each recovered crossing with later pavement
 
 Use checkPavementEnd separately for every recovered junction from Forest through Cooper on Latimer. A five-foot tolerance fits the six controls here. Compare Eugene independently and keep the next block to Pine outside the model until the annexation line is known. Never use this tolerance to join two disconnected runs.
+
+### Test a shared date at the last crossing
+
+Use checkBeyondEnd when a construction year spans the directory limit. McMillan 92449 and 9339 meet at McCommas and both say 1925. Preserve the common vertex and assert that 9339 stays outside the historical trace. Check the opening in paving acceptance records before moving the endpoint.
+
+Check source capitalization as well as suffixes before building the map. McMillan arrives as Mcmillan Ave from the graph and Mc Millan Avenue from one modern source. Preserve both raw spellings and test the shared visitor heading in the compiled payload.

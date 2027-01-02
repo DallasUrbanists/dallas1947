@@ -9,6 +9,7 @@ import {compareStreet} from '../atlas/main-street.mjs'
 // Review only. Never allocate permanent IDs from a provisional graph limit.
 const [slug,dir='atlas/drafts']=process.argv.slice(2)
 const runs={
+ mcmillan:[null],
  latimer:[null],
  field:[null],
  douglas:[null],
@@ -100,7 +101,7 @@ const city=read('dallas'),osm=read('osm')
 const feet=vm.runInNewContext(fs.readFileSync('roadmap/registration.js','utf8')+';surveyFeet')
 const input=streetInputs(),{junctions}=compileStreets(input),g=input.network.graph
 const surveys=input.observations.filter(o=>o.name.toLowerCase().replace(/[. ]/g,'')===slug).sort((a,b)=>a.points[0][1]-b.points[0][1])
-assert.equal(surveys.length,slug==='griffin'?1:slug==='liveoak'?1:slug==='olive'?1:slug==='browder'?3:slug==='murphy'?2:slug==='kendall'?1:slug==='prather'?1:['brooklyn','burlington','eighth','hillcrest','marlborough','tremont','tyler','brandon','cantegral','tate','waverly','lancaster','paulus','prescott','exline','forney','fairview','marsalis','viaduct','gaston','beckley','abrams','hawkins','preston','sixth','abramsparkway','ross','maple','peak','henderson','skillman','saner','bryanparkway','lemmon','douglas','latimer','throckmorton','columbia','bishop','state','corinth','bryan','matilda','cedarsprings','colorado','colonial','lindsley','myrtle','seventh','cole','second','beacon','edgefield','jeffersonblvd','mckinney','exposition','parry','haskell','bowen','forest'].includes(slug)?0:slug==='stone'?1:slug==='lane'?1:slug==='parkavenue'?1:slug==='martin'?1:6)
+assert.equal(surveys.length,slug==='griffin'?1:slug==='liveoak'?1:slug==='olive'?1:slug==='browder'?3:slug==='murphy'?2:slug==='kendall'?1:slug==='prather'?1:['brooklyn','burlington','eighth','hillcrest','marlborough','tremont','tyler','brandon','cantegral','tate','waverly','lancaster','paulus','prescott','exline','forney','fairview','marsalis','viaduct','gaston','beckley','abrams','hawkins','preston','sixth','abramsparkway','ross','maple','peak','henderson','skillman','saner','bryanparkway','lemmon','douglas','latimer','mcmillan','throckmorton','columbia','bishop','state','corinth','bryan','matilda','cedarsprings','colorado','colonial','lindsley','myrtle','seventh','cole','second','beacon','edgefield','jeffersonblvd','mckinney','exposition','parry','haskell','bowen','forest'].includes(slug)?0:slug==='stone'?1:slug==='lane'?1:slug==='parkavenue'?1:slug==='martin'?1:6)
 const segments=[],gaps=[],history=[]
 const distance=([x,y],[u,v])=>Math.hypot(x-u,y-v)
 const paulSource='1941 directory p. 1323 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1331/ . Compare 1944-45 p. 1436 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3209/ and 1955 p. 1609 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1603/'
@@ -2387,6 +2388,35 @@ if(slug==='latimer'){
  to('Eugene vicinity',[11516,7282],[34644],[],note)
  checkPavementEnd(34644,[11516,7282])
  checkRouteOrder(['Canton','Eureka','Taylor','St Louis vicinity','Paris','Eakins','Uvalde','Louise','Dawson','Hickory','Ferris','Corinth','Santa Fe vicinity','K','Logan','Coombs','Clarence','Grand','Park Row vicinity','South Boulevard vicinity','Forest','Peabody','Pennsylvania','Birmingham','Warren','Lenway','Cooper','Metropolitan','Jordan','Romine','Hickman','Eugene vicinity'])
+ checkTargetYear([])
+}
+
+function checkBeyondEnd(nextId,year){
+ const last=segments.at(-1)
+ const next=city.pavement.find(p=>p.sb_id===nextId)
+ assert.deepEqual(last.trace.at(-1),proxy(nextId)[0],'Check the first excluded block')
+ assert.equal(next.cons_year,year)
+ assert.equal(city.pavement.find(p=>p.sb_id===last.ids.at(-1)).cons_year,year)
+ assert(!segments.some(s=>s.ids?.includes(nextId)),'The next block needs independent dating')
+}
+if(slug==='mcmillan'){
+ direction='Henderson north to McCommas'
+ checkSurveyNames(['MCMILLAN AVE'],['Mc Millan Avenue','McMillan Avenue'])
+ const src='1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3144/ . Compare apartments in 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1846/ . Ordinance index pp.44,47,49,56,98. D35 route 34.'
+ const note='Use the Dallas alignment and 36 ft inspected width as proxies. Check both faces on assessment plats. The 1925 year repeats beyond the printed limit. Exclude Longview through Mockingbird and zero 10904 pending dated opening records.'
+ const rows=[['Madera',29036,117663],['Sears',29101,41369,41370],['Melrose',28710],['Richmond',28666,92435],['Belmont',28616,92436],['Bonita',10558,92437],['Richard',10537,92438],['Willis',10489,92439],['Miller',10374,92440],['Vickery',10063,92441],['Goodwin',9991,92442],['Vanderbilt',10152,92443],['Ridgedale',10100,92444],['Monticello',9945,92445],['Merrimac',9616,92446],['Mercedes',9602,92448],['Morningside',9737,92447],['McCommas',9564,92449]]
+ pavementRun('Henderson',rows,src,note)
+ for(const s of segments){
+  assert(s.ids.every(id=>city.pavement.find(p=>p.sb_id===id).width_ft===36))
+  s.width=36
+  s.basis='Later Dallas pavement on this block. March 1947 curbs, grade, sidewalks and access unknown.'
+ }
+ checkVertex('henderson','mcmillan',proxy(29036)[0],1)
+ const north=g.links['estimate-8e7eeadf964a58']
+ ;[92443,92444,92445,92446,92448,92447].forEach((id,i)=>checkPavementEnd(id,g.nodes[north[i][1]]))
+ history[11].note+=' The short bus-vickery-4 link lies within the block. Use the complete pavement to Vanderbilt and verify the turn on service sheets.'
+ checkRouteOrder(['Henderson','Madera','Sears','Melrose','Richmond','Belmont','Bonita','Richard','Willis','Miller','Vickery','Goodwin','Vanderbilt','Ridgedale','Monticello','Merrimac','Mercedes','Morningside','McCommas'])
+ checkBeyondEnd(9339,1925)
  checkTargetYear([])
 }
 

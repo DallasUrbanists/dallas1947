@@ -3788,7 +3788,7 @@
       "rank": 84,
       "group": 3,
       "street": "McMillan",
-      "status": "available",
+      "status": "in-progress",
       "landmarks": [],
       "streetcars": [],
       "buses": [
@@ -3810,7 +3810,20 @@
         "Stop"
       ],
       "unconfirmed": [],
-      "jobStatus": "available"
+      "jobStatus": "complete",
+      "draft": "mcmillan",
+      "note": "Compare the 1955 apartment list (806917/1846) with the 1944–45 guide and obtain the 1946–48 paving acceptance records north of McCommas through Mockingbird. Check both faces, Madera, Sears, Melrose and Yale against assessment plats (index pp.44,47,49,56,98). Verify the Henderson corner and the short Vanderbilt route 34 turn on operating sheets. Keep the later divided approach and the zero-width median reading separate.",
+      "visitor": {
+        "slug": "mcmillan",
+        "name": "McMillan Avenue",
+        "type": "Avenue",
+        "story": "The 1944–45 directory takes McMillan north from Henderson to McCommas. A cleaner and a grocery stood near the southern end. Farther north the guide lists the McMillan Apartments at 2114–16, between Melrose and Richmond. It names the crossings beyond Vickery even where it gives few addresses.",
+        "limits": "Today the avenue continues to Mockingbird. The city gives the same 1925 paving year on both sides of McCommas. That date alone cannot tell us when the northern blocks opened. The map stops at McCommas and uses the later road to estimate the corners and width.",
+        "directory": {
+          "label": "1944–45 directory from Henderson to McCommas",
+          "url": "https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3144/"
+        }
+      }
     },
     {
       "rank": 85,
