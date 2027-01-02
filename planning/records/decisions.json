@@ -1,0 +1,101 @@
+[
+  {
+    "id": "DEC-001",
+    "status": "accepted",
+    "authority": "Project owner",
+    "previous": "Hosted SQL as the master knowledge store",
+    "outcome": "Git holds publishable knowledge and decisions so changes can be reviewed, replayed and built offline. PostgreSQL and PostGIS are optional working tools.",
+    "rationale": "Support offline research, reviewable diffs and reconstruction of past revisions.",
+    "source": "knowledge.md"
+  },
+  {
+    "id": "DEC-002",
+    "status": "accepted",
+    "authority": "Project owner",
+    "previous": "Construction and testing on a historical claim",
+    "outcome": "Separate evidence, canon, implementation, checks and work status. A checked model can depict an intentional exception.",
+    "rationale": "A test proves implementation behavior, while a historical claim needs evidence.",
+    "source": "knowledge.md"
+  },
+  {
+    "id": "DEC-003",
+    "status": "accepted",
+    "authority": "Project owner",
+    "previous": "Individual research before modeling the whole city",
+    "outcome": "Establish citywide and district defaults early. Preserve detailed Downtown research and refine individual sites throughout Beta.",
+    "rationale": "Reach a convincing citywide baseline in Alpha without inventing evidence for every house.",
+    "source": "knowledge.md"
+  },
+  {
+    "id": "DEC-004",
+    "status": "accepted",
+    "authority": "Project owner",
+    "previous": "Project as a public site name",
+    "outcome": "Use Portal for the introduction to the whole project.",
+    "rationale": "Distinguish the entrance site from the whole Dallas 1947 undertaking.",
+    "source": "products.md"
+  },
+  {
+    "id": "DEC-005",
+    "status": "accepted",
+    "authority": "Project owner",
+    "previous": "Contextual Game and Atlas navigation",
+    "outcome": "Protect immersion. Share data while keeping the Game independent. Only its title screen may link to Atlas. Only the shared header may launch the Game from Atlas.",
+    "rationale": "Keep players immersed and preserve the entry sequence.",
+    "source": "products.md"
+  },
+  {
+    "id": "DEC-006",
+    "status": "accepted",
+    "authority": "Project owner",
+    "previous": "Atlas in a compulsory 1947 voice with a global audit switch",
+    "outcome": "Allow a present-day encyclopedia. Keep evidence accessible to readers and move technical review to Workshop.",
+    "rationale": "Give readers evidence in context and give technical reviewers purpose-built tools.",
+    "source": "products.md"
+  },
+  {
+    "id": "DEC-007",
+    "status": "accepted",
+    "authority": "Project owner",
+    "previous": "Reuse the old Roadmap hierarchy",
+    "outcome": "Salvage useful data, retire the presentation and start planning from current outcomes.",
+    "rationale": "Recover valuable data without inheriting obsolete progress weights.",
+    "source": "products.md"
+  },
+  {
+    "id": "DEC-008",
+    "status": "accepted",
+    "authority": "Project owner",
+    "previous": "Phase numbers, conversations and standalone copies as handoffs",
+    "outcome": "Use stable work IDs, tracked decisions, remote checkpoints and replaceable previews.",
+    "rationale": "Recover work without chats, keep references stable and limit duplicate builds.",
+    "source": "continuity.md"
+  },
+  {
+    "id": "DEC-009",
+    "status": "accepted",
+    "authority": "Project owner",
+    "previous": "One custom application per review",
+    "outcome": "Use shared Workshop tools with reusable tasks, revision-bound feedback and contributor credits.",
+    "rationale": "Support volunteers without requiring a local developer toolchain.",
+    "source": "workshop.md"
+  },
+  {
+    "id": "DEC-010",
+    "status": "accepted",
+    "authority": "Project owner",
+    "previous": "Different approval paths hidden in individual task prompts",
+    "outcome": "Use shared contributor policy, technical validation for everyone, and independent review for contributors with a personal owner exception.",
+    "rationale": "Preserve independent checks and the owner’s editorial authority.",
+    "source": "governance.md"
+  },
+  {
+    "id": "DEC-011",
+    "status": "accepted",
+    "authority": "Project owner",
+    "previous": "Implicit release readiness",
+    "outcome": "Require all Closed Beta gates for the same candidate and keep unknowns open.",
+    "rationale": "Make release readiness measurable without averaging away missing neighborhoods or unmet goals.",
+    "source": "closed-beta.md"
+  }
+]

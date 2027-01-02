@@ -1,0 +1,141 @@
+[
+  {
+    "id": "CB-P1",
+    "status": "open",
+    "outcome": "Portal on Dallas1947.com, global navigation, descriptions of all sites, blog feed and owner greenlight",
+    "proposedEvidence": "Public smoke test, section inclusion/exclusion check and recorded sign-off",
+    "requirements": [
+      "REQ-WEB-001",
+      "REQ-PORTAL-001"
+    ]
+  },
+  {
+    "id": "CB-K1",
+    "status": "open",
+    "outcome": "Every street inside the March 2, 1947 city limits researched against historical evidence. Owner personally reviews and accepts each street, name and alignment as the best estimate",
+    "proposedEvidence": "Reconciled historical coverage map, candidate disposition register, evidence and explicit owner acceptance tied to each accepted street revision",
+    "requirements": [
+      "REQ-MAP-001"
+    ]
+  },
+  {
+    "id": "CB-K2",
+    "status": "open",
+    "outcome": "At least 80% high-confidence alignment on March 2, 1947",
+    "proposedEvidence": "Ratio of verified centerline length to all in-scope canonical centerline length, with gaps mapped",
+    "requirements": [
+      "REQ-MAP-002"
+    ]
+  },
+  {
+    "id": "CB-K3",
+    "status": "open",
+    "outcome": "At least 90% high-confidence names on March 2, 1947",
+    "proposedEvidence": "Ratio of verified name assignments to all required dated street-name assignments, including unresolved names",
+    "requirements": [
+      "REQ-MAP-002"
+    ]
+  },
+  {
+    "id": "CB-K4",
+    "status": "open",
+    "outcome": "Canonized Downtown boundary for planning",
+    "proposedEvidence": "Versioned polygon, purpose and inclusion rule approved. No historical boundary claim",
+    "requirements": [
+      "REQ-DT-001"
+    ]
+  },
+  {
+    "id": "CB-K5",
+    "status": "open",
+    "outcome": "Search attempted on 100% of modern standing Downtown buildings",
+    "proposedEvidence": "One documented search or more for every inventory ID, including negative results",
+    "requirements": [
+      "REQ-DT-002"
+    ]
+  },
+  {
+    "id": "CB-K6",
+    "status": "open",
+    "outcome": "Evidence cataloged on at least 90% of those same buildings",
+    "proposedEvidence": "At least one qualifying cataloged item linked to each counted building, without requiring it to verify survival in 1947",
+    "requirements": [
+      "REQ-DT-002"
+    ]
+  },
+  {
+    "id": "CB-K7",
+    "status": "open",
+    "outcome": "Canonized reconstruction for 100% of modern Downtown buildings verified standing in 1947",
+    "proposedEvidence": "Every qualifying building has an accepted reconstruction linked to the same historical structure, with unresolved identity cases reported separately",
+    "requirements": [
+      "REQ-DT-003"
+    ]
+  },
+  {
+    "id": "CB-G1",
+    "status": "open",
+    "outcome": "Game on its own subdomain with all core mechanics established",
+    "proposedEvidence": "Actual host check, owner-defined mechanics list and end-to-end scenarios on supported devices",
+    "requirements": [
+      "REQ-GAME-001"
+    ]
+  },
+  {
+    "id": "CB-G2",
+    "status": "open",
+    "outcome": "Full parity of the game map and transit services with canon",
+    "proposedEvidence": "Compare IDs, alignments, names, stops, route patterns, service calendars and playable connections with the same resolved canon. Report missing, extra and divergent records",
+    "requirements": [
+      "REQ-GAME-003"
+    ]
+  },
+  {
+    "id": "CB-G3",
+    "status": "open",
+    "outcome": "Every mapped street reachable on foot and citywide access by walking and transit",
+    "proposedEvidence": "Compare map to actual pedestrian collision/navigation paths, test barriers and disconnected components, verify transit plus walking journeys across the city",
+    "requirements": [
+      "REQ-GAME-004"
+    ]
+  },
+  {
+    "id": "CB-G4",
+    "status": "open",
+    "outcome": "All services rideable",
+    "proposedEvidence": "For every operating service and relevant pattern, check reachable boarding, scheduled ride, alighting and onward movement in the game",
+    "requirements": [
+      "REQ-GAME-005"
+    ]
+  },
+  {
+    "id": "CB-G5",
+    "status": "open",
+    "outcome": "Canonical structures placed as expected, believable buildings, streets and streetscapes citywide",
+    "proposedEvidence": "Automated placement, clipping, scale, repetition and coverage checks plus reviewed scenes across every district type, street class and boundary condition",
+    "requirements": [
+      "REQ-ZONE-001",
+      "REQ-GAME-006"
+    ]
+  },
+  {
+    "id": "CB-A1",
+    "status": "open",
+    "outcome": "Atlas displays zero stale knowledgebase content, global header and owner greenlight",
+    "proposedEvidence": "Clean build resolves every published assertion and revision. No stale displayed records. Unpublished records need no article. Test deployed outputs and owner review",
+    "requirements": [
+      "REQ-WEB-001",
+      "REQ-ATLAS-001"
+    ]
+  },
+  {
+    "id": "CB-W1",
+    "status": "open",
+    "outcome": "Workshop global header and owner greenlight",
+    "proposedEvidence": "Working site and cross-site navigation reviewed by owner. Advanced editing, training and collaboration features are not automatically launch blockers",
+    "requirements": [
+      "REQ-WEB-001",
+      "REQ-WS-001"
+    ]
+  }
+]

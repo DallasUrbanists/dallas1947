@@ -1,0 +1,327 @@
+[
+  {
+    "id": "REQ-DATA-001",
+    "status": "accepted",
+    "scope": "Knowledge",
+    "owner": "Project owner",
+    "outcome": "Keep publishable knowledge in Git and preserve restricted originals privately.",
+    "acceptance": "Build from a clean clone without the private archive. Recreate the optional spatial database and compare exported records.",
+    "decisions": [
+      "DEC-001"
+    ]
+  },
+  {
+    "id": "REQ-DATA-002",
+    "status": "accepted",
+    "scope": "Knowledge",
+    "owner": "Project owner",
+    "outcome": "Separate claims, canon decisions, work state, implementation and tests.",
+    "acceptance": "Contradict a 605 Elm paint choice in a fixture. Flag the decision for review without changing canon or inferring historical accuracy from tests.",
+    "decisions": [
+      "DEC-002"
+    ]
+  },
+  {
+    "id": "REQ-DATA-003",
+    "status": "accepted",
+    "scope": "Knowledge",
+    "owner": "Project owner",
+    "outcome": "Preserve identity, provenance and dated relationships through migration.",
+    "acceptance": "Resolve both Palace sites, shared IN-070, a repeated model part and a held site after reimport.",
+    "decisions": [
+      "DEC-001",
+      "DEC-002",
+      "DEC-007"
+    ]
+  },
+  {
+    "id": "REQ-ZONE-001",
+    "status": "accepted",
+    "scope": "Procedural canon",
+    "owner": "Project owner",
+    "outcome": "Provide deterministic citywide defaults with overlapping, editable zones and individual exceptions.",
+    "acceptance": "Regenerate a residential block and transit corridor twice. Check stable unrelated features, explicit overrides and reported priority conflicts.",
+    "decisions": [
+      "DEC-003",
+      "DEC-002"
+    ]
+  },
+  {
+    "id": "REQ-MAP-001",
+    "status": "accepted",
+    "scope": "Street inventory",
+    "owner": "Project owner",
+    "outcome": "Research every street within the historical city and record personal owner acceptance.",
+    "acceptance": "Reconcile candidate streets and gaps against period sources. Inspect owner decisions for every accepted street.",
+    "decisions": [
+      "DEC-011",
+      "DEC-002"
+    ]
+  },
+  {
+    "id": "REQ-MAP-002",
+    "status": "accepted",
+    "scope": "Street inventory",
+    "owner": "Project owner",
+    "outcome": "Assess alignment and names independently for March 2, 1947.",
+    "acceptance": "Report separate coverage ratios, raw denominators and exclusions using approved definitions. Check each linked gate.",
+    "decisions": [
+      "DEC-011",
+      "DEC-002"
+    ]
+  },
+  {
+    "id": "REQ-DT-001",
+    "status": "accepted",
+    "scope": "Downtown",
+    "owner": "Project owner",
+    "outcome": "Adopt a Downtown polygon for development planning only.",
+    "acceptance": "Record the approved version, purpose and inclusion rule separately from historical geography.",
+    "decisions": [
+      "DEC-011",
+      "DEC-002"
+    ]
+  },
+  {
+    "id": "REQ-DT-002",
+    "status": "accepted",
+    "scope": "Downtown",
+    "owner": "Project owner",
+    "outcome": "Track attempts, cataloged evidence and verified survivors against a dated building inventory.",
+    "acceptance": "A negative search counts only as an attempt. Check distinct populations and show unresolved survival cases.",
+    "decisions": [
+      "DEC-011",
+      "DEC-002"
+    ]
+  },
+  {
+    "id": "REQ-DT-003",
+    "status": "accepted",
+    "scope": "Downtown",
+    "owner": "Project owner",
+    "outcome": "Provide an accepted reconstruction for every verified surviving 1947 structure.",
+    "acceptance": "Join survivors to accepted decisions by physical identity and list any unmatched buildings.",
+    "decisions": [
+      "DEC-011",
+      "DEC-003"
+    ]
+  },
+  {
+    "id": "REQ-GAME-001",
+    "status": "accepted",
+    "scope": "Game",
+    "owner": "Project owner",
+    "outcome": "Run Game independently with its core mechanics established.",
+    "acceptance": "Check the play host and owner-defined gameplay scenarios on supported devices.",
+    "decisions": [
+      "DEC-005",
+      "DEC-011"
+    ]
+  },
+  {
+    "id": "REQ-GAME-002",
+    "status": "accepted",
+    "scope": "Game",
+    "owner": "Project owner",
+    "outcome": "Preserve immersion with in-game knowledge and no contextual Atlas links.",
+    "acceptance": "Exercise map, places and transit without external navigation. Verify only the Game title and common header exceptions.",
+    "decisions": [
+      "DEC-005"
+    ]
+  },
+  {
+    "id": "REQ-GAME-003",
+    "status": "accepted",
+    "scope": "Game",
+    "owner": "Project owner",
+    "outcome": "Match playable map and transit content to the same canon revision.",
+    "acceptance": "Compare street, route, service and stop identities, geometry and schedules for missing or divergent entries.",
+    "decisions": [
+      "DEC-011",
+      "DEC-002"
+    ]
+  },
+  {
+    "id": "REQ-GAME-004",
+    "status": "accepted",
+    "scope": "Game",
+    "owner": "Project owner",
+    "outcome": "Make mapped streets accessible on foot and the city accessible by transit plus walking.",
+    "acceptance": "Check pedestrian movement against collision geometry, transfers and agreed access scenarios.",
+    "decisions": [
+      "DEC-011"
+    ]
+  },
+  {
+    "id": "REQ-GAME-005",
+    "status": "accepted",
+    "scope": "Game",
+    "owner": "Project owner",
+    "outcome": "Make every service rideable.",
+    "acceptance": "Board, ride and alight on every applicable pattern and verify onward movement.",
+    "decisions": [
+      "DEC-011"
+    ]
+  },
+  {
+    "id": "REQ-GAME-006",
+    "status": "accepted",
+    "scope": "Game",
+    "owner": "Project owner",
+    "outcome": "Place expected structures and provide credible citywide streetscapes.",
+    "acceptance": "Check placement and access, then compare representative scenes against approved visual examples.",
+    "decisions": [
+      "DEC-003",
+      "DEC-011"
+    ]
+  },
+  {
+    "id": "REQ-WEB-001",
+    "status": "accepted",
+    "scope": "Public sites",
+    "owner": "Project owner",
+    "outcome": "Share a global header across Portal, Atlas and Workshop only.",
+    "acceptance": "Test navigation on all three sites. Game launches normally without location transfer and has no global header.",
+    "decisions": [
+      "DEC-004",
+      "DEC-005"
+    ]
+  },
+  {
+    "id": "REQ-PORTAL-001",
+    "status": "accepted",
+    "scope": "Portal",
+    "owner": "Project owner",
+    "outcome": "Introduce all destinations on Dallas1947.com and publish project news.",
+    "acceptance": "Test destination links and the blog feed with relevant and unrelated posts. Obtain owner sign-off.",
+    "decisions": [
+      "DEC-004",
+      "DEC-011"
+    ]
+  },
+  {
+    "id": "REQ-ATLAS-001",
+    "status": "accepted",
+    "scope": "Atlas",
+    "owner": "Project owner",
+    "outcome": "Keep every displayed assertion synchronized while allowing selective coverage.",
+    "acceptance": "Resolve every displayed claim against the published knowledge revision and obtain owner sign-off.",
+    "decisions": [
+      "DEC-006",
+      "DEC-011"
+    ]
+  },
+  {
+    "id": "REQ-ATLAS-002",
+    "status": "accepted",
+    "scope": "Atlas",
+    "owner": "Project owner",
+    "outcome": "Use an encyclopedic voice and expose relevant evidence in ordinary reading.",
+    "acceptance": "Check claims, caveats, direct record links and transfer of technical audit features to Workshop before retiring the switch.",
+    "decisions": [
+      "DEC-006"
+    ]
+  },
+  {
+    "id": "REQ-WEB-002",
+    "status": "accepted",
+    "scope": "Roadmap",
+    "owner": "Project owner",
+    "outcome": "Salvage useful inputs and retire the legacy page and hierarchy.",
+    "acceptance": "Verify migrated consumers, source references and equivalent outputs before decommissioning old paths.",
+    "decisions": [
+      "DEC-007"
+    ]
+  },
+  {
+    "id": "REQ-WS-001",
+    "status": "accepted",
+    "scope": "Workshop",
+    "owner": "Project owner",
+    "outcome": "Provide the Workshop destination for owner review.",
+    "acceptance": "Exercise cross-site navigation and record the owner’s greenlight.",
+    "decisions": [
+      "DEC-009",
+      "DEC-011"
+    ]
+  },
+  {
+    "id": "REQ-WS-002",
+    "status": "accepted",
+    "scope": "Workshop",
+    "owner": "Project owner",
+    "outcome": "Support reusable reviews, human and AI-assisted submissions, and training without requiring Git.",
+    "acceptance": "Reuse a viewer across two buildings, reopen a pinned comment on the right revision and complete a practice task without production writes.",
+    "decisions": [
+      "DEC-009"
+    ]
+  },
+  {
+    "id": "REQ-WS-003",
+    "status": "accepted",
+    "scope": "Workshop",
+    "owner": "Project owner",
+    "outcome": "Provide entity history, attribution and visual PR comparisons.",
+    "acceptance": "Trace a direct edit, an inherited change and a research-only revision. Distinguish proposal, acceptance and release.",
+    "decisions": [
+      "DEC-009",
+      "DEC-001"
+    ]
+  },
+  {
+    "id": "REQ-PLAN-001",
+    "status": "accepted",
+    "scope": "Continuity",
+    "owner": "Project owner",
+    "outcome": "Preserve project decisions and stable planning identities across changes in sequence.",
+    "acceptance": "Insert a prerequisite, move work and split it while resolving every old identifier and original label.",
+    "decisions": [
+      "DEC-008"
+    ]
+  },
+  {
+    "id": "REQ-PLAN-002",
+    "status": "accepted",
+    "scope": "Continuity",
+    "owner": "Project owner",
+    "outcome": "Recover active work without the original computer or conversation history.",
+    "acceptance": "Use the clean-machine drill to identify the current plan, tested revision, open choices and next check.",
+    "decisions": [
+      "DEC-008"
+    ]
+  },
+  {
+    "id": "REQ-PLAN-003",
+    "status": "accepted",
+    "scope": "Continuity",
+    "owner": "Project owner",
+    "outcome": "Limit preview accumulation without losing evidence or work.",
+    "acceptance": "Inventory original files and worktrees. Preserve the last passing preview after failure and test recovery before retirement.",
+    "decisions": [
+      "DEC-008",
+      "DEC-009"
+    ]
+  },
+  {
+    "id": "REQ-GOV-001",
+    "status": "accepted",
+    "scope": "Governance",
+    "owner": "Project owner",
+    "outcome": "Align human and agent guidance and isolate untrusted content from release authority.",
+    "acceptance": "Reconcile scheduled jobs, verify current instructions and test that a candidate cannot weaken its own validation.",
+    "decisions": [
+      "DEC-010"
+    ]
+  },
+  {
+    "id": "REQ-GOV-002",
+    "status": "accepted",
+    "scope": "Governance",
+    "owner": "Project owner",
+    "outcome": "Enforce independent contributor review with the owner exception and technical checks.",
+    "acceptance": "Test both contributor and owner PRs. Confirm agents cannot inherit owner bypass.",
+    "decisions": [
+      "DEC-010"
+    ]
+  }
+]
