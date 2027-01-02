@@ -2,27 +2,32 @@
   "id": "CONT-04",
   "owner": "Planning maintainer",
   "branch": "planning/cont-04",
-  "testedRevision": "9fde84259021c408b53d911574fd199adb08fd88",
+  "testedRevision": "5875d11bf7a034dd177f432edf839d78e6a9ca88",
   "checks": [
     {
       "check": "node tools/planning.mjs check upstream/main",
       "result": "passed",
-      "evidence": "64 records checked against 7c1b7a9. CONT-05 was ready in the proposal."
+      "evidence": "64 records checked against 7c1b7a9. CONT-05 was ready in this proposal."
     },
     {
       "check": "node tools/recovery.mjs check",
       "result": "passed",
-      "evidence": "The bootstrap, generated entry points and method routes matched before adding this note."
+      "evidence": "Shared entry points, guidance and both handoffs validated before refreshing this checkpoint."
     },
     {
       "check": "node --test tests/automations.mjs tests/recovery.mjs tests/planning.mjs",
       "result": "passed",
-      "evidence": "All 18 tests passed after the street release. The local Git exercise verified an unchanged main and one simulated PR after a retry. Windows required local Git transport outside the sandbox."
+      "evidence": "22 tests passed. A local Git remote and simulated PRs exercised retry, fast-forward, freeze, continued research, review drift, provenance and rejection recovery. Git transport ran outside the Windows sandbox."
+    },
+    {
+      "check": "git diff --exit-code upstream/main HEAD -- research/runs",
+      "result": "passed",
+      "evidence": "No live run data in the change introducing the reader."
     }
   ],
-  "summary": "Reconciled the three writer prompts and checked saved settings. Added reviewed-method routes, job bindings, queue-specific procedures and a read-only delivery check. The existing street run finished independently. Archive monitors were unchanged.",
-  "remaining": "After acceptance verify main, replace transitional procedure detail with the short bindings while preserving private settings and check the next normal run receipts. Recheck the pending World Map review separately.",
-  "blockers": "Private Library policy and integration ledger ownership were not independently verified. Prompt limits do not enforce server protections. No live research run was triggered for testing.",
-  "nextAction": "Once accepted, check the merged instructions and active jobs. For CONT-05 inventory repository protections, contributor identity and required checks before testing independent review and owner exceptions.",
-  "expected": "Each writer preserves its checkpoint and submits a fixed PR for independent review. CONT-05 should verify recovery of unfinished remote work and prevent unauthorized changes to main."
+  "summary": "Three writer prompts were updated and read back without schedule changes. Permanent queues keep independent work moving. Owned drafts can advance until review starts. Bounded observations are advisory. Run records trace methods and downstream effects. Existing fixed reviews, including photo PR #6 at cutover, remain frozen.",
+  "remaining": "After acceptance verify main and reconcile private transitional receipts before using the run schema. Check the next normal run of each writer, then shorten the transition prompts without losing private settings or job preferences. Initialize building-sync only on first verified eligible work.",
+  "blockers": "The private Library and building ledger were not independently verified. A passive view is invisible. GitHub state can change during a push. Checks are advisory until server enforcement. No scheduled job was started to test the change.",
+  "nextAction": "Once accepted, verify the current policy and live review ownership before CONT-05. Investigate server controls for immutable review heads, contributor approvals and the owner exception. Keep any unrelated review pending its own authorization.",
+  "expected": "A later run updates only its matching eligible draft or holds the reviewed SHA while independent queue work continues. Unresolved rejected dependencies block affected submissions."
 }
