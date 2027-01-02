@@ -1,0 +1,1246 @@
+{
+  "review": [],
+  "unmatched": {
+    "pavement": [
+      84594,
+      84595,
+      84596
+    ],
+    "ways": [],
+    "cbd": []
+  },
+  "target": "1947-03-02",
+  "status": "in-progress",
+  "direction": "Cedar Hill east through Beckley toward North Denley",
+  "units": "Atlas feet for traces. Grid offsets in metres. Grid profiles are provisional.",
+  "history": [
+    {
+      "id": "sixth-woodlawn",
+      "sheets": "1944â€“45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1441/ . Compare 1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1341/ and D35 routes 20 and 22.",
+      "note": "Later pavement locates the two faces. Check lots and curbs against Oak Cliff plats. Do not carry the western line beyond Cedar Hill without a Van Buren tie.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "sixth-haines",
+      "sheets": "1944â€“45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1441/ . Compare 1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1341/ and D35 routes 20 and 22.",
+      "note": "Later pavement locates the two faces. Check lots and curbs against Oak Cliff plats. Do not carry the western line beyond Cedar Hill without a Van Buren tie.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "sixth-bishop",
+      "sheets": "1944â€“45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1441/ . Compare 1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1341/ and D35 routes 20 and 22.",
+      "note": "Later pavement locates the two faces. Check lots and curbs against Oak Cliff plats. Do not carry the western line beyond Cedar Hill without a Van Buren tie.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "sixth-madison",
+      "sheets": "1944â€“45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1441/ . Compare 1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1341/ and D35 routes 20 and 22.",
+      "note": "Later pavement locates the two faces. Check lots and curbs against Oak Cliff plats. Do not carry the western line beyond Cedar Hill without a Van Buren tie.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "sixth-elsbeth",
+      "sheets": "1944â€“45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1441/ . Compare 1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1341/ and D35 routes 20 and 22.",
+      "note": "Later pavement locates the two faces. Check lots and curbs against Oak Cliff plats. Do not carry the western line beyond Cedar Hill without a Van Buren tie.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "sixth-zang",
+      "sheets": "1944â€“45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1441/ . Compare 1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1341/ and D35 routes 20 and 22.",
+      "note": "Later pavement locates the two faces. Check lots and curbs against Oak Cliff plats. Do not carry the western line beyond Cedar Hill without a Van Buren tie.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "sixth-beckley",
+      "sheets": "1944â€“45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1441/ . Compare 1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1341/ and D35 routes 20 and 22.",
+      "note": "Later pavement locates the two faces. Check lots and curbs against Oak Cliff plats. Do not carry the western line beyond Cedar Hill without a Van Buren tie.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "sixth-crawford",
+      "sheets": "1944â€“45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1441/ . Compare 1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1341/ and D35 routes 20 and 22.",
+      "note": "Later pavement locates the two faces. Check lots and curbs against Oak Cliff plats. Do not carry the western line beyond Cedar Hill without a Van Buren tie.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "sixth-patton",
+      "sheets": "1944â€“45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1441/ . Compare 1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1341/ and D35 routes 20 and 22.",
+      "note": "Later pavement locates the two faces. Check lots and curbs against Oak Cliff plats. Do not carry the western line beyond Cedar Hill without a Van Buren tie.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "sixth-denver",
+      "sheets": "1944â€“45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1441/ . Compare 1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1341/ and D35 routes 20 and 22.",
+      "note": "Later pavement locates the two faces. Check lots and curbs against Oak Cliff plats. Do not carry the western line beyond Cedar Hill without a Van Buren tie.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "sixth-lake-cliff",
+      "sheets": "1944â€“45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1441/ . Compare 1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1341/ and D35 routes 20 and 22.",
+      "note": "Later pavement locates the two faces. Check lots and curbs against Oak Cliff plats. Do not carry the western line beyond Cedar Hill without a Van Buren tie.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "sixth-starr",
+      "sheets": "1944â€“45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1441/ . Compare 1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1341/ and D35 routes 20 and 22.",
+      "note": "Later pavement locates the two faces. Check lots and curbs against Oak Cliff plats. Do not carry the western line beyond Cedar Hill without a Van Buren tie.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "sixth-lansing",
+      "sheets": "1944â€“45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1441/ . Compare 1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1341/ and D35 routes 20 and 22.",
+      "note": "Later pavement locates the two faces. Check lots and curbs against Oak Cliff plats. Do not carry the western line beyond Cedar Hill without a Van Buren tie.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "sixth-marsalis",
+      "sheets": "1944â€“45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1441/ . Compare 1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1341/ and D35 routes 20 and 22.",
+      "note": "Later pavement locates the two faces. Check lots and curbs against Oak Cliff plats. Do not carry the western line beyond Cedar Hill without a Van Buren tie.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "sixth-lancaster",
+      "sheets": "1944â€“45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1441/ . Compare 1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1341/ and D35 routes 20 and 22.",
+      "note": "Later pavement locates the two faces. Check lots and curbs against Oak Cliff plats. Do not carry the western line beyond Cedar Hill without a Van Buren tie.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "sixth-ewing",
+      "sheets": "1944â€“45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1441/ . Compare 1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1341/ and D35 routes 20 and 22.",
+      "note": "Later pavement locates the two faces. Check lots and curbs against Oak Cliff plats. Do not carry the western line beyond Cedar Hill without a Van Buren tie.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "sixth-jefferson",
+      "sheets": "1944â€“45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1441/ . Compare 1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1341/ and D35 routes 20 and 22.",
+      "note": "Later pavement locates the two faces. Check lots and curbs against Oak Cliff plats. Do not carry the western line beyond Cedar Hill without a Van Buren tie.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "sixth-eads",
+      "sheets": "1944â€“45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1441/ . Compare 1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1341/ and D35 routes 20 and 22.",
+      "note": "921 and 1003â€“1029 bracket Fleming. Estimate the lost line between stubs. Check Weaver and the substation lot before cutting.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "sixth-denley",
+      "sheets": "1944â€“45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1441/ . Compare 1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1341/ and D35 routes 20 and 22.",
+      "note": "Project the heading to the North Denley centerline. Check access past 1102 on subdivision plans.",
+      "measured1947WidthFt": null
+    }
+  ],
+  "segments": [
+    {
+      "id": "sixth-woodlawn",
+      "from": "sixth-woodlawn-start",
+      "to": "sixth-woodlawn-end",
+      "trace": [
+        [
+          -9758.012,
+          8668.934
+        ],
+        [
+          -9568.308,
+          8670.135
+        ],
+        [
+          -9381.524,
+          8671.299
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "Typical 30 ft west blocks as proxy. East pavement varies. Zero median values do not measure a street. Walks, grade and access unknown.",
+      "stationFt": [
+        0,
+        376.5
+      ],
+      "section": {
+        "block": "Cedar Hill to Woodlawn",
+        "provisionalFt": 30,
+        "readings": [
+          {
+            "id": 88823,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 49609,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 505657076,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          88823,
+          49609
+        ],
+        "ways": [
+          505657076
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "sixth-haines",
+      "from": "sixth-haines-start",
+      "to": "sixth-haines-end",
+      "trace": [
+        [
+          -9381.524,
+          8671.299
+        ],
+        [
+          -9207.311,
+          8670.244
+        ],
+        [
+          -9034.113,
+          8669.225
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "Typical 30 ft west blocks as proxy. East pavement varies. Zero median values do not measure a street. Walks, grade and access unknown.",
+      "stationFt": [
+        376.5,
+        723.91
+      ],
+      "section": {
+        "block": "Woodlawn to Haines",
+        "provisionalFt": 30,
+        "readings": [
+          {
+            "id": 49606,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 88824,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 505657076,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          49606,
+          88824
+        ],
+        "ways": [
+          505657076
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "sixth-bishop",
+      "from": "sixth-bishop-start",
+      "to": "sixth-bishop-end",
+      "trace": [
+        [
+          -9034.113,
+          8669.225
+        ],
+        [
+          -8847.698,
+          8668.825
+        ],
+        [
+          -8637.831,
+          8668.534
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "Typical 30 ft west blocks as proxy. East pavement varies. Zero median values do not measure a street. Walks, grade and access unknown.",
+      "stationFt": [
+        723.91,
+        1120.2
+      ],
+      "section": {
+        "block": "Haines to Bishop",
+        "provisionalFt": 30,
+        "readings": [
+          {
+            "id": 88825,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 48568,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 505657076,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          88825,
+          48568
+        ],
+        "ways": [
+          505657076
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "sixth-madison",
+      "from": "sixth-madison-start",
+      "to": "sixth-madison-end",
+      "trace": [
+        [
+          -8637.831,
+          8668.534
+        ],
+        [
+          -8432.205,
+          8668.425
+        ],
+        [
+          -8232.912,
+          8668.643
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "Typical 30 ft west blocks as proxy. East pavement varies. Zero median values do not measure a street. Walks, grade and access unknown.",
+      "stationFt": [
+        1120.2,
+        1525.11
+      ],
+      "section": {
+        "block": "Bishop to Madison",
+        "provisionalFt": 30,
+        "readings": [
+          {
+            "id": 88826,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 49484,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 505657076,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          88826,
+          49484
+        ],
+        "ways": [
+          505657076
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "sixth-elsbeth",
+      "from": "sixth-elsbeth-start",
+      "to": "sixth-elsbeth-end",
+      "trace": [
+        [
+          -8232.912,
+          8668.643
+        ],
+        [
+          -8038.106,
+          8668.497
+        ],
+        [
+          -7853.627,
+          8668.352
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "Typical 30 ft west blocks as proxy. East pavement varies. Zero median values do not measure a street. Walks, grade and access unknown.",
+      "stationFt": [
+        1525.11,
+        1904.4
+      ],
+      "section": {
+        "block": "Madison to Elsbeth",
+        "provisionalFt": 30,
+        "readings": [
+          {
+            "id": 88827,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 49481,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 505657076,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          88827,
+          49481
+        ],
+        "ways": [
+          505657076
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "sixth-zang",
+      "from": "sixth-zang-start",
+      "to": "sixth-zang-end",
+      "trace": [
+        [
+          -7853.627,
+          8668.352
+        ],
+        [
+          -7490.755,
+          8664.568
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "Typical 30 ft west blocks as proxy. East pavement varies. Zero median values do not measure a street. Walks, grade and access unknown.",
+      "stationFt": [
+        1904.4,
+        2267.29
+      ],
+      "section": {
+        "block": "Elsbeth to Zang",
+        "provisionalFt": 30,
+        "readings": [
+          {
+            "id": 49479,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 505657076,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          49479
+        ],
+        "ways": [
+          505657076
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "sixth-beckley",
+      "from": "sixth-beckley-start",
+      "to": "sixth-beckley-end",
+      "trace": [
+        [
+          -7490.755,
+          8664.568
+        ],
+        [
+          -7447.294,
+          8666.205
+        ],
+        [
+          -7161.847,
+          8665.041
+        ],
+        [
+          -7099.36,
+          8664.75
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "Typical 30 ft west blocks as proxy. East pavement varies. Zero median values do not measure a street. Walks, grade and access unknown.",
+      "stationFt": [
+        2267.29,
+        2658.72
+      ],
+      "section": {
+        "block": "Zang to Beckley",
+        "provisionalFt": 30,
+        "readings": [
+          {
+            "id": 49477,
+            "year": 2008,
+            "widthFt": null
+          },
+          {
+            "id": 49475,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 9989386,
+            "type": "residential"
+          },
+          {
+            "id": 505657082,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          49477,
+          49475
+        ],
+        "ways": [
+          9989386,
+          505657082
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "sixth-crawford",
+      "from": "sixth-crawford-start",
+      "to": "sixth-crawford-end",
+      "trace": [
+        [
+          -7099.36,
+          8664.75
+        ],
+        [
+          -6748.967,
+          8662.384
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "Typical 30 ft west blocks as proxy. East pavement varies. Zero median values do not measure a street. Walks, grade and access unknown.",
+      "stationFt": [
+        2658.72,
+        3009.12
+      ],
+      "section": {
+        "block": "Beckley to Crawford",
+        "provisionalFt": 30,
+        "readings": [
+          {
+            "id": 49472,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 9952146,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          49472
+        ],
+        "ways": [
+          9952146
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "sixth-patton",
+      "from": "sixth-patton-start",
+      "to": "sixth-patton-end",
+      "trace": [
+        [
+          -6748.967,
+          8662.384
+        ],
+        [
+          -6264.503,
+          8661.839
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "Typical 30 ft west blocks as proxy. East pavement varies. Zero median values do not measure a street. Walks, grade and access unknown.",
+      "stationFt": [
+        3009.12,
+        3493.59
+      ],
+      "section": {
+        "block": "Crawford to Patton",
+        "provisionalFt": 30,
+        "readings": [
+          {
+            "id": 49590,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 9952146,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          49590
+        ],
+        "ways": [
+          9952146
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "sixth-denver",
+      "from": "sixth-denver-start",
+      "to": "sixth-denver-end",
+      "trace": [
+        [
+          -6264.503,
+          8661.839
+        ],
+        [
+          -5927.388,
+          8660.856
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "Typical 30 ft west blocks as proxy. East pavement varies. Zero median values do not measure a street. Walks, grade and access unknown.",
+      "stationFt": [
+        3493.59,
+        3830.7
+      ],
+      "section": {
+        "block": "Patton to Denver",
+        "provisionalFt": 30,
+        "readings": [
+          {
+            "id": 49588,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 9952146,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          49588
+        ],
+        "ways": [
+          9952146
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "sixth-lake-cliff",
+      "from": "sixth-lake-cliff-start",
+      "to": "sixth-lake-cliff-end",
+      "trace": [
+        [
+          -5927.388,
+          8660.856
+        ],
+        [
+          -5692.041,
+          8661.038
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "Typical 30 ft west blocks as proxy. East pavement varies. Zero median values do not measure a street. Walks, grade and access unknown.",
+      "stationFt": [
+        3830.7,
+        4066.05
+      ],
+      "section": {
+        "block": "Denver to Lake Cliff",
+        "provisionalFt": 30,
+        "readings": [
+          {
+            "id": 49444,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 9952146,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          49444
+        ],
+        "ways": [
+          9952146
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "sixth-starr",
+      "from": "sixth-starr-start",
+      "to": "sixth-starr-end",
+      "trace": [
+        [
+          -5692.041,
+          8661.038
+        ],
+        [
+          -5464.777,
+          8659.219
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "Typical 30 ft west blocks as proxy. East pavement varies. Zero median values do not measure a street. Walks, grade and access unknown.",
+      "stationFt": [
+        4066.05,
+        4293.32
+      ],
+      "section": {
+        "block": "Lake Cliff to Starr",
+        "provisionalFt": 30,
+        "readings": [
+          {
+            "id": 49439,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 9952146,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          49439
+        ],
+        "ways": [
+          9952146
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "sixth-lansing",
+      "from": "sixth-lansing-start",
+      "to": "sixth-lansing-end",
+      "trace": [
+        [
+          -5464.777,
+          8659.219
+        ],
+        [
+          -5174.135,
+          8658.564
+        ],
+        [
+          -5122.867,
+          8659.51
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "Typical 30 ft west blocks as proxy. East pavement varies. Zero median values do not measure a street. Walks, grade and access unknown.",
+      "stationFt": [
+        4293.32,
+        4635.24
+      ],
+      "section": {
+        "block": "Starr to Lansing",
+        "provisionalFt": 30,
+        "readings": [
+          {
+            "id": 49438,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 58146,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 9952146,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          49438,
+          58146
+        ],
+        "ways": [
+          9952146
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "sixth-marsalis",
+      "from": "sixth-marsalis-start",
+      "to": "sixth-marsalis-end",
+      "trace": [
+        [
+          -5122.867,
+          8659.51
+        ],
+        [
+          -4873.965,
+          8658.928
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "Typical 30 ft west blocks as proxy. East pavement varies. Zero median values do not measure a street. Walks, grade and access unknown.",
+      "stationFt": [
+        4635.24,
+        4884.14
+      ],
+      "section": {
+        "block": "Lansing to Marsalis",
+        "provisionalFt": 30,
+        "readings": [
+          {
+            "id": 58147,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 9952146,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          58147
+        ],
+        "ways": [
+          9952146
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "sixth-lancaster",
+      "from": "sixth-lancaster-start",
+      "to": "sixth-lancaster-end",
+      "trace": [
+        [
+          -4873.965,
+          8658.928
+        ],
+        [
+          -4641.507,
+          8657.509
+        ],
+        [
+          -4414.49,
+          8656.381
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "Typical 30 ft west blocks as proxy. East pavement varies. Zero median values do not measure a street. Walks, grade and access unknown.",
+      "stationFt": [
+        4884.14,
+        5343.62
+      ],
+      "section": {
+        "block": "Marsalis to Lancaster",
+        "provisionalFt": 30,
+        "readings": [
+          {
+            "id": 89230,
+            "year": 2025,
+            "widthFt": 26
+          },
+          {
+            "id": 49587,
+            "year": 2025,
+            "widthFt": 26
+          }
+        ],
+        "access": [
+          {
+            "id": 9952146,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          89230,
+          49587
+        ],
+        "ways": [
+          9952146
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "sixth-ewing",
+      "from": "sixth-ewing-start",
+      "to": "sixth-ewing-end",
+      "trace": [
+        [
+          -4414.49,
+          8656.381
+        ],
+        [
+          -4191.007,
+          8655.762
+        ],
+        [
+          -3970.044,
+          8655.216
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "Typical 30 ft west blocks as proxy. East pavement varies. Zero median values do not measure a street. Walks, grade and access unknown.",
+      "stationFt": [
+        5343.62,
+        5788.07
+      ],
+      "section": {
+        "block": "Lancaster to Ewing",
+        "provisionalFt": 30,
+        "readings": [
+          {
+            "id": 87981,
+            "year": 2025,
+            "widthFt": 26
+          },
+          {
+            "id": 49585,
+            "year": 2025,
+            "widthFt": 26
+          }
+        ],
+        "access": [
+          {
+            "id": 9952146,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          87981,
+          49585
+        ],
+        "ways": [
+          9952146
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "sixth-jefferson",
+      "from": "sixth-jefferson-start",
+      "to": "sixth-jefferson-end",
+      "trace": [
+        [
+          -3970.044,
+          8655.216
+        ],
+        [
+          -3726.767,
+          8655.216
+        ],
+        [
+          -3425.552,
+          8654.816
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "Typical 30 ft west blocks as proxy. East pavement varies. Zero median values do not measure a street. Walks, grade and access unknown.",
+      "stationFt": [
+        5788.07,
+        6332.56
+      ],
+      "section": {
+        "block": "Ewing to Jefferson",
+        "provisionalFt": 30,
+        "readings": [
+          {
+            "id": 87980,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 59421,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 9952146,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          87980,
+          59421
+        ],
+        "ways": [
+          9952146
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "sixth-eads",
+      "from": "sixth-eads-start",
+      "to": "sixth-eads-end",
+      "trace": [
+        [
+          -3425.552,
+          8654.816
+        ],
+        [
+          -3381.722,
+          8654.78
+        ],
+        [
+          -3151.016,
+          8652.56
+        ],
+        [
+          -3127.41,
+          8652.924
+        ],
+        [
+          -2821.585,
+          8653.433
+        ],
+        [
+          -2631.236,
+          8654.816
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "Typical 30 ft west blocks as proxy. East pavement varies. Zero median values do not measure a street. Walks, grade and access unknown.",
+      "stationFt": [
+        6332.56,
+        7126.9
+      ],
+      "section": {
+        "block": "Jefferson to Eads",
+        "provisionalFt": 30,
+        "readings": [
+          {
+            "id": 61883,
+            "year": 2008,
+            "widthFt": null
+          },
+          {
+            "id": 60809,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 49569,
+            "year": 2025,
+            "widthFt": 36
+          }
+        ],
+        "access": [
+          {
+            "id": 9952141,
+            "type": "residential"
+          },
+          {
+            "id": 1075522538,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          61883,
+          60809,
+          49569
+        ],
+        "ways": [
+          9952141,
+          1075522538
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "sixth-denley",
+      "from": "sixth-denley-start",
+      "to": "sixth-denley-end",
+      "trace": [
+        [
+          -2631.236,
+          8654.816
+        ],
+        [
+          -1754.2697834644912,
+          8654.888832021432
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "Typical 30 ft west blocks as proxy. East pavement varies. Zero median values do not measure a street. Walks, grade and access unknown.",
+      "stationFt": [
+        7126.9,
+        8003.87
+      ],
+      "section": {
+        "block": "Eads to Denley vicinity",
+        "provisionalFt": 30,
+        "readings": [],
+        "access": []
+      },
+      "comparison": {
+        "pavement": [],
+        "ways": [],
+        "cbd": []
+      }
+    }
+  ],
+  "gaps": []
+}

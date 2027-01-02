@@ -3180,7 +3180,7 @@
       "rank": 70,
       "group": 3,
       "street": "Sixth",
-      "status": "available",
+      "status": "in-progress",
       "landmarks": [],
       "streetcars": [],
       "buses": [
@@ -3202,7 +3202,20 @@
         "Stop"
       ],
       "unconfirmed": [],
-      "jobStatus": "available"
+      "jobStatus": "complete",
+      "draft": "sixth",
+      "note": "Compare the 1944–45 heading and 1102 East Sixth with postwar reverse entries at Denley and Van Buren. Check the Cedar Hill extension and both faces on Oak Cliff plats, Fleming and Weaver on pre-Thornton acquisition plans, the Zang median on paving assessments and route 23 against D35. Exclude the SH 356 namesake.",
+      "visitor": {
+        "slug": "sixth",
+        "name": "Sixth Street",
+        "type": "Street",
+        "story": "At Beckley the house numbers begin again. West Sixth passed the Hampton Terrace apartments at 402, just beyond Bishop. East Sixth carried buses between Beckley and Marsalis. Farther east, the 1944–45 guide puts a grocery at 831 and a power substation across Jefferson at 921.",
+        "limits": "The guide names Van Buren and North Denley as the ends. The map starts at Cedar Hill because the western approach is uncertain. East of Jefferson it follows surviving pieces and estimates the line across the later freeway and beyond Eads. The guide lists a house past Eads but does not establish a paved road all the way to Denley.",
+        "directory": {
+          "label": "1944–45 guide, both sides of Beckley",
+          "url": "https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1441/"
+        }
+      }
     },
     {
       "rank": 71,

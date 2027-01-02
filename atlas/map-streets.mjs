@@ -6,6 +6,7 @@ const spellings={
  abrams:['Abrams','Abrams Rd'],
  hawkins:['Hawkins','Hawkins St'],
  preston:['Preston','Preston St'],
+ sixth:['Sixth','Sixth St','E 6th St','W 6th St'],
  beckley:['Beckley','N Beckley Ave','S Beckley Ave'],
  gaston:['Gaston','Gaston Ave'],
  viaduct:['Houston St Viaduct','Houston Street Viaduct'],

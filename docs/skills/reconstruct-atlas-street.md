@@ -452,3 +452,6 @@ Use checkRegisteredSequence with the road ID, intersection ID and zero-based dra
 ### Verify a projected terminus on another draft
 
 Use checkProjectedEnd where the directory supplies a destination but the final crossing is missing. It requires the endpoint to lie inside a host segment and beyond the last two controls in travel order. On Preston project Elm–Pacific to Live Oak and verify both names separately on the World Map. Preston Road has its own directory heading.
+
+### Measure the distance between source pieces
+Before joining stubs inside a section, use checkPavementTransfer with the oriented Dallas IDs and a reviewed distance range. A continuous output trace can hide an unsupported connection. Sixth crosses about 306 feet between 60809 and 49569 on the strength of the pre-freeway listings. Use zero for a shared vertex and check the source direction first.

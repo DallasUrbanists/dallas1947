@@ -8,6 +8,7 @@ import {compareStreet} from '../atlas/main-street.mjs'
 // Review only. Never allocate permanent IDs from a provisional graph limit.
 const [slug,dir='atlas/drafts']=process.argv.slice(2)
 const runs={
+ sixth:[null],
  preston:[null],
  hawkins:[null],
  abrams:[null],
@@ -84,7 +85,7 @@ const city=read('dallas'),osm=read('osm')
 const feet=vm.runInNewContext(fs.readFileSync('roadmap/registration.js','utf8')+';surveyFeet')
 const input=streetInputs(),{junctions}=compileStreets(input),g=input.network.graph
 const surveys=input.observations.filter(o=>o.name.toLowerCase().replace(/[. ]/g,'')===slug).sort((a,b)=>a.points[0][1]-b.points[0][1])
-assert.equal(surveys.length,slug==='liveoak'?1:slug==='olive'?1:slug==='browder'?3:slug==='murphy'?2:slug==='kendall'?1:slug==='prather'?1:['brooklyn','burlington','eighth','hillcrest','marlborough','tremont','tyler','brandon','cantegral','tate','waverly','lancaster','paulus','prescott','exline','forney','fairview','marsalis','viaduct','gaston','beckley','abrams','hawkins','preston','throckmorton','columbia','bishop','state','corinth','bryan','matilda','cedarsprings','colorado','colonial','lindsley','myrtle','seventh','cole','second','beacon','edgefield','jeffersonblvd','mckinney','exposition','parry','haskell','bowen','forest'].includes(slug)?0:slug==='stone'?1:slug==='lane'?1:slug==='parkavenue'?1:slug==='martin'?1:6)
+assert.equal(surveys.length,slug==='liveoak'?1:slug==='olive'?1:slug==='browder'?3:slug==='murphy'?2:slug==='kendall'?1:slug==='prather'?1:['brooklyn','burlington','eighth','hillcrest','marlborough','tremont','tyler','brandon','cantegral','tate','waverly','lancaster','paulus','prescott','exline','forney','fairview','marsalis','viaduct','gaston','beckley','abrams','hawkins','preston','sixth','throckmorton','columbia','bishop','state','corinth','bryan','matilda','cedarsprings','colorado','colonial','lindsley','myrtle','seventh','cole','second','beacon','edgefield','jeffersonblvd','mckinney','exposition','parry','haskell','bowen','forest'].includes(slug)?0:slug==='stone'?1:slug==='lane'?1:slug==='parkavenue'?1:slug==='martin'?1:6)
 const segments=[],gaps=[],history=[]
 const distance=([x,y],[u,v])=>Math.hypot(x-u,y-v)
 const paulSource='1941 directory p. 1323 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1331/ . Compare 1944-45 p. 1436 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3209/ and 1955 p. 1609 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1603/'
@@ -1904,6 +1905,30 @@ if(slug==='preston'){
   s.basis='36 ft provisional width borrowed from the adjoining Jackson block. Exclude modern one-way readings and freeway structures. Grade, walks, curb access and parking unknown.'
  }
 }
+
+function checkPavementTransfer(a,b,min,max){
+ const ft=distance(proxy(a).at(-1),proxy(b)[0])
+ assert(ft>=min&&ft<=max,'Review the transfer between '+a+' and '+b+' at '+ft+' ft')
+}
+if(slug==='sixth'){
+ checkPavementTransfer(60809,49569,305,307)
+ direction='Cedar Hill east through Beckley toward North Denley'
+ checkCorridor(['E 6TH ST','W 6TH ST'],['East 6th Street','West 6th Street'])
+ const src='1944â€“45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1441/ . Compare 1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1341/ and D35 routes 20 and 22.'
+ const note='Later pavement locates the two faces. Check lots and curbs against Oak Cliff plats. Do not carry the western line beyond Cedar Hill without a Van Buren tie.'
+ pavementRun('Cedar Hill',[['Woodlawn',88823,49609],['Haines',49606,88824],['Bishop',88825,48568],['Madison',88826,49484],['Elsbeth',88827,49481],['Zang',49479],['Beckley',49477,49475]],src,note,true)
+ pavementRun('Beckley',[['Crawford',49472],['Patton',49590],['Denver',49588],['Lake Cliff',49444],['Starr',49439],['Lansing',49438,58146],['Marsalis',58147],['Lancaster',89230,49587],['Ewing',87981,49585],['Jefferson',87980,59421]],src,note)
+ const stub=proxy(49569)
+ reach('eads','Jefferson to Eads',[segments.at(-1).trace.at(-1),...proxy(61883).slice(1),...proxy(60809).slice(1),...stub],30,src,'921 and 1003â€“1029 bracket Fleming. Estimate the lost line between stubs. Check Weaver and the substation lot before cutting.',[61883,60809,49569])
+ reach('denley','Eads to Denley vicinity',[stub.at(-1),feet([-96.8055075,32.753814])],30,src,'Project the heading to the North Denley centerline. Check access past 1102 on subdivision plans.',[])
+ checkContinuousSpan('Cedar Hill','Denley vicinity',19)
+ checkTail([84594,84595,84596])
+ for(const s of segments){
+  s.width=30
+  s.basis='Typical 30 ft west blocks as proxy. East pavement varies. Zero median values do not measure a street. Walks, grade and access unknown.'
+ }
+}
+
 
 if(slug==='seventh'){
  direction='West from Beckley to Rosemont, then east from Patton to Denley'
