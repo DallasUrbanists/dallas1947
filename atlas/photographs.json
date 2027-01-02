@@ -2099,7 +2099,8 @@
     "upgrade": false,
     "kind": "Photograph",
     "related": "elm-f054",
-    "evidence": "https://txarchives.org/dalpub/finding_aids/07701.xml"
+    "evidence": "https://txarchives.org/dalpub/finding_aids/07701.xml",
+    "companion": "elm-f062"
   },
   {
     "id": "elm-f056",
@@ -2276,29 +2277,31 @@
   },
   {
     "id": "elm-f062",
-    "title": "Tower audience — Francis Photographers",
-    "date": "Undated",
-    "place": "Elm Street",
-    "credit": "Francis Photographers · UNT · Spotlight on North Texas · UNT Media Library",
+    "title": "Tower Theatre audience and decorated side wall",
+    "date": "Undated · 1951 mural refit reported",
+    "place": "Tower Theatre · auditorium behind 1907 Elm",
+    "credit": "Francis Photographers · UNT Media Library · Spotlight on North Texas · Irby-012",
     "source": "https://texashistory.unt.edu/ark:/67531/metapth1034589/",
     "ratio": 1.2280701754385965,
     "light": "Other",
     "seen": [
       [
         "Petroleum",
-        49,
-        53,
-        "UNT identifies the Tower auditorium"
+        54,
+        29.8,
+        "Upper edge of the wall band between the repeated decorative fields."
       ]
     ],
-    "look": "UNT identifies the Tower auditorium",
-    "caveat": "Use the photograph’s own date when reading signs and storefronts. The model represents March 2, 1947.",
-    "rights": "UNT provides research access. Check reproduction with the contributing collection.",
+    "look": "Oblique audience view with repeated decorative fields divided by vertical wall elements, a low wall band and patterned carpet. The band follows an approximately straight projected edge. Compare F055’s separate rearward auditorium view; no shared distinctive mural or measured anchor can be identified.",
+    "caveat": "UNT gives no exposure date. A retrospective account reports new murals at the 1951 reopening, so these decorations may postdate March 2, 1947. The photograph is not evidence of the audience, exact event, seats, colors, dimensions or access on the target date.",
+    "rights": "UNT research access only; no item-level reproduction clearance verified. Keep the print private and link to the archive.",
     "policy": "https://texashistory.unt.edu/about/portal/policies/",
     "ref": "ELM103",
     "dimensions": "700 × 570",
     "upgrade": false,
-    "kind": "Photograph"
+    "kind": "Photograph",
+    "related": "elm-f055",
+    "evidence": "https://www.cinematreasures.org/theaters/19850/"
   },
   {
     "id": "elm-f063",
