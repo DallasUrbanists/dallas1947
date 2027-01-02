@@ -1,0 +1,2171 @@
+{
+  "review": [],
+  "unmatched": {
+    "pavement": [
+      34420,
+      34715,
+      43052,
+      63449,
+      63448,
+      90061,
+      64413,
+      45320,
+      112472,
+      112471,
+      112459,
+      112463,
+      45226,
+      45225,
+      44020,
+      44723,
+      44721,
+      44718,
+      44716,
+      44715,
+      44086,
+      43686,
+      44087,
+      44597,
+      44595,
+      45136,
+      45135,
+      45134,
+      45133,
+      44091,
+      64541,
+      44633,
+      45125,
+      42219,
+      45248,
+      45247,
+      44696,
+      44594,
+      44704,
+      44706,
+      44636,
+      64539,
+      44709,
+      64540,
+      44694,
+      44404,
+      43674,
+      44407,
+      44587,
+      44590,
+      118058,
+      44016,
+      44017,
+      84174,
+      84171,
+      84175,
+      84172,
+      44006,
+      44576,
+      88342,
+      88343,
+      44567,
+      44570,
+      83569,
+      83207,
+      83269,
+      83270,
+      84193,
+      84185,
+      84184,
+      84192,
+      84191,
+      84183,
+      84743
+    ],
+    "ways": [
+      1431850934,
+      599937570,
+      1029547518,
+      1029543643,
+      441530295,
+      1029580409,
+      599487773,
+      599487774,
+      601405791,
+      9975590,
+      569338595,
+      1050207018,
+      1029561693,
+      1029561695,
+      601405785,
+      9975584,
+      1031923502,
+      765381574,
+      625986223,
+      765383148,
+      765383147,
+      529671292,
+      441530301,
+      601405784,
+      921322431,
+      90990613,
+      844885075,
+      1034380432,
+      569341998
+    ],
+    "cbd": []
+  },
+  "target": "1947-03-02",
+  "status": "in-progress",
+  "direction": "Canton southeast toward Eugene",
+  "units": "Atlas feet for traces. Grid offsets in metres. Grid profiles are provisional.",
+  "history": [
+    {
+      "id": "latimer-eureka",
+      "sheets": "1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1230/ . Compare 1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3111/ and 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1485/ . Ordinance index pp.18,21,71,75,89,116. D35 route 31 and south_dallas.py TIES.",
+      "note": "Keep the bus approach from Commerce outside the Canton heading. Use recovered crossings over the later freeway. Check both faces and Santa Fe switch access against railroad plats. Exclude Good and its ramps.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "latimer-taylor",
+      "sheets": "1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1230/ . Compare 1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3111/ and 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1485/ . Ordinance index pp.18,21,71,75,89,116. D35 route 31 and south_dallas.py TIES.",
+      "note": "Keep the bus approach from Commerce outside the Canton heading. Use recovered crossings over the later freeway. Check both faces and Santa Fe switch access against railroad plats. Exclude Good and its ramps.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "latimer-st-louis-vicinity",
+      "sheets": "1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1230/ . Compare 1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3111/ and 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1485/ . Ordinance index pp.18,21,71,75,89,116. D35 route 31 and south_dallas.py TIES.",
+      "note": "Keep the bus approach from Commerce outside the Canton heading. Use recovered crossings over the later freeway. Check both faces and Santa Fe switch access against railroad plats. Exclude Good and its ramps.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "latimer-paris",
+      "sheets": "1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1230/ . Compare 1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3111/ and 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1485/ . Ordinance index pp.18,21,71,75,89,116. D35 route 31 and south_dallas.py TIES.",
+      "note": "Keep the bus approach from Commerce outside the Canton heading. Use recovered crossings over the later freeway. Check both faces and Santa Fe switch access against railroad plats. Exclude Good and its ramps.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "latimer-eakins",
+      "sheets": "1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1230/ . Compare 1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3111/ and 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1485/ . Ordinance index pp.18,21,71,75,89,116. D35 route 31 and south_dallas.py TIES.",
+      "note": "Keep the bus approach from Commerce outside the Canton heading. Use recovered crossings over the later freeway. Check both faces and Santa Fe switch access against railroad plats. Exclude Good and its ramps.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "latimer-uvalde",
+      "sheets": "1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1230/ . Compare 1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3111/ and 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1485/ . Ordinance index pp.18,21,71,75,89,116. D35 route 31 and south_dallas.py TIES.",
+      "note": "Keep the bus approach from Commerce outside the Canton heading. Use recovered crossings over the later freeway. Check both faces and Santa Fe switch access against railroad plats. Exclude Good and its ramps.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "latimer-louise",
+      "sheets": "1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1230/ . Compare 1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3111/ and 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1485/ . Ordinance index pp.18,21,71,75,89,116. D35 route 31 and south_dallas.py TIES.",
+      "note": "Keep the bus approach from Commerce outside the Canton heading. Use recovered crossings over the later freeway. Check both faces and Santa Fe switch access against railroad plats. Exclude Good and its ramps.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "latimer-dawson",
+      "sheets": "1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1230/ . Compare 1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3111/ and 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1485/ . Ordinance index pp.18,21,71,75,89,116. D35 route 31 and south_dallas.py TIES.",
+      "note": "Keep the bus approach from Commerce outside the Canton heading. Use recovered crossings over the later freeway. Check both faces and Santa Fe switch access against railroad plats. Exclude Good and its ramps.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "latimer-hickory",
+      "sheets": "1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1230/ . Compare 1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3111/ and 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1485/ . Ordinance index pp.18,21,71,75,89,116. D35 route 31 and south_dallas.py TIES.",
+      "note": "Keep the bus approach from Commerce outside the Canton heading. Use recovered crossings over the later freeway. Check both faces and Santa Fe switch access against railroad plats. Exclude Good and its ramps.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "latimer-ferris",
+      "sheets": "1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1230/ . Compare 1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3111/ and 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1485/ . Ordinance index pp.18,21,71,75,89,116. D35 route 31 and south_dallas.py TIES.",
+      "note": "Keep the bus approach from Commerce outside the Canton heading. Use recovered crossings over the later freeway. Check both faces and Santa Fe switch access against railroad plats. Exclude Good and its ramps.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "latimer-corinth",
+      "sheets": "1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1230/ . Compare 1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3111/ and 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1485/ . Ordinance index pp.18,21,71,75,89,116. D35 route 31 and south_dallas.py TIES.",
+      "note": "Keep the bus approach from Commerce outside the Canton heading. Use recovered crossings over the later freeway. Check both faces and Santa Fe switch access against railroad plats. Exclude Good and its ramps.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "latimer-santa-fe-vicinity",
+      "sheets": "1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1230/ . Compare 1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3111/ and 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1485/ . Ordinance index pp.18,21,71,75,89,116. D35 route 31 and south_dallas.py TIES.",
+      "note": "Keep the bus approach from Commerce outside the Canton heading. Use recovered crossings over the later freeway. Check both faces and Santa Fe switch access against railroad plats. Exclude Good and its ramps.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "latimer-k",
+      "sheets": "1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1230/ . Compare 1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3111/ and 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1485/ . Ordinance index pp.18,21,71,75,89,116. D35 route 31 and south_dallas.py TIES.",
+      "note": "Keep the bus approach from Commerce outside the Canton heading. Use recovered crossings over the later freeway. Check both faces and Santa Fe switch access against railroad plats. Exclude Good and its ramps.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "latimer-logan",
+      "sheets": "1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1230/ . Compare 1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3111/ and 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1485/ . Ordinance index pp.18,21,71,75,89,116. D35 route 31 and south_dallas.py TIES.",
+      "note": "Keep the bus approach from Commerce outside the Canton heading. Use recovered crossings over the later freeway. Check both faces and Santa Fe switch access against railroad plats. Exclude Good and its ramps.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "latimer-coombs",
+      "sheets": "1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1230/ . Compare 1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3111/ and 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1485/ . Ordinance index pp.18,21,71,75,89,116. D35 route 31 and south_dallas.py TIES.",
+      "note": "Keep the bus approach from Commerce outside the Canton heading. Use recovered crossings over the later freeway. Check both faces and Santa Fe switch access against railroad plats. Exclude Good and its ramps.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "latimer-clarence",
+      "sheets": "1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1230/ . Compare 1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3111/ and 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1485/ . Ordinance index pp.18,21,71,75,89,116. D35 route 31 and south_dallas.py TIES.",
+      "note": "Keep the bus approach from Commerce outside the Canton heading. Use recovered crossings over the later freeway. Check both faces and Santa Fe switch access against railroad plats. Exclude Good and its ramps.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "latimer-grand",
+      "sheets": "1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1230/ . Compare 1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3111/ and 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1485/ . Ordinance index pp.18,21,71,75,89,116. D35 route 31 and south_dallas.py TIES.",
+      "note": "Keep the bus approach from Commerce outside the Canton heading. Use recovered crossings over the later freeway. Check both faces and Santa Fe switch access against railroad plats. Exclude Good and its ramps.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "latimer-park-row-vicinity",
+      "sheets": "1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1230/ . Compare 1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3111/ and 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1485/ . Ordinance index pp.18,21,71,75,89,116. D35 route 31 and south_dallas.py TIES.",
+      "note": "Interpolate the two printed cross streets between Grand and Forest. Check both faces on pre-freeway plats. Exclude ramp records 63448, 63449, 64413 and 90061.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "latimer-south-boulevard-vicinity",
+      "sheets": "1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1230/ . Compare 1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3111/ and 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1485/ . Ordinance index pp.18,21,71,75,89,116. D35 route 31 and south_dallas.py TIES.",
+      "note": "Interpolate the two printed cross streets between Grand and Forest. Check both faces on pre-freeway plats. Exclude ramp records 63448, 63449, 64413 and 90061.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "latimer-forest",
+      "sheets": "1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1230/ . Compare 1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3111/ and 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1485/ . Ordinance index pp.18,21,71,75,89,116. D35 route 31 and south_dallas.py TIES.",
+      "note": "Interpolate the two printed cross streets between Grand and Forest. Check both faces on pre-freeway plats. Exclude ramp records 63448, 63449, 64413 and 90061.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "latimer-peabody",
+      "sheets": "1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1230/ . Compare 1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3111/ and 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1485/ . Ordinance index pp.18,21,71,75,89,116. D35 route 31 and south_dallas.py TIES.",
+      "note": "Use recovered corners to Cooper and the Dallas line near the southern limit. Check the Romine split, block 1743 and both faces on boundary plats. Do not extend the 3934 listing through Pine.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "latimer-pennsylvania",
+      "sheets": "1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1230/ . Compare 1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3111/ and 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1485/ . Ordinance index pp.18,21,71,75,89,116. D35 route 31 and south_dallas.py TIES.",
+      "note": "Use recovered corners to Cooper and the Dallas line near the southern limit. Check the Romine split, block 1743 and both faces on boundary plats. Do not extend the 3934 listing through Pine.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "latimer-birmingham",
+      "sheets": "1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1230/ . Compare 1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3111/ and 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1485/ . Ordinance index pp.18,21,71,75,89,116. D35 route 31 and south_dallas.py TIES.",
+      "note": "Use recovered corners to Cooper and the Dallas line near the southern limit. Check the Romine split, block 1743 and both faces on boundary plats. Do not extend the 3934 listing through Pine.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "latimer-warren",
+      "sheets": "1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1230/ . Compare 1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3111/ and 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1485/ . Ordinance index pp.18,21,71,75,89,116. D35 route 31 and south_dallas.py TIES.",
+      "note": "Use recovered corners to Cooper and the Dallas line near the southern limit. Check the Romine split, block 1743 and both faces on boundary plats. Do not extend the 3934 listing through Pine.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "latimer-lenway",
+      "sheets": "1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1230/ . Compare 1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3111/ and 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1485/ . Ordinance index pp.18,21,71,75,89,116. D35 route 31 and south_dallas.py TIES.",
+      "note": "Use recovered corners to Cooper and the Dallas line near the southern limit. Check the Romine split, block 1743 and both faces on boundary plats. Do not extend the 3934 listing through Pine.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "latimer-cooper",
+      "sheets": "1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1230/ . Compare 1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3111/ and 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1485/ . Ordinance index pp.18,21,71,75,89,116. D35 route 31 and south_dallas.py TIES.",
+      "note": "Use recovered corners to Cooper and the Dallas line near the southern limit. Check the Romine split, block 1743 and both faces on boundary plats. Do not extend the 3934 listing through Pine.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "latimer-metropolitan",
+      "sheets": "1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1230/ . Compare 1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3111/ and 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1485/ . Ordinance index pp.18,21,71,75,89,116. D35 route 31 and south_dallas.py TIES.",
+      "note": "Use recovered corners to Cooper and the Dallas line near the southern limit. Check the Romine split, block 1743 and both faces on boundary plats. Do not extend the 3934 listing through Pine.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "latimer-jordan",
+      "sheets": "1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1230/ . Compare 1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3111/ and 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1485/ . Ordinance index pp.18,21,71,75,89,116. D35 route 31 and south_dallas.py TIES.",
+      "note": "Use recovered corners to Cooper and the Dallas line near the southern limit. Check the Romine split, block 1743 and both faces on boundary plats. Do not extend the 3934 listing through Pine.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "latimer-romine",
+      "sheets": "1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1230/ . Compare 1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3111/ and 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1485/ . Ordinance index pp.18,21,71,75,89,116. D35 route 31 and south_dallas.py TIES.",
+      "note": "Use recovered corners to Cooper and the Dallas line near the southern limit. Check the Romine split, block 1743 and both faces on boundary plats. Do not extend the 3934 listing through Pine.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "latimer-hickman",
+      "sheets": "1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1230/ . Compare 1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3111/ and 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1485/ . Ordinance index pp.18,21,71,75,89,116. D35 route 31 and south_dallas.py TIES.",
+      "note": "Use recovered corners to Cooper and the Dallas line near the southern limit. Check the Romine split, block 1743 and both faces on boundary plats. Do not extend the 3934 listing through Pine.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "latimer-eugene-vicinity",
+      "sheets": "1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1230/ . Compare 1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3111/ and 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1485/ . Ordinance index pp.18,21,71,75,89,116. D35 route 31 and south_dallas.py TIES.",
+      "note": "Use recovered corners to Cooper and the Dallas line near the southern limit. Check the Romine split, block 1743 and both faces on boundary plats. Do not extend the 3934 listing through Pine.",
+      "measured1947WidthFt": null
+    }
+  ],
+  "segments": [
+    {
+      "id": "latimer-eureka",
+      "from": "latimer-eureka-start",
+      "to": "latimer-eureka-end",
+      "trace": [
+        [
+          4189.956,
+          -1531.747
+        ],
+        [
+          4290,
+          -1150
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "bus-hickory-2",
+          "estimate-e2c5bb2d4b6a98"
+        ],
+        [
+          "bus-hickory-2",
+          "restore-b54ce21c013357"
+        ]
+      ],
+      "basis": "44 ft streetcar corridor estimate from the Forest Avenue fit in roadmap/fleet.js (p52-forest). Period curbs, walks, grade, track spacing and traffic rules unknown.",
+      "stationFt": [
+        0,
+        394.64
+      ],
+      "section": {
+        "block": "Canton to Eureka",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 44089,
+            "year": 2025,
+            "widthFt": 32
+          }
+        ],
+        "access": [
+          {
+            "id": 9954245,
+            "type": "secondary"
+          },
+          {
+            "id": 601405788,
+            "type": "secondary"
+          },
+          {
+            "id": 10007269,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          44089
+        ],
+        "ways": [
+          9954245,
+          601405788,
+          10007269
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "latimer-taylor",
+      "from": "latimer-taylor-start",
+      "to": "latimer-taylor-end",
+      "trace": [
+        [
+          4290,
+          -1150
+        ],
+        [
+          4434,
+          -892
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "bus-hickory-2",
+          "restore-b54ce21c013357"
+        ],
+        [
+          "restore-7bb186b2f631b4",
+          "restore-b54ce21c013357"
+        ]
+      ],
+      "basis": "44 ft streetcar corridor estimate from the Forest Avenue fit in roadmap/fleet.js (p52-forest). Period curbs, walks, grade, track spacing and traffic rules unknown.",
+      "stationFt": [
+        394.64,
+        690.1
+      ],
+      "section": {
+        "block": "Eureka to Taylor",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 44090,
+            "year": 2025,
+            "widthFt": 32
+          },
+          {
+            "id": 44036,
+            "year": 2025,
+            "widthFt": 64
+          }
+        ],
+        "access": [
+          {
+            "id": 1112817021,
+            "type": "secondary"
+          },
+          {
+            "id": 9954245,
+            "type": "secondary"
+          },
+          {
+            "id": 10007269,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          44090,
+          44036
+        ],
+        "ways": [
+          1112817021,
+          9954245,
+          10007269
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "latimer-st-louis-vicinity",
+      "from": "latimer-st-louis-vicinity-start",
+      "to": "latimer-st-louis-vicinity-end",
+      "trace": [
+        [
+          4434,
+          -892
+        ],
+        [
+          4581.818,
+          -690.543
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "restore-7bb186b2f631b4",
+          "restore-b54ce21c013357"
+        ],
+        []
+      ],
+      "basis": "44 ft streetcar corridor estimate from the Forest Avenue fit in roadmap/fleet.js (p52-forest). Period curbs, walks, grade, track spacing and traffic rules unknown.",
+      "stationFt": [
+        690.1,
+        939.97
+      ],
+      "section": {
+        "block": "Taylor to St Louis vicinity",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 43688,
+            "year": 2025,
+            "widthFt": 64
+          }
+        ],
+        "access": [
+          {
+            "id": 72352670,
+            "type": "secondary"
+          },
+          {
+            "id": 1112817019,
+            "type": "secondary"
+          },
+          {
+            "id": 1112817020,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          43688
+        ],
+        "ways": [
+          72352670,
+          1112817019,
+          1112817020
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "latimer-paris",
+      "from": "latimer-paris-start",
+      "to": "latimer-paris-end",
+      "trace": [
+        [
+          4581.818,
+          -690.543
+        ],
+        [
+          4767,
+          -437
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [
+          "restore-b54ce21c013357",
+          "restore-da8a6ad8952d05"
+        ]
+      ],
+      "basis": "44 ft streetcar corridor estimate from the Forest Avenue fit in roadmap/fleet.js (p52-forest). Period curbs, walks, grade, track spacing and traffic rules unknown.",
+      "stationFt": [
+        939.97,
+        1253.94
+      ],
+      "section": {
+        "block": "St Louis vicinity to Paris",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 88571,
+            "year": 2025,
+            "widthFt": 64
+          },
+          {
+            "id": 88570,
+            "year": 2025,
+            "widthFt": 64
+          }
+        ],
+        "access": [
+          {
+            "id": 72352670,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          88571,
+          88570
+        ],
+        "ways": [
+          72352670
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "latimer-eakins",
+      "from": "latimer-eakins-start",
+      "to": "latimer-eakins-end",
+      "trace": [
+        [
+          4767,
+          -437
+        ],
+        [
+          4953,
+          -81
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "restore-b54ce21c013357",
+          "restore-da8a6ad8952d05"
+        ],
+        [
+          "restore-a416c01d12fa01",
+          "restore-b54ce21c013357"
+        ]
+      ],
+      "basis": "44 ft streetcar corridor estimate from the Forest Avenue fit in roadmap/fleet.js (p52-forest). Period curbs, walks, grade, track spacing and traffic rules unknown.",
+      "stationFt": [
+        1253.94,
+        1655.6
+      ],
+      "section": {
+        "block": "Paris to Eakins",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 44710,
+            "year": 2025,
+            "widthFt": 64
+          }
+        ],
+        "access": [
+          {
+            "id": 25849506,
+            "type": "secondary"
+          },
+          {
+            "id": 1112817018,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          44710
+        ],
+        "ways": [
+          25849506,
+          1112817018
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "latimer-uvalde",
+      "from": "latimer-uvalde-start",
+      "to": "latimer-uvalde-end",
+      "trace": [
+        [
+          4953,
+          -81
+        ],
+        [
+          5128,
+          136
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "restore-a416c01d12fa01",
+          "restore-b54ce21c013357"
+        ],
+        [
+          "restore-a5fe01f1cf8056",
+          "restore-b54ce21c013357"
+        ]
+      ],
+      "basis": "44 ft streetcar corridor estimate from the Forest Avenue fit in roadmap/fleet.js (p52-forest). Period curbs, walks, grade, track spacing and traffic rules unknown.",
+      "stationFt": [
+        1655.6,
+        1934.38
+      ],
+      "section": {
+        "block": "Eakins to Uvalde",
+        "provisionalFt": 44,
+        "readings": [],
+        "access": [
+          {
+            "id": 25849506,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [],
+        "ways": [
+          25849506
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "latimer-louise",
+      "from": "latimer-louise-start",
+      "to": "latimer-louise-end",
+      "trace": [
+        [
+          5128,
+          136
+        ],
+        [
+          5410,
+          496
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "restore-a5fe01f1cf8056",
+          "restore-b54ce21c013357"
+        ],
+        [
+          "restore-3bb0a8bad3b300",
+          "restore-b54ce21c013357"
+        ]
+      ],
+      "basis": "44 ft streetcar corridor estimate from the Forest Avenue fit in roadmap/fleet.js (p52-forest). Period curbs, walks, grade, track spacing and traffic rules unknown.",
+      "stationFt": [
+        1934.38,
+        2391.68
+      ],
+      "section": {
+        "block": "Uvalde to Louise",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 104418,
+            "year": 2025,
+            "widthFt": 66
+          }
+        ],
+        "access": [
+          {
+            "id": 1112817016,
+            "type": "secondary"
+          },
+          {
+            "id": 25849506,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          104418
+        ],
+        "ways": [
+          1112817016,
+          25849506
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "latimer-dawson",
+      "from": "latimer-dawson-start",
+      "to": "latimer-dawson-end",
+      "trace": [
+        [
+          5410,
+          496
+        ],
+        [
+          5592,
+          724
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "restore-3bb0a8bad3b300",
+          "restore-b54ce21c013357"
+        ],
+        [
+          "restore-b54ce21c013357",
+          "restore-fb65982e38b7ad"
+        ]
+      ],
+      "basis": "44 ft streetcar corridor estimate from the Forest Avenue fit in roadmap/fleet.js (p52-forest). Period curbs, walks, grade, track spacing and traffic rules unknown.",
+      "stationFt": [
+        2391.68,
+        2683.41
+      ],
+      "section": {
+        "block": "Louise to Dawson",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 44731,
+            "year": 2025,
+            "widthFt": 66
+          }
+        ],
+        "access": [
+          {
+            "id": 1468213700,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          44731
+        ],
+        "ways": [
+          1468213700
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "latimer-hickory",
+      "from": "latimer-hickory-start",
+      "to": "latimer-hickory-end",
+      "trace": [
+        [
+          5592,
+          724
+        ],
+        [
+          5635,
+          782
+        ],
+        [
+          5854,
+          1086
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "restore-b54ce21c013357",
+          "restore-fb65982e38b7ad"
+        ],
+        [
+          "estimate-e002ee4c34e1a3",
+          "restore-b54ce21c013357"
+        ],
+        [
+          "restore-71f6d179a52a5c",
+          "restore-b54ce21c013357",
+          "sd-hickory",
+          "sd-latimer"
+        ]
+      ],
+      "basis": "44 ft streetcar corridor estimate from the Forest Avenue fit in roadmap/fleet.js (p52-forest). Period curbs, walks, grade, track spacing and traffic rules unknown.",
+      "stationFt": [
+        2683.41,
+        3130.28
+      ],
+      "section": {
+        "block": "Dawson to Hickory",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 44736,
+            "year": 2025,
+            "widthFt": 66
+          },
+          {
+            "id": 88569,
+            "year": 2025,
+            "widthFt": 66
+          },
+          {
+            "id": 44062,
+            "year": 2025,
+            "widthFt": 66
+          }
+        ],
+        "access": [
+          {
+            "id": 561019194,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          44736,
+          88569,
+          44062
+        ],
+        "ways": [
+          561019194
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "latimer-ferris",
+      "from": "latimer-ferris-start",
+      "to": "latimer-ferris-end",
+      "trace": [
+        [
+          5854,
+          1086
+        ],
+        [
+          6056,
+          1367
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "restore-71f6d179a52a5c",
+          "restore-b54ce21c013357",
+          "sd-hickory",
+          "sd-latimer"
+        ],
+        [
+          "restore-7639d19739953b",
+          "sd-latimer"
+        ]
+      ],
+      "basis": "44 ft streetcar corridor estimate from the Forest Avenue fit in roadmap/fleet.js (p52-forest). Period curbs, walks, grade, track spacing and traffic rules unknown.",
+      "stationFt": [
+        3130.28,
+        3476.35
+      ],
+      "section": {
+        "block": "Hickory to Ferris",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 88568,
+            "year": 2025,
+            "widthFt": 66
+          },
+          {
+            "id": 64538,
+            "year": 2025,
+            "widthFt": 66
+          }
+        ],
+        "access": [
+          {
+            "id": 1112818021,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          88568,
+          64538
+        ],
+        "ways": [
+          1112818021
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "latimer-corinth",
+      "from": "latimer-corinth-start",
+      "to": "latimer-corinth-end",
+      "trace": [
+        [
+          6056,
+          1367
+        ],
+        [
+          6272,
+          1662
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "restore-7639d19739953b",
+          "sd-latimer"
+        ],
+        [
+          "estimate-fbd8aadc00cb82",
+          "sd-corinth",
+          "sd-latimer"
+        ]
+      ],
+      "basis": "44 ft streetcar corridor estimate from the Forest Avenue fit in roadmap/fleet.js (p52-forest). Period curbs, walks, grade, track spacing and traffic rules unknown.",
+      "stationFt": [
+        3476.35,
+        3841.98
+      ],
+      "section": {
+        "block": "Ferris to Corinth",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 44748,
+            "year": 2025,
+            "widthFt": 66
+          },
+          {
+            "id": 82767,
+            "year": 2025,
+            "widthFt": 66
+          }
+        ],
+        "access": [
+          {
+            "id": 1112818021,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          44748,
+          82767
+        ],
+        "ways": [
+          1112818021
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "latimer-santa-fe-vicinity",
+      "from": "latimer-santa-fe-vicinity-start",
+      "to": "latimer-santa-fe-vicinity-end",
+      "trace": [
+        [
+          6272,
+          1662
+        ],
+        [
+          6472,
+          1902
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "estimate-fbd8aadc00cb82",
+          "sd-corinth",
+          "sd-latimer"
+        ],
+        []
+      ],
+      "basis": "44 ft streetcar corridor estimate from the Forest Avenue fit in roadmap/fleet.js (p52-forest). Period curbs, walks, grade, track spacing and traffic rules unknown.",
+      "stationFt": [
+        3841.98,
+        4154.39
+      ],
+      "section": {
+        "block": "Corinth to Santa Fe vicinity",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 43699,
+            "year": 2025,
+            "widthFt": 66
+          }
+        ],
+        "access": [
+          {
+            "id": 561019193,
+            "type": "secondary"
+          },
+          {
+            "id": 561019192,
+            "type": "secondary"
+          },
+          {
+            "id": 1112818021,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          43699
+        ],
+        "ways": [
+          561019193,
+          561019192,
+          1112818021
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "latimer-k",
+      "from": "latimer-k-start",
+      "to": "latimer-k-end",
+      "trace": [
+        [
+          6472,
+          1902
+        ],
+        [
+          6669,
+          2205
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "44 ft streetcar corridor estimate from the Forest Avenue fit in roadmap/fleet.js (p52-forest). Period curbs, walks, grade, track spacing and traffic rules unknown.",
+      "stationFt": [
+        4154.39,
+        4515.8
+      ],
+      "section": {
+        "block": "Santa Fe vicinity to K",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 44775,
+            "year": 2025,
+            "widthFt": 66
+          }
+        ],
+        "access": [
+          {
+            "id": 717514424,
+            "type": "secondary"
+          },
+          {
+            "id": 561019193,
+            "type": "secondary"
+          },
+          {
+            "id": 561019192,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          44775
+        ],
+        "ways": [
+          717514424,
+          561019193,
+          561019192
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "latimer-logan",
+      "from": "latimer-logan-start",
+      "to": "latimer-logan-end",
+      "trace": [
+        [
+          6669,
+          2205
+        ],
+        [
+          6792,
+          2375
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [
+          "estimate-95e0435bdbfe92",
+          "sd-latimer",
+          "sd-logan"
+        ]
+      ],
+      "basis": "44 ft streetcar corridor estimate from the Forest Avenue fit in roadmap/fleet.js (p52-forest). Period curbs, walks, grade, track spacing and traffic rules unknown.",
+      "stationFt": [
+        4515.8,
+        4725.63
+      ],
+      "section": {
+        "block": "K to Logan",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 44602,
+            "year": 2025,
+            "widthFt": 66
+          }
+        ],
+        "access": [
+          {
+            "id": 717514424,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          44602
+        ],
+        "ways": [
+          717514424
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "latimer-coombs",
+      "from": "latimer-coombs-start",
+      "to": "latimer-coombs-end",
+      "trace": [
+        [
+          6792,
+          2375
+        ],
+        [
+          7000,
+          2659
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "estimate-95e0435bdbfe92",
+          "sd-latimer",
+          "sd-logan"
+        ],
+        [
+          "sd-coombs-east",
+          "sd-latimer"
+        ]
+      ],
+      "basis": "44 ft streetcar corridor estimate from the Forest Avenue fit in roadmap/fleet.js (p52-forest). Period curbs, walks, grade, track spacing and traffic rules unknown.",
+      "stationFt": [
+        4725.63,
+        5077.65
+      ],
+      "section": {
+        "block": "Logan to Coombs",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 44609,
+            "year": 2025,
+            "widthFt": 66
+          }
+        ],
+        "access": [
+          {
+            "id": 1431401215,
+            "type": "secondary"
+          },
+          {
+            "id": 717514413,
+            "type": "secondary"
+          },
+          {
+            "id": 717514424,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          44609
+        ],
+        "ways": [
+          1431401215,
+          717514413,
+          717514424
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "latimer-clarence",
+      "from": "latimer-clarence-start",
+      "to": "latimer-clarence-end",
+      "trace": [
+        [
+          7000,
+          2659
+        ],
+        [
+          7234,
+          2984
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "sd-coombs-east",
+          "sd-latimer"
+        ],
+        [
+          "sd-clarence-east",
+          "sd-latimer"
+        ]
+      ],
+      "basis": "44 ft streetcar corridor estimate from the Forest Avenue fit in roadmap/fleet.js (p52-forest). Period curbs, walks, grade, track spacing and traffic rules unknown.",
+      "stationFt": [
+        5077.65,
+        5478.13
+      ],
+      "section": {
+        "block": "Coombs to Clarence",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 83320,
+            "year": 2025,
+            "widthFt": 66
+          },
+          {
+            "id": 44611,
+            "year": 2025,
+            "widthFt": 66
+          }
+        ],
+        "access": [
+          {
+            "id": 1431401215,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          83320,
+          44611
+        ],
+        "ways": [
+          1431401215
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "latimer-grand",
+      "from": "latimer-grand-start",
+      "to": "latimer-grand-end",
+      "trace": [
+        [
+          7234,
+          2984
+        ],
+        [
+          7445,
+          3383
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "sd-clarence-east",
+          "sd-latimer"
+        ],
+        [
+          "sd-grand",
+          "sd-latimer"
+        ]
+      ],
+      "basis": "44 ft streetcar corridor estimate from the Forest Avenue fit in roadmap/fleet.js (p52-forest). Period curbs, walks, grade, track spacing and traffic rules unknown.",
+      "stationFt": [
+        5478.13,
+        5929.48
+      ],
+      "section": {
+        "block": "Clarence to Grand",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 88572,
+            "year": 2025,
+            "widthFt": 66
+          },
+          {
+            "id": 44624,
+            "year": 2025,
+            "widthFt": 66
+          }
+        ],
+        "access": [
+          {
+            "id": 1431401215,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          88572,
+          44624
+        ],
+        "ways": [
+          1431401215
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "latimer-park-row-vicinity",
+      "from": "latimer-park-row-vicinity-start",
+      "to": "latimer-park-row-vicinity-end",
+      "trace": [
+        [
+          7445,
+          3383
+        ],
+        [
+          7821,
+          3649
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "sd-grand",
+          "sd-latimer"
+        ],
+        []
+      ],
+      "basis": "44 ft streetcar corridor estimate from the Forest Avenue fit in roadmap/fleet.js (p52-forest). Period curbs, walks, grade, track spacing and traffic rules unknown.",
+      "stationFt": [
+        5929.48,
+        6390.06
+      ],
+      "section": {
+        "block": "Grand to Park Row vicinity",
+        "provisionalFt": 44,
+        "readings": [],
+        "access": []
+      },
+      "comparison": {
+        "pavement": [],
+        "ways": [],
+        "cbd": []
+      }
+    },
+    {
+      "id": "latimer-south-boulevard-vicinity",
+      "from": "latimer-south-boulevard-vicinity-start",
+      "to": "latimer-south-boulevard-vicinity-end",
+      "trace": [
+        [
+          7821,
+          3649
+        ],
+        [
+          8197,
+          3914
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "44 ft streetcar corridor estimate from the Forest Avenue fit in roadmap/fleet.js (p52-forest). Period curbs, walks, grade, track spacing and traffic rules unknown.",
+      "stationFt": [
+        6390.06,
+        6850.06
+      ],
+      "section": {
+        "block": "Park Row vicinity to South Boulevard vicinity",
+        "provisionalFt": 44,
+        "readings": [],
+        "access": []
+      },
+      "comparison": {
+        "pavement": [],
+        "ways": [],
+        "cbd": []
+      }
+    },
+    {
+      "id": "latimer-forest",
+      "from": "latimer-forest-start",
+      "to": "latimer-forest-end",
+      "trace": [
+        [
+          8197,
+          3914
+        ],
+        [
+          8573,
+          4180
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [
+          "restore-6187ab5359797e",
+          "restore-b0db60ef1a125e"
+        ]
+      ],
+      "basis": "44 ft streetcar corridor estimate from the Forest Avenue fit in roadmap/fleet.js (p52-forest). Period curbs, walks, grade, track spacing and traffic rules unknown.",
+      "stationFt": [
+        6850.06,
+        7310.64
+      ],
+      "section": {
+        "block": "South Boulevard vicinity to Forest",
+        "provisionalFt": 44,
+        "readings": [],
+        "access": []
+      },
+      "comparison": {
+        "pavement": [],
+        "ways": [],
+        "cbd": []
+      }
+    },
+    {
+      "id": "latimer-peabody",
+      "from": "latimer-peabody-start",
+      "to": "latimer-peabody-end",
+      "trace": [
+        [
+          8573,
+          4180
+        ],
+        [
+          8869,
+          4473
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "restore-6187ab5359797e",
+          "restore-b0db60ef1a125e"
+        ],
+        [
+          "restore-a92accc4582b94",
+          "restore-b0db60ef1a125e"
+        ]
+      ],
+      "basis": "44 ft streetcar corridor estimate from the Forest Avenue fit in roadmap/fleet.js (p52-forest). Period curbs, walks, grade, track spacing and traffic rules unknown.",
+      "stationFt": [
+        7310.64,
+        7727.13
+      ],
+      "section": {
+        "block": "Forest to Peabody",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 89584,
+            "year": 2025,
+            "widthFt": 36
+          },
+          {
+            "id": 34142,
+            "year": 2025,
+            "widthFt": 36
+          }
+        ],
+        "access": [
+          {
+            "id": 599564521,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          89584,
+          34142
+        ],
+        "ways": [
+          599564521
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "latimer-pennsylvania",
+      "from": "latimer-pennsylvania-start",
+      "to": "latimer-pennsylvania-end",
+      "trace": [
+        [
+          8869,
+          4473
+        ],
+        [
+          9102,
+          4704
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "restore-a92accc4582b94",
+          "restore-b0db60ef1a125e"
+        ],
+        [
+          "restore-7ef6fc05ee2bde",
+          "restore-b0db60ef1a125e"
+        ]
+      ],
+      "basis": "44 ft streetcar corridor estimate from the Forest Avenue fit in roadmap/fleet.js (p52-forest). Period curbs, walks, grade, track spacing and traffic rules unknown.",
+      "stationFt": [
+        7727.13,
+        8055.23
+      ],
+      "section": {
+        "block": "Peabody to Pennsylvania",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 89585,
+            "year": 2025,
+            "widthFt": 36
+          },
+          {
+            "id": 34246,
+            "year": 2025,
+            "widthFt": 36
+          }
+        ],
+        "access": [
+          {
+            "id": 599564521,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          89585,
+          34246
+        ],
+        "ways": [
+          599564521
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "latimer-birmingham",
+      "from": "latimer-birmingham-start",
+      "to": "latimer-birmingham-end",
+      "trace": [
+        [
+          9102,
+          4704
+        ],
+        [
+          9332,
+          4931
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "restore-7ef6fc05ee2bde",
+          "restore-b0db60ef1a125e"
+        ],
+        [
+          "restore-a780b9c3b2129d",
+          "restore-b0db60ef1a125e"
+        ]
+      ],
+      "basis": "44 ft streetcar corridor estimate from the Forest Avenue fit in roadmap/fleet.js (p52-forest). Period curbs, walks, grade, track spacing and traffic rules unknown.",
+      "stationFt": [
+        8055.23,
+        8378.39
+      ],
+      "section": {
+        "block": "Pennsylvania to Birmingham",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 89586,
+            "year": 2025,
+            "widthFt": 36
+          },
+          {
+            "id": 33706,
+            "year": 2025,
+            "widthFt": 36
+          }
+        ],
+        "access": [
+          {
+            "id": 599564515,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          89586,
+          33706
+        ],
+        "ways": [
+          599564515
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "latimer-warren",
+      "from": "latimer-warren-start",
+      "to": "latimer-warren-end",
+      "trace": [
+        [
+          9332,
+          4931
+        ],
+        [
+          9561,
+          5153
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "restore-a780b9c3b2129d",
+          "restore-b0db60ef1a125e"
+        ],
+        [
+          "restore-6db75a0213d067",
+          "restore-b0db60ef1a125e"
+        ]
+      ],
+      "basis": "44 ft streetcar corridor estimate from the Forest Avenue fit in roadmap/fleet.js (p52-forest). Period curbs, walks, grade, track spacing and traffic rules unknown.",
+      "stationFt": [
+        8378.39,
+        8697.33
+      ],
+      "section": {
+        "block": "Birmingham to Warren",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 89587,
+            "year": 2025,
+            "widthFt": 36
+          },
+          {
+            "id": 34347,
+            "year": 2025,
+            "widthFt": 36
+          }
+        ],
+        "access": [
+          {
+            "id": 10008605,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          89587,
+          34347
+        ],
+        "ways": [
+          10008605
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "latimer-lenway",
+      "from": "latimer-lenway-start",
+      "to": "latimer-lenway-end",
+      "trace": [
+        [
+          9561,
+          5153
+        ],
+        [
+          9820,
+          5410
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "restore-6db75a0213d067",
+          "restore-b0db60ef1a125e"
+        ],
+        [
+          "restore-9d2529fa3e8c9a",
+          "restore-b0db60ef1a125e"
+        ]
+      ],
+      "basis": "44 ft streetcar corridor estimate from the Forest Avenue fit in roadmap/fleet.js (p52-forest). Period curbs, walks, grade, track spacing and traffic rules unknown.",
+      "stationFt": [
+        8697.33,
+        9062.2
+      ],
+      "section": {
+        "block": "Warren to Lenway",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 89588,
+            "year": 2025,
+            "widthFt": 36
+          },
+          {
+            "id": 64237,
+            "year": 2025,
+            "widthFt": 36
+          }
+        ],
+        "access": [
+          {
+            "id": 10008605,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          89588,
+          64237
+        ],
+        "ways": [
+          10008605
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "latimer-cooper",
+      "from": "latimer-cooper-start",
+      "to": "latimer-cooper-end",
+      "trace": [
+        [
+          9820,
+          5410
+        ],
+        [
+          10151,
+          5748
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "restore-9d2529fa3e8c9a",
+          "restore-b0db60ef1a125e"
+        ],
+        [
+          "restore-b0db60ef1a125e",
+          "restore-e2d91e835fc62b"
+        ]
+      ],
+      "basis": "44 ft streetcar corridor estimate from the Forest Avenue fit in roadmap/fleet.js (p52-forest). Period curbs, walks, grade, track spacing and traffic rules unknown.",
+      "stationFt": [
+        9062.2,
+        9535.28
+      ],
+      "section": {
+        "block": "Lenway to Cooper",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 64238,
+            "year": 2025,
+            "widthFt": 36
+          },
+          {
+            "id": 89589,
+            "year": 2025,
+            "widthFt": 36
+          },
+          {
+            "id": 33950,
+            "year": 2025,
+            "widthFt": 36
+          }
+        ],
+        "access": [
+          {
+            "id": 1431401220,
+            "type": "residential"
+          },
+          {
+            "id": 1431401221,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          64238,
+          89589,
+          33950
+        ],
+        "ways": [
+          1431401220,
+          1431401221
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "latimer-metropolitan",
+      "from": "latimer-metropolitan-start",
+      "to": "latimer-metropolitan-end",
+      "trace": [
+        [
+          10151,
+          5748
+        ],
+        [
+          10556.754,
+          6119.333
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "restore-b0db60ef1a125e",
+          "restore-e2d91e835fc62b"
+        ],
+        []
+      ],
+      "basis": "44 ft streetcar corridor estimate from the Forest Avenue fit in roadmap/fleet.js (p52-forest). Period curbs, walks, grade, track spacing and traffic rules unknown.",
+      "stationFt": [
+        9535.28,
+        10085.3
+      ],
+      "section": {
+        "block": "Cooper to Metropolitan",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 44822,
+            "year": 2025,
+            "widthFt": 26
+          }
+        ],
+        "access": [
+          {
+            "id": 10008606,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          44822
+        ],
+        "ways": [
+          10008606
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "latimer-jordan",
+      "from": "latimer-jordan-start",
+      "to": "latimer-jordan-end",
+      "trace": [
+        [
+          10556.754,
+          6119.333
+        ],
+        [
+          10704.596,
+          6370.727
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "44 ft streetcar corridor estimate from the Forest Avenue fit in roadmap/fleet.js (p52-forest). Period curbs, walks, grade, track spacing and traffic rules unknown.",
+      "stationFt": [
+        10085.3,
+        10376.95
+      ],
+      "section": {
+        "block": "Metropolitan to Jordan",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 41968,
+            "year": 2025,
+            "widthFt": 26
+          }
+        ],
+        "access": [
+          {
+            "id": 1431850935,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          41968
+        ],
+        "ways": [
+          1431850935
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "latimer-romine",
+      "from": "latimer-romine-start",
+      "to": "latimer-romine-end",
+      "trace": [
+        [
+          10704.596,
+          6370.727
+        ],
+        [
+          10900,
+          6573
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [
+          "estimate-1c26b2ba3189d7",
+          "estimate-99206ff3284012"
+        ]
+      ],
+      "basis": "44 ft streetcar corridor estimate from the Forest Avenue fit in roadmap/fleet.js (p52-forest). Period curbs, walks, grade, track spacing and traffic rules unknown.",
+      "stationFt": [
+        10376.95,
+        10658.19
+      ],
+      "section": {
+        "block": "Jordan to Romine",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 41969,
+            "year": 2025,
+            "widthFt": 26
+          }
+        ],
+        "access": [
+          {
+            "id": 1431850935,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          41969
+        ],
+        "ways": [
+          1431850935
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "latimer-hickman",
+      "from": "latimer-hickman-start",
+      "to": "latimer-hickman-end",
+      "trace": [
+        [
+          10900,
+          6573
+        ],
+        [
+          10950.455,
+          6707.885
+        ],
+        [
+          11179.317,
+          6942.723
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "estimate-1c26b2ba3189d7",
+          "estimate-99206ff3284012"
+        ],
+        [],
+        []
+      ],
+      "basis": "44 ft streetcar corridor estimate from the Forest Avenue fit in roadmap/fleet.js (p52-forest). Period curbs, walks, grade, track spacing and traffic rules unknown.",
+      "stationFt": [
+        10658.19,
+        11130.11
+      ],
+      "section": {
+        "block": "Romine to Hickman",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 64101,
+            "year": 2025,
+            "widthFt": 18
+          },
+          {
+            "id": 64102,
+            "year": 2025,
+            "widthFt": 36
+          }
+        ],
+        "access": [
+          {
+            "id": 10008607,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          64101,
+          64102
+        ],
+        "ways": [
+          10008607
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "latimer-eugene-vicinity",
+      "from": "latimer-eugene-vicinity-start",
+      "to": "latimer-eugene-vicinity-end",
+      "trace": [
+        [
+          11179.317,
+          6942.723
+        ],
+        [
+          11516,
+          7282
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [
+          "estimate-1c26b2ba3189d7",
+          "estimate-93fcf022411e14"
+        ]
+      ],
+      "basis": "44 ft streetcar corridor estimate from the Forest Avenue fit in roadmap/fleet.js (p52-forest). Period curbs, walks, grade, track spacing and traffic rules unknown.",
+      "stationFt": [
+        11130.11,
+        11608.09
+      ],
+      "section": {
+        "block": "Hickman to Eugene vicinity",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 34644,
+            "year": 2025,
+            "widthFt": 36
+          }
+        ],
+        "access": [
+          {
+            "id": 1431850938,
+            "type": "residential"
+          },
+          {
+            "id": 10008607,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          34644
+        ],
+        "ways": [
+          1431850938,
+          10008607
+        ],
+        "cbd": []
+      }
+    }
+  ],
+  "gaps": []
+}

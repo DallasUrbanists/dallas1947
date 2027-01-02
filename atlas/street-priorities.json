@@ -3746,7 +3746,7 @@
       "rank": 83,
       "group": 3,
       "street": "Latimer",
-      "status": "available",
+      "status": "in-progress",
       "landmarks": [],
       "streetcars": [],
       "buses": [
@@ -3769,7 +3769,20 @@
         "Stop"
       ],
       "unconfirmed": [],
-      "jobStatus": "available"
+      "jobStatus": "complete",
+      "draft": "latimer",
+      "note": "Check Commerce to Canton against the Good heading and route 31 before extending north. Exclude the Ewing namesake, Latimer Court and later ramps. Compare D301 and Santa Fe switch plans (index p.75) at Paris and Corinth. Locate both faces at Park Row and South Boulevard on pre-freeway plats. Check the Grand assessment (pp.18,21), block 1743 rededication (p.116) and 1947 annexation line near 3934 before adding Pine. Resolve four unmatched Dallas ramp IDs separately.",
+      "visitor": {
+        "slug": "latimer",
+        "name": "Latimer Street",
+        "type": "Street",
+        "story": "The 1941 guide starts Latimer at Canton and follows it southeast through South Dallas. The street crossed Hickory and Corinth, then passed Grand and Forest. Both the 1941 and 1955 guides list houses beyond Hickman through number 3934. By 1955 the Latimer listing began at Park Row.",
+        "limits": "The map follows the earlier street across land now occupied by the expressway. The route from Grand to Forest is approximate. We stop near Eugene, at the end of the 3900 block. The guides say the street reached the city limits, but the exact boundary and access across the railway still need checking.",
+        "directory": {
+          "label": "1941 guide from Canton through the 3900 block",
+          "url": "https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1230/"
+        }
+      }
     },
     {
       "rank": 84,

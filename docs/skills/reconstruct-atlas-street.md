@@ -505,3 +505,7 @@ Run the street maps browser test before releasing a new outer route. Saner lies 
 Use checkRouteOrder with an independent list of labels in directory order. Field jumps from the 600s to the 1700s across Ross without a gap. Check each intermediate street, including Camp between Patterson and Ross, before relying on the two endpoints and total count. Compare the grid offsets separately from the seven Dallas records dated only to 1947.
 
 Check the named Overpass envelope against both terminal coordinates even when the surrounding spatial queries cover the corridor. Field had 51 ways but no readings on the first three blocks until the southern bound moved below Young. Inspect access by block and keep genuine missing readings visible.
+
+### Compare each recovered crossing with later pavement
+
+Use checkPavementEnd separately for every recovered junction from Forest through Cooper on Latimer. A five-foot tolerance fits the six controls here. Compare Eugene independently and keep the next block to Pine outside the model until the annexation line is known. Never use this tolerance to join two disconnected runs.

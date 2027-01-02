@@ -9,6 +9,7 @@ import {compareStreet} from '../atlas/main-street.mjs'
 // Review only. Never allocate permanent IDs from a provisional graph limit.
 const [slug,dir='atlas/drafts']=process.argv.slice(2)
 const runs={
+ latimer:[null],
  field:[null],
  douglas:[null],
  lemmon:[null],
@@ -99,7 +100,7 @@ const city=read('dallas'),osm=read('osm')
 const feet=vm.runInNewContext(fs.readFileSync('roadmap/registration.js','utf8')+';surveyFeet')
 const input=streetInputs(),{junctions}=compileStreets(input),g=input.network.graph
 const surveys=input.observations.filter(o=>o.name.toLowerCase().replace(/[. ]/g,'')===slug).sort((a,b)=>a.points[0][1]-b.points[0][1])
-assert.equal(surveys.length,slug==='griffin'?1:slug==='liveoak'?1:slug==='olive'?1:slug==='browder'?3:slug==='murphy'?2:slug==='kendall'?1:slug==='prather'?1:['brooklyn','burlington','eighth','hillcrest','marlborough','tremont','tyler','brandon','cantegral','tate','waverly','lancaster','paulus','prescott','exline','forney','fairview','marsalis','viaduct','gaston','beckley','abrams','hawkins','preston','sixth','abramsparkway','ross','maple','peak','henderson','skillman','saner','bryanparkway','lemmon','douglas','throckmorton','columbia','bishop','state','corinth','bryan','matilda','cedarsprings','colorado','colonial','lindsley','myrtle','seventh','cole','second','beacon','edgefield','jeffersonblvd','mckinney','exposition','parry','haskell','bowen','forest'].includes(slug)?0:slug==='stone'?1:slug==='lane'?1:slug==='parkavenue'?1:slug==='martin'?1:6)
+assert.equal(surveys.length,slug==='griffin'?1:slug==='liveoak'?1:slug==='olive'?1:slug==='browder'?3:slug==='murphy'?2:slug==='kendall'?1:slug==='prather'?1:['brooklyn','burlington','eighth','hillcrest','marlborough','tremont','tyler','brandon','cantegral','tate','waverly','lancaster','paulus','prescott','exline','forney','fairview','marsalis','viaduct','gaston','beckley','abrams','hawkins','preston','sixth','abramsparkway','ross','maple','peak','henderson','skillman','saner','bryanparkway','lemmon','douglas','latimer','throckmorton','columbia','bishop','state','corinth','bryan','matilda','cedarsprings','colorado','colonial','lindsley','myrtle','seventh','cole','second','beacon','edgefield','jeffersonblvd','mckinney','exposition','parry','haskell','bowen','forest'].includes(slug)?0:slug==='stone'?1:slug==='lane'?1:slug==='parkavenue'?1:slug==='martin'?1:6)
 const segments=[],gaps=[],history=[]
 const distance=([x,y],[u,v])=>Math.hypot(x-u,y-v)
 const paulSource='1941 directory p. 1323 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1331/ . Compare 1944-45 p. 1436 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3209/ and 1955 p. 1609 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1603/'
@@ -2339,6 +2340,54 @@ if(slug==='field'){
  to('Cedar Springs',proxy(46866).at(-1),[60406,47240,46866],[],note)
  checkRouteOrder([...names,'Federal vicinity','Patterson','Camp','Ross','Hord','Corbin','Munger','McKinney','Binford vicinity','River','Cedar Springs'])
  checkTargetYear([47274,59079,108587,108722,108723,108724,108725])
+}
+
+function checkPavementEnd(id,point,tolerance=5){
+ assert(distance(proxy(id).at(-1),point)<=tolerance,'Check the later pavement against the independent crossing at '+id)
+}
+if(slug==='latimer'){
+ direction='Canton southeast toward Eugene'
+ checkSurveyNames(['LATIMER ST','N GOOD LATIMER EXPY','S GOOD LATIMER EXPY'],['Latimer Street','North Good-Latimer Expressway','South Good-Latimer Expressway'],[63448,63449,64413,90061])
+ const src='1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1230/ . Compare 1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3111/ and 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1485/ . Ordinance index pp.18,21,71,75,89,116. D35 route 31 and south_dallas.py TIES.'
+ const ends=k=>g.links[k].map(([,b])=>g.nodes[b])
+ const north=ends('restore-b54ce21c013357'),mid=ends('sd-latimer'),south=ends('restore-b0db60ef1a125e')
+ const to=chain('Canton',ends('bus-hickory-2')[1],src,'Keep the bus approach from Commerce outside the Canton heading. Use recovered crossings over the later freeway. Check both faces and Santa Fe switch access against railroad plats. Exclude Good and its ramps.')
+ to('Eureka',ends('bus-hickory-2')[2],[44089])
+ to('Taylor',north[0],[44090,44036])
+ to('St Louis vicinity',proxy(43688).at(-1),[43688])
+ to('Paris',north[1],[88571,88570])
+ to('Eakins',north[2],[44710])
+ to('Uvalde',north[3],[])
+ to('Louise',north[4],[104418])
+ to('Dawson',north[5],[44731])
+ to('Hickory',north[7],[44736,88569,44062],[north[6]])
+ to('Ferris',mid[0],[88568,64538])
+ to('Corinth',mid[1],[44748,82767])
+ checkVertex('corinth','good-latimer',mid[1],4)
+ to('Santa Fe vicinity',[6472,1902],[43699])
+ to('K',[6669,2205],[44775])
+ to('Logan',mid[2],[44602])
+ to('Coombs',mid[3],[44609])
+ to('Clarence',mid[4],[83320,44611])
+ to('Grand',mid[5],[88572,44624])
+ const fit='Interpolate the two printed cross streets between Grand and Forest. Check both faces on pre-freeway plats. Exclude ramp records 63448, 63449, 64413 and 90061.'
+ to('Park Row vicinity',[7821,3649],[],[],fit)
+ to('South Boulevard vicinity',[8197,3914],[],[],fit)
+ to('Forest',[8573,4180],[],[],fit)
+ checkVertex('forest','latimer',[8573,4180])
+ const note='Use recovered corners to Cooper and the Dallas line near the southern limit. Check the Romine split, block 1743 and both faces on boundary plats. Do not extend the 3934 listing through Pine.'
+ ;[['Peabody',89584,34142],['Pennsylvania',89585,34246],['Birmingham',89586,33706],['Warren',89587,34347],['Lenway',89588,64237],['Cooper',64238,89589,33950]].forEach(([name,...ids],i)=>{
+  checkPavementEnd(ids.at(-1),south[i])
+  to(name,south[i],ids,[],note)
+ })
+ to('Metropolitan',proxy(44822).at(-1),[44822],[],note)
+ to('Jordan',proxy(41968).at(-1),[41968],[],note)
+ to('Romine',[10900,6573],[41969],[],note)
+ to('Hickman',proxy(64102).at(-1),[64101,64102],[proxy(64101).at(-1)],note)
+ to('Eugene vicinity',[11516,7282],[34644],[],note)
+ checkPavementEnd(34644,[11516,7282])
+ checkRouteOrder(['Canton','Eureka','Taylor','St Louis vicinity','Paris','Eakins','Uvalde','Louise','Dawson','Hickory','Ferris','Corinth','Santa Fe vicinity','K','Logan','Coombs','Clarence','Grand','Park Row vicinity','South Boulevard vicinity','Forest','Peabody','Pennsylvania','Birmingham','Warren','Lenway','Cooper','Metropolitan','Jordan','Romine','Hickman','Eugene vicinity'])
+ checkTargetYear([])
 }
 
 if(slug==='seventh'){
