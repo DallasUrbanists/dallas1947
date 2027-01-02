@@ -1,0 +1,23 @@
+{
+  "id": "photo-f067-20270102",
+  "job": "photograph",
+  "entities": [
+    "elm-f067",
+    "Majestic",
+    "A10-P07",
+    "A10-P08",
+    "Hart",
+    "A10-P09",
+    "A10-P10",
+    "A10-P06"
+  ],
+  "governanceRevision": "3ab5140607551b5155fe0fff5a9375c553b56a13",
+  "methodStatus": "accepted",
+  "methodRevision": "3ab5140607551b5155fe0fff5a9375c553b56a13",
+  "dependsOn": [],
+  "lesson": {
+    "kind": "geometry",
+    "observation": "When an oblique later sign hides the middle of a repeated masonry row, fit only visible horizontal sill centers using a one-dimensional projective mapping. Withhold other clear centers and flag occluded or discrepant points. Agreement of order does not prove an absolute scale, depth, camera or unchanged earlier trim.",
+    "check": "F003 and F067: three sill-center anchors predict two clear held-out x positions with residuals -4.0 and +4.5 px at late scale. A partially visible fourth center differs by about 13.5 px and is not a reliable control. The 1948 enclosure is independently dated."
+  }
+}

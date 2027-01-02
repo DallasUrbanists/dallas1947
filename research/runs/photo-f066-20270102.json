@@ -1,0 +1,23 @@
+{
+  "id": "photo-f066-20270102",
+  "job": "photograph",
+  "entities": [
+    "elm-f066",
+    "Palace",
+    "A8-P14",
+    "A8-P15",
+    "A9S-P01",
+    "A9S-P03",
+    "Petroleum",
+    "A10-P03"
+  ],
+  "governanceRevision": "3ab5140607551b5155fe0fff5a9375c553b56a13",
+  "methodStatus": "accepted",
+  "methodRevision": "3ab5140607551b5155fe0fff5a9375c553b56a13",
+  "dependsOn": [],
+  "lesson": {
+    "kind": "interpretation",
+    "observation": "Separate the sign name’s projected spacing from its cabinet profile. Normalize outer letter centers and withhold the interior centers; close agreement across dates is not proof of shared physical fabric. Compare shell and marquee independently. Treat externally cropped copies as one exposure.",
+    "check": "F001 (1946) and F066 (1969) outer P/E fit leaves four interior residuals +2.3, +3.2, +4.2 and +1.0 px at late scale. The pointed and rounded cabinets differ; AIA and Flashback copies of F066 share bill, sign geometry and distant lights."
+  }
+}

@@ -81,7 +81,8 @@
     "dimensions": "739 × 1000",
     "upgrade": false,
     "kind": "Photograph",
-    "related": "elm-f017"
+    "related": "elm-f017",
+    "companion": "elm-f066"
   },
   {
     "id": "elm-f002",
@@ -159,7 +160,8 @@
     "upgrade": false,
     "kind": "Photograph",
     "related": "elm-f004",
-    "evidence": "https://dallascityhall.com/departments/sustainabledevelopment/historicpreservation/HP%20Documents/Landmark%20Structures/Majestic%20Theater%20National%20Register%20Form.pdf"
+    "evidence": "https://dallascityhall.com/departments/sustainabledevelopment/historicpreservation/HP%20Documents/Landmark%20Structures/Majestic%20Theater%20National%20Register%20Form.pdf",
+    "companion": "elm-f067"
   },
   {
     "id": "elm-f004",
@@ -187,7 +189,8 @@
     "upgrade": false,
     "kind": "Photograph",
     "related": "elm-f003",
-    "evidence": "https://dallascityhall.com/departments/sustainabledevelopment/historicpreservation/HP%20Documents/Landmark%20Structures/Majestic%20Theater%20National%20Register%20Form.pdf"
+    "evidence": "https://dallascityhall.com/departments/sustainabledevelopment/historicpreservation/HP%20Documents/Landmark%20Structures/Majestic%20Theater%20National%20Register%20Form.pdf",
+    "companion": "elm-f063"
   },
   {
     "id": "elm-f005",
@@ -243,7 +246,8 @@
     "upgrade": false,
     "kind": "Photograph",
     "related": "elm-f004",
-    "evidence": "https://dallascityhall.com/government/citysecretary/archives/Pages/Archives_1996-005.aspx"
+    "evidence": "https://dallascityhall.com/government/citysecretary/archives/Pages/Archives_1996-005.aspx",
+    "companion": "elm-f065"
   },
   {
     "id": "elm-f008",
@@ -364,7 +368,8 @@
     "upgrade": true,
     "kind": "Photograph",
     "related": "elm-f008",
-    "evidence": "https://www.loc.gov/resource/ppmsca.09600/"
+    "evidence": "https://www.loc.gov/resource/ppmsca.09600/",
+    "companion": "elm-f064"
   },
   {
     "id": "elm-f010",
@@ -736,7 +741,8 @@
     "dimensions": "495 × 640",
     "upgrade": false,
     "kind": "Photograph",
-    "evidence": "https://texashistory.unt.edu/ark:/67531/metapth1034579/"
+    "evidence": "https://texashistory.unt.edu/ark:/67531/metapth1034579/",
+    "companion": "elm-f068"
   },
   {
     "id": "elm-f017",
@@ -2305,227 +2311,295 @@
   },
   {
     "id": "elm-f063",
-    "title": "Majestic — east-end queue and street wall",
-    "date": "16 Oct 1933",
-    "place": "Elm Street",
-    "credit": "UNT · Spotlight on North Texas · UNT Media Library",
+    "title": "Majestic Theatre queue and exposed lamp canopy",
+    "date": "October 16, 1933",
+    "place": "Elm Street · looking west from the Majestic vicinity",
+    "credit": "Photographer unknown · UNT Media Library · Spotlight on North Texas · Irby-039",
     "source": "https://texashistory.unt.edu/ark:/67531/metapth1034874/",
     "ratio": 1.218026796589525,
     "light": "Day",
     "seen": [
       [
         "Majestic",
-        74,
-        23,
-        "Queue under the Majestic marquee"
+        70,
+        22.7,
+        "Corner of the projecting advertising fascia above the separate canopy rim and ceiling coffers."
       ],
       [
         "Melba",
-        51,
-        18,
-        "Melba blade down the block"
+        51.2,
+        13.4,
+        "Partially obscured vertical MELBA blade behind the Majestic."
       ],
       [
         "Titche",
-        28,
-        33,
-        "Titche blade on the left"
+        29.9,
+        31.3,
+        "TITCHE crossbar and GOETTINGER stem across Elm."
       ],
       [
         "Volk",
-        33,
-        29,
-        "Volk sign beyond Titche"
+        32.7,
+        30.9,
+        "VOLK blade immediately beyond the Titche sign."
       ]
     ],
-    "look": "Queue under the Majestic marquee · Melba blade down the block · Titche blade on the left · Volk sign beyond Titche",
-    "caveat": "Use the photograph’s own date when reading signs and storefronts. The model represents March 2, 1947.",
-    "rights": "UNT provides research access. Check reproduction with the contributing collection.",
+    "look": "Round bulbs run along the long projecting advertising fascia, with another rim and a grid on the underside. Two pairs of adjacent bulbs on the same fascia row appear about 9 and 18 pixels apart toward the near end. The Melba, Titche-Goettinger and Volk signs identify neighboring buildings. Compare F004’s 1929 night view.",
+    "caveat": "The print inscription and UNT date this view October 16, 1933. The larger enclosure came in 1948. F004 already used this same photograph; apparent bulb spacing is perspective-dependent and does not measure the curved canopy lip, exact 1947 lamp count or operation. Exclude the film advertising, queue, vehicles and unverified shop occupants from March 2, 1947.",
+    "rights": "UNT research access only; no item-level reproduction clearance verified. Keep the print private and link to the archive.",
     "policy": "https://texashistory.unt.edu/about/portal/policies/",
     "ref": "ELM104",
     "dimensions": "1000 × 821",
     "upgrade": false,
-    "kind": "Photograph"
+    "kind": "Photograph",
+    "related": "elm-f004",
+    "evidence": "https://dallas.gov/departments/sustainabledevelopment/historicpreservation/HP%20Documents/Landmark%20Structures/Majestic%20Theater%20Landmark%20Nomination.pdf#page=4"
   },
   {
     "id": "elm-f064",
-    "title": "Majestic gallery — earlier exterior and tower context",
-    "date": "1931 caption",
-    "place": "Elm Street",
-    "credit": "Cinema Treasures · posted by DavidZornig",
+    "title": "Tower Petroleum east wall above Theatre Row",
+    "date": "1931 attributed · original date unverified",
+    "place": "Elm Street · elevated view west from the Majestic vicinity",
+    "credit": "Photographer unknown · Historic Photos of Dallas (Michael V. Hazel), via DavidZornig / Cinema Treasures",
     "source": "https://cinematreasures.org/theaters/227/photos/294407",
     "ratio": 0.7078125,
     "light": "Day",
     "seen": [
       [
         "Petroleum",
-        47,
-        35,
-        "Setback tower"
+        61.9,
+        4.0,
+        "Five small upper apertures across Tower Petroleum’s mostly plain east return."
       ],
       [
         "Majestic",
-        78,
-        69,
-        "Vertical theater sign"
+        76.4,
+        54.8,
+        "THE roundel and descending MAJESTIC letters on the nearest north-side blade."
+      ],
+      [
+        "Melba",
+        52.5,
+        76.0,
+        "MELBA letters beneath a rounded fan farther west."
+      ],
+      [
+        "Titche",
+        9.3,
+        71.4,
+        "TITCHE crossbar and GOETTINGER stem on the south side of Elm."
       ]
     ],
-    "look": "Setback tower · Vertical theater sign",
-    "caveat": "Use the photograph’s own date when reading signs and storefronts. The model represents March 2, 1947.",
-    "rights": "No explicit reuse license verified for this upload. Trace the photographer or underlying publication.",
+    "look": "Five equally sequenced crown openings, a single opening below and paired narrow stacks toward Elm. The Majestic, Melba and Titche-Goettinger blades establish the street direction.",
+    "caveat": "The contributor attributes the view to 1931 and credits Michael V. Hazel’s Historic Photos of Dallas; the original photographer, negative, page and exact date remain unknown. Tower Petroleum’s 1931 completion supports the attribution. Looking west from above Elm, the plain east wall, five small crown openings, single opening below and narrow paired stacks are visible; the Majestic and Melba blades stand on the right and Titche-Goettinger across Elm. The 2007 ARCHITEXAS redevelopment east elevation reproduces the same upper opening pattern; the January 1942 Rothstein view and F009 support the prewar arrangement. The three inner crown centers are within 0.5 projected pixels of equal interpolation between the outer picks; this is a one-row check, not metric spacing. Middle-tier pairs are closer in projection than lower pairs. The drawing and photo suggest a continuous rear outline, but neither establishes setback depth perpendicular to the wall or the exact historic floor plates. The current model already includes the supported five/single/paired pattern. Preserve its survey footprint, height and provisional setback geometry pending a dated measured roof plan; no new matched camera or geometry. Temporary advertisements, traffic and the pre-1937 streetfront are not March 1947 evidence. Reproduction rights unresolved; original private.",
+    "rights": "No original photographer or item-level reuse license verified; the reproduction is held privately. Research access does not permit publication.",
     "policy": "https://cinematreasures.org/terms",
     "ref": "ELM105",
     "dimensions": "453 × 640",
     "upgrade": false,
-    "kind": "Photograph"
+    "kind": "Photograph",
+    "related": "elm-f009"
   },
   {
     "id": "elm-f065",
-    "title": "Queue on Theater Row during the Cinerama era",
-    "date": "1955",
-    "place": "Elm Street",
-    "credit": "UNT · Spotlight on North Texas · UNT Media Library",
+    "title": "Cinerama Holiday and Davy Crockett on Theatre Row",
+    "date": "1955 · June probable",
+    "place": "Elm Street · looking east from the Melba toward the Majestic",
+    "credit": "Photographer unknown · UNT Media Library · Spotlight on North Texas · Irby-030",
     "source": "https://texashistory.unt.edu/ark:/67531/metapth1034482/",
     "ratio": 0.803,
     "light": "Day",
     "seen": [
       [
         "Melba",
-        28,
-        31,
-        "Cinerama marquee above the queue"
+        52.7,
+        18.7,
+        "Raised MELBA name and the Cinerama Holiday bill on the projecting street marquee."
+      ],
+      [
+        "@elm1917",
+        61.6,
+        54.7,
+        "Probable SKAGGS DRUGS storefront between the theaters; later directory address conflict."
       ],
       [
         "Majestic",
-        81,
-        39,
-        "Vertical blade beyond the crowd"
+        82.3,
+        34.4,
+        "Geometric crown above the vertical MAJESTIC name and the Davy Crockett bill below."
       ]
     ],
-    "look": "Cinerama marquee above the queue · Vertical blade beyond the crowd",
-    "caveat": "Use the photograph’s own date when reading signs and storefronts. The model represents March 2, 1947.",
-    "rights": "UNT provides research access. Check reproduction with the contributing collection.",
+    "look": "The Melba and Majestic advertise different 1955 films. SKAGGS DRUGS appears on the intervening storefront. The marquee edge, coffer seams and curb establish the eastward street direction, not 1947 dimensions.",
+    "caveat": "UNT catalogs Irby-030 in 1955, creator unknown. The Melba bill advertises Cinerama Holiday; an April 24, 1955 Big Spring Daily Herald article announces its Dallas opening April 27. The Majestic bill names Davy Crockett: King of the Wild Frontier; a Dallas Public Library photograph identified in D Magazine is dated June 1955, but its image was not verified as this exposure. June is probable, not a verified event day or exact exposure date. Looking east along the north sidewalk, the intervening sign appears to read SKAGGS DRUGS. The 1955 directory lists the drug store at 1913 Elm (p. 1035), while the 1956 classified listing gives 1917 Elm (p. 2035). The photograph and survey order support a probable A10-P06 storefront at 1915–19 Elm; keep the address conflict and 1947 tenancy unresolved. The 1955 geometric Majestic crown and enclosed bill postdate the earlier THE roundel and exposed canopy; the city chronology dates the enclosure to 1948. The Melba display is from its later Cinerama period. A fascia edge and curb lip converge near (750,651) in the 803 × 1000 print; a held-out longitudinal ceiling seam differs by 6.6 projected pixels vertically at that point. Direction only, not a metric camera, depth or 1947 lamp count. Earlier photographs are the authority for the 1947 arrangement. No geometry, camera, shop name, crowd or temporary bill transferred to the game. Reproduction rights unresolved; original private.",
+    "rights": "UNT provides research access; item-specific reproduction permission is unverified. Keep the original private.",
     "policy": "https://texashistory.unt.edu/about/portal/policies/",
     "ref": "ELM106",
     "dimensions": "803 × 1000",
     "upgrade": true,
-    "kind": "Photograph"
+    "kind": "Photograph",
+    "related": "elm-f006",
+    "evidence": "https://texashistory.unt.edu/ark:/67531/metapth806926/m1/3446/",
+    "companion": "elm-f069"
   },
   {
     "id": "elm-f066",
-    "title": "Palace and Dairy Queen — late exterior",
-    "date": "1969",
-    "place": "Elm Street",
-    "credit": "UNT · Spotlight on North Texas · UNT Media Library",
+    "title": "The later Palace blade and Dairy Queen",
+    "date": "1969 · autumn probable",
+    "place": "Elm Street · looking east toward Ervay and Live Oak",
+    "credit": "Photographer unknown · UNT Media Library · Spotlight on North Texas · Irby-055",
     "source": "https://texashistory.unt.edu/ark:/67531/metapth1034555/",
     "ratio": 0.778642936596218,
     "light": "Night",
     "seen": [
       [
         "Palace",
-        47,
-        46,
-        "Illuminated Palace blade"
+        47.4,
+        35.9,
+        "Vertical PALACE lettering within a later rounded, banded blade; the 1969 film bill is below."
+      ],
+      [
+        "@cabell",
+        18.9,
+        63.1,
+        "Dairy Queen sign at 1621 Elm, the earlier Cabell’s site."
+      ],
+      [
+        "@wedge",
+        73.4,
+        64.7,
+        "Large LEE Optical sign at the Elm–Live Oak triangle."
       ],
       [
         "@haverty",
-        88,
-        67,
-        "Haverty’s blade"
+        88.4,
+        67.2,
+        "Probable distant Haverty’s blade, supported by catalog and street order."
       ],
       [
         "Petroleum",
-        95,
-        69,
-        "Tower sign at edge, probable"
+        94.9,
+        69.4,
+        "Probable Tower Theatre sign at far right; small lettering not fully resolved."
       ]
     ],
-    "look": "Illuminated Palace blade · Haverty’s blade · Tower sign at edge, probable",
-    "caveat": "Use the photograph’s own date when reading signs and storefronts. The model represents March 2, 1947.",
-    "rights": "UNT provides research access. Check reproduction with the contributing collection.",
+    "look": "The rounded Palace blade and film bill belong to a later sign campaign. Dairy Queen stands at the earlier Cabell’s site; Lee Optical anchors the Elm–Live Oak wedge. Distant Haverty’s and Tower signs are probable.",
+    "caveat": "UNT catalogs Irby-055 in 1969, photographer unknown. The Palace bill names Barbara Ferris in A Nice Girl Like Me; Paula Bosse reports the September 19 Dallas opening and reproduces an October 2, 1969 job ad for Dairy Queen at 1621 Elm. Autumn 1969 is probable, not an exact exposure date. The AIA Dallas 1969 illustration and Flashback Dallas crop share the same bill, sign geometry, dark rectangular field and two distant lights as this print: one exposure, not independent corroboration. Looking east from west of Ervay, Dairy Queen corresponds to surveyed A8-P14, Cabell’s at 1621 Elm in the 1944–45 directory. LEE Optical identifies the Elm–Live Oak wedge (A9S-P01); a Dallas Municipal Archives catalog places the store there in August 1966. More distant signs are probably Haverty’s (A9S-P03) and the Tower Theatre (A10-P03), consistent with the archive caption and street order, but their small lettering is not independently resolved. The 1946 F001 view shows a pointed ornamental blade and crest over the marquee; F066 shows a rounded, banded blade head and a different marquee face. Normalizing the outer P and E centers leaves four inner centers within about 4.2 pixels vertically of F001 at F066 scale. Matching name spacing does not establish a shared cabinet, dimensions, colors or camera. Retain the earlier 1947 blade and marquee, surveyed sites and tenants; exclude the later bill, Dairy Queen, Lee Optical display and neon colors. Exact alteration date, later sign dimensions and distant lettering remain unresolved. Reproduction rights unverified; original private.",
+    "rights": "UNT provides research access; item-specific reproduction permission is unverified. Keep the original private.",
     "policy": "https://texashistory.unt.edu/about/portal/policies/",
     "ref": "ELM107",
     "dimensions": "700 × 899",
     "upgrade": false,
-    "kind": "Photograph"
+    "kind": "Photograph",
+    "related": "elm-f001",
+    "evidence": "https://flashbackdallas.com/2018/10/04/the-palace-1969/"
   },
   {
     "id": "elm-f067",
-    "title": "Majestic queue beneath the later canopy",
-    "date": "1967",
-    "place": "Elm Street",
-    "credit": "Francis Photographers · UNT · Spotlight on North Texas · UNT Media Library",
+    "title": "Majestic queue beneath the later marquee",
+    "date": "1967 · June 29 opening documented",
+    "place": "Elm Street · looking northeast toward Harwood",
+    "credit": "Francis Photographers · UNT Media Library · Spotlight on North Texas · Irby-051",
     "source": "https://texashistory.unt.edu/ark:/67531/metapth1034618/",
     "ratio": 1.2345679012345678,
     "light": "Day",
     "seen": [
       [
         "Majestic",
-        55,
-        36,
-        "Vertical sign and long canopy"
+        59.8,
+        24.3,
+        "Cropped vertical MAJESTIC blade and the upper masonry window rhythm; later enclosed marquee below."
+      ],
+      [
+        "Hart",
+        93.8,
+        52.3,
+        "Heart-shaped Hart’s sign beyond the adjacent bracketed-cornice frontage."
+      ],
+      [
+        "@elm1917",
+        11.1,
+        28.1,
+        "Partial brick storefront frontage immediately west of the theater; probable 1915–19 Elm surveyed site, tenant unresolved."
       ]
     ],
-    "look": "Vertical sign and long canopy",
-    "caveat": "Use the photograph’s own date when reading signs and storefronts. The model represents March 2, 1947.",
-    "rights": "UNT provides research access. Check reproduction with the contributing collection.",
+    "look": "The 1967 film bill and later projecting marquee sit before the surviving upper façade. Hart’s heart-shaped sign anchors the east frontage; the cropped west storefront is a probable surveyed site.",
+    "caveat": "UNT credits Francis Photographers, Irby-051, 1967. The bill advertises You Only Live Twice. AFI dates the release June 13; the June 29 SMU Campus announces the Dallas opening that day at the Majestic and Palace, continuing at the Majestic the following week. The exact exposure date is not established. The view looks northeast along the north side of Elm from west of the theater. Hart’s heart-shaped sign at far right and the cornice identify the Hart Furniture frontage east of the Majestic (A10-P09/P10). The partly cropped brick frontage at left is probably the 1915–19 Elm site A10-P06; its 1967 tenant is unresolved. The A BETTER WAY and hairpiece signs are later commercial evidence, not March 1947 tenants. F003 shows the earlier canopy and the same broad-pier/upper-window rhythm. Three projected sill-center x anchors fit a one-dimensional projective map; two visible held-out centers differ by about 4–5 pixels, but the blade obscures central controls and the near/far camera and depths are unknown. This compares horizontal order only, not a calibrated camera, dimensions or a proof of unchanged fabric. The 1948 enclosure (city and National Register nominations) and later blade, film bill, crowd and lighting are excluded. Retain the existing pre-enclosure model and surveyed buildings. No model change. Reproduction rights unverified; original private.",
+    "rights": "UNT provides research access; item-specific reproduction permission is unverified. Keep the original private.",
     "policy": "https://texashistory.unt.edu/about/portal/policies/",
     "ref": "ELM108",
     "dimensions": "1000 × 810",
     "upgrade": true,
-    "kind": "Photograph"
+    "kind": "Photograph",
+    "related": "elm-f003",
+    "evidence": "https://digitalcollections.smu.edu/digital/api/collection/stud/id/2873/download#page=3"
   },
   {
     "id": "elm-f068",
-    "title": "Melba and early 3-D publicity",
-    "date": "1952 catalog label",
-    "place": "Elm Street",
-    "credit": "UNT · Spotlight on North Texas · UNT Media Library",
+    "title": "Melba Theatre · Bwana Devil 3-D campaign",
+    "date": "1952 catalog · December 25 local opening",
+    "place": "1913 Elm Street · looking across Elm at the entrance",
+    "credit": "Creator unknown · UNT Media Library · Spotlight on North Texas · Irby-035",
     "source": "https://texashistory.unt.edu/ark:/67531/metapth1034835/",
     "ratio": 1.2594458438287153,
     "light": "Day",
     "seen": [
       [
         "Melba",
-        57,
-        35,
-        "Bwana Devil display under the Melba name"
+        57.5,
+        23.5,
+        "Round M crest centered above the illuminated theater name; the arches behind it belong to the Elm frontage. The temporary sign frame at left is later publicity."
       ]
     ],
-    "look": "Bwana Devil display under the Melba name",
-    "caveat": "Use the photograph’s own date when reading signs and storefronts. The model represents March 2, 1947.",
-    "rights": "UNT provides research access. Check reproduction with the contributing collection.",
+    "look": "The central M and scalloped crown rise above the illuminated MELBA name. The separate raised publicity frame and portable panels disguise much of the entrance below. Compare the earlier F016 view; bright lamps alone do not date the hardware or indicate an exact hour.",
+    "caveat": "UNT catalogs Irby-035 as 1952, creator unknown. Its own October 4, 2018 research article, citing Dallas Morning News dates, establishes the Melba opening of Bwana Devil on December 25, 1952 and a run into January 1953. That supports the catalog year, but neither the exact exposure date nor whether the display was assembled before opening is established. AFI distinguishes the original 1952 release from the 1953 United Artists re-release. The curb and sidewalk, lighted MELBA marquee, central M crest and masonry arches identify the Elm entrance of Melba (A10-P05); the auditorium on Pacific is not visible. The raised temporary sign frame obscures the upper west blade area. F016 and the 1948 Homecoming view support the existing earlier blade and marquee; later F030 retains a related crest and name but shows a different program and entrance display. No stable four distributed surveyed depth controls or clear entrance jambs for a camera solve. Do not transfer the removable publicity, promotional gantry, booth enclosure, lights or any later program to March 2, 1947. No model change. Reproduction rights unverified; original private.",
+    "rights": "UNT provides research access; item-specific reproduction permission is unverified. Keep the original private.",
     "policy": "https://texashistory.unt.edu/about/portal/policies/",
     "ref": "ELM110",
     "dimensions": "1000 × 794",
     "upgrade": false,
-    "kind": "Photograph"
+    "kind": "Photograph",
+    "related": "elm-f016",
+    "evidence": "https://blogs.library.unt.edu/spotlight-north-texas/2018/10/04/bwanadevil/"
   },
   {
     "id": "elm-f069",
-    "title": "Melba — evening sidewalk queue",
-    "date": "1955 caption",
-    "place": "Elm Street",
-    "credit": "R. C. Hickman · Briscoe Center / Cinema Treasures",
+    "title": "Melba Theatre · picket against segregation",
+    "date": "1955 · spring context, exact day unknown",
+    "place": "1913 Elm Street · looking west along the north sidewalk",
+    "credit": "R. C. Hickman · Dolph Briscoe Center for American History · VN 85-43-000279a · Cinema Treasures contributor copy",
     "source": "https://cinematreasures.org/theaters/7012/photos/140208",
     "ratio": 1.2723658051689861,
     "light": "Night",
     "seen": [
       [
         "Melba",
-        65,
+        74,
+        14,
+        "CINERAMA lettering below the foreground canopy identifies the later Elm entrance."
+      ],
+      [
+        "Petroleum",
         26,
-        "Cinerama awning above the queue"
+        37,
+        "Probable Tower Theatre marquee advertising The Country Girl, immediately west of Melba. The office tower is outside the frame."
+      ],
+      [
+        "Palace",
+        14.2,
+        38,
+        "The distant vertical PALACE blade is legible; its facade and exact dimensions are unresolved."
       ]
     ],
-    "look": "Cinerama awning above the queue",
-    "caveat": "Use the photograph’s own date when reading signs and storefronts. The model represents March 2, 1947.",
-    "rights": "No explicit reuse license verified for this upload. Trace the photographer or underlying publication.",
+    "look": "Protesters carry signs opposing segregation outside the Melba. Above them, Cinerama lettering fills the foreground; beyond it the probable Tower marquee and distant Palace blade establish the westward street order. This is a civil rights demonstration, not a cinema queue.",
+    "caveat": "The placards and the Briscoe Center credit identify a 1955 protest against theater segregation, not a moviegoing queue. The Humanities Texas exhibition gives R. C. Hickman archive VN 85-43-000279a; its cropped exhibition image and Texas Co-op Power’s Briscoe-credited full image e_rch_0301 match the same exposure. Juanita Craft recalled a spring 1955 Melba picket; that is context, not proof of this exposure’s exact day or of individual participants’ identities. The Cinerama lettering and curb identify the Melba Elm entrance A10-P05 at 1913 Elm; the next marquee west advertises The Country Girl and is probably the Tower Theatre A10-P03, while the distant PALACE blade identifies A8-P15. The north sidewalk is viewed westward. The Pacific auditorium is not visible; people, later signage and the angle obscure structural detail. No calibrated multidepth controls or supported new March 1947 geometry. Do not transfer the later publicity, picket, street furniture or booth arrangement to the game. The event is important later civil rights history, not evidence that 1947 segregation was absent. Reproduction rights unverified; original withheld.",
+    "rights": "No explicit reuse license verified for the contributor copy or underlying R. C. Hickman photograph. The original remains withheld.",
     "policy": "https://cinematreasures.org/terms",
     "ref": "ELM111",
     "dimensions": "640 × 503",
     "upgrade": false,
-    "kind": "Photograph"
+    "kind": "Photograph",
+    "related": "elm-f065",
+    "evidence": "https://www.humanitiestexas.org/exhibitions/list/by/title/behold-people-rc-hickmans-photographs-black-dallas-1949%E2%80%931961a"
   },
   {
     "id": "elm-f070",
@@ -2569,9 +2643,9 @@
   },
   {
     "id": "elm-f071",
-    "title": "Majestic — side of the later marquee",
-    "date": "1969 caption",
-    "place": "Elm Street",
+    "title": "Majestic Theatre · 1969 SAVE FREE TV marquee",
+    "date": "1969 caption · exact day unknown",
+    "place": "Elm Street · close exterior side view of the Majestic Theatre",
     "credit": "Cinema Treasures · posted by 50sSNIPES",
     "source": "https://cinematreasures.org/theaters/227/photos/300545",
     "ratio": 1.8028169014084507,
@@ -2579,19 +2653,21 @@
     "seen": [
       [
         "Majestic",
-        47,
-        44,
-        "Rounded marquee and lettering"
+        50,
+        44.2,
+        "Raised MAJESTIC name and geometric crest above the later projecting film bill and its curved side return."
       ]
     ],
-    "look": "Rounded marquee and lettering",
-    "caveat": "Use the photograph’s own date when reading signs and storefronts. The model represents March 2, 1947.",
-    "rights": "No explicit reuse license verified for this upload. Trace the photographer or underlying publication.",
+    "look": "The upward view shows the projecting, later marquee: its geometric crown, raised MAJESTIC lettering, parallel colored tubes and curved return. The bill combines the industry SAVE FREE TV message with the film title Support Your Local Sheriff! The close view does not establish a street direction or measured marquee depth.",
+    "caveat": "The contributor captions the image “1969 Exterior Side”; the film Support Your Local Sheriff! was released March 26, 1969, and a contemporary September 1969 report documents the industry campaign against pay television. These corroborate the year and campaign, not the exact Dallas engagement or exposure date. The name, crest, later projecting enclosure and rounded return are visible; no other building or adequate surveyed-depth control is visible. In the 640 × 355 image, the held-out x=300 top and bottom straight-edge positions differ from linear interpolation by about −0.4 and +1.1 pixels respectively. Near the rounded return at x=491, the top edge deviates by about +6.1 pixels. These are approximate image-space picks, not measured depths or camera calibration. The city records the canopy enclosure in 1948. Preserve the earlier open canopy and exclude the later sign, enclosure, bill and campaign from March 2, 1947. The photographer and reuse permission remain unverified; original withheld.",
+    "rights": "No explicit reuse license verified for this contributor upload or underlying photograph; photographer unknown. Original withheld.",
     "policy": "https://cinematreasures.org/terms",
     "ref": "ELM113",
     "dimensions": "640 × 355",
     "upgrade": false,
-    "kind": "Photograph"
+    "kind": "Photograph",
+    "related": "elm-f006",
+    "evidence": "https://catalog.afi.com/Film/21649-SUPPORT-YOUR-LOCAL-SHERIFF?cxt=filmography"
   },
   {
     "id": "elm-f072",

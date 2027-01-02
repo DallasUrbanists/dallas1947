@@ -1,0 +1,21 @@
+{
+  "id": "photo-f064-20270102",
+  "job": "photograph",
+  "entities": [
+    "elm-f064",
+    "A10-P03",
+    "Petroleum",
+    "Majestic",
+    "Melba",
+    "Titche"
+  ],
+  "governanceRevision": "3ab5140607551b5155fe0fff5a9375c553b56a13",
+  "methodStatus": "accepted",
+  "methodRevision": "3ab5140607551b5155fe0fff5a9375c553b56a13",
+  "dependsOn": [],
+  "lesson": {
+    "kind": "geometry",
+    "observation": "Fit outer centers of a repeated aperture row and withhold all intermediate centers; compare a later elevation to the historical image. A consistent orthographic outline does not establish setback depth perpendicular to the wall.",
+    "check": "F064 outer-endpoint interpolation leaves three crown residuals 0.41, 0.16, 0.23 px. The 2007 east elevation and F008/F009 support the topology, not the exact roof footprint. Existing mesh preserves five, single and paired windows."
+  }
+}

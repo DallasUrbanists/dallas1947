@@ -714,38 +714,101 @@
     },
     {
       "id": "elm-f063",
-      "status": "awaiting",
-      "priority": 20
+      "status": "reviewed",
+      "priority": 20,
+      "reason": "UNT Irby-039 and the print inscription establish October 16, 1933. Looking west from the Majestic vicinity, the long projecting bill has rows of round lamps; a distinct canopy rim and coffered underside lie below. The partially occluded Melba blade, TITCHE/GOETTINGER cross and VOLK blade identify three neighboring venues. Approximate adjacent lamp pairs on the same visible bill edge have projected separation about 9 and 18 px toward the near end, consistent with perspective. They do not measure real lamp spacing, count, depth or the separate curved canopy lip. F004 already cited F063 as daylight evidence; this is a direct review of the same source, not independent new corroboration. The city and National Register nominations date the larger enclosure to 1948; F007 is a 1941 comparison but does not establish identical lighting in March 1947. Retain existing tiered canopy geometry and estimated lights; no camera calibration or 3D change warranted. Advertising, queue, vehicles and unverified storefront occupants are not March 1947 evidence. Rights Hold; original private. Evidence-only review complete.",
+      "runs": [
+        {
+          "date": "2027-01-02",
+          "base": "7c1b7a92c521e97b9358427e35913210d3c3b630",
+          "evidence": "docs/photogrammetry-f063.md",
+          "scope": "Verified source date and rights Hold, inspected full print, identified four buildings, checked apparent adjacent bulb gaps, corrected source-only page and private markers, abstract spacing schematic/thumbnail and reciprocal F004 companion. Preserved existing canopy, all models and cameras."
+        }
+      ]
     },
     {
       "id": "elm-f064",
-      "status": "awaiting",
-      "priority": 20
+      "status": "reviewed",
+      "priority": 20,
+      "reason": "Independent attributed 1931 daylight exterior and 2007 east elevation corroborate the already modeled five crown openings, single opening and paired stacks. No measured setback depth or matched 1947 camera; retain model and record evidence-only review.",
+      "runs": [
+        {
+          "date": "2027-01-02",
+          "evidence": "docs/photogrammetry-f064.md",
+          "scope": "Tower Petroleum east wall, Majestic, Melba and Titche-Goettinger; no geometry or camera change",
+          "base": "3ab5140607551b5155fe0fff5a9375c553b56a13"
+        }
+      ]
     },
     {
       "id": "elm-f065",
-      "status": "awaiting",
-      "priority": 20
+      "status": "reviewed",
+      "priority": 20,
+      "reason": "Irby-030 is a distinct 1955 exterior; two later programs and the 1948 Majestic enclosure exclude direct 1947 transfers. The intervening Skaggs sign supports probable A10-P06, with directory address conflict. Fascia and curb direction check; no metric camera or new 3D change.",
+      "runs": [
+        {
+          "date": "2027-01-02",
+          "base": "3ab5140607551b5155fe0fff5a9375c553b56a13",
+          "scope": "Review later Melba/Majestic exterior, probable intervening surveyed storefront and projected street direction; preserve all models and cameras.",
+          "evidence": "docs/photogrammetry-f065.md"
+        }
+      ]
     },
     {
       "id": "elm-f066",
-      "status": "awaiting",
-      "priority": 20
+      "status": "reviewed",
+      "priority": 20,
+      "reason": "Distinct 1969 exterior; AIA and Flashback Dallas reproduce the same exposure. Later Palace blade and marquee, Dairy Queen at earlier Cabell’s site, Lee Optical wedge, probable distant Haverty’s/Tower. Held-out letter centers agree approximately with 1946 despite different cabinet profiles. No supported 1947 model or camera change.",
+      "runs": [
+        {
+          "date": "2027-01-02",
+          "base": "3ab5140607551b5155fe0fff5a9375c553b56a13",
+          "scope": "Five exterior sites; duplicate reproduction screen; compare later blade shell with earlier letter spacing. Source-only Atlas, no model/camera change.",
+          "evidence": "docs/photogrammetry-f066.md"
+        }
+      ]
     },
     {
       "id": "elm-f067",
-      "status": "awaiting",
-      "priority": 20
+      "status": "reviewed",
+      "priority": 20,
+      "reason": "1967 exterior, distinct exposure; later Majestic marquee, Hart frontage and probable 1915–19 Elm site. June 29 local opening documented. Earlier/later projected upper-window rhythm agrees approximately; no calibrated camera or 1947 model refinement supported.",
+      "runs": [
+        {
+          "date": "2027-01-02",
+          "base": "3ab5140607551b5155fe0fff5a9375c553b56a13",
+          "scope": "Three exterior sites; duplicate screen; surviving masonry versus later canopy; source-only Atlas, no model/camera change.",
+          "evidence": "docs/photogrammetry-f067.md"
+        }
+      ]
     },
     {
       "id": "elm-f068",
-      "status": "awaiting",
-      "priority": 20
+      "status": "reviewed",
+      "priority": 20,
+      "reason": "Distinct exterior, Melba Elm entrance A10-P05. UNT dates the Dallas opening December 25, 1952; exact exposure unknown. Earlier blade/crown and scalloped name retained; removable promotion and obscured access provide no supported March 1947 geometry or calibrated camera.",
+      "runs": [
+        {
+          "date": "2027-01-02",
+          "base": "3ab5140607551b5155fe0fff5a9375c553b56a13",
+          "scope": "Exterior source and local engagement verification; duplicate screening; temporary sign frame versus earlier frontage; source-only Atlas, no geometry/camera change.",
+          "evidence": "docs/photogrammetry-f068.md"
+        }
+      ]
     },
     {
       "id": "elm-f069",
-      "status": "awaiting",
-      "priority": 20
+      "status": "reviewed",
+      "priority": 20,
+      "reason": "Distinct exterior; R. C. Hickman 1955 anti-segregation picket at Melba Elm entrance, not an audience queue. Institutional crop and full Briscoe-credit reproduction match this same exposure. Probable Tower marquee and distant Palace blade corroborate westward order. Exact day and reuse rights unresolved; no new March 1947 geometry or camera.",
+      "runs": [
+        {
+          "date": "2027-01-02",
+          "base": "3ab5140607551b5155fe0fff5a9375c553b56a13",
+          "scope": "Exterior source identification, same-exposure corroboration, correction of event, theater sequence, source-only Atlas; no geometry/camera change.",
+          "evidence": "docs/photogrammetry-f069.md"
+        }
+      ]
     },
     {
       "id": "elm-f070",
@@ -755,8 +818,17 @@
     },
     {
       "id": "elm-f071",
-      "status": "awaiting",
-      "priority": 20
+      "status": "reviewed",
+      "priority": 20,
+      "reason": "Distinct exterior of Majestic, captioned 1969; film release and industry campaign support the year, not the exact exposure date. Later enclosed marquee and rounded return; image-space straight edge checks do not establish metric depth. Exclude 1948 and later changes from March 1947. Reuse permission unverified; no original or new model geometry.",
+      "runs": [
+        {
+          "date": "2027-01-02",
+          "base": "8fb589f523a3d61f33dad3724e4da1d627f2b664",
+          "scope": "Exterior identification, release/campaign chronology, held-out projected edge check, source-only Atlas and reciprocal F006 comparison; no geometry or camera change.",
+          "evidence": "docs/photogrammetry-f071.md"
+        }
+      ]
     },
     {
       "id": "elm-f072",
