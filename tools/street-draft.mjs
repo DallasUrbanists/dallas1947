@@ -9,6 +9,7 @@ import {compareStreet} from '../atlas/main-street.mjs'
 // Review only. Never allocate permanent IDs from a provisional graph limit.
 const [slug,dir='atlas/drafts']=process.argv.slice(2)
 const runs={
+ swiss:[null],
  mcmillan:[null],
  latimer:[null],
  field:[null],
@@ -101,7 +102,7 @@ const city=read('dallas'),osm=read('osm')
 const feet=vm.runInNewContext(fs.readFileSync('roadmap/registration.js','utf8')+';surveyFeet')
 const input=streetInputs(),{junctions}=compileStreets(input),g=input.network.graph
 const surveys=input.observations.filter(o=>o.name.toLowerCase().replace(/[. ]/g,'')===slug).sort((a,b)=>a.points[0][1]-b.points[0][1])
-assert.equal(surveys.length,slug==='griffin'?1:slug==='liveoak'?1:slug==='olive'?1:slug==='browder'?3:slug==='murphy'?2:slug==='kendall'?1:slug==='prather'?1:['brooklyn','burlington','eighth','hillcrest','marlborough','tremont','tyler','brandon','cantegral','tate','waverly','lancaster','paulus','prescott','exline','forney','fairview','marsalis','viaduct','gaston','beckley','abrams','hawkins','preston','sixth','abramsparkway','ross','maple','peak','henderson','skillman','saner','bryanparkway','lemmon','douglas','latimer','mcmillan','throckmorton','columbia','bishop','state','corinth','bryan','matilda','cedarsprings','colorado','colonial','lindsley','myrtle','seventh','cole','second','beacon','edgefield','jeffersonblvd','mckinney','exposition','parry','haskell','bowen','forest'].includes(slug)?0:slug==='stone'?1:slug==='lane'?1:slug==='parkavenue'?1:slug==='martin'?1:6)
+assert.equal(surveys.length,slug==='griffin'?1:slug==='liveoak'?1:slug==='olive'?1:slug==='browder'?3:slug==='murphy'?2:slug==='kendall'?1:slug==='prather'?1:['brooklyn','burlington','eighth','hillcrest','marlborough','tremont','tyler','brandon','cantegral','tate','waverly','lancaster','paulus','prescott','exline','forney','fairview','marsalis','viaduct','gaston','beckley','abrams','hawkins','preston','sixth','abramsparkway','ross','maple','peak','henderson','skillman','saner','bryanparkway','lemmon','douglas','latimer','mcmillan','swiss','throckmorton','columbia','bishop','state','corinth','bryan','matilda','cedarsprings','colorado','colonial','lindsley','myrtle','seventh','cole','second','beacon','edgefield','jeffersonblvd','mckinney','exposition','parry','haskell','bowen','forest'].includes(slug)?0:slug==='stone'?1:slug==='lane'?1:slug==='parkavenue'?1:slug==='martin'?1:6)
 const segments=[],gaps=[],history=[]
 const distance=([x,y],[u,v])=>Math.hypot(x-u,y-v)
 const paulSource='1941 directory p. 1323 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1331/ . Compare 1944-45 p. 1436 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3209/ and 1955 p. 1609 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1603/'
@@ -2418,6 +2419,35 @@ if(slug==='mcmillan'){
  checkRouteOrder(['Henderson','Madera','Sears','Melrose','Richmond','Belmont','Bonita','Richard','Willis','Miller','Vickery','Goodwin','Vanderbilt','Ridgedale','Monticello','Merrimac','Mercedes','Morningside','McCommas'])
  checkBeyondEnd(9339,1925)
  checkTargetYear([])
+}
+
+function checkOffsetPair(a,b,min,max){
+ const ft=distance(a,b)
+ assert(ft>=min&&ft<=max,'Review displaced controls at '+ft+' ft')
+}
+if(slug==='swiss'){
+ direction='Preston and Pacific northeast to La Vista'
+ checkSurveyNames(['SWISS AVE'],['Swiss Avenue'])
+ const src='1924 https://texashistory.unt.edu/ark:/67531/metapth806924/m1/1938/ and 1944-45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1453/ . D290/8, D301, D444, D35 route 27. Compare https://sah-archipedia.org/buildings/TX-02-DS85 and ordinance index pp.53,75,186.'
+ const to=chain('Preston at Pacific',[2486,-2279],src,'Use trace-swiss through the former Good crossing. Verify both faces, grade and widths on rail and paving plans.')
+ to('Central vicinity',[2790,-2630],[],[],'Project to the map fold from IN-213 using the 1924 origin. Check the rail crossing and survival in 1947 on a dated track plat.')
+ to('Hawkins',[3054,-2878],[43837])
+ to('Good',[3316,-3137],[44015])
+ to('Cantegral',[3710,-3486],[44005])
+ to('Texas',[3984,-3719],[44569,31082])
+ to('Liberty',[4280,-3960],[44563,44555],[[4253,-3938]])
+ to('Oak',proxy(44554).at(-1),[44554],[[4309,-3983]],'Follow bus-swiss-3 to the later Oak corner. Verify the stop offset on the operating sheet.')
+ const rows=[['Skiles',44533,86645],['Hall',45087],['Floride',43852,116489,44074],['Adair',44069,44523],['Gordon',44512],['Washington',44126],['St Joseph',30701],['Apple',44508],['Haskell',44500],['Peak',116490,116491,45131,45132],['Carroll',42462,42463],['Moreland',45245],['Annex',43825,43682],['Grigsby',43072,43069],['Fitzhugh',45246],['Collett',29501,30165],['Munger',41695,41696],['Dumas',29322,29798,41693],['Parkmount',29647],['Bryan',29275],['Beacon',29608],['Glendale',41516,41517],['Skillman',41800,64071],['La Vista',64070,104066,29236,104068]]
+ pavementRun('Oak',rows,src,'Later pavement proxy. Verify Hall and Swiss Circle before 1953 on assessment sheets. Keep one boulevard arm through Bryan. Check both faces and median openings on district plans. Parkmount appears as Parkmont today.')
+ for(const s of segments.slice(1)){
+  s.width=city.pavement.find(p=>p.sb_id===s.ids.at(-1)).width_ft
+  s.basis='Later Dallas width on final piece, one arm where divided. March curbs, grade, sidewalks and access unknown.'
+ }
+ checkOffsetPair(proxy(44015).at(-1),proxy(44005)[0],82,84)
+ checkOffsetPair(segments.at(-1).trace.at(-1),proxy(92723)[0],262,264)
+ checkRouteOrder(['Preston at Pacific','Central vicinity','Hawkins','Good','Cantegral','Texas','Liberty','Oak','Skiles','Hall','Floride','Adair','Gordon','Washington','St Joseph','Apple','Haskell','Peak','Carroll','Moreland','Annex','Grigsby','Fitzhugh','Collett','Munger','Dumas','Parkmount','Bryan','Beacon','Glendale','Skillman','La Vista'])
+ checkTargetYear([])
+ checkTail([43226,29495,41697,41698,29917,29908,41694,29629,29534,29378,42283,42284,41801,64067,64066,104065,104064,29144,104067,92723,29046].sort((a,b)=>a-b))
 }
 
 if(slug==='seventh'){

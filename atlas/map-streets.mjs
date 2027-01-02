@@ -3,6 +3,7 @@ import assert from 'node:assert/strict'
 // Reviewed World Map spellings only. Never strip arbitrary suffixes (Bryan
 // Parkway and Bryan Street, for example, are different alignments).
 const spellings={
+ swiss:['Swiss','Swiss Ave'],
  mcmillan:['McMillan','McMillan Ave','Mcmillan Ave','Mc Millan Avenue'],
  latimer:['Latimer','Latimer St','N Latimer St','S Latimer St'],
  field:['Field','Field St','N Field St','S Field St'],

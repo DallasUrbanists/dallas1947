@@ -515,3 +515,7 @@ Use checkPavementEnd separately for every recovered junction from Forest through
 Use checkBeyondEnd when a construction year spans the directory limit. McMillan 92449 and 9339 meet at McCommas and both say 1925. Preserve the common vertex and assert that 9339 stays outside the historical trace. Check the opening in paving acceptance records before moving the endpoint.
 
 Check source capitalization as well as suffixes before building the map. McMillan arrives as Mcmillan Ave from the graph and Mc Millan Avenue from one modern source. Preserve both raw spellings and test the shared visitor heading in the compiled payload.
+
+### Compare both ends of a displaced crossing
+
+Use checkOffsetPair on the original tips before adopting a shared corner. Swiss has an 83 ft separation across the later expressway at Good. The older diagonal crosses it. At La Vista the selected arm ends 263 ft from the Oram approach. Inspect the continuation page before adding a turn.

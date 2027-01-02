@@ -3829,7 +3829,7 @@
       "rank": 85,
       "group": 3,
       "street": "Swiss",
-      "status": "available",
+      "status": "in-progress",
       "landmarks": [],
       "streetcars": [],
       "buses": [
@@ -3851,7 +3851,20 @@
         "Stop"
       ],
       "unconfirmed": [],
-      "jobStatus": "available"
+      "jobStatus": "complete",
+      "draft": "swiss",
+      "note": "Check IN-213 to Central on a 1947 rail plat and both sides of Good on expressway takings. Compare Hall and Swiss Circle with pre-1953 assessments and route 27 stop sheets. Check both faces, the zero readings at Munger, median openings and Parkmount spelling on paving plats. Obtain the next directory page after 1459 and a postwar guide for La Vista to Oram and the city line. The UNT continuation was unavailable.",
+      "visitor": {
+        "slug": "swiss",
+        "name": "Swiss Avenue",
+        "type": "Avenue",
+        "story": "The 1924 guide starts Swiss at Preston and Pacific. Beyond Hawkins, route 27 followed the avenue through Good and Hall. The 1944–45 directory lists apartments near Carroll and shows Bryan ending on the north side of Swiss, just before Beacon.",
+        "limits": "A fold hides the western end on the old map. The first block is an estimate. Later paving reshaped Hall. From Fitzhugh we follow one side of the boulevard to La Vista. The road toward Oram starts farther east, and its connection in March 1947 remains uncertain.",
+        "directory": {
+          "label": "1944–45 directory from Carroll past Skillman",
+          "url": "https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1453/"
+        }
+      }
     },
     {
       "rank": 86,

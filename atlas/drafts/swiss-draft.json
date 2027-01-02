@@ -1,0 +1,2243 @@
+{
+  "review": [],
+  "unmatched": {
+    "pavement": [
+      29046,
+      92723,
+      104067,
+      29144,
+      104064,
+      104065,
+      64066,
+      64067,
+      41801,
+      42284,
+      42283,
+      29378,
+      29534,
+      29629,
+      41694,
+      29908,
+      29917,
+      41698,
+      41697,
+      29495,
+      43226
+    ],
+    "ways": [
+      9987126
+    ],
+    "cbd": []
+  },
+  "target": "1947-03-02",
+  "status": "in-progress",
+  "direction": "Preston and Pacific northeast to La Vista",
+  "units": "Atlas feet for traces. Grid offsets in metres. Grid profiles are provisional.",
+  "history": [
+    {
+      "id": "swiss-central-vicinity",
+      "sheets": "1924 https://texashistory.unt.edu/ark:/67531/metapth806924/m1/1938/ and 1944-45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1453/ . D290/8, D301, D444, D35 route 27. Compare https://sah-archipedia.org/buildings/TX-02-DS85 and ordinance index pp.53,75,186.",
+      "note": "Project to the map fold from IN-213 using the 1924 origin. Check the rail crossing and survival in 1947 on a dated track plat.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "swiss-hawkins",
+      "sheets": "1924 https://texashistory.unt.edu/ark:/67531/metapth806924/m1/1938/ and 1944-45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1453/ . D290/8, D301, D444, D35 route 27. Compare https://sah-archipedia.org/buildings/TX-02-DS85 and ordinance index pp.53,75,186.",
+      "note": "Use trace-swiss through the former Good crossing. Verify both faces, grade and widths on rail and paving plans.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "swiss-good",
+      "sheets": "1924 https://texashistory.unt.edu/ark:/67531/metapth806924/m1/1938/ and 1944-45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1453/ . D290/8, D301, D444, D35 route 27. Compare https://sah-archipedia.org/buildings/TX-02-DS85 and ordinance index pp.53,75,186.",
+      "note": "Use trace-swiss through the former Good crossing. Verify both faces, grade and widths on rail and paving plans.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "swiss-cantegral",
+      "sheets": "1924 https://texashistory.unt.edu/ark:/67531/metapth806924/m1/1938/ and 1944-45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1453/ . D290/8, D301, D444, D35 route 27. Compare https://sah-archipedia.org/buildings/TX-02-DS85 and ordinance index pp.53,75,186.",
+      "note": "Use trace-swiss through the former Good crossing. Verify both faces, grade and widths on rail and paving plans.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "swiss-texas",
+      "sheets": "1924 https://texashistory.unt.edu/ark:/67531/metapth806924/m1/1938/ and 1944-45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1453/ . D290/8, D301, D444, D35 route 27. Compare https://sah-archipedia.org/buildings/TX-02-DS85 and ordinance index pp.53,75,186.",
+      "note": "Use trace-swiss through the former Good crossing. Verify both faces, grade and widths on rail and paving plans.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "swiss-liberty",
+      "sheets": "1924 https://texashistory.unt.edu/ark:/67531/metapth806924/m1/1938/ and 1944-45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1453/ . D290/8, D301, D444, D35 route 27. Compare https://sah-archipedia.org/buildings/TX-02-DS85 and ordinance index pp.53,75,186.",
+      "note": "Use trace-swiss through the former Good crossing. Verify both faces, grade and widths on rail and paving plans.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "swiss-oak",
+      "sheets": "1924 https://texashistory.unt.edu/ark:/67531/metapth806924/m1/1938/ and 1944-45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1453/ . D290/8, D301, D444, D35 route 27. Compare https://sah-archipedia.org/buildings/TX-02-DS85 and ordinance index pp.53,75,186.",
+      "note": "Follow bus-swiss-3 to the later Oak corner. Verify the stop offset on the operating sheet.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "swiss-skiles",
+      "sheets": "1924 https://texashistory.unt.edu/ark:/67531/metapth806924/m1/1938/ and 1944-45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1453/ . D290/8, D301, D444, D35 route 27. Compare https://sah-archipedia.org/buildings/TX-02-DS85 and ordinance index pp.53,75,186.",
+      "note": "Later pavement proxy. Verify Hall and Swiss Circle before 1953 on assessment sheets. Keep one boulevard arm through Bryan. Check both faces and median openings on district plans. Parkmount appears as Parkmont today.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "swiss-hall",
+      "sheets": "1924 https://texashistory.unt.edu/ark:/67531/metapth806924/m1/1938/ and 1944-45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1453/ . D290/8, D301, D444, D35 route 27. Compare https://sah-archipedia.org/buildings/TX-02-DS85 and ordinance index pp.53,75,186.",
+      "note": "Later pavement proxy. Verify Hall and Swiss Circle before 1953 on assessment sheets. Keep one boulevard arm through Bryan. Check both faces and median openings on district plans. Parkmount appears as Parkmont today.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "swiss-floride",
+      "sheets": "1924 https://texashistory.unt.edu/ark:/67531/metapth806924/m1/1938/ and 1944-45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1453/ . D290/8, D301, D444, D35 route 27. Compare https://sah-archipedia.org/buildings/TX-02-DS85 and ordinance index pp.53,75,186.",
+      "note": "Later pavement proxy. Verify Hall and Swiss Circle before 1953 on assessment sheets. Keep one boulevard arm through Bryan. Check both faces and median openings on district plans. Parkmount appears as Parkmont today.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "swiss-adair",
+      "sheets": "1924 https://texashistory.unt.edu/ark:/67531/metapth806924/m1/1938/ and 1944-45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1453/ . D290/8, D301, D444, D35 route 27. Compare https://sah-archipedia.org/buildings/TX-02-DS85 and ordinance index pp.53,75,186.",
+      "note": "Later pavement proxy. Verify Hall and Swiss Circle before 1953 on assessment sheets. Keep one boulevard arm through Bryan. Check both faces and median openings on district plans. Parkmount appears as Parkmont today.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "swiss-gordon",
+      "sheets": "1924 https://texashistory.unt.edu/ark:/67531/metapth806924/m1/1938/ and 1944-45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1453/ . D290/8, D301, D444, D35 route 27. Compare https://sah-archipedia.org/buildings/TX-02-DS85 and ordinance index pp.53,75,186.",
+      "note": "Later pavement proxy. Verify Hall and Swiss Circle before 1953 on assessment sheets. Keep one boulevard arm through Bryan. Check both faces and median openings on district plans. Parkmount appears as Parkmont today.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "swiss-washington",
+      "sheets": "1924 https://texashistory.unt.edu/ark:/67531/metapth806924/m1/1938/ and 1944-45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1453/ . D290/8, D301, D444, D35 route 27. Compare https://sah-archipedia.org/buildings/TX-02-DS85 and ordinance index pp.53,75,186.",
+      "note": "Later pavement proxy. Verify Hall and Swiss Circle before 1953 on assessment sheets. Keep one boulevard arm through Bryan. Check both faces and median openings on district plans. Parkmount appears as Parkmont today.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "swiss-st-joseph",
+      "sheets": "1924 https://texashistory.unt.edu/ark:/67531/metapth806924/m1/1938/ and 1944-45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1453/ . D290/8, D301, D444, D35 route 27. Compare https://sah-archipedia.org/buildings/TX-02-DS85 and ordinance index pp.53,75,186.",
+      "note": "Later pavement proxy. Verify Hall and Swiss Circle before 1953 on assessment sheets. Keep one boulevard arm through Bryan. Check both faces and median openings on district plans. Parkmount appears as Parkmont today.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "swiss-apple",
+      "sheets": "1924 https://texashistory.unt.edu/ark:/67531/metapth806924/m1/1938/ and 1944-45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1453/ . D290/8, D301, D444, D35 route 27. Compare https://sah-archipedia.org/buildings/TX-02-DS85 and ordinance index pp.53,75,186.",
+      "note": "Later pavement proxy. Verify Hall and Swiss Circle before 1953 on assessment sheets. Keep one boulevard arm through Bryan. Check both faces and median openings on district plans. Parkmount appears as Parkmont today.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "swiss-haskell",
+      "sheets": "1924 https://texashistory.unt.edu/ark:/67531/metapth806924/m1/1938/ and 1944-45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1453/ . D290/8, D301, D444, D35 route 27. Compare https://sah-archipedia.org/buildings/TX-02-DS85 and ordinance index pp.53,75,186.",
+      "note": "Later pavement proxy. Verify Hall and Swiss Circle before 1953 on assessment sheets. Keep one boulevard arm through Bryan. Check both faces and median openings on district plans. Parkmount appears as Parkmont today.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "swiss-peak",
+      "sheets": "1924 https://texashistory.unt.edu/ark:/67531/metapth806924/m1/1938/ and 1944-45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1453/ . D290/8, D301, D444, D35 route 27. Compare https://sah-archipedia.org/buildings/TX-02-DS85 and ordinance index pp.53,75,186.",
+      "note": "Later pavement proxy. Verify Hall and Swiss Circle before 1953 on assessment sheets. Keep one boulevard arm through Bryan. Check both faces and median openings on district plans. Parkmount appears as Parkmont today.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "swiss-carroll",
+      "sheets": "1924 https://texashistory.unt.edu/ark:/67531/metapth806924/m1/1938/ and 1944-45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1453/ . D290/8, D301, D444, D35 route 27. Compare https://sah-archipedia.org/buildings/TX-02-DS85 and ordinance index pp.53,75,186.",
+      "note": "Later pavement proxy. Verify Hall and Swiss Circle before 1953 on assessment sheets. Keep one boulevard arm through Bryan. Check both faces and median openings on district plans. Parkmount appears as Parkmont today.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "swiss-moreland",
+      "sheets": "1924 https://texashistory.unt.edu/ark:/67531/metapth806924/m1/1938/ and 1944-45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1453/ . D290/8, D301, D444, D35 route 27. Compare https://sah-archipedia.org/buildings/TX-02-DS85 and ordinance index pp.53,75,186.",
+      "note": "Later pavement proxy. Verify Hall and Swiss Circle before 1953 on assessment sheets. Keep one boulevard arm through Bryan. Check both faces and median openings on district plans. Parkmount appears as Parkmont today.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "swiss-annex",
+      "sheets": "1924 https://texashistory.unt.edu/ark:/67531/metapth806924/m1/1938/ and 1944-45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1453/ . D290/8, D301, D444, D35 route 27. Compare https://sah-archipedia.org/buildings/TX-02-DS85 and ordinance index pp.53,75,186.",
+      "note": "Later pavement proxy. Verify Hall and Swiss Circle before 1953 on assessment sheets. Keep one boulevard arm through Bryan. Check both faces and median openings on district plans. Parkmount appears as Parkmont today.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "swiss-grigsby",
+      "sheets": "1924 https://texashistory.unt.edu/ark:/67531/metapth806924/m1/1938/ and 1944-45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1453/ . D290/8, D301, D444, D35 route 27. Compare https://sah-archipedia.org/buildings/TX-02-DS85 and ordinance index pp.53,75,186.",
+      "note": "Later pavement proxy. Verify Hall and Swiss Circle before 1953 on assessment sheets. Keep one boulevard arm through Bryan. Check both faces and median openings on district plans. Parkmount appears as Parkmont today.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "swiss-fitzhugh",
+      "sheets": "1924 https://texashistory.unt.edu/ark:/67531/metapth806924/m1/1938/ and 1944-45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1453/ . D290/8, D301, D444, D35 route 27. Compare https://sah-archipedia.org/buildings/TX-02-DS85 and ordinance index pp.53,75,186.",
+      "note": "Later pavement proxy. Verify Hall and Swiss Circle before 1953 on assessment sheets. Keep one boulevard arm through Bryan. Check both faces and median openings on district plans. Parkmount appears as Parkmont today.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "swiss-collett",
+      "sheets": "1924 https://texashistory.unt.edu/ark:/67531/metapth806924/m1/1938/ and 1944-45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1453/ . D290/8, D301, D444, D35 route 27. Compare https://sah-archipedia.org/buildings/TX-02-DS85 and ordinance index pp.53,75,186.",
+      "note": "Later pavement proxy. Verify Hall and Swiss Circle before 1953 on assessment sheets. Keep one boulevard arm through Bryan. Check both faces and median openings on district plans. Parkmount appears as Parkmont today.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "swiss-munger",
+      "sheets": "1924 https://texashistory.unt.edu/ark:/67531/metapth806924/m1/1938/ and 1944-45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1453/ . D290/8, D301, D444, D35 route 27. Compare https://sah-archipedia.org/buildings/TX-02-DS85 and ordinance index pp.53,75,186.",
+      "note": "Later pavement proxy. Verify Hall and Swiss Circle before 1953 on assessment sheets. Keep one boulevard arm through Bryan. Check both faces and median openings on district plans. Parkmount appears as Parkmont today.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "swiss-dumas",
+      "sheets": "1924 https://texashistory.unt.edu/ark:/67531/metapth806924/m1/1938/ and 1944-45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1453/ . D290/8, D301, D444, D35 route 27. Compare https://sah-archipedia.org/buildings/TX-02-DS85 and ordinance index pp.53,75,186.",
+      "note": "Later pavement proxy. Verify Hall and Swiss Circle before 1953 on assessment sheets. Keep one boulevard arm through Bryan. Check both faces and median openings on district plans. Parkmount appears as Parkmont today.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "swiss-parkmount",
+      "sheets": "1924 https://texashistory.unt.edu/ark:/67531/metapth806924/m1/1938/ and 1944-45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1453/ . D290/8, D301, D444, D35 route 27. Compare https://sah-archipedia.org/buildings/TX-02-DS85 and ordinance index pp.53,75,186.",
+      "note": "Later pavement proxy. Verify Hall and Swiss Circle before 1953 on assessment sheets. Keep one boulevard arm through Bryan. Check both faces and median openings on district plans. Parkmount appears as Parkmont today.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "swiss-bryan",
+      "sheets": "1924 https://texashistory.unt.edu/ark:/67531/metapth806924/m1/1938/ and 1944-45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1453/ . D290/8, D301, D444, D35 route 27. Compare https://sah-archipedia.org/buildings/TX-02-DS85 and ordinance index pp.53,75,186.",
+      "note": "Later pavement proxy. Verify Hall and Swiss Circle before 1953 on assessment sheets. Keep one boulevard arm through Bryan. Check both faces and median openings on district plans. Parkmount appears as Parkmont today.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "swiss-beacon",
+      "sheets": "1924 https://texashistory.unt.edu/ark:/67531/metapth806924/m1/1938/ and 1944-45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1453/ . D290/8, D301, D444, D35 route 27. Compare https://sah-archipedia.org/buildings/TX-02-DS85 and ordinance index pp.53,75,186.",
+      "note": "Later pavement proxy. Verify Hall and Swiss Circle before 1953 on assessment sheets. Keep one boulevard arm through Bryan. Check both faces and median openings on district plans. Parkmount appears as Parkmont today.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "swiss-glendale",
+      "sheets": "1924 https://texashistory.unt.edu/ark:/67531/metapth806924/m1/1938/ and 1944-45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1453/ . D290/8, D301, D444, D35 route 27. Compare https://sah-archipedia.org/buildings/TX-02-DS85 and ordinance index pp.53,75,186.",
+      "note": "Later pavement proxy. Verify Hall and Swiss Circle before 1953 on assessment sheets. Keep one boulevard arm through Bryan. Check both faces and median openings on district plans. Parkmount appears as Parkmont today.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "swiss-skillman",
+      "sheets": "1924 https://texashistory.unt.edu/ark:/67531/metapth806924/m1/1938/ and 1944-45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1453/ . D290/8, D301, D444, D35 route 27. Compare https://sah-archipedia.org/buildings/TX-02-DS85 and ordinance index pp.53,75,186.",
+      "note": "Later pavement proxy. Verify Hall and Swiss Circle before 1953 on assessment sheets. Keep one boulevard arm through Bryan. Check both faces and median openings on district plans. Parkmount appears as Parkmont today.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "swiss-la-vista",
+      "sheets": "1924 https://texashistory.unt.edu/ark:/67531/metapth806924/m1/1938/ and 1944-45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1453/ . D290/8, D301, D444, D35 route 27. Compare https://sah-archipedia.org/buildings/TX-02-DS85 and ordinance index pp.53,75,186.",
+      "note": "Later pavement proxy. Verify Hall and Swiss Circle before 1953 on assessment sheets. Keep one boulevard arm through Bryan. Check both faces and median openings on district plans. Parkmount appears as Parkmont today.",
+      "measured1947WidthFt": null
+    }
+  ],
+  "segments": [
+    {
+      "id": "swiss-central-vicinity",
+      "from": "swiss-central-vicinity-start",
+      "to": "swiss-central-vicinity-end",
+      "trace": [
+        [
+          2486,
+          -2279
+        ],
+        [
+          2790,
+          -2630
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "trace-pacific-east",
+          "trace-preston-north"
+        ],
+        [
+          "trace-swiss"
+        ]
+      ],
+      "basis": "44 ft streetcar corridor estimate from the Forest Avenue fit in roadmap/fleet.js (p52-forest). Period curbs, walks, grade, track spacing and traffic rules unknown.",
+      "stationFt": [
+        0,
+        464.35
+      ],
+      "section": {
+        "block": "Preston at Pacific to Central vicinity",
+        "provisionalFt": 44,
+        "readings": [],
+        "access": [
+          {
+            "id": 9987117,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [],
+        "ways": [
+          9987117
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "swiss-hawkins",
+      "from": "swiss-hawkins-start",
+      "to": "swiss-hawkins-end",
+      "trace": [
+        [
+          2790,
+          -2630
+        ],
+        [
+          3054,
+          -2878
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "trace-swiss"
+        ],
+        [
+          "trace-hawkins-north",
+          "trace-swiss"
+        ]
+      ],
+      "basis": "Later Dallas width on final piece, one arm where divided. March curbs, grade, sidewalks and access unknown.",
+      "stationFt": [
+        464.35,
+        826.56
+      ],
+      "section": {
+        "block": "Central vicinity to Hawkins",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 43837,
+            "year": 2025,
+            "widthFt": 44
+          }
+        ],
+        "access": [
+          {
+            "id": 9987117,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          43837
+        ],
+        "ways": [
+          9987117
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "swiss-good",
+      "from": "swiss-good-start",
+      "to": "swiss-good-end",
+      "trace": [
+        [
+          3054,
+          -2878
+        ],
+        [
+          3316,
+          -3137
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "trace-hawkins-north",
+          "trace-swiss"
+        ],
+        [
+          "trace-good",
+          "trace-swiss"
+        ]
+      ],
+      "basis": "Later Dallas width on final piece, one arm where divided. March curbs, grade, sidewalks and access unknown.",
+      "stationFt": [
+        826.56,
+        1194.97
+      ],
+      "section": {
+        "block": "Hawkins to Good",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 44015,
+            "year": 2025,
+            "widthFt": 44
+          }
+        ],
+        "access": [
+          {
+            "id": 1414693679,
+            "type": "residential"
+          },
+          {
+            "id": 441530572,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          44015
+        ],
+        "ways": [
+          1414693679,
+          441530572
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "swiss-cantegral",
+      "from": "swiss-cantegral-start",
+      "to": "swiss-cantegral-end",
+      "trace": [
+        [
+          3316,
+          -3137
+        ],
+        [
+          3710,
+          -3486
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "trace-good",
+          "trace-swiss"
+        ],
+        [
+          "trace-cantegral",
+          "trace-swiss"
+        ]
+      ],
+      "basis": "Later Dallas width on final piece, one arm where divided. March curbs, grade, sidewalks and access unknown.",
+      "stationFt": [
+        1194.97,
+        1721.31
+      ],
+      "section": {
+        "block": "Good to Cantegral",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 44005,
+            "year": 2025,
+            "widthFt": 44
+          }
+        ],
+        "access": [
+          {
+            "id": 1442088128,
+            "type": "residential"
+          },
+          {
+            "id": 1414693676,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          44005
+        ],
+        "ways": [
+          1442088128,
+          1414693676
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "swiss-texas",
+      "from": "swiss-texas-start",
+      "to": "swiss-texas-end",
+      "trace": [
+        [
+          3710,
+          -3486
+        ],
+        [
+          3984,
+          -3719
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "trace-cantegral",
+          "trace-swiss"
+        ],
+        [
+          "trace-swiss",
+          "trace-texas"
+        ]
+      ],
+      "basis": "Later Dallas width on final piece, one arm where divided. March curbs, grade, sidewalks and access unknown.",
+      "stationFt": [
+        1721.31,
+        2080.99
+      ],
+      "section": {
+        "block": "Cantegral to Texas",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 44569,
+            "year": 2025,
+            "widthFt": 44
+          },
+          {
+            "id": 31082,
+            "year": 2025,
+            "widthFt": 44
+          }
+        ],
+        "access": [
+          {
+            "id": 72335263,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          44569,
+          31082
+        ],
+        "ways": [
+          72335263
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "swiss-liberty",
+      "from": "swiss-liberty-start",
+      "to": "swiss-liberty-end",
+      "trace": [
+        [
+          3984,
+          -3719
+        ],
+        [
+          4253,
+          -3938
+        ],
+        [
+          4280,
+          -3960
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "trace-swiss",
+          "trace-texas"
+        ],
+        [
+          "estimate-24b507a1b7f5fc",
+          "estimate-d2cacd19c16860",
+          "trace-swiss"
+        ],
+        [
+          "bus-swiss-3",
+          "estimate-d2cacd19c16860",
+          "trace-swiss"
+        ]
+      ],
+      "basis": "Later Dallas width on final piece, one arm where divided. March curbs, grade, sidewalks and access unknown.",
+      "stationFt": [
+        2080.99,
+        2462.69
+      ],
+      "section": {
+        "block": "Texas to Liberty",
+        "provisionalFt": 36,
+        "readings": [
+          {
+            "id": 44563,
+            "year": 2025,
+            "widthFt": 36
+          },
+          {
+            "id": 44555,
+            "year": 2025,
+            "widthFt": 36
+          }
+        ],
+        "access": [
+          {
+            "id": 72335263,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          44563,
+          44555
+        ],
+        "ways": [
+          72335263
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "swiss-oak",
+      "from": "swiss-oak-start",
+      "to": "swiss-oak-end",
+      "trace": [
+        [
+          4280,
+          -3960
+        ],
+        [
+          4309,
+          -3983
+        ],
+        [
+          4550.989,
+          -4186.993
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "bus-swiss-3",
+          "estimate-d2cacd19c16860",
+          "trace-swiss"
+        ],
+        [
+          "bus-swiss-3",
+          "estimate-7110ba840872cb",
+          "estimate-d2cacd19c16860"
+        ],
+        []
+      ],
+      "basis": "Later Dallas width on final piece, one arm where divided. March curbs, grade, sidewalks and access unknown.",
+      "stationFt": [
+        2462.69,
+        2816.2
+      ],
+      "section": {
+        "block": "Liberty to Oak",
+        "provisionalFt": 36,
+        "readings": [
+          {
+            "id": 44554,
+            "year": 2025,
+            "widthFt": 36
+          }
+        ],
+        "access": [
+          {
+            "id": 72335263,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          44554
+        ],
+        "ways": [
+          72335263
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "swiss-skiles",
+      "from": "swiss-skiles-start",
+      "to": "swiss-skiles-end",
+      "trace": [
+        [
+          4550.989,
+          -4186.993
+        ],
+        [
+          4749.207,
+          -4350.623
+        ],
+        [
+          4793.467,
+          -4387.009
+        ],
+        [
+          4965.959,
+          -4532.555
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "Later Dallas width on final piece, one arm where divided. March curbs, grade, sidewalks and access unknown.",
+      "stationFt": [
+        2816.2,
+        3356.22
+      ],
+      "section": {
+        "block": "Oak to Skiles",
+        "provisionalFt": 36,
+        "readings": [
+          {
+            "id": 44533,
+            "year": 2025,
+            "widthFt": 36
+          },
+          {
+            "id": 86645,
+            "year": 2025,
+            "widthFt": 36
+          }
+        ],
+        "access": [
+          {
+            "id": 561014111,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          44533,
+          86645
+        ],
+        "ways": [
+          561014111
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "swiss-hall",
+      "from": "swiss-hall-start",
+      "to": "swiss-hall-end",
+      "trace": [
+        [
+          4965.959,
+          -4532.555
+        ],
+        [
+          5014.83,
+          -4605.364
+        ],
+        [
+          5028.323,
+          -4627.051
+        ],
+        [
+          5041.232,
+          -4651.612
+        ],
+        [
+          5052.881,
+          -4680.284
+        ],
+        [
+          5074.12,
+          -4731.698
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "Later Dallas width on final piece, one arm where divided. March curbs, grade, sidewalks and access unknown.",
+      "stationFt": [
+        3356.22,
+        3583.78
+      ],
+      "section": {
+        "block": "Skiles to Hall",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 45087,
+            "year": 2025,
+            "widthFt": 44
+          }
+        ],
+        "access": [
+          {
+            "id": 866989585,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          45087
+        ],
+        "ways": [
+          866989585
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "swiss-floride",
+      "from": "swiss-floride-start",
+      "to": "swiss-floride-end",
+      "trace": [
+        [
+          5074.12,
+          -4731.698
+        ],
+        [
+          5099.907,
+          -4786.169
+        ],
+        [
+          5116.505,
+          -4822.191
+        ],
+        [
+          5134.639,
+          -4855.667
+        ],
+        [
+          5154.679,
+          -4882.884
+        ],
+        [
+          5201.767,
+          -4937.173
+        ],
+        [
+          5222.545,
+          -4957.913
+        ],
+        [
+          5295.482,
+          -5024.5
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "Later Dallas width on final piece, one arm where divided. March curbs, grade, sidewalks and access unknown.",
+      "stationFt": [
+        3583.78,
+        3955.56
+      ],
+      "section": {
+        "block": "Hall to Floride",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 43852,
+            "year": 2025,
+            "widthFt": 44
+          },
+          {
+            "id": 116489,
+            "year": 2025,
+            "widthFt": 44
+          },
+          {
+            "id": 44074,
+            "year": 2025,
+            "widthFt": 44
+          }
+        ],
+        "access": [
+          {
+            "id": 866989587,
+            "type": "tertiary"
+          },
+          {
+            "id": 1554056581,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          43852,
+          116489,
+          44074
+        ],
+        "ways": [
+          866989587,
+          1554056581
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "swiss-adair",
+      "from": "swiss-adair-start",
+      "to": "swiss-adair-end",
+      "trace": [
+        [
+          5295.482,
+          -5024.5
+        ],
+        [
+          5459.921,
+          -5188.785
+        ],
+        [
+          5608.807,
+          -5337.861
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "Later Dallas width on final piece, one arm where divided. March curbs, grade, sidewalks and access unknown.",
+      "stationFt": [
+        3955.56,
+        4398.69
+      ],
+      "section": {
+        "block": "Floride to Adair",
+        "provisionalFt": 30,
+        "readings": [
+          {
+            "id": 44069,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 44523,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 866989587,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          44069,
+          44523
+        ],
+        "ways": [
+          866989587
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "swiss-gordon",
+      "from": "swiss-gordon-start",
+      "to": "swiss-gordon-end",
+      "trace": [
+        [
+          5608.807,
+          -5337.861
+        ],
+        [
+          5770.572,
+          -5496.87
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "Later Dallas width on final piece, one arm where divided. March curbs, grade, sidewalks and access unknown.",
+      "stationFt": [
+        4398.69,
+        4625.52
+      ],
+      "section": {
+        "block": "Adair to Gordon",
+        "provisionalFt": 30,
+        "readings": [
+          {
+            "id": 44512,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 866989587,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          44512
+        ],
+        "ways": [
+          866989587
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "swiss-washington",
+      "from": "swiss-washington-start",
+      "to": "swiss-washington-end",
+      "trace": [
+        [
+          5770.572,
+          -5496.87
+        ],
+        [
+          5914.171,
+          -5639.978
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "Later Dallas width on final piece, one arm where divided. March curbs, grade, sidewalks and access unknown.",
+      "stationFt": [
+        4625.52,
+        4828.26
+      ],
+      "section": {
+        "block": "Gordon to Washington",
+        "provisionalFt": 30,
+        "readings": [
+          {
+            "id": 44126,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 866989587,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          44126
+        ],
+        "ways": [
+          866989587
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "swiss-st-joseph",
+      "from": "swiss-st-joseph-start",
+      "to": "swiss-st-joseph-end",
+      "trace": [
+        [
+          5914.171,
+          -5639.978
+        ],
+        [
+          6077.381,
+          -5799.314
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "Later Dallas width on final piece, one arm where divided. March curbs, grade, sidewalks and access unknown.",
+      "stationFt": [
+        4828.26,
+        5056.35
+      ],
+      "section": {
+        "block": "Washington to St Joseph",
+        "provisionalFt": 30,
+        "readings": [
+          {
+            "id": 30701,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 90607107,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          30701
+        ],
+        "ways": [
+          90607107
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "swiss-apple",
+      "from": "swiss-apple-start",
+      "to": "swiss-apple-end",
+      "trace": [
+        [
+          6077.381,
+          -5799.314
+        ],
+        [
+          6389.384,
+          -6110.164
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "Later Dallas width on final piece, one arm where divided. March curbs, grade, sidewalks and access unknown.",
+      "stationFt": [
+        5056.35,
+        5496.77
+      ],
+      "section": {
+        "block": "St Joseph to Apple",
+        "provisionalFt": 30,
+        "readings": [
+          {
+            "id": 44508,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 90607107,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          44508
+        ],
+        "ways": [
+          90607107
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "swiss-haskell",
+      "from": "swiss-haskell-start",
+      "to": "swiss-haskell-end",
+      "trace": [
+        [
+          6389.384,
+          -6110.164
+        ],
+        [
+          6643.234,
+          -6358.938
+        ],
+        [
+          6645.724,
+          -6361.34
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "Later Dallas width on final piece, one arm where divided. March curbs, grade, sidewalks and access unknown.",
+      "stationFt": [
+        5496.77,
+        5855.66
+      ],
+      "section": {
+        "block": "Apple to Haskell",
+        "provisionalFt": 30,
+        "readings": [
+          {
+            "id": 44500,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 90607107,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          44500
+        ],
+        "ways": [
+          90607107
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "swiss-peak",
+      "from": "swiss-peak-start",
+      "to": "swiss-peak-end",
+      "trace": [
+        [
+          6645.724,
+          -6361.34
+        ],
+        [
+          6710.393,
+          -6424.397
+        ],
+        [
+          6792.182,
+          -6504.12
+        ],
+        [
+          6945.925,
+          -6653.996
+        ],
+        [
+          7153.394,
+          -6856.196
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "Later Dallas width on final piece, one arm where divided. March curbs, grade, sidewalks and access unknown.",
+      "stationFt": [
+        5855.66,
+        6564.61
+      ],
+      "section": {
+        "block": "Haskell to Peak",
+        "provisionalFt": 30,
+        "readings": [
+          {
+            "id": 116490,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 116491,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 45131,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 45132,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 90607107,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          116490,
+          116491,
+          45131,
+          45132
+        ],
+        "ways": [
+          90607107
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "swiss-carroll",
+      "from": "swiss-carroll-start",
+      "to": "swiss-carroll-end",
+      "trace": [
+        [
+          7153.394,
+          -6856.196
+        ],
+        [
+          7426.363,
+          -7125.274
+        ],
+        [
+          7555.916,
+          -7252.918
+        ],
+        [
+          7671.699,
+          -7370.81
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "Later Dallas width on final piece, one arm where divided. March curbs, grade, sidewalks and access unknown.",
+      "stationFt": [
+        6564.61,
+        7295.02
+      ],
+      "section": {
+        "block": "Peak to Carroll",
+        "provisionalFt": 30,
+        "readings": [
+          {
+            "id": 42462,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 42463,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 90607107,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          42462,
+          42463
+        ],
+        "ways": [
+          90607107
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "swiss-moreland",
+      "from": "swiss-moreland-start",
+      "to": "swiss-moreland-end",
+      "trace": [
+        [
+          7671.699,
+          -7370.81
+        ],
+        [
+          7927.086,
+          -7623.005
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "Later Dallas width on final piece, one arm where divided. March curbs, grade, sidewalks and access unknown.",
+      "stationFt": [
+        7295.02,
+        7653.94
+      ],
+      "section": {
+        "block": "Carroll to Moreland",
+        "provisionalFt": 30,
+        "readings": [
+          {
+            "id": 45245,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 90607107,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          45245
+        ],
+        "ways": [
+          90607107
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "swiss-annex",
+      "from": "swiss-annex-start",
+      "to": "swiss-annex-end",
+      "trace": [
+        [
+          7927.086,
+          -7623.005
+        ],
+        [
+          7946.973,
+          -7643.672
+        ],
+        [
+          8104.158,
+          -7796.277
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "Later Dallas width on final piece, one arm where divided. March curbs, grade, sidewalks and access unknown.",
+      "stationFt": [
+        7653.94,
+        7901.7
+      ],
+      "section": {
+        "block": "Moreland to Annex",
+        "provisionalFt": 30,
+        "readings": [
+          {
+            "id": 43825,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 43682,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 90607107,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          43825,
+          43682
+        ],
+        "ways": [
+          90607107
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "swiss-grigsby",
+      "from": "swiss-grigsby-start",
+      "to": "swiss-grigsby-end",
+      "trace": [
+        [
+          8104.158,
+          -7796.277
+        ],
+        [
+          8195.321,
+          -7886.552
+        ],
+        [
+          8481.291,
+          -8168.911
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "Later Dallas width on final piece, one arm where divided. March curbs, grade, sidewalks and access unknown.",
+      "stationFt": [
+        7901.7,
+        8431.87
+      ],
+      "section": {
+        "block": "Annex to Grigsby",
+        "provisionalFt": 30,
+        "readings": [
+          {
+            "id": 43072,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 43069,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 90607107,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          43072,
+          43069
+        ],
+        "ways": [
+          90607107
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "swiss-fitzhugh",
+      "from": "swiss-fitzhugh-start",
+      "to": "swiss-fitzhugh-end",
+      "trace": [
+        [
+          8481.291,
+          -8168.911
+        ],
+        [
+          8950.787,
+          -8628.181
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "Later Dallas width on final piece, one arm where divided. March curbs, grade, sidewalks and access unknown.",
+      "stationFt": [
+        8431.87,
+        9088.65
+      ],
+      "section": {
+        "block": "Grigsby to Fitzhugh",
+        "provisionalFt": 30,
+        "readings": [
+          {
+            "id": 45246,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 90607107,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          45246
+        ],
+        "ways": [
+          90607107
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "swiss-collett",
+      "from": "swiss-collett-start",
+      "to": "swiss-collett-end",
+      "trace": [
+        [
+          8950.787,
+          -8628.181
+        ],
+        [
+          8978.48,
+          -8655.544
+        ],
+        [
+          8977.712,
+          -8695.787
+        ],
+        [
+          8977.773,
+          -8711.251
+        ],
+        [
+          8979.925,
+          -8723.332
+        ],
+        [
+          8982.937,
+          -8732.792
+        ],
+        [
+          8988.715,
+          -8746.619
+        ],
+        [
+          8997.322,
+          -8762.083
+        ],
+        [
+          9010.354,
+          -8778.093
+        ],
+        [
+          9026.275,
+          -8795.814
+        ],
+        [
+          9420.867,
+          -9183.111
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "Later Dallas width on final piece, one arm where divided. March curbs, grade, sidewalks and access unknown.",
+      "stationFt": [
+        9088.65,
+        9835.55
+      ],
+      "section": {
+        "block": "Fitzhugh to Collett",
+        "provisionalFt": 25,
+        "readings": [
+          {
+            "id": 29501,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 30165,
+            "year": 2025,
+            "widthFt": 25
+          }
+        ],
+        "access": [
+          {
+            "id": 91242500,
+            "type": "tertiary"
+          },
+          {
+            "id": 599488075,
+            "type": "tertiary"
+          },
+          {
+            "id": 1553568484,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          29501,
+          30165
+        ],
+        "ways": [
+          91242500,
+          599488075,
+          1553568484
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "swiss-munger",
+      "from": "swiss-munger-start",
+      "to": "swiss-munger-end",
+      "trace": [
+        [
+          9420.867,
+          -9183.111
+        ],
+        [
+          9668.816,
+          -9426.501
+        ],
+        [
+          9933.701,
+          -9686.446
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "Later Dallas width on final piece, one arm where divided. March curbs, grade, sidewalks and access unknown.",
+      "stationFt": [
+        9835.55,
+        10554.12
+      ],
+      "section": {
+        "block": "Collett to Munger",
+        "provisionalFt": 25,
+        "readings": [
+          {
+            "id": 41695,
+            "year": 2025,
+            "widthFt": 25
+          },
+          {
+            "id": 41696,
+            "year": 2025,
+            "widthFt": 25
+          }
+        ],
+        "access": [
+          {
+            "id": 599488074,
+            "type": "tertiary"
+          },
+          {
+            "id": 599488076,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          41695,
+          41696
+        ],
+        "ways": [
+          599488074,
+          599488076
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "swiss-dumas",
+      "from": "swiss-dumas-start",
+      "to": "swiss-dumas-end",
+      "trace": [
+        [
+          9933.701,
+          -9686.446
+        ],
+        [
+          9969.754,
+          -9720.904
+        ],
+        [
+          10001.412,
+          -9752.232
+        ],
+        [
+          10126.417,
+          -9876.128
+        ],
+        [
+          10377.562,
+          -10122.938
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "Later Dallas width on final piece, one arm where divided. March curbs, grade, sidewalks and access unknown.",
+      "stationFt": [
+        10554.12,
+        11176.65
+      ],
+      "section": {
+        "block": "Munger to Dumas",
+        "provisionalFt": 25,
+        "readings": [
+          {
+            "id": 29322,
+            "year": 2014,
+            "widthFt": null
+          },
+          {
+            "id": 29798,
+            "year": 2025,
+            "widthFt": 25
+          },
+          {
+            "id": 41693,
+            "year": 2025,
+            "widthFt": 25
+          }
+        ],
+        "access": [
+          {
+            "id": 599488074,
+            "type": "tertiary"
+          },
+          {
+            "id": 599488076,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          29322,
+          29798,
+          41693
+        ],
+        "ways": [
+          599488074,
+          599488076
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "swiss-parkmount",
+      "from": "swiss-parkmount-start",
+      "to": "swiss-parkmount-end",
+      "trace": [
+        [
+          10377.562,
+          -10122.938
+        ],
+        [
+          10783.557,
+          -10521.152
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "Later Dallas width on final piece, one arm where divided. March curbs, grade, sidewalks and access unknown.",
+      "stationFt": [
+        11176.65,
+        11745.34
+      ],
+      "section": {
+        "block": "Dumas to Parkmount",
+        "provisionalFt": 25,
+        "readings": [
+          {
+            "id": 29647,
+            "year": 2025,
+            "widthFt": 25
+          }
+        ],
+        "access": [
+          {
+            "id": 599488077,
+            "type": "tertiary"
+          },
+          {
+            "id": 9987124,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          29647
+        ],
+        "ways": [
+          599488077,
+          9987124
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "swiss-bryan",
+      "from": "swiss-bryan-start",
+      "to": "swiss-bryan-end",
+      "trace": [
+        [
+          10783.557,
+          -10521.152
+        ],
+        [
+          10935.179,
+          -10671.428
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "Later Dallas width on final piece, one arm where divided. March curbs, grade, sidewalks and access unknown.",
+      "stationFt": [
+        11745.34,
+        11958.81
+      ],
+      "section": {
+        "block": "Parkmount to Bryan",
+        "provisionalFt": 25,
+        "readings": [
+          {
+            "id": 29275,
+            "year": 2025,
+            "widthFt": 25
+          }
+        ],
+        "access": [
+          {
+            "id": 599488077,
+            "type": "tertiary"
+          },
+          {
+            "id": 9987124,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          29275
+        ],
+        "ways": [
+          599488077,
+          9987124
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "swiss-beacon",
+      "from": "swiss-beacon-start",
+      "to": "swiss-beacon-end",
+      "trace": [
+        [
+          10935.179,
+          -10671.428
+        ],
+        [
+          11124.698,
+          -10858.563
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "Later Dallas width on final piece, one arm where divided. March curbs, grade, sidewalks and access unknown.",
+      "stationFt": [
+        11958.81,
+        12225.15
+      ],
+      "section": {
+        "block": "Bryan to Beacon",
+        "provisionalFt": 25,
+        "readings": [
+          {
+            "id": 29608,
+            "year": 2025,
+            "widthFt": 25
+          }
+        ],
+        "access": [
+          {
+            "id": 599488077,
+            "type": "tertiary"
+          },
+          {
+            "id": 9987124,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          29608
+        ],
+        "ways": [
+          599488077,
+          9987124
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "swiss-glendale",
+      "from": "swiss-glendale-start",
+      "to": "swiss-glendale-end",
+      "trace": [
+        [
+          11124.698,
+          -10858.563
+        ],
+        [
+          11385.342,
+          -11113.997
+        ],
+        [
+          11642.757,
+          -11366.992
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "Later Dallas width on final piece, one arm where divided. March curbs, grade, sidewalks and access unknown.",
+      "stationFt": [
+        12225.15,
+        12951.02
+      ],
+      "section": {
+        "block": "Beacon to Glendale",
+        "provisionalFt": 25,
+        "readings": [
+          {
+            "id": 41516,
+            "year": 2025,
+            "widthFt": 25
+          },
+          {
+            "id": 41517,
+            "year": 2025,
+            "widthFt": 25
+          }
+        ],
+        "access": [
+          {
+            "id": 599488077,
+            "type": "tertiary"
+          },
+          {
+            "id": 9987124,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          41516,
+          41517
+        ],
+        "ways": [
+          599488077,
+          9987124
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "swiss-skillman",
+      "from": "swiss-skillman-start",
+      "to": "swiss-skillman-end",
+      "trace": [
+        [
+          11642.757,
+          -11366.992
+        ],
+        [
+          11898.882,
+          -11620.424
+        ],
+        [
+          12158.296,
+          -11877.057
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "Later Dallas width on final piece, one arm where divided. March curbs, grade, sidewalks and access unknown.",
+      "stationFt": [
+        12951.02,
+        13676.24
+      ],
+      "section": {
+        "block": "Glendale to Skillman",
+        "provisionalFt": 25,
+        "readings": [
+          {
+            "id": 41800,
+            "year": 2025,
+            "widthFt": 25
+          },
+          {
+            "id": 64071,
+            "year": 2025,
+            "widthFt": 25
+          }
+        ],
+        "access": [
+          {
+            "id": 599488077,
+            "type": "tertiary"
+          },
+          {
+            "id": 9987124,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          41800,
+          64071
+        ],
+        "ways": [
+          599488077,
+          9987124
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "swiss-la-vista",
+      "from": "swiss-la-vista-start",
+      "to": "swiss-la-vista-end",
+      "trace": [
+        [
+          12158.296,
+          -11877.057
+        ],
+        [
+          12373.081,
+          -12086.425
+        ],
+        [
+          12623.827,
+          -12330.797
+        ],
+        [
+          12928.669,
+          -12631.568
+        ],
+        [
+          13077.155,
+          -12778.06
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "Later Dallas width on final piece, one arm where divided. March curbs, grade, sidewalks and access unknown.",
+      "stationFt": [
+        13676.24,
+        14963.15
+      ],
+      "section": {
+        "block": "Skillman to La Vista",
+        "provisionalFt": 25,
+        "readings": [
+          {
+            "id": 64070,
+            "year": 2025,
+            "widthFt": 25
+          },
+          {
+            "id": 104066,
+            "year": 2025,
+            "widthFt": 25
+          },
+          {
+            "id": 29236,
+            "year": 2025,
+            "widthFt": 25
+          },
+          {
+            "id": 104068,
+            "year": 2025,
+            "widthFt": 25
+          }
+        ],
+        "access": [
+          {
+            "id": 90607096,
+            "type": "tertiary"
+          },
+          {
+            "id": 91242504,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          64070,
+          104066,
+          29236,
+          104068
+        ],
+        "ways": [
+          90607096,
+          91242504
+        ],
+        "cbd": []
+      }
+    }
+  ],
+  "gaps": []
+}
