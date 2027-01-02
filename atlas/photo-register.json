@@ -611,12 +611,17 @@
     },
     {
       "id": "elm-f055",
-      "status": "claimed",
+      "status": "blocked",
       "priority": 20,
-      "claim": {
-        "owner": "pass37-tower-auditorium-51f72244-0961-46f8-8ff8-de65cf7392c7",
-        "until": "2027-01-02T07:54:27.038Z"
-      }
+      "reason": "The undated gallery-attributed auditorium print probably looks from the stage/front toward the rear balcony, not toward the screen. Its two approximate near aisle boundaries converge near (326,143) but farther seat-bank picks deviate by about 9 and 20 px; the seating rake, crop, depth, wall alignment and camera are uncalibrated. The contributor reports a 1951 refit, and 1,320 versus 1,295 reported seats cannot establish 1947 layout or dimensions. A10-P02 has a surveyed shell but no proven auditorium interior. Keep the shell, collisions and access unchanged. Seek the actual D694 conversion plans, a dated pre-1951 interior and an entrance-to-room tie.",
+      "runs": [
+        {
+          "date": "2027-01-01",
+          "base": "7b41766c64d0409077e39b7acfebbc7b3412d281",
+          "evidence": "docs/photogrammetry-f055.md",
+          "scope": "Inspected verified full undated F055; corrected likely rearward orientation, measured approximate aisle direction and held-out far seat-bank edges. Added source-only schematic, private balcony marker, reciprocal F054 link and building evidence. No measured room, access or camera."
+        }
+      ]
     },
     {
       "id": "elm-f056",

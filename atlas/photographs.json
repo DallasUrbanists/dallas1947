@@ -2068,33 +2068,36 @@
     "upgrade": false,
     "kind": "Photograph",
     "companion": "elm-f053",
-    "evidence": "https://txarchives.org/dalpub/finding_aids/07701.xml"
+    "evidence": "https://txarchives.org/dalpub/finding_aids/07701.xml",
+    "related": "elm-f055"
   },
   {
     "id": "elm-f055",
-    "title": "Tower — view down the auditorium",
-    "date": "Undated",
-    "place": "Elm Street",
-    "credit": "Cinema Treasures · posted by dallasmovietheaters",
+    "title": "Tower Theatre auditorium and rear balcony",
+    "date": "Undated · gallery attribution",
+    "place": "Tower Theatre · auditorium behind 1907 Elm",
+    "credit": "Cinema Treasures · dallasmovietheaters · photo 86316 · photographer unknown",
     "source": "https://cinematreasures.org/theaters/19850/photos/86316",
     "ratio": 1.170018281535649,
     "light": "Other",
     "seen": [
       [
         "Petroleum",
-        52,
-        54,
-        "Tower auditorium, gallery attribution"
+        50.6,
+        32.2,
+        "Broad light-toned balcony front above the rear seating, probable."
       ]
     ],
-    "look": "Tower auditorium, gallery attribution",
-    "caveat": "Use the photograph’s own date when reading signs and storefronts. The model represents March 2, 1947.",
+    "look": "The view probably looks back from the stage or front of the room. Two aisle gaps flank the central seat bank; curved ceiling bands, vertical wall divisions and the broad upper rear front are visible. Compare the distinct inner entrance and stair in F054, not a matched threshold.",
+    "caveat": "The upload date is November 5, 2013, not the exposure. A reported 1951 refit makes exact March 1947 seat layout and fixtures uncertain. Published capacity figures differ and cannot set room width. No surveyed interior or matched camera; the existing auditorium shell remains unchanged.",
     "rights": "No explicit reuse license verified for this upload. Trace the photographer or underlying publication.",
     "policy": "https://cinematreasures.org/terms",
     "ref": "ELM095",
     "dimensions": "640 × 547",
     "upgrade": false,
-    "kind": "Photograph"
+    "kind": "Photograph",
+    "related": "elm-f054",
+    "evidence": "https://txarchives.org/dalpub/finding_aids/07701.xml"
   },
   {
     "id": "elm-f056",
