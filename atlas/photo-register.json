@@ -597,8 +597,17 @@
     },
     {
       "id": "elm-f054",
-      "status": "awaiting",
-      "priority": 20
+      "status": "reviewed",
+      "priority": 20,
+      "reason": "Reviewed the existing inferred A10-P03 entrance, already informed by D500/ELM094. The right closed pair’s circular light is about 0.212 of slab height and lies 0.338 of the height below the top; the existing model’s two circular motifs measure 0.450 m across 2.618 m leaves (0.172), centered 0.327 from the top. The photo shows a separate inner threshold, one angled leaf, mirrors and stairs. Relative comparison is not a measured outdoor door, and the separation, room orientation, access and precise March 1947 fittings lack support. Retain geometry and no new calibrated camera; seek D694 conversion plans and a dated pre-remodel interior.",
+      "runs": [
+        {
+          "date": "2027-01-01",
+          "base": "c5d7651d3dfb15b279368bacac7ad7a5533d0d5d",
+          "evidence": "docs/photogrammetry-f054.md",
+          "scope": "Audited reused D500 source and existing door motif; rectified closed right-hand slab and compared relative center and aperture height to actual tier geometry. Isolated angled leaf and reflected lettering. Added a source-only door/stair diagram, full-frame porthole marker, building description and retained F053 companion. Model, access and camera unchanged."
+        }
+      ]
     },
     {
       "id": "elm-f055",

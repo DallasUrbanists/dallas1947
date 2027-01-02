@@ -152,6 +152,26 @@ module.exports=state=>{
      if(Math.abs(.253/.357-.709)> .002)throw Error('F053 lamp to panel pitch')
     }
    }
+   // F054. D500 is an inner doorway; the recessed exterior model only
+   // borrows its motif. Audit the two loop positions in the surveyed frame.
+   {
+    const [a,b]=SECTIONS.A10.find(r=>r.id==='A10-P03').p.slice(0,2).map(([x,z])=>metres({x,z}))
+    const span=Math.hypot(b.x-a.x,b.z-a.z),ux=(b.x-a.x)/span,uz=(b.z-a.z)/span
+    const halves=[[],[]]
+    for(let k=0;k<tower.p.length;k+=3){
+     const x=tower.p[k]-a.x,z=tower.p[k+2]-a.z,y=tower.p[k+1],u=x*ux+z*uz-span*4.5/7,d=-x*uz+z*ux
+     if(Math.abs(d-5.176)>.0005||y<1.5||y>2.3||Math.abs(u)>1.4)continue
+     halves[u>0?1:0].push([u,y])
+    }
+    if(i===0){if(halves.some(a=>a.length))throw Error('F054 Low motif unexpectedly detailed')}
+    else for(let j=0;j<2;j++){
+     const v=halves[j],ys=v.map(p=>p[1]),xs=v.map(p=>p[0])
+     if(v.length!==[0,252,336][i]||Math.abs(Math.max(...ys)-Math.min(...ys)-.450)>.001||
+        Math.abs((Math.max(...ys)+Math.min(...ys))/2-1.908)>.001||
+        Math.abs((Math.max(...xs)+Math.min(...xs))/2-(j?1:-1)*.985)>.001)
+       throw Error('F054 existing paired motif '+[i,j,v.length,Math.min(...ys),Math.max(...ys)])
+    }
+   }
    // F009. Check both the paired openings and the unbroken wall beyond.
    // The east wall runs north from the Elm corner, slightly off the grid.
    const east=SECTIONS.A10.find(r=>r.id==='A10-P03').p.map(([x,z])=>metres({x,z}))
