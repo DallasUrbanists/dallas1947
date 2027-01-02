@@ -11,6 +11,11 @@ on:
       - '.agents/skills/**'
       - 'docs/**'
       - 'tools/recovery.mjs'
+      - 'tools/automations.mjs'
+      - 'tools/visual-evidence.mjs'
+      - 'tools/job-runs.mjs'
+      - 'research/runs/**'
+      - 'tests/automations.mjs'
       - 'tests/recovery.mjs'
       - 'planning/**'
       - 'tools/planning.mjs'
@@ -31,6 +36,18 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 24
+      - name: Validate run history with the target parent's reader
+        run: |
+          if git cat-file -e HEAD^1:tools/job-runs.mjs 2>/dev/null; then
+            git show HEAD^1:tools/job-runs.mjs > "$RUNNER_TEMP/job-runs.mjs"
+            node --input-type=module - "$(git rev-parse HEAD^1)" "$(git rev-parse HEAD)" <<'NODE'
+          const {checkHistory} = await import(process.env.RUNNER_TEMP + '/job-runs.mjs')
+          console.log(checkHistory('.', process.argv[2], process.argv[3]))
+          NODE
+          else
+            echo "Reader not yet on target. No new run data is allowed in the bootstrap PR."
+            git diff --exit-code HEAD^1 HEAD -- research/runs
+          fi
       - name: Check the merged plan against its target parent
         run: node tools/planning.mjs check HEAD^1
       - name: Exercise insertions, splits and invalid plans
@@ -39,3 +56,5 @@ jobs:
         run: node tools/recovery.mjs check
       - name: Exercise recovery without chat history
         run: node --test tests/recovery.mjs
+      - name: Exercise offline job checkpoints and review retries
+        run: node --test tests/automations.mjs

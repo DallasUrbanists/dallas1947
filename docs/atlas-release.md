@@ -1,5 +1,7 @@
 # Dallas 1947 website release
 
+Release steps require separate authorization for an accepted revision. [Scheduled writers](../governance/automations.md) may build, test and submit for review only. Live verification is read-only.
+
 The three-host package is separate from the legacy game distribution. The existing [GitHub Pages distribution](loading-pages.md) serves the optimized game publicly. A local build or a branch merge alone cannot protect that distribution. Do not point a static host at the repository, dist, the release directory or the Play folder.
 
 ## Build and check

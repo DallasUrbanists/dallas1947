@@ -1,0 +1,26 @@
+{
+  "streets": {
+    "method": "streets",
+    "queue": "atlas/street-priorities.json",
+    "branch": "street-reconstruction",
+    "prefix": "review/streets-",
+    "views": "Show a cumulative map, each changed street and key junctions at street level, plus affected Atlas pages on desktop and mobile.",
+    "scope": "Resume up to five ranked street passes sequentially. Preserve visitor drafts, overlap checks and pending World Map review."
+  },
+  "photograph": {
+    "method": "photographs",
+    "queue": "atlas/photo-register.json",
+    "branch": "photogrammetry",
+    "prefix": "review/photograph-",
+    "views": "Show changed models from street level, an angle, above and in context, changed illustrations in full and detail, and affected maps and Atlas pages. Never expose restricted reference images.",
+    "scope": "Process one eligible photograph under a verified lease. Reconcile private Library rules and catalog first."
+  },
+  "buildings": {
+    "method": "buildings",
+    "queue": "private integration ledger",
+    "branch": "building-sync",
+    "prefix": "review/buildings-",
+    "views": "Show changed blocks on a locator map, at street level, at an angle and from above, including neighbors and representative details.",
+    "scope": "Integrate stable completed building survey inputs only. Check the private Library and ledger. Preserve earlier builds. Stay silent on unchanged state without a new blocker."
+  }
+}

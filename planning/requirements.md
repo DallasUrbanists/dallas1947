@@ -36,5 +36,6 @@ Accepted describes the agreed outcome. Verification is separate and requires evi
 | REQ-PLAN-003 | Continuity | Project owner | accepted | Limit preview accumulation without losing evidence or work. | Inventory original files and worktrees. Preserve the last passing preview after failure and test recovery before retirement. | DEC-008, DEC-009 |
 | REQ-GOV-001 | Governance | Project owner | accepted | Align human and agent guidance and isolate untrusted content from release authority. | Reconcile scheduled jobs, verify current instructions and test that a candidate cannot weaken its own validation. | DEC-010 |
 | REQ-GOV-002 | Governance | Project owner | accepted | Enforce independent contributor review with the owner exception and technical checks. | Test both contributor and owner PRs. Confirm agents cannot inherit owner bypass. | DEC-010 |
+| REQ-GOV-003 | Governance | Project owner | accepted | Embed representative revision-bound screenshots in visual PR descriptions with matched comparisons for existing content. | Test additions, edits, draft updates, freeze and nonvisual declarations. Missing or stale evidence permits drafts but prevents readiness and acceptance without an authorized documented exception. | DEC-012, DEC-009, DEC-010 |
 
 <!-- planning:end -->

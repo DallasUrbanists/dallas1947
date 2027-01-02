@@ -23,14 +23,14 @@ test('shared instructions match and the Claude entry imports them', () => {
   checkGuidance()
   assert.match(read('CLAUDE.md'),/^@AGENTS\.md\r?$/m)
   for (const name of ['AGENTS.md','CONTRIBUTING.md','.github/copilot-instructions.md']) {
-    for (const path of ['START-HERE.md','reconstruct-atlas-street/SKILL.md','reconstruct-atlas-photo/SKILL.md','governance/methods.json'])
+    for (const path of ['START-HERE.md','reconstruct-atlas-street/SKILL.md','reconstruct-atlas-photo/SKILL.md','governance/visual-evidence.md','governance/automations.md','governance/methods.json'])
       assert.ok(read(name).includes(path), name + ' missing ' + path)
   }
 })
 
 test('all local links resolve relative to the actual entry or runbook', () => {
   const docs = ['START-HERE.md','planning/recovery.md','planning/handoffs/README.md',
-    'governance/README.md','governance/bootstrap.md',...Object.keys(entries(read('governance/bootstrap.md')))]
+    'governance/README.md','governance/visual-evidence.md','governance/run-history.md','governance/automations.md','docs/skills/building-sync.md','governance/bootstrap.md',...Object.keys(entries(read('governance/bootstrap.md')))]
   for (const file of docs) {
     for (const [,dest] of read(file).matchAll(/\]\(([^)]+)\)/g)) {
       if (dest.startsWith('https://')) continue
