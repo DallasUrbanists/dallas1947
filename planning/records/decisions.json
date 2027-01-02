@@ -106,5 +106,14 @@
     "outcome": "Require current visual evidence in PRs for visible changes. Allow drafts and research to continue while evidence is pending.",
     "rationale": "Review visible results directly in GitHub and preserve the comparison that informed acceptance.",
     "source": "governance.md"
+  },
+  {
+    "id": "DEC-013",
+    "status": "accepted",
+    "authority": "Project owner",
+    "previous": "Owner exception without a revision-specific sign-off. A backup reviewer was contemplated.",
+    "outcome": "Hexel is the sole approver for now. Require Hexel's explicit sign-off on the exact head for personal and scheduled PRs and independent Hexel approval for other contributors.",
+    "rationale": "The owner and automation can share a GitHub identity. Authorship alone does not express human approval.",
+    "source": "governance.md"
   }
 ]

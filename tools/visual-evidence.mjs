@@ -61,7 +61,7 @@ export function visualEvidence(manifest, base, head, previous = null) {
     return pending('Supply the latest draft comparison or explain the nonvisual update.')
   const lines = [...summary,...table]
   if (previous !== null) lines.push('', '#### Latest update from `'+previous+'`','',
-    ...(latest.length === 2 ? [manifest.noNewVisualChange] : latest))
+    ...(latest.length === 2 ? ['No visible increment — '+manifest.noNewVisualChange] : latest))
   return {status:'assembled',markdown:lines.join('\n')}
 }
 

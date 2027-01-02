@@ -32,11 +32,11 @@ Apply all relevant rows. A large batch may use a labeled overview or contact she
 
 A draft may open or advance with a visible pending notice listing missing views, blocker and retry step. Retry capture separately. Do not request review, mark ready or accept a visual change with missing, stale, unsafe, broken or unrepresentative evidence. An authorized human reviewer may document a specific exception in the PR with identity, affected IDs and revisions, missing views, justification, substitute evidence and remaining risk. Reconsider it on any relevant revision change. A writer cannot grant itself an exception. No exception permits disclosure of restricted material.
 
-Reviewers check actual coverage, accuracy, readability, clearance, matching presets and revision identity. If images cannot be safely shared, request cleared substitute views or an exception. The offline helper does not grant approval, verify image bytes or fetch links. Repository enforcement and PR template checks are tracked under CONT-05. CONT-06 inventories capture tools. CONT-07 addresses reusable presets, dependency-aware capture, deduplication and retention. Retain durable compressed PR comparisons and key release views while expiring reproducible temporary files separately.
+Reviewers check actual coverage, accuracy, readability, clearance, matching presets and revision identity. If images cannot be safely shared, request cleared substitute views or an exception. The offline helper does not grant approval, verify image bytes or fetch links. See the [CONT-05 template and sign-off contract](review.md) for required Markdown, freshness checks and reviewer-only exceptions. CONT-06 inventories capture tools. CONT-07 addresses reusable presets, dependency-aware capture, deduplication and retention. Retain durable compressed PR comparisons and key release views while expiring reproducible temporary files separately.
 
 ## Preparing the PR description
 
-Manual submissions can use a heading, short intent and revisions, followed by a Markdown table with entity and view, before and proposed columns. Add a latest-update section for rolling drafts. Keep the rights-cleared metadata with the review receipt.
+Use the [PR template](../.github/pull_request_template.md) or the builder below. Preserve the heading, exact revision line and table layout for automated validation. Put any additional notes under a separate level-two heading. Keep metadata with the review receipt.
 
 The optional [offline builder](../tools/visual-evidence.mjs) prints Markdown from a private JSON manifest on standard input. Use Node 24 from a trusted checkout. Supply independently verified full Git SHAs as arguments.
 
