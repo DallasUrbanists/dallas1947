@@ -479,3 +479,7 @@ Compare both neighboring ties before moving a corner. Skillman agrees exactly wi
 ### Measure displacement before adopting a divided road
 
 Use checkDisplacedPair with two distinct survey IDs starting at the same crossing and a reviewed distance interval in feet. Check direction first. At Elm both current Griffin arms start more than 160 ft from IN-042. Compare the old faces independently and keep the displaced readings outside the block. For a close pair, test the chosen arm and its neighbor against the same control.
+
+### Verify the seam before fitting a bus turn
+
+Check the raw end of the arriving block against the start of the median record before changing either point. Bound the adjustment to the bus turn, then use the same corner for both sections. On Saner only 62526 carries zero width in the selected run. Check the construction years of the other pieces separately so a divider cannot obscure the date of the surrounding work.

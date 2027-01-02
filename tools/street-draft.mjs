@@ -9,6 +9,7 @@ import {compareStreet} from '../atlas/main-street.mjs'
 // Review only. Never allocate permanent IDs from a provisional graph limit.
 const [slug,dir='atlas/drafts']=process.argv.slice(2)
 const runs={
+ saner:[null],
  griffin:[null],
  skillman:[null],
  henderson:[null],
@@ -94,7 +95,7 @@ const city=read('dallas'),osm=read('osm')
 const feet=vm.runInNewContext(fs.readFileSync('roadmap/registration.js','utf8')+';surveyFeet')
 const input=streetInputs(),{junctions}=compileStreets(input),g=input.network.graph
 const surveys=input.observations.filter(o=>o.name.toLowerCase().replace(/[. ]/g,'')===slug).sort((a,b)=>a.points[0][1]-b.points[0][1])
-assert.equal(surveys.length,slug==='griffin'?1:slug==='liveoak'?1:slug==='olive'?1:slug==='browder'?3:slug==='murphy'?2:slug==='kendall'?1:slug==='prather'?1:['brooklyn','burlington','eighth','hillcrest','marlborough','tremont','tyler','brandon','cantegral','tate','waverly','lancaster','paulus','prescott','exline','forney','fairview','marsalis','viaduct','gaston','beckley','abrams','hawkins','preston','sixth','abramsparkway','ross','maple','peak','henderson','skillman','throckmorton','columbia','bishop','state','corinth','bryan','matilda','cedarsprings','colorado','colonial','lindsley','myrtle','seventh','cole','second','beacon','edgefield','jeffersonblvd','mckinney','exposition','parry','haskell','bowen','forest'].includes(slug)?0:slug==='stone'?1:slug==='lane'?1:slug==='parkavenue'?1:slug==='martin'?1:6)
+assert.equal(surveys.length,slug==='griffin'?1:slug==='liveoak'?1:slug==='olive'?1:slug==='browder'?3:slug==='murphy'?2:slug==='kendall'?1:slug==='prather'?1:['brooklyn','burlington','eighth','hillcrest','marlborough','tremont','tyler','brandon','cantegral','tate','waverly','lancaster','paulus','prescott','exline','forney','fairview','marsalis','viaduct','gaston','beckley','abrams','hawkins','preston','sixth','abramsparkway','ross','maple','peak','henderson','skillman','saner','throckmorton','columbia','bishop','state','corinth','bryan','matilda','cedarsprings','colorado','colonial','lindsley','myrtle','seventh','cole','second','beacon','edgefield','jeffersonblvd','mckinney','exposition','parry','haskell','bowen','forest'].includes(slug)?0:slug==='stone'?1:slug==='lane'?1:slug==='parkavenue'?1:slug==='martin'?1:6)
 const segments=[],gaps=[],history=[]
 const distance=([x,y],[u,v])=>Math.hypot(x-u,y-v)
 const paulSource='1941 directory p. 1323 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1331/ . Compare 1944-45 p. 1436 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3209/ and 1955 p. 1609 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1603/'
@@ -2167,6 +2168,39 @@ if(slug==='griffin'){
  checkTargetYear([])
  for(const s of segments)s.basis='44 ft analogue from the route 26 Griffin fit link-38. Verify curbs and walks on plats. Rail access and traffic direction unknown.'
 }
+
+if(slug==='saner'){
+ direction='Beckley east to Lancaster'
+ checkSurveyNames(['E SANER AVE','W SANER AVE'],['East Saner Avenue','West Saner Avenue'])
+ const src='1944-45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1431/ and 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1607/ . Ordinance index pp.45,67,75,78. D35 routes 20 and 22.'
+ const note='Follow the guide on later pavement. Check both faces on pre-1961 plans. Keep West Saner and the Crest stub outside these limits. Verify the west opening from subdivision acceptances.'
+ const west=[['Seevers',90731,61335],['Ramsey',91183,61333],['Alabama',91184,61331],['Arizona',91185,61329],['Michigan',91186,61327],['Alaska',91749,61325],['Marsalis',91750,62525]]
+ pavementRun('Beckley',west,src,note)
+ const turn=[-4565,23442]
+ checkVertex('beckley','saner',segments[0].trace[0])
+ checkVertex('marsalis','saner',turn)
+ checkDisplacedPair([62526,91751],turn,2,42)
+ const approach=segments.at(-1).trace
+ assert.deepEqual(approach.at(-1),proxy(62526)[0])
+ assert(distance(approach.at(-1),turn)<5)
+ approach[approach.length-1]=turn
+ const east=[['Maryland',62526,91751,61323],['Idaho',91752,61322],['Ewing',64316,64317,118755],['Harlandale',91753,61899],['Fernwood',91755,61897],['Britton',91754,61893],['Denley',91756,52876],['Lancaster',91758,61890]]
+ pavementRun('Marsalis',east,src,note,false,turn)
+ checkVertex('lancaster','saner',segments.at(-1).trace.at(-1))
+ history[6].note+=' Fit the bus turn to the Marsalis draft within five feet of the west approach.'
+ history[7].note+=' Start at the same corner. The zero width records a divider.'
+ history[9].note+=' Texas Electric crossed within this block. Frio is a modern locator only. Check track position, grade and protection on the railway valuation sheet.'
+ checkContinuousSpan('Beckley','Lancaster',15)
+ checkTargetYear([])
+ const used=new Set(segments.flatMap(s=>s.ids))
+ assert.deepEqual(city.pavement.filter(p=>used.has(p.sb_id)&&p.width_ft===0).map(p=>p.sb_id),[62526])
+ assert.deepEqual([...new Set(city.pavement.filter(p=>used.has(p.sb_id)&&p.width_ft).map(p=>p.cons_year))],[1961])
+ for(const s of segments){
+  s.width=26
+  s.basis='Use the narrower Denley to Lancaster pavement as a local analogue. The later 40 and 42 ft widths may reflect widening. Period walks, flow and parking unknown.'
+ }
+}
+
 
 if(slug==='seventh'){
  direction='West from Beckley to Rosemont, then east from Patton to Denley'

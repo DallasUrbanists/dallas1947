@@ -3532,7 +3532,7 @@
       "rank": 78,
       "group": 3,
       "street": "Saner",
-      "status": "available",
+      "status": "in-progress",
       "landmarks": [],
       "streetcars": [],
       "buses": [
@@ -3551,7 +3551,20 @@
         "Stop"
       ],
       "unconfirmed": [],
-      "jobStatus": "available"
+      "jobStatus": "complete",
+      "draft": "saner",
+      "note": "Trace Beckley to Lancaster. Check the westward opening on Wynnewood plats and 1946–48 paving acceptances, Crest on the Lancaster corner plat, the Idaho to Ewing crossing on Texas Electric valuation sheets, and curb widths on the plans before the 1961 work. Verify the Marsalis turn on the route 20 schedule.",
+      "visitor": {
+        "slug": "saner",
+        "name": "Saner Avenue",
+        "type": "Avenue",
+        "story": "The 1944–45 guide places a Methodist church at Seevers and a Church of Christ at Ramsey. Farther east, a pharmacy stood just before Marsalis. The bus turned here, but Saner continued past the Texas Electric Railway crossing between Idaho and Ewing to Lancaster Road.",
+        "limits": "The map uses later street lines. The exact position and protection of the rail crossing are unknown. The 1955 guide also lists West Saner. We still need to learn how far west anyone could travel on March 2, 1947. Saner Drive in Fruitdale was a separate street.",
+        "directory": {
+          "label": "1944–45 Trinity Heights guide, Saner Avenue",
+          "url": "https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1431/"
+        }
+      }
     },
     {
       "rank": 79,

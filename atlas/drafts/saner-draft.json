@@ -1,0 +1,1137 @@
+{
+  "review": [],
+  "unmatched": {
+    "pavement": [
+      53480,
+      62316,
+      66356,
+      66357,
+      91111,
+      53441,
+      53443,
+      53446,
+      53448,
+      53445,
+      116803,
+      60516,
+      53450,
+      120175,
+      53451,
+      53452,
+      61339,
+      96119,
+      53456,
+      96120,
+      53326,
+      53327,
+      96121,
+      96123,
+      53328,
+      53329,
+      96122,
+      96124,
+      96125,
+      53331,
+      53333,
+      53335,
+      64823,
+      64824,
+      64825,
+      96126,
+      53461,
+      96127,
+      53523,
+      53525,
+      53526,
+      85933,
+      62786,
+      85934,
+      62787,
+      53475,
+      53477
+    ],
+    "ways": [
+      563666203,
+      9998425,
+      1068070162,
+      90990525,
+      90990736,
+      1253620094,
+      673204771,
+      1077654178,
+      1503608037,
+      626601057,
+      9998427
+    ],
+    "cbd": []
+  },
+  "target": "1947-03-02",
+  "status": "in-progress",
+  "direction": "Beckley east to Lancaster",
+  "units": "Atlas feet for traces. Grid offsets in metres. Grid profiles are provisional.",
+  "history": [
+    {
+      "id": "saner-seevers",
+      "sheets": "1944-45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1431/ and 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1607/ . Ordinance index pp.45,67,75,78. D35 routes 20 and 22.",
+      "note": "Follow the guide on later pavement. Check both faces on pre-1961 plans. Keep West Saner and the Crest stub outside these limits. Verify the west opening from subdivision acceptances.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "saner-ramsey",
+      "sheets": "1944-45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1431/ and 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1607/ . Ordinance index pp.45,67,75,78. D35 routes 20 and 22.",
+      "note": "Follow the guide on later pavement. Check both faces on pre-1961 plans. Keep West Saner and the Crest stub outside these limits. Verify the west opening from subdivision acceptances.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "saner-alabama",
+      "sheets": "1944-45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1431/ and 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1607/ . Ordinance index pp.45,67,75,78. D35 routes 20 and 22.",
+      "note": "Follow the guide on later pavement. Check both faces on pre-1961 plans. Keep West Saner and the Crest stub outside these limits. Verify the west opening from subdivision acceptances.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "saner-arizona",
+      "sheets": "1944-45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1431/ and 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1607/ . Ordinance index pp.45,67,75,78. D35 routes 20 and 22.",
+      "note": "Follow the guide on later pavement. Check both faces on pre-1961 plans. Keep West Saner and the Crest stub outside these limits. Verify the west opening from subdivision acceptances.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "saner-michigan",
+      "sheets": "1944-45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1431/ and 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1607/ . Ordinance index pp.45,67,75,78. D35 routes 20 and 22.",
+      "note": "Follow the guide on later pavement. Check both faces on pre-1961 plans. Keep West Saner and the Crest stub outside these limits. Verify the west opening from subdivision acceptances.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "saner-alaska",
+      "sheets": "1944-45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1431/ and 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1607/ . Ordinance index pp.45,67,75,78. D35 routes 20 and 22.",
+      "note": "Follow the guide on later pavement. Check both faces on pre-1961 plans. Keep West Saner and the Crest stub outside these limits. Verify the west opening from subdivision acceptances.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "saner-marsalis",
+      "sheets": "1944-45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1431/ and 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1607/ . Ordinance index pp.45,67,75,78. D35 routes 20 and 22.",
+      "note": "Follow the guide on later pavement. Check both faces on pre-1961 plans. Keep West Saner and the Crest stub outside these limits. Verify the west opening from subdivision acceptances. Fit the bus turn to the Marsalis draft within five feet of the west approach.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "saner-maryland",
+      "sheets": "1944-45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1431/ and 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1607/ . Ordinance index pp.45,67,75,78. D35 routes 20 and 22.",
+      "note": "Follow the guide on later pavement. Check both faces on pre-1961 plans. Keep West Saner and the Crest stub outside these limits. Verify the west opening from subdivision acceptances. Start at the same corner. The zero width records a divider.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "saner-idaho",
+      "sheets": "1944-45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1431/ and 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1607/ . Ordinance index pp.45,67,75,78. D35 routes 20 and 22.",
+      "note": "Follow the guide on later pavement. Check both faces on pre-1961 plans. Keep West Saner and the Crest stub outside these limits. Verify the west opening from subdivision acceptances.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "saner-ewing",
+      "sheets": "1944-45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1431/ and 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1607/ . Ordinance index pp.45,67,75,78. D35 routes 20 and 22.",
+      "note": "Follow the guide on later pavement. Check both faces on pre-1961 plans. Keep West Saner and the Crest stub outside these limits. Verify the west opening from subdivision acceptances. Texas Electric crossed within this block. Frio is a modern locator only. Check track position, grade and protection on the railway valuation sheet.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "saner-harlandale",
+      "sheets": "1944-45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1431/ and 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1607/ . Ordinance index pp.45,67,75,78. D35 routes 20 and 22.",
+      "note": "Follow the guide on later pavement. Check both faces on pre-1961 plans. Keep West Saner and the Crest stub outside these limits. Verify the west opening from subdivision acceptances.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "saner-fernwood",
+      "sheets": "1944-45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1431/ and 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1607/ . Ordinance index pp.45,67,75,78. D35 routes 20 and 22.",
+      "note": "Follow the guide on later pavement. Check both faces on pre-1961 plans. Keep West Saner and the Crest stub outside these limits. Verify the west opening from subdivision acceptances.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "saner-britton",
+      "sheets": "1944-45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1431/ and 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1607/ . Ordinance index pp.45,67,75,78. D35 routes 20 and 22.",
+      "note": "Follow the guide on later pavement. Check both faces on pre-1961 plans. Keep West Saner and the Crest stub outside these limits. Verify the west opening from subdivision acceptances.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "saner-denley",
+      "sheets": "1944-45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1431/ and 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1607/ . Ordinance index pp.45,67,75,78. D35 routes 20 and 22.",
+      "note": "Follow the guide on later pavement. Check both faces on pre-1961 plans. Keep West Saner and the Crest stub outside these limits. Verify the west opening from subdivision acceptances.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "saner-lancaster",
+      "sheets": "1944-45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1431/ and 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1607/ . Ordinance index pp.45,67,75,78. D35 routes 20 and 22.",
+      "note": "Follow the guide on later pavement. Check both faces on pre-1961 plans. Keep West Saner and the Crest stub outside these limits. Verify the west opening from subdivision acceptances.",
+      "measured1947WidthFt": null
+    }
+  ],
+  "segments": [
+    {
+      "id": "saner-seevers",
+      "from": "saner-seevers-start",
+      "to": "saner-seevers-end",
+      "trace": [
+        [
+          -7120.199,
+          23445.376
+        ],
+        [
+          -7094.842,
+          23442.574
+        ],
+        [
+          -6938.948,
+          23443.665
+        ],
+        [
+          -6759.817,
+          23442.465
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "Use the narrower Denley to Lancaster pavement as a local analogue. The later 40 and 42 ft widths may reflect widening. Period walks, flow and parking unknown.",
+      "stationFt": [
+        0,
+        360.54
+      ],
+      "section": {
+        "block": "Beckley to Seevers",
+        "provisionalFt": 26,
+        "readings": [
+          {
+            "id": 90731,
+            "year": 2025,
+            "widthFt": 40
+          },
+          {
+            "id": 61335,
+            "year": 2025,
+            "widthFt": 40
+          }
+        ],
+        "access": [
+          {
+            "id": 9985256,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          90731,
+          61335
+        ],
+        "ways": [
+          9985256
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "saner-ramsey",
+      "from": "saner-ramsey-start",
+      "to": "saner-ramsey-end",
+      "trace": [
+        [
+          -6759.817,
+          23442.465
+        ],
+        [
+          -6571.588,
+          23441.519
+        ],
+        [
+          -6391.874,
+          23441.992
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "Use the narrower Denley to Lancaster pavement as a local analogue. The later 40 and 42 ft widths may reflect widening. Period walks, flow and parking unknown.",
+      "stationFt": [
+        360.54,
+        728.49
+      ],
+      "section": {
+        "block": "Seevers to Ramsey",
+        "provisionalFt": 26,
+        "readings": [
+          {
+            "id": 91183,
+            "year": 2025,
+            "widthFt": 40
+          },
+          {
+            "id": 61333,
+            "year": 2025,
+            "widthFt": 40
+          }
+        ],
+        "access": [
+          {
+            "id": 9985256,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          91183,
+          61333
+        ],
+        "ways": [
+          9985256
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "saner-alabama",
+      "from": "saner-alabama-start",
+      "to": "saner-alabama-end",
+      "trace": [
+        [
+          -6391.874,
+          23441.992
+        ],
+        [
+          -6208.255,
+          23442.465
+        ],
+        [
+          -6027.496,
+          23441.955
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "Use the narrower Denley to Lancaster pavement as a local analogue. The later 40 and 42 ft widths may reflect widening. Period walks, flow and parking unknown.",
+      "stationFt": [
+        728.49,
+        1092.87
+      ],
+      "section": {
+        "block": "Ramsey to Alabama",
+        "provisionalFt": 26,
+        "readings": [
+          {
+            "id": 91184,
+            "year": 2025,
+            "widthFt": 40
+          },
+          {
+            "id": 61331,
+            "year": 2025,
+            "widthFt": 40
+          }
+        ],
+        "access": [
+          {
+            "id": 9985256,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          91184,
+          61331
+        ],
+        "ways": [
+          9985256
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "saner-arizona",
+      "from": "saner-arizona-start",
+      "to": "saner-arizona-end",
+      "trace": [
+        [
+          -6027.496,
+          23441.955
+        ],
+        [
+          -5845.414,
+          23441.919
+        ],
+        [
+          -5660.905,
+          23441.337
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "Use the narrower Denley to Lancaster pavement as a local analogue. The later 40 and 42 ft widths may reflect widening. Period walks, flow and parking unknown.",
+      "stationFt": [
+        1092.87,
+        1459.46
+      ],
+      "section": {
+        "block": "Alabama to Arizona",
+        "provisionalFt": 26,
+        "readings": [
+          {
+            "id": 91185,
+            "year": 2025,
+            "widthFt": 40
+          },
+          {
+            "id": 61329,
+            "year": 2025,
+            "widthFt": 40
+          }
+        ],
+        "access": [
+          {
+            "id": 9985256,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          91185,
+          61329
+        ],
+        "ways": [
+          9985256
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "saner-michigan",
+      "from": "saner-michigan-start",
+      "to": "saner-michigan-end",
+      "trace": [
+        [
+          -5660.905,
+          23441.337
+        ],
+        [
+          -5480.053,
+          23441.701
+        ],
+        [
+          -5299.846,
+          23441.337
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "Use the narrower Denley to Lancaster pavement as a local analogue. The later 40 and 42 ft widths may reflect widening. Period walks, flow and parking unknown.",
+      "stationFt": [
+        1459.46,
+        1820.52
+      ],
+      "section": {
+        "block": "Arizona to Michigan",
+        "provisionalFt": 26,
+        "readings": [
+          {
+            "id": 91186,
+            "year": 2025,
+            "widthFt": 40
+          },
+          {
+            "id": 61327,
+            "year": 2025,
+            "widthFt": 40
+          }
+        ],
+        "access": [
+          {
+            "id": 9985256,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          91186,
+          61327
+        ],
+        "ways": [
+          9985256
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "saner-alaska",
+      "from": "saner-alaska-start",
+      "to": "saner-alaska-end",
+      "trace": [
+        [
+          -5299.846,
+          23441.337
+        ],
+        [
+          -5115.275,
+          23441.264
+        ],
+        [
+          -4934.178,
+          23439.081
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "Use the narrower Denley to Lancaster pavement as a local analogue. The later 40 and 42 ft widths may reflect widening. Period walks, flow and parking unknown.",
+      "stationFt": [
+        1820.52,
+        2186.2
+      ],
+      "section": {
+        "block": "Michigan to Alaska",
+        "provisionalFt": 26,
+        "readings": [
+          {
+            "id": 91749,
+            "year": 2025,
+            "widthFt": 40
+          },
+          {
+            "id": 61325,
+            "year": 2025,
+            "widthFt": 40
+          }
+        ],
+        "access": [
+          {
+            "id": 9985256,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          91749,
+          61325
+        ],
+        "ways": [
+          9985256
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "saner-marsalis",
+      "from": "saner-marsalis-start",
+      "to": "saner-marsalis-end",
+      "trace": [
+        [
+          -4934.178,
+          23439.081
+        ],
+        [
+          -4753.756,
+          23440.645
+        ],
+        [
+          -4565,
+          23442
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "Use the narrower Denley to Lancaster pavement as a local analogue. The later 40 and 42 ft widths may reflect widening. Period walks, flow and parking unknown.",
+      "stationFt": [
+        2186.2,
+        2555.39
+      ],
+      "section": {
+        "block": "Alaska to Marsalis",
+        "provisionalFt": 26,
+        "readings": [
+          {
+            "id": 91750,
+            "year": 2025,
+            "widthFt": 40
+          },
+          {
+            "id": 62525,
+            "year": 2025,
+            "widthFt": 40
+          }
+        ],
+        "access": [
+          {
+            "id": 9985256,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          91750,
+          62525
+        ],
+        "ways": [
+          9985256
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "saner-maryland",
+      "from": "saner-maryland-start",
+      "to": "saner-maryland-end",
+      "trace": [
+        [
+          -4565,
+          23442
+        ],
+        [
+          -4525.202,
+          23439.517
+        ],
+        [
+          -4347.946,
+          23439.153
+        ],
+        [
+          -4160.977,
+          23438.571
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "estimate-5beb1edceb6662",
+          "estimate-7c64bce5f28b32"
+        ],
+        [],
+        [],
+        []
+      ],
+      "basis": "Use the narrower Denley to Lancaster pavement as a local analogue. The later 40 and 42 ft widths may reflect widening. Period walks, flow and parking unknown.",
+      "stationFt": [
+        2555.39,
+        2959.49
+      ],
+      "section": {
+        "block": "Marsalis to Maryland",
+        "provisionalFt": 26,
+        "readings": [
+          {
+            "id": 62526,
+            "year": null,
+            "widthFt": null
+          },
+          {
+            "id": 91751,
+            "year": 2025,
+            "widthFt": 40
+          },
+          {
+            "id": 61323,
+            "year": 2025,
+            "widthFt": 40
+          }
+        ],
+        "access": [
+          {
+            "id": 9985256,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          62526,
+          91751,
+          61323
+        ],
+        "ways": [
+          9985256
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "saner-idaho",
+      "from": "saner-idaho-start",
+      "to": "saner-idaho-end",
+      "trace": [
+        [
+          -4160.977,
+          23438.571
+        ],
+        [
+          -3980.371,
+          23439.081
+        ],
+        [
+          -3798.843,
+          23439.299
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "Use the narrower Denley to Lancaster pavement as a local analogue. The later 40 and 42 ft widths may reflect widening. Period walks, flow and parking unknown.",
+      "stationFt": [
+        2959.49,
+        3321.63
+      ],
+      "section": {
+        "block": "Maryland to Idaho",
+        "provisionalFt": 26,
+        "readings": [
+          {
+            "id": 91752,
+            "year": 2025,
+            "widthFt": 40
+          },
+          {
+            "id": 61322,
+            "year": 2025,
+            "widthFt": 40
+          }
+        ],
+        "access": [
+          {
+            "id": 9985256,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          91752,
+          61322
+        ],
+        "ways": [
+          9985256
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "saner-ewing",
+      "from": "saner-ewing-start",
+      "to": "saner-ewing-end",
+      "trace": [
+        [
+          -3798.843,
+          23439.299
+        ],
+        [
+          -3586.21,
+          23442.537
+        ],
+        [
+          -3532.668,
+          23442.319
+        ],
+        [
+          -3429.455,
+          23441.955
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "Use the narrower Denley to Lancaster pavement as a local analogue. The later 40 and 42 ft widths may reflect widening. Period walks, flow and parking unknown.",
+      "stationFt": [
+        3321.63,
+        3691.04
+      ],
+      "section": {
+        "block": "Idaho to Ewing",
+        "provisionalFt": 26,
+        "readings": [
+          {
+            "id": 64316,
+            "year": 2025,
+            "widthFt": 40
+          },
+          {
+            "id": 64317,
+            "year": 2025,
+            "widthFt": 40
+          },
+          {
+            "id": 118755,
+            "year": 2025,
+            "widthFt": 40
+          }
+        ],
+        "access": [
+          {
+            "id": 601191709,
+            "type": "tertiary"
+          },
+          {
+            "id": 9985256,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          64316,
+          64317,
+          118755
+        ],
+        "ways": [
+          601191709,
+          9985256
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "saner-harlandale",
+      "from": "saner-harlandale-start",
+      "to": "saner-harlandale-end",
+      "trace": [
+        [
+          -3429.455,
+          23441.955
+        ],
+        [
+          -3250.816,
+          23442.829
+        ],
+        [
+          -3250.632,
+          23442.829
+        ],
+        [
+          -3071.225,
+          23443.047
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "Use the narrower Denley to Lancaster pavement as a local analogue. The later 40 and 42 ft widths may reflect widening. Period walks, flow and parking unknown.",
+      "stationFt": [
+        3691.04,
+        4049.27
+      ],
+      "section": {
+        "block": "Ewing to Harlandale",
+        "provisionalFt": 26,
+        "readings": [
+          {
+            "id": 91753,
+            "year": 2025,
+            "widthFt": 42
+          },
+          {
+            "id": 61899,
+            "year": 2025,
+            "widthFt": 42
+          }
+        ],
+        "access": [
+          {
+            "id": 601191705,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          91753,
+          61899
+        ],
+        "ways": [
+          601191705
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "saner-fernwood",
+      "from": "saner-fernwood-start",
+      "to": "saner-fernwood-end",
+      "trace": [
+        [
+          -3071.225,
+          23443.047
+        ],
+        [
+          -2887.76,
+          23443.338
+        ],
+        [
+          -2705.802,
+          23442.647
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "Use the narrower Denley to Lancaster pavement as a local analogue. The later 40 and 42 ft widths may reflect widening. Period walks, flow and parking unknown.",
+      "stationFt": [
+        4049.27,
+        4414.7
+      ],
+      "section": {
+        "block": "Harlandale to Fernwood",
+        "provisionalFt": 26,
+        "readings": [
+          {
+            "id": 91755,
+            "year": 2025,
+            "widthFt": 42
+          },
+          {
+            "id": 61897,
+            "year": 2025,
+            "widthFt": 42
+          }
+        ],
+        "access": [
+          {
+            "id": 601191705,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          91755,
+          61897
+        ],
+        "ways": [
+          601191705
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "saner-britton",
+      "from": "saner-britton-start",
+      "to": "saner-britton-end",
+      "trace": [
+        [
+          -2705.802,
+          23442.647
+        ],
+        [
+          -2490.464,
+          23442.829
+        ],
+        [
+          -2272.021,
+          23443.156
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "Use the narrower Denley to Lancaster pavement as a local analogue. The later 40 and 42 ft widths may reflect widening. Period walks, flow and parking unknown.",
+      "stationFt": [
+        4414.7,
+        4848.48
+      ],
+      "section": {
+        "block": "Fernwood to Britton",
+        "provisionalFt": 26,
+        "readings": [
+          {
+            "id": 91754,
+            "year": 2025,
+            "widthFt": 42
+          },
+          {
+            "id": 61893,
+            "year": 2025,
+            "widthFt": 42
+          }
+        ],
+        "access": [
+          {
+            "id": 601191705,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          91754,
+          61893
+        ],
+        "ways": [
+          601191705
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "saner-denley",
+      "from": "saner-denley-start",
+      "to": "saner-denley-end",
+      "trace": [
+        [
+          -2272.021,
+          23443.156
+        ],
+        [
+          -2064.306,
+          23443.265
+        ],
+        [
+          -1855.945,
+          23441.009
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "Use the narrower Denley to Lancaster pavement as a local analogue. The later 40 and 42 ft widths may reflect widening. Period walks, flow and parking unknown.",
+      "stationFt": [
+        4848.48,
+        5264.57
+      ],
+      "section": {
+        "block": "Britton to Denley",
+        "provisionalFt": 26,
+        "readings": [
+          {
+            "id": 91756,
+            "year": 2025,
+            "widthFt": 42
+          },
+          {
+            "id": 52876,
+            "year": 2025,
+            "widthFt": 42
+          }
+        ],
+        "access": [
+          {
+            "id": 601191705,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          91756,
+          52876
+        ],
+        "ways": [
+          601191705
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "saner-lancaster",
+      "from": "saner-lancaster-start",
+      "to": "saner-lancaster-end",
+      "trace": [
+        [
+          -1855.945,
+          23441.009
+        ],
+        [
+          -1677.86,
+          23441.009
+        ],
+        [
+          -1474.14,
+          23441.009
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "Use the narrower Denley to Lancaster pavement as a local analogue. The later 40 and 42 ft widths may reflect widening. Period walks, flow and parking unknown.",
+      "stationFt": [
+        5264.57,
+        5646.37
+      ],
+      "section": {
+        "block": "Denley to Lancaster",
+        "provisionalFt": 26,
+        "readings": [
+          {
+            "id": 91758,
+            "year": 2025,
+            "widthFt": 26
+          },
+          {
+            "id": 61890,
+            "year": 2025,
+            "widthFt": 26
+          }
+        ],
+        "access": [
+          {
+            "id": 601191705,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          91758,
+          61890
+        ],
+        "ways": [
+          601191705
+        ],
+        "cbd": []
+      }
+    }
+  ],
+  "gaps": []
+}
