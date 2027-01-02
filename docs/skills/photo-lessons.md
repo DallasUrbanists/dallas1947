@@ -121,3 +121,7 @@ In [F054](../photogrammetry-f054.md), rectifying only the closed right pair give
 
 ### F055 · Check seat-facing direction and hold out the far aisle
 In [F055](../photogrammetry-f055.md), visible seat faces and the broad upper rear front suggest a stage-to-rear view, contrary to the earlier caption paraphrase. Fit near seat-bank edges separately and reserve a distant cross-row: the middle agrees to about 1.4 px, but the far edges miss by 9 and 20 px. Do not equate aisle convergence with a surveyed horizontal plane, or capacity with width. Check the known later refit independently of the upload date. Test the source-only schematic, private marker and related links while keeping the shell and access unchanged.
+
+### F056 · Separate a campaign-date proof from a room-location proof
+
+In [F056](../photogrammetry-f056.md), the venue-name strip, advertised June 26 and cast names identify a 1963 campaign when checked against AFI. The uploader's 2013 date is not the exposure; the gallery's lobby attribution is not a room tie. The image is dominated by temporary advertising, and no fixed structural control is visible. Do not use four poster corners as building controls or confuse rectification with a calibrated camera. A defensible later-campaign exclusion can be reviewed without inventing permanent fabric. Test the venue-name pin, clearly source-only chronology thumbnail, reciprocal companion and unchanged camera inventory.

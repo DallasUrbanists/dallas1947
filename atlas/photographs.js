@@ -43,7 +43,7 @@ function createPhotoPages({views,sites},buildings){
   }
  }
 
- const label=v=>v.original?v.model?'Compare':v.kind||'Photograph':v.model?'Model preview':v.id==='elm-f005'?'Stair diagram':v.id==='elm-f036'?'Balcony diagram':v.id==='elm-f046'?'Marquee diagram':v.id==='elm-f055'?'Auditorium diagram':v.id==='elm-f054'?'Inner entrance diagram':v.id==='elm-f053'?'Box-office diagram':v.id==='elm-f052'?'Rear wall diagram':v.id==='elm-f051'?'Arch diagram':v.id==='elm-f049'?'Banner diagram':v.id==='elm-f048'?'Aisle diagram':v.id==='elm-f045'?'Lounge diagram':v.id==='elm-f044'?'Lobby diagram':v.id==='elm-f043'?'Seating diagram':v.id==='elm-f042'?'Counter diagram':'Source record'
+ const label=v=>v.original?v.model?'Compare':v.kind||'Photograph':v.model?'Model preview':v.id==='elm-f005'?'Stair diagram':v.id==='elm-f036'?'Balcony diagram':v.id==='elm-f046'?'Marquee diagram':v.id==='elm-f056'?'Campaign chronology':v.id==='elm-f055'?'Auditorium diagram':v.id==='elm-f054'?'Inner entrance diagram':v.id==='elm-f053'?'Box-office diagram':v.id==='elm-f052'?'Rear wall diagram':v.id==='elm-f051'?'Arch diagram':v.id==='elm-f049'?'Banner diagram':v.id==='elm-f048'?'Aisle diagram':v.id==='elm-f045'?'Lounge diagram':v.id==='elm-f044'?'Lobby diagram':v.id==='elm-f043'?'Seating diagram':v.id==='elm-f042'?'Counter diagram':'Source record'
  const art=v=>v.preview||v.original||v.thumb
  // F005. A schematic of visible relationships only. No survey or model coordinates.
  function lobbyStair(small=false){
@@ -365,7 +365,17 @@ function createPhotoPages({views,sites},buildings){
   <path d="M163 155L86 270H113L179 155ZM257 155L334 270H307L241 155Z" fill="#b69f80"/>
   <g fill="#c7b9a1" stroke="#5b5f59" stroke-width="1.4">${Array.from({length:6},(_,i)=>{const y=155+i*17,w=70+i*20,h=6+i*1.3;return Array.from({length:7},(_,j)=>`<rect x="${210-w/2+j*w/7}" y="${y}" width="${w/7-1}" height="${h}" rx="2"/>`).join('')+Array.from({length:4},(_,j)=>`<rect x="${9+j*(130-i*13)/4}" y="${y}" width="${(130-i*13)/4-2}" height="${h}" rx="2"/><rect x="${411-(j+1)*(130-i*13)/4}" y="${y}" width="${(130-i*13)/4-2}" height="${h}" rx="2"/>`).join('')}).join('')}</g>
  </svg>`
- const slip=v=>v.id==='elm-f055'?towerHall(true):v.id==='elm-f054'?towerPassage(true):v.id==='elm-f053'?towerKiosk(true):v.id==='elm-f052'?towerRear(true):v.id==='elm-f051'?palaceArch(true):v.id==='elm-f049'?palaceBanner(true):v.id==='elm-f048'?palaceAisle(true):v.id==='elm-f046'?palaceCampaign(true):v.id==='elm-f045'?palaceLounge(true):v.id==='elm-f044'?palaceLobby(true):v.id==='elm-f043'?palaceHall(true):v.id==='elm-f042'?popcorn(true):v.id==='elm-f036'?auditorium(true):v.id==='elm-f005'?lobbyStair(true):`<span class="phSlip">${esc(v.id.slice(4).toUpperCase())}<small>${esc(v.kind)}</small></span>`
+ const towerPromotion=(small=false)=>`<svg class="phStair" viewBox="0 0 420 270" ${small?'aria-hidden="true"':'role="img" aria-label="Campaign chronology diagram. The 1963 temporary display is later than the March 1947 reconstruction."'} >
+  <rect width="420" height="270" fill="#e0d8c7"/>
+  <rect x="26" y="22" width="368" height="144" rx="6" fill="#565e5e"/>
+  <rect x="46" y="42" width="328" height="22" fill="#b99b72"/>
+  <g fill="#c8c4b7"><rect x="46" y="78" width="88" height="62"/><rect x="166" y="78" width="88" height="62"/><rect x="286" y="78" width="88" height="62"/></g>
+  <text x="210" y="57" font-size="15" text-anchor="middle" fill="#252e30">TEMPORARY DISPLAY</text>
+  <path d="M42 214H378" stroke="#6c736b" stroke-width="4"/><circle cx="68" cy="214" r="7" fill="#3b6557"/><circle cx="352" cy="214" r="7" fill="#995d42"/>
+  <text x="68" y="203" font-size="18" font-weight="bold" text-anchor="middle" fill="#30473d">1947</text><text x="352" y="203" font-size="18" font-weight="bold" text-anchor="middle" fill="#7e4631">1963</text>
+  <text x="68" y="244" font-size="12" text-anchor="middle" fill="#30473d">Model date</text><text x="352" y="244" font-size="12" text-anchor="middle" fill="#7e4631">Campaign</text>
+ </svg>`
+ const slip=v=>v.id==='elm-f056'?towerPromotion(true):v.id==='elm-f055'?towerHall(true):v.id==='elm-f054'?towerPassage(true):v.id==='elm-f053'?towerKiosk(true):v.id==='elm-f052'?towerRear(true):v.id==='elm-f051'?palaceArch(true):v.id==='elm-f049'?palaceBanner(true):v.id==='elm-f048'?palaceAisle(true):v.id==='elm-f046'?palaceCampaign(true):v.id==='elm-f045'?palaceLounge(true):v.id==='elm-f044'?palaceLobby(true):v.id==='elm-f043'?palaceHall(true):v.id==='elm-f042'?popcorn(true):v.id==='elm-f036'?auditorium(true):v.id==='elm-f005'?lobbyStair(true):`<span class="phSlip">${esc(v.id.slice(4).toUpperCase())}<small>${esc(v.kind)}</small></span>`
  const card=(v,origin='')=>`<a class="phCard" href="#${v.route}" data-entity="${v.route}" data-ph-from="${origin}">
   <span class="phPrint">${art(v)?`<img loading="lazy" alt="" src="${art(v)}">`:slip(v)}<b>${label(v)}</b></span>
   <span class="phMeta">${esc(v.date)} · ${v.advertised?'Advertised venue':v.seen.length?v.seen.length+(v.seen.length===1?' building':' buildings'):'No building links'}</span>
@@ -464,6 +474,7 @@ const tip=([key,x,y,hint],i)=>`<aside hidden class="phTip" aria-label="${esc(nam
     ${v.id==='elm-f005'?`<figure class="phStairStudy">${lobbyStair()}<figcaption>Reading the 1920s stair · Diagram only. The step count and dimensions are illustrative.</figcaption></figure>`:''}
     ${v.id==='elm-f036'?`<figure class="phStairStudy">${auditorium()}<figcaption>Facing the audience · The dots show where people sit. The spacing, colors and number of seats are illustrative.</figcaption></figure>`:''}
     ${v.id==='elm-f046'?`<figure class="phStairStudy">${palaceCampaign()}<figcaption>Marquee diagram · The film title appears twice in the 1926 photograph. This sketch simplifies the lettering, windows and trim. Colors are illustrative.</figcaption></figure>`:''}
+    ${v.id==='elm-f056'?`<figure class="phStairStudy">${towerPromotion()}<figcaption>Campaign chronology · Abstract display and date contrast, not a reproduction of the film artwork or a measured lobby. The 1963 campaign is excluded from the 1947 model.</figcaption></figure>`:''}
     ${v.id==='elm-f055'?`<figure class="phStairStudy">${towerHall()}<figcaption>Auditorium diagram · Probable rearward view, central seat bank and two aisles beneath the broad upper front. Illustrative arrangement, not measured seat counts, a model render or a verified 1947 interior.</figcaption></figure>`:''}
     ${v.id==='elm-f054'?`<figure class="phStairStudy">${towerPassage()}<figcaption>Inner entrance diagram · A door leaf stands angled beside the stairs; the closed pair has a split circular light. Schematic opening-era arrangement, not a model render or surveyed 1947 route.</figcaption></figure>`:''}
     ${v.id==='elm-f053'?`<figure class="phStairStudy">${towerKiosk()}<figcaption>Box-office diagram · Segmented ceiling strip, small lamps, kiosk and two visible floor inlays. Schematic opening-era arrangement, not a new game render or measured 1947 layout.</figcaption></figure>`:''}

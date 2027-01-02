@@ -2011,7 +2011,8 @@
     "upgrade": false,
     "kind": "Photograph",
     "related": "elm-f053",
-    "evidence": "https://txarchives.org/dalpub/finding_aids/07701.xml"
+    "evidence": "https://txarchives.org/dalpub/finding_aids/07701.xml",
+    "companion": "elm-f056"
   },
   {
     "id": "elm-f053",
@@ -2101,29 +2102,31 @@
   },
   {
     "id": "elm-f056",
-    "title": "Tower — oversized promotion in a later period",
-    "date": "Later campaign",
-    "place": "Elm Street",
-    "credit": "Cinema Treasures · posted by dallasmovietheaters",
+    "title": "Tower Theatre Cleopatra lobby campaign",
+    "date": "1963 campaign · exposure unconfirmed",
+    "place": "Tower Theatre · lobby attributed, 1907 Elm",
+    "credit": "Cinema Treasures · dallasmovietheaters · photo 88235 · photographer unknown",
     "source": "https://cinematreasures.org/theaters/19850/photos/88235",
     "ratio": 1.2403100775193798,
-    "light": "Day",
+    "light": "Other",
     "seen": [
       [
         "Petroleum",
-        46,
-        44,
-        "Tower campaign frontage, gallery attribution"
+        49.5,
+        6.2,
+        "Tower name on temporary campaign display; venue link, not building fabric."
       ]
     ],
-    "look": "Tower campaign frontage, gallery attribution",
-    "caveat": "Use the photograph’s own date when reading signs and storefronts. The model represents March 2, 1947.",
+    "look": "The sign advertises a June 26 Tower engagement. The display shows several film stills and the names of the 1963 cast. The contributor identifies the person as lobby decorator Frank Crabtree. Compare the separate 1937 Pacific advertising wall in F052: both name the venue, not a common wall or camera.",
+    "caveat": "AFI dates the film June 12, 1963. The date on the board is an advertised opening, not a verified exposure or permanent fixture. No fixed room boundaries or surveyed anchors are visible. Exclude the display and its lettering from March 2, 1947; no new model or calibrated camera.",
     "rights": "No explicit reuse license verified for this upload. Trace the photographer or underlying publication.",
     "policy": "https://cinematreasures.org/terms",
     "ref": "ELM096",
     "dimensions": "640 × 516",
     "upgrade": false,
-    "kind": "Photograph"
+    "kind": "Photograph",
+    "companion": "elm-f052",
+    "evidence": "https://catalog.afi.com/Film/23209-CLEOPATRA"
   },
   {
     "id": "elm-f057",

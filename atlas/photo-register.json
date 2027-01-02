@@ -625,12 +625,17 @@
     },
     {
       "id": "elm-f056",
-      "status": "claimed",
+      "status": "reviewed",
       "priority": 20,
-      "claim": {
-        "owner": "pass38-tower-promotion-c24b054d-449f-406a-b046-cd60e89663aa",
-        "until": "2027-01-02T08:54:25.754Z"
-      }
+      "reason": "The image depicts a temporary 1963 Cleopatra promotional display, not a permanent 1947 façade. The gallery identifies the decorator as Frank Crabtree; the photograph itself names Tower and June 26 and shows the 1963 cast. AFI dates the film June 12, 1963. No fixed wall corner, floor junction, doorway or surveyed control is identifiable; the lobby location is a contributor attribution, not a verified room. Retain the 1947 A10-P03 entrance and A10-P02 auditorium shell. Do not model this campaign, infer the room or calibrate a camera from the poster rectangles. Exact exposure and reuse rights remain unknown.",
+      "runs": [
+        {
+          "date": "2027-01-02",
+          "base": "8050f13fd55f0a99a985c7c411a1431f5f588717",
+          "evidence": "docs/photogrammetry-f056.md",
+          "scope": "Inspected verified full F056, traced Tower June 26 lettering and identified 1963 campaign via AFI. Classified display versus building control; excluded later campaign. Added original abstract chronology thumbnail and schematic, private venue marker, reciprocal F052 companion and building evidence. No geometry or camera change."
+        }
+      ]
     },
     {
       "id": "elm-f057",
