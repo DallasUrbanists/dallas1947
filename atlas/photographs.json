@@ -244,7 +244,8 @@
     "upgrade": false,
     "kind": "Photograph",
     "related": "elm-f004",
-    "evidence": "https://dallascityhall.com/government/citysecretary/archives/Pages/Archives_1996-005.aspx"
+    "evidence": "https://dallascityhall.com/government/citysecretary/archives/Pages/Archives_1996-005.aspx",
+    "companion": "elm-f065"
   },
   {
     "id": "elm-f008",
@@ -2398,35 +2399,43 @@
   },
   {
     "id": "elm-f065",
-    "title": "Queue on Theater Row during the Cinerama era",
-    "date": "1955",
-    "place": "Elm Street",
-    "credit": "UNT · Spotlight on North Texas · UNT Media Library",
+    "title": "Cinerama Holiday and Davy Crockett on Theatre Row",
+    "date": "1955 · June probable",
+    "place": "Elm Street · looking east from the Melba toward the Majestic",
+    "credit": "Photographer unknown · UNT Media Library · Spotlight on North Texas · Irby-030",
     "source": "https://texashistory.unt.edu/ark:/67531/metapth1034482/",
     "ratio": 0.803,
     "light": "Day",
     "seen": [
       [
         "Melba",
-        28,
-        31,
-        "Cinerama marquee above the queue"
+        52.7,
+        18.7,
+        "Raised MELBA name and the Cinerama Holiday bill on the projecting street marquee."
+      ],
+      [
+        "@elm1917",
+        61.6,
+        54.7,
+        "Probable SKAGGS DRUGS storefront between the theaters; later directory address conflict."
       ],
       [
         "Majestic",
-        81,
-        39,
-        "Vertical blade beyond the crowd"
+        82.3,
+        34.4,
+        "Geometric crown above the vertical MAJESTIC name and the Davy Crockett bill below."
       ]
     ],
-    "look": "Cinerama marquee above the queue · Vertical blade beyond the crowd",
-    "caveat": "Use the photograph’s own date when reading signs and storefronts. The model represents March 2, 1947.",
-    "rights": "UNT provides research access. Check reproduction with the contributing collection.",
+    "look": "The Melba and Majestic advertise different 1955 films. SKAGGS DRUGS appears on the intervening storefront. The marquee edge, coffer seams and curb establish the eastward street direction, not 1947 dimensions.",
+    "caveat": "UNT catalogs Irby-030 in 1955, creator unknown. The Melba bill advertises Cinerama Holiday; an April 24, 1955 Big Spring Daily Herald article announces its Dallas opening April 27. The Majestic bill names Davy Crockett: King of the Wild Frontier; a Dallas Public Library photograph identified in D Magazine is dated June 1955, but its image was not verified as this exposure. June is probable, not a verified event day or exact exposure date. Looking east along the north sidewalk, the intervening sign appears to read SKAGGS DRUGS. The 1955 directory lists the drug store at 1913 Elm (p. 1035), while the 1956 classified listing gives 1917 Elm (p. 2035). The photograph and survey order support a probable A10-P06 storefront at 1915–19 Elm; keep the address conflict and 1947 tenancy unresolved. The 1955 geometric Majestic crown and enclosed bill postdate the earlier THE roundel and exposed canopy; the city chronology dates the enclosure to 1948. The Melba display is from its later Cinerama period. A fascia edge and curb lip converge near (750,651) in the 803 × 1000 print; a held-out longitudinal ceiling seam differs by 6.6 projected pixels vertically at that point. Direction only, not a metric camera, depth or 1947 lamp count. Earlier photographs are the authority for the 1947 arrangement. No geometry, camera, shop name, crowd or temporary bill transferred to the game. Reproduction rights unresolved; original private.",
+    "rights": "UNT provides research access; item-specific reproduction permission is unverified. Keep the original private.",
     "policy": "https://texashistory.unt.edu/about/portal/policies/",
     "ref": "ELM106",
     "dimensions": "803 × 1000",
     "upgrade": true,
-    "kind": "Photograph"
+    "kind": "Photograph",
+    "related": "elm-f006",
+    "evidence": "https://texashistory.unt.edu/ark:/67531/metapth806926/m1/3446/"
   },
   {
     "id": "elm-f066",

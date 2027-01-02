@@ -742,12 +742,17 @@
     },
     {
       "id": "elm-f065",
-      "status": "claimed",
+      "status": "reviewed",
       "priority": 20,
-      "claim": {
-        "owner": "photo-f065-20270102-0742",
-        "until": "2027-01-02T15:57:34.281Z"
-      }
+      "reason": "Irby-030 is a distinct 1955 exterior; two later programs and the 1948 Majestic enclosure exclude direct 1947 transfers. The intervening Skaggs sign supports probable A10-P06, with directory address conflict. Fascia and curb direction check; no metric camera or new 3D change.",
+      "runs": [
+        {
+          "date": "2027-01-02",
+          "base": "3ab5140607551b5155fe0fff5a9375c553b56a13",
+          "scope": "Review later Melba/Majestic exterior, probable intervening surveyed storefront and projected street direction; preserve all models and cameras.",
+          "evidence": "docs/photogrammetry-f065.md"
+        }
+      ]
     },
     {
       "id": "elm-f066",

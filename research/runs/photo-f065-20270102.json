@@ -1,0 +1,21 @@
+{
+  "id": "photo-f065-20270102",
+  "job": "photograph",
+  "entities": [
+    "elm-f065",
+    "Melba",
+    "Majestic",
+    "A10-P06",
+    "A10-P05",
+    "A10-P08"
+  ],
+  "governanceRevision": "3ab5140607551b5155fe0fff5a9375c553b56a13",
+  "methodStatus": "accepted",
+  "methodRevision": "3ab5140607551b5155fe0fff5a9375c553b56a13",
+  "dependsOn": [],
+  "lesson": {
+    "kind": "geometry",
+    "observation": "Fit a visible street curb and fascia edge separately, then project their common direction against a withheld longitudinal ceiling seam. A directional agreement across surfaces of a later campaign does not establish 1947 canopy geometry, metric spacing or camera calibration.",
+    "check": "F065 intersects at (749.99,651.26); withheld seam predicts 644.63 y, residual −6.63 projected px. Alternative seam/curb fit misses fascia by 7.72 px. Catalog and independent program dates identify 1955, while the Majestic enlargement is dated 1948."
+  }
+}

@@ -6,6 +6,7 @@ const json=name=>JSON.parse(fs.readFileSync(file(name),'utf8'))
 export function photoCollection(buildings,survey){
  const sites={}
  const notes={
+  elm1917:'The 1955 Theatre Row view places a probable SKAGGS DRUGS storefront between the Melba and Majestic. The 1955 Dallas directory (page 1035) lists Skaggs Drug Store at 1913 Elm, while the 1956 classified listing (page 2035) gives 1917 Elm. The surveyed 1915–19 Elm footprint lies between the theatre entrances. The precise tenant address, storefront boundaries, continuity of the building fabric and March 1947 occupancy are unresolved; no 1955 shop signage is represented as 1947.',
   earlydunton:'The 1924 directory places Dunton’s Cafeteria at 1505–07 Elm, just east of the Queen. Compare the later address at 1609–11 before placing the sign on a wartime map. Only the earlier site is indicated here.',
   mirror:'The Jefferson Theatre blade rises just beyond Dunton’s in the early streetcar photograph. The 1915 directory places the Jefferson at 1517 Elm. The Mirror later used this address. After the August 1941 fire, shops replaced the theater between Telenews and the Capitol. In 1944–45 Nelson’s Gift Shop occupied 1517-A and Kitty’s Photo Studio occupied 1519. A family photograph shows a tiled pier beneath a pale band. Compare the two recessed openings with the illustrated storefront in the Telenews postcard. One pin marks the shared survey footprint. The March 1947 occupants and the path to rear parking remain uncertain.',
   green:'The early advertisement faces west. This pin follows the shop address of 1516–18 Elm. The later store in the Wilson annex stood farther east.',
@@ -28,7 +29,7 @@ export function photoCollection(buildings,survey){
   ['pauls','B8E-P01','Paul’s Shoes at Stone'],['fields','B8W-P05','Fields Millinery site'],['leelands','B8W-P06','Leelands site'],
   ['thomas','B8W-P04','Thomas Confectionery and Marjdon site'],['dundee','A8-P10','Dundee and Planters site'],
   ['jacket','A8-P13','Dallas Jacket Co. at 1619 Elm'],['cabell','A8-P14','Cabell’s at 1621 Elm'],
-  ['earlydunton','A8-P04','Dunton’s Cafeteria at 1505–07 Elm'],['dunton','A8-P11','Dunton’s Cafeteria site'],['gusroos','A7-P14','Gus Roos Co. at Akard'],['collapse','A7-P12','1409 Elm'],['whittle','B5-P14','Whittle Music vicinity']]){
+  ['elm1917','A10-P06','1915–19 Elm storefront site, probable'],['earlydunton','A8-P04','Dunton’s Cafeteria at 1505–07 Elm'],['dunton','A8-P11','Dunton’s Cafeteria site'],['gusroos','A7-P14','Gus Roos Co. at Akard'],['collapse','A7-P12','1409 Elm'],['whittle','B5-P14','Whittle Music vicinity']]){
   const {rings,address}=survey.find(s=>s.id===key)
   sites['site-'+id]={name,key,rings,address,note:notes[id]}
  }
