@@ -3311,7 +3311,7 @@
       "rank": 73,
       "group": 3,
       "street": "Maple",
-      "status": "available",
+      "status": "in-progress",
       "landmarks": [],
       "streetcars": [],
       "buses": [
@@ -3341,7 +3341,20 @@
         "Stop"
       ],
       "unconfirmed": [],
-      "jobStatus": "available"
+      "jobStatus": "complete",
+      "draft": "maple",
+      "note": "Check McKinney and Mahon on pre-Crescent fire maps, the Katy crossing and both faces at Turtle Creek on bridge plans. Compare the 1943 Amelia rename (ordinance index p.77) and routes 26 and 29 with assessment plats through Knight and Lucas. Locate 6926 and the 1947 Mockingbird line on county aerials before extending toward Hawes. Exclude the distant 400 block and later divided arms. Check widths against 1940 paving rolls.",
+      "visitor": {
+        "slug": "maple",
+        "name": "Maple Avenue",
+        "type": "Avenue",
+        "story": "From McKinney, Maple ran northwest across Cedar Springs and Oak Lawn toward Mockingbird. The 1936 guide puts the Katy railroad between Carlisle and Turtle Creek. Farther out, riders on the Maple corridor passed Kings Road and Inwood.",
+        "limits": "The 1936 guide lists 6926 just before Mockingbird. A later guide places the crossing near the 6600 block. The map stops at today’s crossing as an estimate. The railroad grade and the road near the later tollway are uncertain. The widths are estimates.",
+        "directory": {
+          "label": "1936 guide, Maple at Mockingbird",
+          "url": "https://texashistory.unt.edu/ark:/67531/metapth806921/m1/1673/"
+        }
+      }
     },
     {
       "rank": 74,

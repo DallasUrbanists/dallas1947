@@ -1,0 +1,2899 @@
+{
+  "review": [],
+  "unmatched": {
+    "pavement": [
+      44424,
+      44844,
+      44425,
+      111979,
+      87662,
+      62613,
+      58806,
+      45878,
+      60964,
+      115742,
+      21172,
+      90837,
+      21140,
+      90838
+    ],
+    "ways": [
+      144551059,
+      10014120
+    ],
+    "cbd": []
+  },
+  "target": "1947-03-02",
+  "status": "in-progress",
+  "direction": "McKinney northwest toward Mockingbird",
+  "units": "Atlas feet for traces. Grid offsets in metres. Grid profiles are provisional.",
+  "history": [
+    {
+      "id": "maple-mahon",
+      "sheets": "1936 guide https://texashistory.unt.edu/ark:/67531/metapth806921/m1/1672/ and /1673/. Compare https://texashistory.unt.edu/ark:/67531/metapth806907/m1/2514/ . D35 routes 26 and 29. Ordinance index pp.28–30,53,65,77–79.",
+      "note": "Use the modern corridor and a single arm at Knight. Later splits and street labels are provisional. Check both faces on assessment plats and the Katy grade on bridge plans. Resolve the 6926 address before extending beyond Mockingbird.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "maple-cedar-springs",
+      "sheets": "1936 guide https://texashistory.unt.edu/ark:/67531/metapth806921/m1/1672/ and /1673/. Compare https://texashistory.unt.edu/ark:/67531/metapth806907/m1/2514/ . D35 routes 26 and 29. Ordinance index pp.28–30,53,65,77–79.",
+      "note": "Use the modern corridor and a single arm at Knight. Later splits and street labels are provisional. Check both faces on assessment plats and the Katy grade on bridge plans. Resolve the 6926 address before extending beyond Mockingbird.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "maple-randall",
+      "sheets": "1936 guide https://texashistory.unt.edu/ark:/67531/metapth806921/m1/1672/ and /1673/. Compare https://texashistory.unt.edu/ark:/67531/metapth806907/m1/2514/ . D35 routes 26 and 29. Ordinance index pp.28–30,53,65,77–79.",
+      "note": "Use the modern corridor and a single arm at Knight. Later splits and street labels are provisional. Check both faces on assessment plats and the Katy grade on bridge plans. Resolve the 6926 address before extending beyond Mockingbird.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "maple-wolf",
+      "sheets": "1936 guide https://texashistory.unt.edu/ark:/67531/metapth806921/m1/1672/ and /1673/. Compare https://texashistory.unt.edu/ark:/67531/metapth806907/m1/2514/ . D35 routes 26 and 29. Ordinance index pp.28–30,53,65,77–79.",
+      "note": "Use the modern corridor and a single arm at Knight. Later splits and street labels are provisional. Check both faces on assessment plats and the Katy grade on bridge plans. Resolve the 6926 address before extending beyond Mockingbird.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "maple-carlisle",
+      "sheets": "1936 guide https://texashistory.unt.edu/ark:/67531/metapth806921/m1/1672/ and /1673/. Compare https://texashistory.unt.edu/ark:/67531/metapth806907/m1/2514/ . D35 routes 26 and 29. Ordinance index pp.28–30,53,65,77–79.",
+      "note": "Use the modern corridor and a single arm at Knight. Later splits and street labels are provisional. Check both faces on assessment plats and the Katy grade on bridge plans. Resolve the 6926 address before extending beyond Mockingbird.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "maple-kittrell",
+      "sheets": "1936 guide https://texashistory.unt.edu/ark:/67531/metapth806921/m1/1672/ and /1673/. Compare https://texashistory.unt.edu/ark:/67531/metapth806907/m1/2514/ . D35 routes 26 and 29. Ordinance index pp.28–30,53,65,77–79.",
+      "note": "Use the modern corridor and a single arm at Knight. Later splits and street labels are provisional. Check both faces on assessment plats and the Katy grade on bridge plans. Resolve the 6926 address before extending beyond Mockingbird.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "maple-turtle-creek",
+      "sheets": "1936 guide https://texashistory.unt.edu/ark:/67531/metapth806921/m1/1672/ and /1673/. Compare https://texashistory.unt.edu/ark:/67531/metapth806907/m1/2514/ . D35 routes 26 and 29. Ordinance index pp.28–30,53,65,77–79.",
+      "note": "Use the modern corridor and a single arm at Knight. Later splits and street labels are provisional. Check both faces on assessment plats and the Katy grade on bridge plans. Resolve the 6926 address before extending beyond Mockingbird.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "maple-hood",
+      "sheets": "1936 guide https://texashistory.unt.edu/ark:/67531/metapth806921/m1/1672/ and /1673/. Compare https://texashistory.unt.edu/ark:/67531/metapth806907/m1/2514/ . D35 routes 26 and 29. Ordinance index pp.28–30,53,65,77–79.",
+      "note": "Use the modern corridor and a single arm at Knight. Later splits and street labels are provisional. Check both faces on assessment plats and the Katy grade on bridge plans. Resolve the 6926 address before extending beyond Mockingbird.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "maple-welborn",
+      "sheets": "1936 guide https://texashistory.unt.edu/ark:/67531/metapth806921/m1/1672/ and /1673/. Compare https://texashistory.unt.edu/ark:/67531/metapth806907/m1/2514/ . D35 routes 26 and 29. Ordinance index pp.28–30,53,65,77–79.",
+      "note": "Use the modern corridor and a single arm at Knight. Later splits and street labels are provisional. Check both faces on assessment plats and the Katy grade on bridge plans. Resolve the 6926 address before extending beyond Mockingbird.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "maple-oak-lawn",
+      "sheets": "1936 guide https://texashistory.unt.edu/ark:/67531/metapth806921/m1/1672/ and /1673/. Compare https://texashistory.unt.edu/ark:/67531/metapth806907/m1/2514/ . D35 routes 26 and 29. Ordinance index pp.28–30,53,65,77–79.",
+      "note": "Use the modern corridor and a single arm at Knight. Later splits and street labels are provisional. Check both faces on assessment plats and the Katy grade on bridge plans. Resolve the 6926 address before extending beyond Mockingbird.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "maple-shelby",
+      "sheets": "1936 guide https://texashistory.unt.edu/ark:/67531/metapth806921/m1/1672/ and /1673/. Compare https://texashistory.unt.edu/ark:/67531/metapth806907/m1/2514/ . D35 routes 26 and 29. Ordinance index pp.28–30,53,65,77–79.",
+      "note": "Use the modern corridor and a single arm at Knight. Later splits and street labels are provisional. Check both faces on assessment plats and the Katy grade on bridge plans. Resolve the 6926 address before extending beyond Mockingbird.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "maple-reagan",
+      "sheets": "1936 guide https://texashistory.unt.edu/ark:/67531/metapth806921/m1/1672/ and /1673/. Compare https://texashistory.unt.edu/ark:/67531/metapth806907/m1/2514/ . D35 routes 26 and 29. Ordinance index pp.28–30,53,65,77–79.",
+      "note": "Use the modern corridor and a single arm at Knight. Later splits and street labels are provisional. Check both faces on assessment plats and the Katy grade on bridge plans. Resolve the 6926 address before extending beyond Mockingbird.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "maple-throckmorton",
+      "sheets": "1936 guide https://texashistory.unt.edu/ark:/67531/metapth806921/m1/1672/ and /1673/. Compare https://texashistory.unt.edu/ark:/67531/metapth806907/m1/2514/ . D35 routes 26 and 29. Ordinance index pp.28–30,53,65,77–79.",
+      "note": "Use the modern corridor and a single arm at Knight. Later splits and street labels are provisional. Check both faces on assessment plats and the Katy grade on bridge plans. Resolve the 6926 address before extending beyond Mockingbird.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "maple-knight",
+      "sheets": "1936 guide https://texashistory.unt.edu/ark:/67531/metapth806921/m1/1672/ and /1673/. Compare https://texashistory.unt.edu/ark:/67531/metapth806907/m1/2514/ . D35 routes 26 and 29. Ordinance index pp.28–30,53,65,77–79.",
+      "note": "Use the modern corridor and a single arm at Knight. Later splits and street labels are provisional. Check both faces on assessment plats and the Katy grade on bridge plans. Resolve the 6926 address before extending beyond Mockingbird.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "maple-douglas",
+      "sheets": "1936 guide https://texashistory.unt.edu/ark:/67531/metapth806921/m1/1672/ and /1673/. Compare https://texashistory.unt.edu/ark:/67531/metapth806907/m1/2514/ . D35 routes 26 and 29. Ordinance index pp.28–30,53,65,77–79.",
+      "note": "Use the modern corridor and a single arm at Knight. Later splits and street labels are provisional. Check both faces on assessment plats and the Katy grade on bridge plans. Resolve the 6926 address before extending beyond Mockingbird.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "maple-vagas",
+      "sheets": "1936 guide https://texashistory.unt.edu/ark:/67531/metapth806921/m1/1672/ and /1673/. Compare https://texashistory.unt.edu/ark:/67531/metapth806907/m1/2514/ . D35 routes 26 and 29. Ordinance index pp.28–30,53,65,77–79.",
+      "note": "Use the modern corridor and a single arm at Knight. Later splits and street labels are provisional. Check both faces on assessment plats and the Katy grade on bridge plans. Resolve the 6926 address before extending beyond Mockingbird.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "maple-wycliff",
+      "sheets": "1936 guide https://texashistory.unt.edu/ark:/67531/metapth806921/m1/1672/ and /1673/. Compare https://texashistory.unt.edu/ark:/67531/metapth806907/m1/2514/ . D35 routes 26 and 29. Ordinance index pp.28–30,53,65,77–79.",
+      "note": "Use the modern corridor and a single arm at Knight. Later splits and street labels are provisional. Check both faces on assessment plats and the Katy grade on bridge plans. Resolve the 6926 address before extending beyond Mockingbird.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "maple-hondo",
+      "sheets": "1936 guide https://texashistory.unt.edu/ark:/67531/metapth806921/m1/1672/ and /1673/. Compare https://texashistory.unt.edu/ark:/67531/metapth806907/m1/2514/ . D35 routes 26 and 29. Ordinance index pp.28–30,53,65,77–79.",
+      "note": "Use the modern corridor and a single arm at Knight. Later splits and street labels are provisional. Check both faces on assessment plats and the Katy grade on bridge plans. Resolve the 6926 address before extending beyond Mockingbird.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "maple-arroyo",
+      "sheets": "1936 guide https://texashistory.unt.edu/ark:/67531/metapth806921/m1/1672/ and /1673/. Compare https://texashistory.unt.edu/ark:/67531/metapth806907/m1/2514/ . D35 routes 26 and 29. Ordinance index pp.28–30,53,65,77–79.",
+      "note": "Use the modern corridor and a single arm at Knight. Later splits and street labels are provisional. Check both faces on assessment plats and the Katy grade on bridge plans. Resolve the 6926 address before extending beyond Mockingbird.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "maple-lucas",
+      "sheets": "1936 guide https://texashistory.unt.edu/ark:/67531/metapth806921/m1/1672/ and /1673/. Compare https://texashistory.unt.edu/ark:/67531/metapth806907/m1/2514/ . D35 routes 26 and 29. Ordinance index pp.28–30,53,65,77–79.",
+      "note": "Use the modern corridor and a single arm at Knight. Later splits and street labels are provisional. Check both faces on assessment plats and the Katy grade on bridge plans. Resolve the 6926 address before extending beyond Mockingbird.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "maple-hawthorne",
+      "sheets": "1936 guide https://texashistory.unt.edu/ark:/67531/metapth806921/m1/1672/ and /1673/. Compare https://texashistory.unt.edu/ark:/67531/metapth806907/m1/2514/ . D35 routes 26 and 29. Ordinance index pp.28–30,53,65,77–79.",
+      "note": "Use the modern corridor and a single arm at Knight. Later splits and street labels are provisional. Check both faces on assessment plats and the Katy grade on bridge plans. Resolve the 6926 address before extending beyond Mockingbird.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "maple-kings",
+      "sheets": "1936 guide https://texashistory.unt.edu/ark:/67531/metapth806921/m1/1672/ and /1673/. Compare https://texashistory.unt.edu/ark:/67531/metapth806907/m1/2514/ . D35 routes 26 and 29. Ordinance index pp.28–30,53,65,77–79.",
+      "note": "Use the modern corridor and a single arm at Knight. Later splits and street labels are provisional. Check both faces on assessment plats and the Katy grade on bridge plans. Resolve the 6926 address before extending beyond Mockingbird.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "maple-clara",
+      "sheets": "1936 guide https://texashistory.unt.edu/ark:/67531/metapth806921/m1/1672/ and /1673/. Compare https://texashistory.unt.edu/ark:/67531/metapth806907/m1/2514/ . D35 routes 26 and 29. Ordinance index pp.28–30,53,65,77–79.",
+      "note": "Use the modern corridor and a single arm at Knight. Later splits and street labels are provisional. Check both faces on assessment plats and the Katy grade on bridge plans. Resolve the 6926 address before extending beyond Mockingbird.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "maple-maple-springs",
+      "sheets": "1936 guide https://texashistory.unt.edu/ark:/67531/metapth806921/m1/1672/ and /1673/. Compare https://texashistory.unt.edu/ark:/67531/metapth806907/m1/2514/ . D35 routes 26 and 29. Ordinance index pp.28–30,53,65,77–79.",
+      "note": "Use the modern corridor and a single arm at Knight. Later splits and street labels are provisional. Check both faces on assessment plats and the Katy grade on bridge plans. Resolve the 6926 address before extending beyond Mockingbird.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "maple-amelia",
+      "sheets": "1936 guide https://texashistory.unt.edu/ark:/67531/metapth806921/m1/1672/ and /1673/. Compare https://texashistory.unt.edu/ark:/67531/metapth806907/m1/2514/ . D35 routes 26 and 29. Ordinance index pp.28–30,53,65,77–79.",
+      "note": "Use the modern corridor and a single arm at Knight. Later splits and street labels are provisional. Check both faces on assessment plats and the Katy grade on bridge plans. Resolve the 6926 address before extending beyond Mockingbird.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "maple-denton-drive-cut-off",
+      "sheets": "1936 guide https://texashistory.unt.edu/ark:/67531/metapth806921/m1/1672/ and /1673/. Compare https://texashistory.unt.edu/ark:/67531/metapth806907/m1/2514/ . D35 routes 26 and 29. Ordinance index pp.28–30,53,65,77–79.",
+      "note": "Use the modern corridor and a single arm at Knight. Later splits and street labels are provisional. Check both faces on assessment plats and the Katy grade on bridge plans. Resolve the 6926 address before extending beyond Mockingbird.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "maple-butler",
+      "sheets": "1936 guide https://texashistory.unt.edu/ark:/67531/metapth806921/m1/1672/ and /1673/. Compare https://texashistory.unt.edu/ark:/67531/metapth806907/m1/2514/ . D35 routes 26 and 29. Ordinance index pp.28–30,53,65,77–79.",
+      "note": "Use the modern corridor and a single arm at Knight. Later splits and street labels are provisional. Check both faces on assessment plats and the Katy grade on bridge plans. Resolve the 6926 address before extending beyond Mockingbird.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "maple-inwood",
+      "sheets": "1936 guide https://texashistory.unt.edu/ark:/67531/metapth806921/m1/1672/ and /1673/. Compare https://texashistory.unt.edu/ark:/67531/metapth806907/m1/2514/ . D35 routes 26 and 29. Ordinance index pp.28–30,53,65,77–79.",
+      "note": "Use the modern corridor and a single arm at Knight. Later splits and street labels are provisional. Check both faces on assessment plats and the Katy grade on bridge plans. Resolve the 6926 address before extending beyond Mockingbird.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "maple-stutz",
+      "sheets": "1936 guide https://texashistory.unt.edu/ark:/67531/metapth806921/m1/1672/ and /1673/. Compare https://texashistory.unt.edu/ark:/67531/metapth806907/m1/2514/ . D35 routes 26 and 29. Ordinance index pp.28–30,53,65,77–79.",
+      "note": "Use the modern corridor and a single arm at Knight. Later splits and street labels are provisional. Check both faces on assessment plats and the Katy grade on bridge plans. Resolve the 6926 address before extending beyond Mockingbird.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "maple-kimsey",
+      "sheets": "1936 guide https://texashistory.unt.edu/ark:/67531/metapth806921/m1/1672/ and /1673/. Compare https://texashistory.unt.edu/ark:/67531/metapth806907/m1/2514/ . D35 routes 26 and 29. Ordinance index pp.28–30,53,65,77–79.",
+      "note": "Use the modern corridor and a single arm at Knight. Later splits and street labels are provisional. Check both faces on assessment plats and the Katy grade on bridge plans. Resolve the 6926 address before extending beyond Mockingbird.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "maple-bomar",
+      "sheets": "1936 guide https://texashistory.unt.edu/ark:/67531/metapth806921/m1/1672/ and /1673/. Compare https://texashistory.unt.edu/ark:/67531/metapth806907/m1/2514/ . D35 routes 26 and 29. Ordinance index pp.28–30,53,65,77–79.",
+      "note": "Use the modern corridor and a single arm at Knight. Later splits and street labels are provisional. Check both faces on assessment plats and the Katy grade on bridge plans. Resolve the 6926 address before extending beyond Mockingbird.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "maple-manor-way",
+      "sheets": "1936 guide https://texashistory.unt.edu/ark:/67531/metapth806921/m1/1672/ and /1673/. Compare https://texashistory.unt.edu/ark:/67531/metapth806907/m1/2514/ . D35 routes 26 and 29. Ordinance index pp.28–30,53,65,77–79.",
+      "note": "Use the modern corridor and a single arm at Knight. Later splits and street labels are provisional. Check both faces on assessment plats and the Katy grade on bridge plans. Resolve the 6926 address before extending beyond Mockingbird.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "maple-fielder",
+      "sheets": "1936 guide https://texashistory.unt.edu/ark:/67531/metapth806921/m1/1672/ and /1673/. Compare https://texashistory.unt.edu/ark:/67531/metapth806907/m1/2514/ . D35 routes 26 and 29. Ordinance index pp.28–30,53,65,77–79.",
+      "note": "Use the modern corridor and a single arm at Knight. Later splits and street labels are provisional. Check both faces on assessment plats and the Katy grade on bridge plans. Resolve the 6926 address before extending beyond Mockingbird.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "maple-mockingbird",
+      "sheets": "1936 guide https://texashistory.unt.edu/ark:/67531/metapth806921/m1/1672/ and /1673/. Compare https://texashistory.unt.edu/ark:/67531/metapth806907/m1/2514/ . D35 routes 26 and 29. Ordinance index pp.28–30,53,65,77–79.",
+      "note": "Use the modern corridor and a single arm at Knight. Later splits and street labels are provisional. Check both faces on assessment plats and the Katy grade on bridge plans. Resolve the 6926 address before extending beyond Mockingbird.",
+      "measured1947WidthFt": null
+    }
+  ],
+  "segments": [
+    {
+      "id": "maple-mahon",
+      "from": "maple-mahon-start",
+      "to": "maple-mahon-end",
+      "trace": [
+        [
+          -832.491,
+          -5945.078
+        ],
+        [
+          -841.404,
+          -5942.058
+        ],
+        [
+          -850.471,
+          -5943.732
+        ],
+        [
+          -866.177,
+          -5952.719
+        ],
+        [
+          -885.603,
+          -5967.565
+        ],
+        [
+          -905.489,
+          -5983.721
+        ],
+        [
+          -920.611,
+          -5997.475
+        ],
+        [
+          -930.969,
+          -6009.737
+        ],
+        [
+          -935.641,
+          -6020.034
+        ],
+        [
+          -937.854,
+          -6028.694
+        ],
+        [
+          -1040.544,
+          -6130.467
+        ],
+        [
+          -1378.981,
+          -6467.952
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "Use the 40 ft scale of the 1940 Wolf block throughout. Verify on paving sheets. Access, walks and grade unknown.",
+      "stationFt": [
+        0,
+        766.06
+      ],
+      "section": {
+        "block": "McKinney to Mahon",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 111977,
+            "year": 2025,
+            "widthFt": 40
+          },
+          {
+            "id": 64039,
+            "year": 2025,
+            "widthFt": 40
+          },
+          {
+            "id": 64040,
+            "year": 2025,
+            "widthFt": 40
+          }
+        ],
+        "access": [
+          {
+            "id": 9971782,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          111977,
+          64039,
+          64040
+        ],
+        "ways": [
+          9971782
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "maple-cedar-springs",
+      "from": "maple-cedar-springs-start",
+      "to": "maple-cedar-springs-end",
+      "trace": [
+        [
+          -1378.981,
+          -6467.952
+        ],
+        [
+          -1612.945,
+          -6703.336
+        ],
+        [
+          -1686.619,
+          -6777.455
+        ],
+        [
+          -1727.314,
+          -6818.39
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "Use the 40 ft scale of the 1940 Wolf block throughout. Verify on paving sheets. Access, walks and grade unknown.",
+      "stationFt": [
+        766.06,
+        1260.17
+      ],
+      "section": {
+        "block": "Mahon to Cedar Springs",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 46929,
+            "year": 2025,
+            "widthFt": 40
+          },
+          {
+            "id": 109630,
+            "year": 2025,
+            "widthFt": 40
+          },
+          {
+            "id": 111982,
+            "year": null,
+            "widthFt": 22
+          }
+        ],
+        "access": [
+          {
+            "id": 9971782,
+            "type": "secondary"
+          },
+          {
+            "id": 441530194,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          46929,
+          109630,
+          111982
+        ],
+        "ways": [
+          9971782,
+          441530194
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "maple-randall",
+      "from": "maple-randall-start",
+      "to": "maple-randall-end",
+      "trace": [
+        [
+          -1727.314,
+          -6818.39
+        ],
+        [
+          -1861.816,
+          -6953.566
+        ],
+        [
+          -2039.256,
+          -7132.551
+        ],
+        [
+          -2043.037,
+          -7136.335
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "Use the 40 ft scale of the 1940 Wolf block throughout. Verify on paving sheets. Access, walks and grade unknown.",
+      "stationFt": [
+        1260.17,
+        1708.25
+      ],
+      "section": {
+        "block": "Cedar Springs to Randall",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 46567,
+            "year": 2025,
+            "widthFt": 40
+          },
+          {
+            "id": 46409,
+            "year": 2025,
+            "widthFt": 40
+          }
+        ],
+        "access": [
+          {
+            "id": 934265720,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          46567,
+          46409
+        ],
+        "ways": [
+          934265720
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "maple-wolf",
+      "from": "maple-wolf-start",
+      "to": "maple-wolf-end",
+      "trace": [
+        [
+          -2043.037,
+          -7136.335
+        ],
+        [
+          -2319.14,
+          -7413.018
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "Use the 40 ft scale of the 1940 Wolf block throughout. Verify on paving sheets. Access, walks and grade unknown.",
+      "stationFt": [
+        1708.25,
+        2099.12
+      ],
+      "section": {
+        "block": "Randall to Wolf",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 46758,
+            "year": 2025,
+            "widthFt": 40
+          }
+        ],
+        "access": [
+          {
+            "id": 471546634,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          46758
+        ],
+        "ways": [
+          471546634
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "maple-carlisle",
+      "from": "maple-carlisle-start",
+      "to": "maple-carlisle-end",
+      "trace": [
+        [
+          -2319.14,
+          -7413.018
+        ],
+        [
+          -2545.328,
+          -7640.288
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "Use the 40 ft scale of the 1940 Wolf block throughout. Verify on paving sheets. Access, walks and grade unknown.",
+      "stationFt": [
+        2099.12,
+        2419.77
+      ],
+      "section": {
+        "block": "Wolf to Carlisle",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 46576,
+            "year": 2025,
+            "widthFt": 40
+          }
+        ],
+        "access": [
+          {
+            "id": 471546634,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          46576
+        ],
+        "ways": [
+          471546634
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "maple-kittrell",
+      "from": "maple-kittrell-start",
+      "to": "maple-kittrell-end",
+      "trace": [
+        [
+          -2545.328,
+          -7640.288
+        ],
+        [
+          -2687.329,
+          -7782.232
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "Use the 40 ft scale of the 1940 Wolf block throughout. Verify on paving sheets. Access, walks and grade unknown.",
+      "stationFt": [
+        2419.77,
+        2620.55
+      ],
+      "section": {
+        "block": "Carlisle to Kittrell",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 46746,
+            "year": 2025,
+            "widthFt": 40
+          }
+        ],
+        "access": [
+          {
+            "id": 471546634,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          46746
+        ],
+        "ways": [
+          471546634
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "maple-turtle-creek",
+      "from": "maple-turtle-creek-start",
+      "to": "maple-turtle-creek-end",
+      "trace": [
+        [
+          -2687.329,
+          -7782.232
+        ],
+        [
+          -2814.178,
+          -7911.731
+        ],
+        [
+          -2919.295,
+          -8017.434
+        ],
+        [
+          -2962.818,
+          -8065.209
+        ],
+        [
+          -3013.195,
+          -8121.754
+        ],
+        [
+          -3048.756,
+          -8161.706
+        ],
+        [
+          -3094.953,
+          -8213.63
+        ],
+        [
+          -3383.228,
+          -8537.906
+        ],
+        [
+          -3461.329,
+          -8625.743
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "Use the 40 ft scale of the 1940 Wolf block throughout. Verify on paving sheets. Access, walks and grade unknown.",
+      "stationFt": [
+        2620.55,
+        3765.66
+      ],
+      "section": {
+        "block": "Kittrell to Turtle Creek",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 61034,
+            "year": 2025,
+            "widthFt": 40
+          },
+          {
+            "id": 46646,
+            "year": 2025,
+            "widthFt": 40
+          },
+          {
+            "id": 109631,
+            "year": 2025,
+            "widthFt": 40
+          }
+        ],
+        "access": [
+          {
+            "id": 471546634,
+            "type": "secondary"
+          },
+          {
+            "id": 1352429115,
+            "type": "secondary"
+          },
+          {
+            "id": 471546633,
+            "type": "secondary"
+          },
+          {
+            "id": 144551061,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          61034,
+          46646,
+          109631
+        ],
+        "ways": [
+          471546634,
+          1352429115,
+          471546633,
+          144551061
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "maple-hood",
+      "from": "maple-hood-start",
+      "to": "maple-hood-end",
+      "trace": [
+        [
+          -3461.329,
+          -8625.743
+        ],
+        [
+          -3666.155,
+          -8837.986
+        ],
+        [
+          -3945.977,
+          -9127.913
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "Use the 40 ft scale of the 1940 Wolf block throughout. Verify on paving sheets. Access, walks and grade unknown.",
+      "stationFt": [
+        3765.66,
+        4463.56
+      ],
+      "section": {
+        "block": "Turtle Creek to Hood",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 84807,
+            "year": 2025,
+            "widthFt": 40
+          },
+          {
+            "id": 46532,
+            "year": 2025,
+            "widthFt": 40
+          }
+        ],
+        "access": [
+          {
+            "id": 144551061,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          84807,
+          46532
+        ],
+        "ways": [
+          144551061
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "maple-welborn",
+      "from": "maple-welborn-start",
+      "to": "maple-welborn-end",
+      "trace": [
+        [
+          -3945.977,
+          -9127.913
+        ],
+        [
+          -4153.908,
+          -9347.433
+        ],
+        [
+          -4243.473,
+          -9432.068
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "Use the 40 ft scale of the 1940 Wolf block throughout. Verify on paving sheets. Access, walks and grade unknown.",
+      "stationFt": [
+        4463.56,
+        4889.15
+      ],
+      "section": {
+        "block": "Hood to Welborn",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 61016,
+            "year": 2025,
+            "widthFt": 40
+          },
+          {
+            "id": 46472,
+            "year": 2025,
+            "widthFt": 40
+          }
+        ],
+        "access": [
+          {
+            "id": 144551061,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          61016,
+          46472
+        ],
+        "ways": [
+          144551061
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "maple-oak-lawn",
+      "from": "maple-oak-lawn-start",
+      "to": "maple-oak-lawn-end",
+      "trace": [
+        [
+          -4243.473,
+          -9432.068
+        ],
+        [
+          -4399.767,
+          -9597.08
+        ],
+        [
+          -4427.921,
+          -9628.409
+        ],
+        [
+          -4451.619,
+          -9655.735
+        ],
+        [
+          -4466.772,
+          -9678.295
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "Use the 40 ft scale of the 1940 Wolf block throughout. Verify on paving sheets. Access, walks and grade unknown.",
+      "stationFt": [
+        4889.15,
+        5221.9
+      ],
+      "section": {
+        "block": "Welborn to Oak Lawn",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 45862,
+            "year": 2025,
+            "widthFt": 40
+          }
+        ],
+        "access": [
+          {
+            "id": 144551061,
+            "type": "secondary"
+          },
+          {
+            "id": 1164004030,
+            "type": "secondary"
+          },
+          {
+            "id": 419236717,
+            "type": "secondary"
+          },
+          {
+            "id": 600897628,
+            "type": "secondary"
+          },
+          {
+            "id": 968808328,
+            "type": "secondary"
+          },
+          {
+            "id": 561204142,
+            "type": "secondary"
+          },
+          {
+            "id": 1031960045,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          45862
+        ],
+        "ways": [
+          144551061,
+          1164004030,
+          419236717,
+          600897628,
+          968808328,
+          561204142,
+          1031960045
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "maple-shelby",
+      "from": "maple-shelby-start",
+      "to": "maple-shelby-end",
+      "trace": [
+        [
+          -4466.772,
+          -9678.295
+        ],
+        [
+          -4468.77,
+          -9707.95
+        ],
+        [
+          -4479.65,
+          -9735.167
+        ],
+        [
+          -4499.936,
+          -9773.955
+        ],
+        [
+          -4527.138,
+          -9825.551
+        ],
+        [
+          -4554.094,
+          -9867.905
+        ],
+        [
+          -4590.577,
+          -9913.534
+        ],
+        [
+          -4628.383,
+          -9956.652
+        ],
+        [
+          -4657.982,
+          -9989.472
+        ],
+        [
+          -4671.598,
+          -9999.479
+        ],
+        [
+          -4688.349,
+          -10007.265
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "Use the 40 ft scale of the 1940 Wolf block throughout. Verify on paving sheets. Access, walks and grade unknown.",
+      "stationFt": [
+        5221.9,
+        5628.57
+      ],
+      "section": {
+        "block": "Oak Lawn to Shelby",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 46444,
+            "year": 2025,
+            "widthFt": 40
+          }
+        ],
+        "access": [
+          {
+            "id": 968808328,
+            "type": "secondary"
+          },
+          {
+            "id": 561204143,
+            "type": "secondary"
+          },
+          {
+            "id": 419236718,
+            "type": "secondary"
+          },
+          {
+            "id": 561204141,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          46444
+        ],
+        "ways": [
+          968808328,
+          561204143,
+          419236718,
+          561204141
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "maple-reagan",
+      "from": "maple-reagan-start",
+      "to": "maple-reagan-end",
+      "trace": [
+        [
+          -4688.349,
+          -10007.265
+        ],
+        [
+          -4878.699,
+          -10200.114
+        ],
+        [
+          -4947.425,
+          -10267.101
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "Use the 40 ft scale of the 1940 Wolf block throughout. Verify on paving sheets. Access, walks and grade unknown.",
+      "stationFt": [
+        5628.57,
+        5995.51
+      ],
+      "section": {
+        "block": "Shelby to Reagan",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 46342,
+            "year": 2025,
+            "widthFt": 50
+          },
+          {
+            "id": 46141,
+            "year": 2025,
+            "widthFt": 50
+          }
+        ],
+        "access": [
+          {
+            "id": 504669451,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          46342,
+          46141
+        ],
+        "ways": [
+          504669451
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "maple-throckmorton",
+      "from": "maple-throckmorton-start",
+      "to": "maple-throckmorton-end",
+      "trace": [
+        [
+          -4947.425,
+          -10267.101
+        ],
+        [
+          -5218.949,
+          -10537.525
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "Use the 40 ft scale of the 1940 Wolf block throughout. Verify on paving sheets. Access, walks and grade unknown.",
+      "stationFt": [
+        5995.51,
+        6378.73
+      ],
+      "section": {
+        "block": "Reagan to Throckmorton",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 46337,
+            "year": 2025,
+            "widthFt": 50
+          }
+        ],
+        "access": [
+          {
+            "id": 504669451,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          46337
+        ],
+        "ways": [
+          504669451
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "maple-knight",
+      "from": "maple-knight-start",
+      "to": "maple-knight-end",
+      "trace": [
+        [
+          -5218.949,
+          -10537.525
+        ],
+        [
+          -5288.536,
+          -10607.351
+        ],
+        [
+          -5293.976,
+          -10620.086
+        ],
+        [
+          -5304.303,
+          -10637.734
+        ],
+        [
+          -5321.485,
+          -10656.145
+        ],
+        [
+          -5337.437,
+          -10675.758
+        ],
+        [
+          -5353.358,
+          -10695.37
+        ],
+        [
+          -5381.451,
+          -10727.354
+        ],
+        [
+          -5414.062,
+          -10763.522
+        ],
+        [
+          -5463.548,
+          -10811.807
+        ],
+        [
+          -5500.8,
+          -10854.524
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "Use the 40 ft scale of the 1940 Wolf block throughout. Verify on paving sheets. Access, walks and grade unknown.",
+      "stationFt": [
+        6378.73,
+        6804.41
+      ],
+      "section": {
+        "block": "Throckmorton to Knight",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 60363,
+            "year": 2025,
+            "widthFt": 50
+          },
+          {
+            "id": 61248,
+            "year": 2025,
+            "widthFt": 25
+          }
+        ],
+        "access": [
+          {
+            "id": 504669451,
+            "type": "secondary"
+          },
+          {
+            "id": 504669450,
+            "type": "secondary"
+          },
+          {
+            "id": 636811946,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          60363,
+          61248
+        ],
+        "ways": [
+          504669451,
+          504669450,
+          636811946
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "maple-douglas",
+      "from": "maple-douglas-start",
+      "to": "maple-douglas-end",
+      "trace": [
+        [
+          -5500.8,
+          -10854.524
+        ],
+        [
+          -5520.41,
+          -10875.374
+        ],
+        [
+          -5571.585,
+          -10923.95
+        ],
+        [
+          -5597.404,
+          -10944.763
+        ],
+        [
+          -5607.239,
+          -10952.477
+        ],
+        [
+          -5615.292,
+          -10958.772
+        ],
+        [
+          -5644.307,
+          -10981.732
+        ],
+        [
+          -5670.218,
+          -11002.144
+        ],
+        [
+          -5685.617,
+          -11014.88
+        ],
+        [
+          -5703.505,
+          -11030.781
+        ],
+        [
+          -5722.562,
+          -11048.574
+        ],
+        [
+          -5739.835,
+          -11063.201
+        ],
+        [
+          -5759.599,
+          -11077.901
+        ],
+        [
+          -5784.126,
+          -11097.623
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "Use the 40 ft scale of the 1940 Wolf block throughout. Verify on paving sheets. Access, walks and grade unknown.",
+      "stationFt": [
+        6804.41,
+        7178.19
+      ],
+      "section": {
+        "block": "Knight to Douglas",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 61251,
+            "year": 2018,
+            "widthFt": 25
+          },
+          {
+            "id": 61250,
+            "year": 2020,
+            "widthFt": 25
+          },
+          {
+            "id": 61249,
+            "year": 2025,
+            "widthFt": 25
+          }
+        ],
+        "access": [
+          {
+            "id": 1053527215,
+            "type": "secondary"
+          },
+          {
+            "id": 1061323667,
+            "type": "secondary"
+          },
+          {
+            "id": 1061323666,
+            "type": "secondary"
+          },
+          {
+            "id": 193615383,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          61251,
+          61250,
+          61249
+        ],
+        "ways": [
+          1053527215,
+          1061323667,
+          1061323666,
+          193615383
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "maple-vagas",
+      "from": "maple-vagas-start",
+      "to": "maple-vagas-end",
+      "trace": [
+        [
+          -5784.126,
+          -11097.623
+        ],
+        [
+          -6045.354,
+          -11354.293
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "Use the 40 ft scale of the 1940 Wolf block throughout. Verify on paving sheets. Access, walks and grade unknown.",
+      "stationFt": [
+        7178.19,
+        7544.42
+      ],
+      "section": {
+        "block": "Douglas to Vagas",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 46239,
+            "year": 2025,
+            "widthFt": 50
+          }
+        ],
+        "access": [
+          {
+            "id": 193615383,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          46239
+        ],
+        "ways": [
+          193615383
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "maple-wycliff",
+      "from": "maple-wycliff-start",
+      "to": "maple-wycliff-end",
+      "trace": [
+        [
+          -6045.354,
+          -11354.293
+        ],
+        [
+          -6267.669,
+          -11576.796
+        ],
+        [
+          -6299.05,
+          -11609.944
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "Use the 40 ft scale of the 1940 Wolf block throughout. Verify on paving sheets. Access, walks and grade unknown.",
+      "stationFt": [
+        7544.42,
+        7904.6
+      ],
+      "section": {
+        "block": "Vagas to Wycliff",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 60324,
+            "year": 2025,
+            "widthFt": 50
+          },
+          {
+            "id": 62623,
+            "year": 2008,
+            "widthFt": null
+          }
+        ],
+        "access": [
+          {
+            "id": 193615383,
+            "type": "secondary"
+          },
+          {
+            "id": 1157269295,
+            "type": "secondary"
+          },
+          {
+            "id": 1145172455,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          60324,
+          62623
+        ],
+        "ways": [
+          193615383,
+          1157269295,
+          1145172455
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "maple-hondo",
+      "from": "maple-hondo-start",
+      "to": "maple-hondo-end",
+      "trace": [
+        [
+          -6299.05,
+          -11609.944
+        ],
+        [
+          -6562.245,
+          -11868.652
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "Use the 40 ft scale of the 1940 Wolf block throughout. Verify on paving sheets. Access, walks and grade unknown.",
+      "stationFt": [
+        7904.6,
+        8273.65
+      ],
+      "section": {
+        "block": "Wycliff to Hondo",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 45811,
+            "year": 2025,
+            "widthFt": 50
+          }
+        ],
+        "access": [
+          {
+            "id": 1157269296,
+            "type": "secondary"
+          },
+          {
+            "id": 755255919,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          45811
+        ],
+        "ways": [
+          1157269296,
+          755255919
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "maple-arroyo",
+      "from": "maple-arroyo-start",
+      "to": "maple-arroyo-end",
+      "trace": [
+        [
+          -6562.245,
+          -11868.652
+        ],
+        [
+          -6820.244,
+          -12126.45
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "Use the 40 ft scale of the 1940 Wolf block throughout. Verify on paving sheets. Access, walks and grade unknown.",
+      "stationFt": [
+        8273.65,
+        8638.37
+      ],
+      "section": {
+        "block": "Hondo to Arroyo",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 46127,
+            "year": 2025,
+            "widthFt": 50
+          }
+        ],
+        "access": [
+          {
+            "id": 755255919,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          46127
+        ],
+        "ways": [
+          755255919
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "maple-lucas",
+      "from": "maple-lucas-start",
+      "to": "maple-lucas-end",
+      "trace": [
+        [
+          -6820.244,
+          -12126.45
+        ],
+        [
+          -7030.88,
+          -12334.799
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "Use the 40 ft scale of the 1940 Wolf block throughout. Verify on paving sheets. Access, walks and grade unknown.",
+      "stationFt": [
+        8638.37,
+        8934.65
+      ],
+      "section": {
+        "block": "Arroyo to Lucas",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 67687,
+            "year": 2025,
+            "widthFt": 50
+          }
+        ],
+        "access": [
+          {
+            "id": 755255919,
+            "type": "secondary"
+          },
+          {
+            "id": 1157269297,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          67687
+        ],
+        "ways": [
+          755255919,
+          1157269297
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "maple-hawthorne",
+      "from": "maple-hawthorne-start",
+      "to": "maple-hawthorne-end",
+      "trace": [
+        [
+          -7030.88,
+          -12334.799
+        ],
+        [
+          -7033.523,
+          -12337.383
+        ],
+        [
+          -7424.518,
+          -12722.934
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "Use the 40 ft scale of the 1940 Wolf block throughout. Verify on paving sheets. Access, walks and grade unknown.",
+      "stationFt": [
+        8934.65,
+        9487.46
+      ],
+      "section": {
+        "block": "Lucas to Hawthorne",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 67689,
+            "year": 2025,
+            "widthFt": 44
+          }
+        ],
+        "access": [
+          {
+            "id": 1443290069,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          67689
+        ],
+        "ways": [
+          1443290069
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "maple-kings",
+      "from": "maple-kings-start",
+      "to": "maple-kings-end",
+      "trace": [
+        [
+          -7424.518,
+          -12722.934
+        ],
+        [
+          -7779.46,
+          -13073.554
+        ],
+        [
+          -7824.304,
+          -13117.691
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "Use the 40 ft scale of the 1940 Wolf block throughout. Verify on paving sheets. Access, walks and grade unknown.",
+      "stationFt": [
+        9487.46,
+        10049.3
+      ],
+      "section": {
+        "block": "Hawthorne to Kings",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 45948,
+            "year": 2025,
+            "widthFt": 44
+          },
+          {
+            "id": 45933,
+            "year": 2025,
+            "widthFt": 44
+          }
+        ],
+        "access": [
+          {
+            "id": 1443290069,
+            "type": "secondary"
+          },
+          {
+            "id": 1443290070,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          45948,
+          45933
+        ],
+        "ways": [
+          1443290069,
+          1443290070
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "maple-clara",
+      "from": "maple-clara-start",
+      "to": "maple-clara-end",
+      "trace": [
+        [
+          -7824.304,
+          -13117.691
+        ],
+        [
+          -8107.139,
+          -13397.285
+        ],
+        [
+          -8137.599,
+          -13426.321
+        ],
+        [
+          -8168.735,
+          -13454.266
+        ],
+        [
+          -8191.695,
+          -13472.969
+        ],
+        [
+          -8215.607,
+          -13490.361
+        ],
+        [
+          -8241.856,
+          -13507.427
+        ],
+        [
+          -8262.326,
+          -13519.471
+        ],
+        [
+          -8282.428,
+          -13530.023
+        ],
+        [
+          -8293.862,
+          -13536.354
+        ],
+        [
+          -8319.035,
+          -13547.27
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "Use the 40 ft scale of the 1940 Wolf block throughout. Verify on paving sheets. Access, walks and grade unknown.",
+      "stationFt": [
+        10049.3,
+        10708.37
+      ],
+      "section": {
+        "block": "Kings to Clara",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 45899,
+            "year": 2025,
+            "widthFt": 44
+          }
+        ],
+        "access": [
+          {
+            "id": 599520861,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          45899
+        ],
+        "ways": [
+          599520861
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "maple-maple-springs",
+      "from": "maple-maple-springs-start",
+      "to": "maple-maple-springs-end",
+      "trace": [
+        [
+          -8319.035,
+          -13547.27
+        ],
+        [
+          -8342.825,
+          -13557.276
+        ],
+        [
+          -8361.727,
+          -13563.498
+        ],
+        [
+          -8379.339,
+          -13568.92
+        ],
+        [
+          -8404.543,
+          -13575.688
+        ],
+        [
+          -8433.742,
+          -13582.019
+        ],
+        [
+          -8465.923,
+          -13586.422
+        ],
+        [
+          -8495.184,
+          -13589.842
+        ],
+        [
+          -8536.186,
+          -13591.552
+        ],
+        [
+          -8601.624,
+          -13591.516
+        ],
+        [
+          -8644.623,
+          -13591.225
+        ],
+        [
+          -8703.115,
+          -13592.28
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "Use the 40 ft scale of the 1940 Wolf block throughout. Verify on paving sheets. Access, walks and grade unknown.",
+      "stationFt": [
+        10708.37,
+        11098.4
+      ],
+      "section": {
+        "block": "Clara to Maple Springs",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 45573,
+            "year": 2025,
+            "widthFt": 44
+          }
+        ],
+        "access": [
+          {
+            "id": 599520861,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          45573
+        ],
+        "ways": [
+          599520861
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "maple-amelia",
+      "from": "maple-amelia-start",
+      "to": "maple-amelia-end",
+      "trace": [
+        [
+          -8703.115,
+          -13592.28
+        ],
+        [
+          -8745.192,
+          -13595.773
+        ],
+        [
+          -8782.23,
+          -13600.249
+        ],
+        [
+          -8820.22,
+          -13606.725
+        ],
+        [
+          -8858.179,
+          -13616.113
+        ],
+        [
+          -8895.093,
+          -13629.394
+        ],
+        [
+          -8926.137,
+          -13642.602
+        ],
+        [
+          -8968.798,
+          -13663.779
+        ],
+        [
+          -9003.131,
+          -13684.374
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "Use the 40 ft scale of the 1940 Wolf block throughout. Verify on paving sheets. Access, walks and grade unknown.",
+      "stationFt": [
+        11098.4,
+        11416.2
+      ],
+      "section": {
+        "block": "Maple Springs to Amelia",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 45524,
+            "year": 2025,
+            "widthFt": 44
+          }
+        ],
+        "access": [
+          {
+            "id": 599520861,
+            "type": "secondary"
+          },
+          {
+            "id": 1378264257,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          45524
+        ],
+        "ways": [
+          599520861,
+          1378264257
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "maple-denton-drive-cut-off",
+      "from": "maple-denton-drive-cut-off-start",
+      "to": "maple-denton-drive-cut-off-end",
+      "trace": [
+        [
+          -9003.131,
+          -13684.374
+        ],
+        [
+          -9044.164,
+          -13715.776
+        ],
+        [
+          -9083.629,
+          -13752.526
+        ],
+        [
+          -9130.809,
+          -13797.209
+        ],
+        [
+          -9188.624,
+          -13855.209
+        ],
+        [
+          -9329.795,
+          -13995.187
+        ],
+        [
+          -9381.278,
+          -14045.983
+        ],
+        [
+          -9520.206,
+          -14184.215
+        ],
+        [
+          -9595.633,
+          -14260.809
+        ],
+        [
+          -9692.391,
+          -14354.504
+        ],
+        [
+          -9964.99,
+          -14625.656
+        ],
+        [
+          -10159.919,
+          -14822.034
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "Use the 40 ft scale of the 1940 Wolf block throughout. Verify on paving sheets. Access, walks and grade unknown.",
+      "stationFt": [
+        11416.2,
+        13039.16
+      ],
+      "section": {
+        "block": "Amelia to Denton Drive Cut Off",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 45609,
+            "year": 2025,
+            "widthFt": 44
+          },
+          {
+            "id": 85515,
+            "year": 2025,
+            "widthFt": 44
+          },
+          {
+            "id": 45611,
+            "year": 2025,
+            "widthFt": 44
+          },
+          {
+            "id": 45601,
+            "year": 2025,
+            "widthFt": 44
+          },
+          {
+            "id": 85514,
+            "year": 2025,
+            "widthFt": 44
+          },
+          {
+            "id": 45632,
+            "year": 2025,
+            "widthFt": 44
+          },
+          {
+            "id": 21516,
+            "year": 2025,
+            "widthFt": 40
+          }
+        ],
+        "access": [
+          {
+            "id": 601405823,
+            "type": "secondary"
+          },
+          {
+            "id": 1144979440,
+            "type": "secondary"
+          },
+          {
+            "id": 91208359,
+            "type": "secondary"
+          },
+          {
+            "id": 601405822,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          45609,
+          85515,
+          45611,
+          45601,
+          85514,
+          45632,
+          21516
+        ],
+        "ways": [
+          601405823,
+          1144979440,
+          91208359,
+          601405822
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "maple-butler",
+      "from": "maple-butler-start",
+      "to": "maple-butler-end",
+      "trace": [
+        [
+          -10159.919,
+          -14822.034
+        ],
+        [
+          -10211.341,
+          -14871.774
+        ],
+        [
+          -10331.028,
+          -14989.812
+        ],
+        [
+          -10531.889,
+          -15187.209
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "Use the 40 ft scale of the 1940 Wolf block throughout. Verify on paving sheets. Access, walks and grade unknown.",
+      "stationFt": [
+        13039.16,
+        13560.42
+      ],
+      "section": {
+        "block": "Denton Drive Cut Off to Butler",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 21479,
+            "year": 2025,
+            "widthFt": 40
+          },
+          {
+            "id": 21481,
+            "year": 2025,
+            "widthFt": 40
+          }
+        ],
+        "access": [
+          {
+            "id": 1144979442,
+            "type": "secondary"
+          },
+          {
+            "id": 1144979441,
+            "type": "secondary"
+          },
+          {
+            "id": 1138873087,
+            "type": "secondary"
+          },
+          {
+            "id": 1094898054,
+            "type": "secondary"
+          },
+          {
+            "id": 759245527,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          21479,
+          21481
+        ],
+        "ways": [
+          1144979442,
+          1144979441,
+          1138873087,
+          1094898054,
+          759245527
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "maple-inwood",
+      "from": "maple-inwood-start",
+      "to": "maple-inwood-end",
+      "trace": [
+        [
+          -10531.889,
+          -15187.209
+        ],
+        [
+          -10889.628,
+          -15540.485
+        ],
+        [
+          -11245.953,
+          -15892.379
+        ],
+        [
+          -11277.304,
+          -15924.508
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "Use the 40 ft scale of the 1940 Wolf block throughout. Verify on paving sheets. Access, walks and grade unknown.",
+      "stationFt": [
+        13560.42,
+        14608.88
+      ],
+      "section": {
+        "block": "Butler to Inwood",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 85513,
+            "year": 2025,
+            "widthFt": 40
+          },
+          {
+            "id": 21277,
+            "year": 2025,
+            "widthFt": 40
+          },
+          {
+            "id": 21317,
+            "year": 2008,
+            "widthFt": null
+          }
+        ],
+        "access": [
+          {
+            "id": 759245527,
+            "type": "secondary"
+          },
+          {
+            "id": 970168867,
+            "type": "secondary"
+          },
+          {
+            "id": 759245526,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          85513,
+          21277,
+          21317
+        ],
+        "ways": [
+          759245527,
+          970168867,
+          759245526
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "maple-stutz",
+      "from": "maple-stutz-start",
+      "to": "maple-stutz-end",
+      "trace": [
+        [
+          -11277.304,
+          -15924.508
+        ],
+        [
+          -11752.117,
+          -16397.35
+        ],
+        [
+          -11851.794,
+          -16496.613
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "Use the 40 ft scale of the 1940 Wolf block throughout. Verify on paving sheets. Access, walks and grade unknown.",
+      "stationFt": [
+        14608.88,
+        15419.65
+      ],
+      "section": {
+        "block": "Inwood to Stutz",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 21456,
+            "year": 2025,
+            "widthFt": 44
+          },
+          {
+            "id": 83087,
+            "year": 2025,
+            "widthFt": 44
+          }
+        ],
+        "access": [
+          {
+            "id": 970168868,
+            "type": "secondary"
+          },
+          {
+            "id": 1177928944,
+            "type": "secondary"
+          },
+          {
+            "id": 599488078,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          21456,
+          83087
+        ],
+        "ways": [
+          970168868,
+          1177928944,
+          599488078
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "maple-kimsey",
+      "from": "maple-kimsey-start",
+      "to": "maple-kimsey-end",
+      "trace": [
+        [
+          -11851.794,
+          -16496.613
+        ],
+        [
+          -11997.453,
+          -16637.61
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "Use the 40 ft scale of the 1940 Wolf block throughout. Verify on paving sheets. Access, walks and grade unknown.",
+      "stationFt": [
+        15419.65,
+        15622.37
+      ],
+      "section": {
+        "block": "Stutz to Kimsey",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 21115,
+            "year": 2025,
+            "widthFt": 44
+          }
+        ],
+        "access": [
+          {
+            "id": 599488078,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          21115
+        ],
+        "ways": [
+          599488078
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "maple-bomar",
+      "from": "maple-bomar-start",
+      "to": "maple-bomar-end",
+      "trace": [
+        [
+          -11997.453,
+          -16637.61
+        ],
+        [
+          -12263.26,
+          -16901.449
+        ],
+        [
+          -12290.339,
+          -16928.338
+        ],
+        [
+          -12456.714,
+          -17094.588
+        ],
+        [
+          -12650.229,
+          -17287.946
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "Use the 40 ft scale of the 1940 Wolf block throughout. Verify on paving sheets. Access, walks and grade unknown.",
+      "stationFt": [
+        15622.37,
+        16543.81
+      ],
+      "section": {
+        "block": "Kimsey to Bomar",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 26941,
+            "year": 2025,
+            "widthFt": 44
+          },
+          {
+            "id": 85541,
+            "year": 2025,
+            "widthFt": 44
+          },
+          {
+            "id": 26942,
+            "year": 2025,
+            "widthFt": 44
+          }
+        ],
+        "access": [
+          {
+            "id": 599488078,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          26941,
+          85541,
+          26942
+        ],
+        "ways": [
+          599488078
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "maple-manor-way",
+      "from": "maple-manor-way-start",
+      "to": "maple-manor-way-end",
+      "trace": [
+        [
+          -12650.229,
+          -17287.946
+        ],
+        [
+          -12713.208,
+          -17351.295
+        ],
+        [
+          -12765.429,
+          -17403.8
+        ],
+        [
+          -12861.387,
+          -17495.64
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "Use the 40 ft scale of the 1940 Wolf block throughout. Verify on paving sheets. Access, walks and grade unknown.",
+      "stationFt": [
+        16543.81,
+        16840.02
+      ],
+      "section": {
+        "block": "Bomar to Manor Way",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 21015,
+            "year": 2025,
+            "widthFt": 44
+          },
+          {
+            "id": 103937,
+            "year": 2025,
+            "widthFt": 44
+          },
+          {
+            "id": 21203,
+            "year": 2025,
+            "widthFt": 44
+          }
+        ],
+        "access": [
+          {
+            "id": 599488078,
+            "type": "secondary"
+          },
+          {
+            "id": 569367465,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          21015,
+          103937,
+          21203
+        ],
+        "ways": [
+          599488078,
+          569367465
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "maple-fielder",
+      "from": "maple-fielder-start",
+      "to": "maple-fielder-end",
+      "trace": [
+        [
+          -12861.387,
+          -17495.64
+        ],
+        [
+          -13219.495,
+          -17850.772
+        ],
+        [
+          -13331.375,
+          -17961.714
+        ],
+        [
+          -13577.879,
+          -18202.265
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "Use the 40 ft scale of the 1940 Wolf block throughout. Verify on paving sheets. Access, walks and grade unknown.",
+      "stationFt": [
+        16840.02,
+        17846.35
+      ],
+      "section": {
+        "block": "Manor Way to Fielder",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 85542,
+            "year": 2025,
+            "widthFt": 44
+          },
+          {
+            "id": 24465,
+            "year": 2025,
+            "widthFt": 44
+          }
+        ],
+        "access": [
+          {
+            "id": 91208312,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          85542,
+          24465
+        ],
+        "ways": [
+          91208312
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "maple-mockingbird",
+      "from": "maple-mockingbird-start",
+      "to": "maple-mockingbird-end",
+      "trace": [
+        [
+          -13577.879,
+          -18202.265
+        ],
+        [
+          -13710.844,
+          -18335.222
+        ],
+        [
+          -13742.84,
+          -18365.859
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "Use the 40 ft scale of the 1940 Wolf block throughout. Verify on paving sheets. Access, walks and grade unknown.",
+      "stationFt": [
+        17846.35,
+        18078.68
+      ],
+      "section": {
+        "block": "Fielder to Mockingbird",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 21168,
+            "year": 2025,
+            "widthFt": 44
+          },
+          {
+            "id": 21157,
+            "year": 2008,
+            "widthFt": null
+          }
+        ],
+        "access": [
+          {
+            "id": 91208312,
+            "type": "secondary"
+          },
+          {
+            "id": 574474837,
+            "type": "secondary"
+          },
+          {
+            "id": 569367464,
+            "type": "secondary"
+          },
+          {
+            "id": 574474836,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          21168,
+          21157
+        ],
+        "ways": [
+          91208312,
+          574474837,
+          569367464,
+          574474836
+        ],
+        "cbd": []
+      }
+    }
+  ],
+  "gaps": []
+}

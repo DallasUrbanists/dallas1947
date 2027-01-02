@@ -9,6 +9,7 @@ import {compareStreet} from '../atlas/main-street.mjs'
 // Review only. Never allocate permanent IDs from a provisional graph limit.
 const [slug,dir='atlas/drafts']=process.argv.slice(2)
 const runs={
+ maple:[null],
  ross:[null],
  abramsparkway:[null],
  sixth:[null],
@@ -89,7 +90,7 @@ const city=read('dallas'),osm=read('osm')
 const feet=vm.runInNewContext(fs.readFileSync('roadmap/registration.js','utf8')+';surveyFeet')
 const input=streetInputs(),{junctions}=compileStreets(input),g=input.network.graph
 const surveys=input.observations.filter(o=>o.name.toLowerCase().replace(/[. ]/g,'')===slug).sort((a,b)=>a.points[0][1]-b.points[0][1])
-assert.equal(surveys.length,slug==='liveoak'?1:slug==='olive'?1:slug==='browder'?3:slug==='murphy'?2:slug==='kendall'?1:slug==='prather'?1:['brooklyn','burlington','eighth','hillcrest','marlborough','tremont','tyler','brandon','cantegral','tate','waverly','lancaster','paulus','prescott','exline','forney','fairview','marsalis','viaduct','gaston','beckley','abrams','hawkins','preston','sixth','abramsparkway','ross','throckmorton','columbia','bishop','state','corinth','bryan','matilda','cedarsprings','colorado','colonial','lindsley','myrtle','seventh','cole','second','beacon','edgefield','jeffersonblvd','mckinney','exposition','parry','haskell','bowen','forest'].includes(slug)?0:slug==='stone'?1:slug==='lane'?1:slug==='parkavenue'?1:slug==='martin'?1:6)
+assert.equal(surveys.length,slug==='liveoak'?1:slug==='olive'?1:slug==='browder'?3:slug==='murphy'?2:slug==='kendall'?1:slug==='prather'?1:['brooklyn','burlington','eighth','hillcrest','marlborough','tremont','tyler','brandon','cantegral','tate','waverly','lancaster','paulus','prescott','exline','forney','fairview','marsalis','viaduct','gaston','beckley','abrams','hawkins','preston','sixth','abramsparkway','ross','maple','throckmorton','columbia','bishop','state','corinth','bryan','matilda','cedarsprings','colorado','colonial','lindsley','myrtle','seventh','cole','second','beacon','edgefield','jeffersonblvd','mckinney','exposition','parry','haskell','bowen','forest'].includes(slug)?0:slug==='stone'?1:slug==='lane'?1:slug==='parkavenue'?1:slug==='martin'?1:6)
 const segments=[],gaps=[],history=[]
 const distance=([x,y],[u,v])=>Math.hypot(x-u,y-v)
 const paulSource='1941 directory p. 1323 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1331/ . Compare 1944-45 p. 1436 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3209/ and 1955 p. 1609 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1603/'
@@ -2011,6 +2012,26 @@ if(slug==='ross'){
  for(const [i,s] of segments.entries()){
   s.width=i<4?44:i<change?56:40
   s.basis=(i<4?'Combined 1994 arms as a scale estimate.':i<change?'1943 Hall area pavement proxy.':'1947 undivided pavement proxy, month uncertain.')+' Grade, parking, walks and access unknown.'
+ }
+}
+
+function checkSurveyNames(names,ways,missing=[]){
+ const roads=new Set(city.city.map(r=>r.SEGMENT_ID))
+ assert.deepEqual(city.pavement.filter(p=>!roads.has(p.Dalroads_ID)).map(p=>p.sb_id).sort((a,b)=>a-b),missing)
+ assert.deepEqual([...new Set(city.pavement.map(p=>p.name))].sort(),names)
+ assert.deepEqual([...new Set(osm.ways.map(w=>w.tags.name))].sort(),ways)
+}
+if(slug==='maple'){
+ direction='McKinney northwest toward Mockingbird'
+ checkSurveyNames(['MAPLE AVE'],['Maple Avenue','Maple Street'],[44424,44425,44844])
+ const src='1936 guide https://texashistory.unt.edu/ark:/67531/metapth806921/m1/1672/ and /1673/. Compare https://texashistory.unt.edu/ark:/67531/metapth806907/m1/2514/ . D35 routes 26 and 29. Ordinance index pp.28–30,53,65,77–79.'
+ const rows=[['Mahon',111977,64039,64040],['Cedar Springs',46929,109630,111982],['Randall',46567,46409],['Wolf',46758],['Carlisle',46576],['Kittrell',46746],['Turtle Creek',61034,46646,109631],['Hood',84807,46532],['Welborn',61016,46472],['Oak Lawn',45862],['Shelby',46444],['Reagan',46342,46141],['Throckmorton',46337],['Knight',60363,61248],['Douglas',61251,61250,61249],['Vagas',46239],['Wycliff',60324,62623],['Hondo',45811],['Arroyo',46127],['Lucas',67687],['Hawthorne',67689],['Kings',45948,45933],['Clara',45899],['Maple Springs',45573],['Amelia',45524],['Denton Drive Cut Off',45609,85515,45611,45601,85514,45632,21516],['Butler',21479,21481],['Inwood',85513,21277,21317],['Stutz',21456,83087],['Kimsey',21115],['Bomar',26941,85541,26942],['Manor Way',21015,103937,21203],['Fielder',85542,24465],['Mockingbird',21168,21157]]
+ pavementRun('McKinney',rows,src,'Use the modern corridor and a single arm at Knight. Later splits and street labels are provisional. Check both faces on assessment plats and the Katy grade on bridge plans. Resolve the 6926 address before extending beyond Mockingbird.')
+ checkContinuousSpan('McKinney','Mockingbird',34)
+ checkTail([111979,87662,62613,58806,45878,60964,44424,44844,44425,115742,21172,90837,21140,90838].sort((a,b)=>a-b))
+ for(const s of segments){
+  s.width=40
+  s.basis='Use the 40 ft scale of the 1940 Wolf block throughout. Verify on paving sheets. Access, walks and grade unknown.'
  }
 }
 

@@ -461,3 +461,6 @@ Read the legal limits before making a second trace. Article 281 identifies the P
 
 ### Check the construction year beyond a junction
 Use checkPavingBoundary at the first section after a change in construction year. Verify the last incoming ID and every selected ID beyond the junction, including short connectors. Ross changes from 1943 to 1947 at Greenville. A year alone cannot establish a March opening. Seek a dated acceptance record and separate the older road from the pavement work.
+
+### Check names and unmatched pavement together
+Use checkSurveyNames with sorted missing IDs. Verify each exception by location and keep excluded IDs in checkTail. Maple has three distant records near longitude −96.57. A clean street name alone would include those blocks. Compare addresses on both sides of a terminal before accepting a modern number.
