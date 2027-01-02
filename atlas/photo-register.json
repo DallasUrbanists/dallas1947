@@ -700,12 +700,17 @@
     },
     {
       "id": "elm-f062",
-      "status": "claimed",
+      "status": "blocked",
       "priority": 20,
-      "claim": {
-        "owner": "pass43-f062-e90eb097-3e21-4377-a192-5c3c6924b485",
-        "until": "2027-01-02T12:55:54.371Z"
-      }
+      "reason": "UNT identifies the Tower auditorium and Francis Photographers but gives no exposure date (Irby-012). The full selected print shows an oblique audience view, three repeating decorative wall fields, wall divisions, low wall band, seating and a patterned carpet. F055 shows the probable rear balcony in a separate, undated view; no shared identifiable mural or surveyed feature establishes a common camera or phase. A retrospective Cinema Treasures account specifically reports new murals at the 1951 reopening, making a post-1947 date plausible but not proven for F062. The city briefing confirms 1951 Corrigan Tower construction, not the mural date. The projected upper edge of the wall band is approximately linear between the two outer picks; an intermediate withheld pick agrees within about 2 px, comparable to pick uncertainty. No measured wall length, seat layout, finish color, audience event or date is established. Block seating, murals and interior reconstruction pending dated pre-1951 views and actual 1936 drawings with a surveyed room tie. Original reproduction rights remain unverified. Evidence-only Atlas assessment complete.",
+      "runs": [
+        {
+          "date": "2027-01-02",
+          "base": "7c1b7a92c521e97b9358427e35913210d3c3b630",
+          "evidence": "docs/photogrammetry-f062.md",
+          "scope": "Inspected selected full-frame print and F055, verified UNT attribution and date/rights uncertainty, documented reported 1951 mural refit and city building chronology, checked independent wall-band pick, corrected source-only record, private marker, abstract schematic/thumbnail and reciprocal companion. No geometry or camera; interior remains blocked."
+        }
+      ]
     },
     {
       "id": "elm-f063",
