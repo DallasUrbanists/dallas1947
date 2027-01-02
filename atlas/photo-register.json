@@ -728,12 +728,17 @@
     },
     {
       "id": "elm-f064",
-      "status": "claimed",
+      "status": "reviewed",
       "priority": 20,
-      "claim": {
-        "owner": "photo-f064-20270102-0644",
-        "until": "2027-01-02T14:47:41.939Z"
-      }
+      "reason": "Independent attributed 1931 daylight exterior and 2007 east elevation corroborate the already modeled five crown openings, single opening and paired stacks. No measured setback depth or matched 1947 camera; retain model and record evidence-only review.",
+      "runs": [
+        {
+          "date": "2027-01-02",
+          "evidence": "docs/photogrammetry-f064.md",
+          "scope": "Tower Petroleum east wall, Majestic, Melba and Titche-Goettinger; no geometry or camera change",
+          "base": "3ab5140607551b5155fe0fff5a9375c553b56a13"
+        }
+      ]
     },
     {
       "id": "elm-f065",
