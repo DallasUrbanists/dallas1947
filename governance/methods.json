@@ -26,6 +26,7 @@
     "docs/skills/photo-lessons.md"
   ],
   "automation": [
+    "governance/run-history.md",
     "governance/automations.md",
     "docs/atlas-autonomy.md"
   ],

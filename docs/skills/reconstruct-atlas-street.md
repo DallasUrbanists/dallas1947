@@ -1,6 +1,6 @@
 # Reconstruct a Dallas 1947 Atlas street
 
-For scheduled batches follow the [street queue and review procedure](../../governance/automations.md) on verified main. Prepare visitor files for review. Only check live routes after an independently authorized release.
+For scheduled batches follow the [street queue and review procedure](../../governance/automations.md) on verified main. Prepare visitor files for review. Only check live routes after an independently authorized release. Record [run provenance](../../governance/run-history.md) and use checked observations provisionally. Keep working on independent streets when the review branch freezes.
 
 Deliver a continuous, inspectable street wherever the period alignment is defensible. Distinguish geometric completeness, historical confidence and playable coverage. A missing measurement can have a provisional model value. A documented interruption stays visible.
 

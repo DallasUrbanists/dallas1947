@@ -16,7 +16,7 @@
   "buildings": {
     "method": "buildings",
     "queue": "private integration ledger",
-    "branch": null,
+    "branch": "building-sync",
     "prefix": "review/buildings-",
     "scope": "Integrate stable completed building survey inputs only. Check the private Library and ledger. Preserve earlier builds. Stay silent on unchanged state without a new blocker."
   }

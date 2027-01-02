@@ -9,4 +9,4 @@ Change the shared source in a reviewed branch. Run `npm run guidance:sync` to re
 Use `git log -- governance AGENTS.md CLAUDE.md CONTRIBUTING.md .github/copilot-instructions.md planning/governance.md` for authors and exact revisions. Document material changes in the decision register and here.
 
 - **CONT-03** introduces shared discovery, recovery and handoff instructions under DEC-008 and DEC-010. Retains the street and photo skill routes. This does not reconcile scheduled prompts (CONT-04) or enforce branch protections (CONT-05).
-- **CONT-04** applies REQ-GOV-001 to [scheduled work](automations.md). Three writers submit tested snapshots for independent review. [Job bindings](jobs.json) select methods and branches. Release authority and the future CONT-05 enforcement remain separate.
+- **CONT-04** applies REQ-GOV-001 to [scheduled work](automations.md). Writers accumulate independent work, update rolling drafts until review and record [techniques and their downstream effects](run-history.md). [Job bindings](jobs.json) select methods and branches. Release authority and CONT-05 enforcement remain separate.
