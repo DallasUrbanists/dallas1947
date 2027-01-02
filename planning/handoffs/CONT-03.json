@@ -1,0 +1,33 @@
+{
+  "id": "CONT-03",
+  "owner": "Planning maintainer",
+  "branch": "planning/cont-03",
+  "testedRevision": "605d636dbb9c6688f350b8e3bc14b60e9be968af",
+  "checks": [
+    {
+      "check": "node tools/planning.mjs check HEAD^1",
+      "result": "passed",
+      "evidence": "64 records checked against the merged CONT-02 base. CONT-04 was ready."
+    },
+    {
+      "check": "node tools/recovery.mjs check",
+      "result": "passed",
+      "evidence": "Generated guidance matched the bootstrap and all routes resolved before this checkpoint was added."
+    },
+    {
+      "check": "node --test tests/planning.mjs tests/recovery.mjs",
+      "result": "passed",
+      "evidence": "All 12 tests passed in a clean detached checkout of the planning and guidance files."
+    },
+    {
+      "check": "npm run recover",
+      "result": "passed",
+      "evidence": "The report identified the clean detached revision and next task. The checkout remained clean."
+    }
+  ],
+  "summary": "Added START-HERE.md, shared contributor and assistant guidance, task routes, a recovery runbook, handoff validation and a read-only local report.",
+  "remaining": "Confirm the accepted main revision and current job ownership before CONT-04. The independent device and private archive restoration exercise belongs to CONT-09.",
+  "blockers": "No known implementation blockers. This checkpoint does not attest to merge, deployment or active job state.",
+  "nextAction": "Once CONT-03 is accepted and CONT-04 assigned, compare current street, photo and building integration instructions with the approved policy. Inventory in-flight claims and branch state before any job edits.",
+  "expected": "A reconciliation list identifies each writer, its current claim, conflicting instructions and safe PR handoff. No duplicate jobs start during inspection."
+}

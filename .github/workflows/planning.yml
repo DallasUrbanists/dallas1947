@@ -2,6 +2,16 @@ name: Planning records
 on:
   pull_request:
     paths:
+      - 'START-HERE.md'
+      - 'AGENTS.md'
+      - 'CLAUDE.md'
+      - 'CONTRIBUTING.md'
+      - '.github/copilot-instructions.md'
+      - 'governance/**'
+      - '.agents/skills/**'
+      - 'docs/**'
+      - 'tools/recovery.mjs'
+      - 'tests/recovery.mjs'
       - 'planning/**'
       - 'tools/planning.mjs'
       - 'tests/planning.mjs'
@@ -25,3 +35,7 @@ jobs:
         run: node tools/planning.mjs check HEAD^1
       - name: Exercise insertions, splits and invalid plans
         run: node --test tests/planning.mjs
+      - name: Validate shared guidance and handoffs
+        run: node tools/recovery.mjs check
+      - name: Exercise recovery without chat history
+        run: node --test tests/recovery.mjs
