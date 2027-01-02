@@ -2126,7 +2126,8 @@
     "upgrade": false,
     "kind": "Photograph",
     "companion": "elm-f052",
-    "evidence": "https://catalog.afi.com/Film/23209-CLEOPATRA"
+    "evidence": "https://catalog.afi.com/Film/23209-CLEOPATRA",
+    "related": "elm-f058"
   },
   {
     "id": "elm-f057",
@@ -2170,29 +2171,31 @@
   },
   {
     "id": "elm-f058",
-    "title": "Tower — later marquee installation",
-    "date": "Late 1950s or later",
-    "place": "Elm Street",
-    "credit": "Cinema Treasures · posted by dallasmovietheaters",
+    "title": "Tower Theatre · two Ben-Hur campaign views",
+    "date": "1959–60 campaign · exposure dates unconfirmed",
+    "place": "1907 Elm Street · Tower entrance attributed",
+    "credit": "Cinema Treasures · dallasmovietheaters · photo 86362 · composite · photographers unknown",
     "source": "https://cinematreasures.org/theaters/19850/photos/86362",
     "ratio": 0.76875,
     "light": "Other",
     "seen": [
       [
         "Petroleum",
-        48,
-        52,
-        "Tower marquee, gallery attribution"
+        19.3,
+        75.0,
+        "Rows of small ceiling lights beneath the film display in the lower frame; Tower entrance attributed."
       ]
     ],
-    "look": "Tower marquee, gallery attribution",
-    "caveat": "Use the photograph’s own date when reading signs and storefronts. The model represents March 2, 1947.",
+    "look": "Two separate crops are stacked: an upward close view of film-title lettering and a lower view of a lit entrance with a William Wyler film display. The lower ceiling has rows of lamps and a luminous strip, broadly similar to the opening-era F053, but no shared fixed kiosk or surveyed anchor is visible. The gallery attributes both to the Tower Theatre.",
+    "caveat": "A hard horizontal join divides the 492 × 640 file at about 49.7% of its height. Do not fit one camera to the composite. AFI identifies the November 1959 film; Billboard of November 16 advertises a December 18 Dallas Tower roadshow opening. The contributor mentions a 1959 preview. Exact exposure dates and whether the two frames are from the same occasion remain unverified. Exclude all film-specific display details from March 2, 1947. No new measured marquee, ceiling or calibrated camera.",
     "rights": "No explicit reuse license verified for this upload. Trace the photographer or underlying publication.",
     "policy": "https://cinematreasures.org/terms",
     "ref": "ELM098",
     "dimensions": "492 × 640",
     "upgrade": false,
-    "kind": "Photograph"
+    "kind": "Photograph composite",
+    "related": "elm-f056",
+    "evidence": "https://www.worldradiohistory.com/Archive-All-Music/Billboard/50s/1959/Billboard%201959-11-16.pdf#page=32"
   },
   {
     "id": "elm-f059",
