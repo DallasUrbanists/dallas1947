@@ -121,6 +121,37 @@ module.exports=state=>{
    const track=[],meshes={}
    const tower=finishAdolphus(buildPetroleum(i))
    litFaces(tower,1120.18,181.5,15.5,16.3)
+   // F053. Audit the existing D499-based fixture, not a new lamp installation.
+   // Convert from metric game vertices into the fifth-of-seven bay front frame.
+   // Only the exact soffit planes count; the luminous kiosk band is elsewhere.
+   {
+    const [a,b]=SECTIONS.A10.find(r=>r.id==='A10-P03').p.slice(0,2).map(([x,z])=>metres({x,z}))
+    const span=Math.hypot(b.x-a.x,b.z-a.z),ux=(b.x-a.x)/span,uz=(b.z-a.z)/span
+    const strips=new Set(),seams=new Set(),lamps=new Set(),rows=new Set()
+    for(let k=0;k<tower.p.length;k+=3){
+     const x=tower.p[k]-a.x,z=tower.p[k+2]-a.z,y=tower.p[k+1],u=x*ux+z*uz-span*4.5/7,d=-x*uz+z*ux
+     if(Math.abs(u)>2.5||Math.abs(d)>5.5)continue
+     if(Math.abs(y-3.681)<.0005&&tower.uv[k/3*2]===-7.25)strips.add(Math.round(u*1000))
+     if(Math.abs(y-3.675)<.0005&&Math.abs(Math.abs(u)-.181)<.001)seams.add(Math.round(d*1000))
+     if(tower.uv[k/3*2]!==-7.25)continue
+     if(i===2&&Math.abs(y-3.639)<.0005&&Math.abs(u+.326)<.001){
+      const step=(d-.117)/.253
+      if(Math.abs(step-Math.round(step))>.004)continue
+      lamps.add(Math.round(step))
+     }
+     if(i===2&&Math.abs(y-3.639)<.0005&&Math.abs(d-.117)<.001){
+      for(let j=0;j<8;j++)if(Math.abs(Math.abs(u)-(.326+j*.224))<.001)rows.add(Math.round(u*1000))
+     }
+     if(i===1&&Math.abs(y-3.656)<.0005&&Math.abs(u+.377)<.001)lamps.add(Math.round((d-.117)/.761))
+    }
+    if(Math.abs(span-31.175)>.002||strips.size!==(i?2:0)||seams.size!==(i===2?30:0)||lamps.size!==[0,7,20][i]||rows.size!==(i===2?16:0))
+     throw Error('F053 modeled ceiling audit '+[i,span,strips.size,seams.size,lamps.size,rows.size])
+    if(i===2){
+     const a=[...seams].sort((a,b)=>a-b)
+     if(a.some((x,j)=>j>1&&j%2===0&&Math.abs(x-a[j-2]-357)>1))throw Error('F053 panel pitch')
+     if(Math.abs(.253/.357-.709)> .002)throw Error('F053 lamp to panel pitch')
+    }
+   }
    // F009. Check both the paired openings and the unbroken wall beyond.
    // The east wall runs north from the Elm corner, slightly off the grid.
    const east=SECTIONS.A10.find(r=>r.id==='A10-P03').p.map(([x,z])=>metres({x,z}))

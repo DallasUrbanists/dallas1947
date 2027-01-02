@@ -583,8 +583,17 @@
     },
     {
       "id": "elm-f053",
-      "status": "awaiting",
-      "priority": 20
+      "status": "reviewed",
+      "priority": 20,
+      "reason": "Reviewed the existing inferred A10-P03 box-office model, which already uses this same opening photograph (D499). Relative ceiling spacing differs: about two lamp repeats per panel interval in the 1937 print versus 1.41 at High in the game. Neither the ceiling plane nor the fixture depth is tied to surveyed control, and 1947 survival of the exact fixtures is unverified. Retain the existing model; seek 1936 conversion plans and a dated 1946–47 view before correcting fixtures or registering a camera.",
+      "runs": [
+        {
+          "date": "2027-01-01",
+          "base": "654493f9eafa08ee7e918bafd90e7a8af4299504",
+          "evidence": "docs/photogrammetry-f053.md",
+          "scope": "Audited existing D499-based 3D kiosk and ceiling, rectified near ceiling seams with held-out checks, measured existing tier geometry, added source-only light diagram, full-frame kiosk pin and F054 companion while retaining F052. No geometry or camera change; exact 1947 light pitch unresolved."
+        }
+      ]
     },
     {
       "id": "elm-f054",
