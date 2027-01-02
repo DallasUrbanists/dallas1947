@@ -770,12 +770,17 @@
     },
     {
       "id": "elm-f067",
-      "status": "claimed",
+      "status": "reviewed",
       "priority": 20,
-      "claim": {
-        "owner": "photo-f067-20270102-0950",
-        "until": "2027-01-02T17:50:31.119Z"
-      }
+      "reason": "1967 exterior, distinct exposure; later Majestic marquee, Hart frontage and probable 1915–19 Elm site. June 29 local opening documented. Earlier/later projected upper-window rhythm agrees approximately; no calibrated camera or 1947 model refinement supported.",
+      "runs": [
+        {
+          "date": "2027-01-02",
+          "base": "3ab5140607551b5155fe0fff5a9375c553b56a13",
+          "scope": "Three exterior sites; duplicate screen; surviving masonry versus later canopy; source-only Atlas, no model/camera change.",
+          "evidence": "docs/photogrammetry-f067.md"
+        }
+      ]
     },
     {
       "id": "elm-f068",

@@ -160,7 +160,8 @@
     "upgrade": false,
     "kind": "Photograph",
     "related": "elm-f004",
-    "evidence": "https://dallascityhall.com/departments/sustainabledevelopment/historicpreservation/HP%20Documents/Landmark%20Structures/Majestic%20Theater%20National%20Register%20Form.pdf"
+    "evidence": "https://dallascityhall.com/departments/sustainabledevelopment/historicpreservation/HP%20Documents/Landmark%20Structures/Majestic%20Theater%20National%20Register%20Form.pdf",
+    "companion": "elm-f067"
   },
   {
     "id": "elm-f004",
@@ -2492,29 +2493,43 @@
   },
   {
     "id": "elm-f067",
-    "title": "Majestic queue beneath the later canopy",
-    "date": "1967",
-    "place": "Elm Street",
-    "credit": "Francis Photographers · UNT · Spotlight on North Texas · UNT Media Library",
+    "title": "Majestic queue beneath the later marquee",
+    "date": "1967 · June 29 opening documented",
+    "place": "Elm Street · looking northeast toward Harwood",
+    "credit": "Francis Photographers · UNT Media Library · Spotlight on North Texas · Irby-051",
     "source": "https://texashistory.unt.edu/ark:/67531/metapth1034618/",
     "ratio": 1.2345679012345678,
     "light": "Day",
     "seen": [
       [
         "Majestic",
-        55,
-        36,
-        "Vertical sign and long canopy"
+        59.8,
+        24.3,
+        "Cropped vertical MAJESTIC blade and the upper masonry window rhythm; later enclosed marquee below."
+      ],
+      [
+        "Hart",
+        93.8,
+        52.3,
+        "Heart-shaped Hart’s sign beyond the adjacent bracketed-cornice frontage."
+      ],
+      [
+        "@elm1917",
+        11.1,
+        28.1,
+        "Partial brick storefront frontage immediately west of the theater; probable 1915–19 Elm surveyed site, tenant unresolved."
       ]
     ],
-    "look": "Vertical sign and long canopy",
-    "caveat": "Use the photograph’s own date when reading signs and storefronts. The model represents March 2, 1947.",
-    "rights": "UNT provides research access. Check reproduction with the contributing collection.",
+    "look": "The 1967 film bill and later projecting marquee sit before the surviving upper façade. Hart’s heart-shaped sign anchors the east frontage; the cropped west storefront is a probable surveyed site.",
+    "caveat": "UNT credits Francis Photographers, Irby-051, 1967. The bill advertises You Only Live Twice. AFI dates the release June 13; the June 29 SMU Campus announces the Dallas opening that day at the Majestic and Palace, continuing at the Majestic the following week. The exact exposure date is not established. The view looks northeast along the north side of Elm from west of the theater. Hart’s heart-shaped sign at far right and the cornice identify the Hart Furniture frontage east of the Majestic (A10-P09/P10). The partly cropped brick frontage at left is probably the 1915–19 Elm site A10-P06; its 1967 tenant is unresolved. The A BETTER WAY and hairpiece signs are later commercial evidence, not March 1947 tenants. F003 shows the earlier canopy and the same broad-pier/upper-window rhythm. Three projected sill-center x anchors fit a one-dimensional projective map; two visible held-out centers differ by about 4–5 pixels, but the blade obscures central controls and the near/far camera and depths are unknown. This compares horizontal order only, not a calibrated camera, dimensions or a proof of unchanged fabric. The 1948 enclosure (city and National Register nominations) and later blade, film bill, crowd and lighting are excluded. Retain the existing pre-enclosure model and surveyed buildings. No model change. Reproduction rights unverified; original private.",
+    "rights": "UNT provides research access; item-specific reproduction permission is unverified. Keep the original private.",
     "policy": "https://texashistory.unt.edu/about/portal/policies/",
     "ref": "ELM108",
     "dimensions": "1000 × 810",
     "upgrade": true,
-    "kind": "Photograph"
+    "kind": "Photograph",
+    "related": "elm-f003",
+    "evidence": "https://digitalcollections.smu.edu/digital/api/collection/stud/id/2873/download#page=3"
   },
   {
     "id": "elm-f068",
