@@ -653,8 +653,17 @@
     },
     {
       "id": "elm-f058",
-      "status": "awaiting",
-      "priority": 20
+      "status": "reviewed",
+      "priority": 20,
+      "reason": "F058 is a composite of two views, not a single camera or an installation photograph. The 492 × 640 source has a horizontal join at y=318 (49.7% of full frame); the mean absolute luma step is 89.75/255, with 97.6% of columns changing by more than 20 levels. The upper film-title panel and lower illuminated entrance are separate frames. William Wyler’s Ben-Hur identifies the 1959 campaign; Billboard (November 16, 1959) advertises December 18 at the Dallas Tower, and a retrospective engagement list records 42 weeks from that date. The gallery describes a 1959 preview but no exact exposure dates or photographer. The temporary letters and board are excluded from March 1947. Small ceiling lamps and a bright strip in the lower frame resemble the attributed 1937 opening view F053, but no common kiosk or surveyed anchor survives in the crop; neither continuity through 1947 nor metric spacing is established. Keep the existing model and all 26 cameras unchanged. Seek original unjoined frames and a dated 1946–47 entrance view before changing canopy or ceiling geometry.",
+      "runs": [
+        {
+          "date": "2027-01-02",
+          "base": "eb4c1f9461c72f536f8b06870ce6386612658297",
+          "evidence": "docs/photogrammetry-f058.md",
+          "scope": "Inspected original full-frame composite; measured horizontal seam, distinguished two views and compared 1937 entrance crop, verified 1959 campaign and Dallas roadshow date, corrected title, full-frame lower-panel marker and reciprocal campaign comparison. No new model or camera."
+        }
+      ]
     },
     {
       "id": "elm-f059",
