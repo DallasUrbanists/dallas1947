@@ -12,8 +12,8 @@
 | --- | --- | --- | --- |
 | CONT-01 | done | — | Consolidate current decisions, plans and requirements. The repository index leads to the controlling product boundaries, evidence rules, Alpha gates, open questions and continuation plan. |
 | CONT-02 | done | CONT-01 | Define persistent requirement, decision, initiative and work IDs with structured records. Validate them by inserting and splitting work without breaking references. |
-| CONT-03 | ready | CONT-02 | Establish the root recovery guide, assistant entry points and handoff process. A new session identifies the last tested checkpoint and next action. |
-| CONT-04 | planned | CONT-03 | Reconcile instructions and active automations, preserving in-flight work. Demonstrate a job that checkpoints safely and submits for review. |
+| CONT-03 | done | CONT-02 | Establish the root recovery guide, assistant entry points and handoff process. A new session identifies the last tested checkpoint and next action. |
+| CONT-04 | ready | CONT-03 | Reconcile instructions and active automations, preserving in-flight work. Demonstrate a job that checkpoints safely and submits for review. |
 | CONT-05 | planned | CONT-04 | Enforce PR integrity checks and independent contributor review with the owner exception. Verify recovery of a pushed unfinished branch. |
 | CONT-06 | planned | CONT-05 | Inventory repositories, worktrees, original research, untracked material, temporary builds and backups. Identify the only copies and all active users before cleanup. |
 | CONT-07 | planned | CONT-06 | Establish stable preview addresses, shared caches and retention rules. A failed update leaves the last good preview intact. |
@@ -24,22 +24,7 @@
 
 ## Recover from a new machine
 
-1. Regain access to the organization and private archive independently of any AI account. Begin with [DallasUrbanists/dallas1947](https://github.com/DallasUrbanists/dallas1947). A public clone cannot recover private or unpushed work.
-2. Inspect the accepted planning index, repository guidance, open PRs, remote work branches, active jobs and published release. If a change is under review, treat that branch as proposed until accepted. Respect the current task's authorization and preserve work in flight.
-3. Compare remote heads to each work record and the last tested revision. Reconcile newer changes. Verify required tools from the target revision, reproduce a focused preview and report the next acceptance test. Do not restart scheduled or publishing jobs automatically.
-
-~~~sh
-git clone https://github.com/DallasUrbanists/dallas1947.git
-cd dallas1947
-git fetch origin
-git rev-parse origin/main
-git status --short --branch
-git branch --remotes
-~~~
-
-**Prompt for a new assistant**
-
-> Read the accepted planning index and current repository instructions. Reconcile open branches, PRs and deployment state. Identify the last verified checkpoint, blockers and next acceptance test for the requested work. Distinguish decisions from proposals. Do not infer authorization from older prompts.
+[Start here](../START-HERE.md) for the first session, then use the [recovery runbook](recovery.md) to verify remote work, active branches and deployment state. The [shared guidance](../governance/README.md) routes people and agents to the same methods.
 
 ## Document homes and proposed extensions
 
@@ -66,22 +51,7 @@ Each requirement names its intended outcome, scope, owner, acceptance test and c
 
 ## End of a working turn
 
-When the turn produces durable changes, update only the affected work record on its own branch. Use an agreed private remote for sensitive drafts. With standing authorization, push safe work to a draft branch even when unfinished. A branch checkpoint does not imply approval, merging or publication. Never upload private material to a public draft PR. Without a verified remote copy, explicitly mark the work **local only**.
-
-~~~text
-Work ID and outcome
-Status and owner
-Requirement IDs, decisions and dependencies
-Branch or PR and last tested revision
-What changed and what remains
-Checks run, result and evidence location
-Open decision or blocker
-Next concrete action and expected observation
-Preview location, revision and expiry if applicable
-Durability — verified remote / local only
-~~~
-
-Use Git for the change history and derive the current checkpoint commit from the branch. Avoid requiring a commit to contain its own hash. A docs-only conversation needs no game rebuild. A new decision requires a plan update even when no code changes.
+Follow the [handoff procedure](handoffs/README.md). Store one current checkpoint per work item and let Git preserve earlier versions. Use `npm run recover` for the local report. Confirm the remote separately.
 
 ## Prototype and delivery policy
 

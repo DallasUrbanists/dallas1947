@@ -25,7 +25,7 @@
   },
   {
     "id": "CONT-03",
-    "status": "planned",
+    "status": "done",
     "outcome": "Establish the root recovery guide, assistant entry points and handoff process.",
     "acceptance": "A new session identifies the last tested checkpoint and next action.",
     "requirements": [
@@ -33,7 +33,8 @@
     ],
     "dependsOn": [
       "CONT-02"
-    ]
+    ],
+    "evidence": "tests/recovery.mjs"
   },
   {
     "id": "CONT-04",

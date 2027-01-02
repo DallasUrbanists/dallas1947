@@ -5,6 +5,10 @@
     "node": ">=24.0.0"
   },
   "scripts": {
+    "recover": "node tools/recovery.mjs report",
+    "guidance:sync": "node tools/recovery.mjs sync",
+    "recovery:check": "node tools/recovery.mjs check",
+    "test:recovery": "node --test tests/recovery.mjs",
     "plan": "node tools/planning.mjs",
     "plan:sync": "node tools/planning.mjs sync",
     "plan:check": "node tools/planning.mjs check",
