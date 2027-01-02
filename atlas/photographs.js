@@ -43,7 +43,7 @@ function createPhotoPages({views,sites},buildings){
   }
  }
 
- const label=v=>v.original?v.model?'Compare':v.kind||'Photograph':v.model?'Model preview':v.id==='elm-f005'?'Stair diagram':v.id==='elm-f036'?'Balcony diagram':v.id==='elm-f046'?'Marquee diagram':v.id==='elm-f054'?'Inner entrance diagram':v.id==='elm-f053'?'Box-office diagram':v.id==='elm-f052'?'Rear wall diagram':v.id==='elm-f051'?'Arch diagram':v.id==='elm-f049'?'Banner diagram':v.id==='elm-f048'?'Aisle diagram':v.id==='elm-f045'?'Lounge diagram':v.id==='elm-f044'?'Lobby diagram':v.id==='elm-f043'?'Seating diagram':v.id==='elm-f042'?'Counter diagram':'Source record'
+ const label=v=>v.original?v.model?'Compare':v.kind||'Photograph':v.model?'Model preview':v.id==='elm-f005'?'Stair diagram':v.id==='elm-f036'?'Balcony diagram':v.id==='elm-f046'?'Marquee diagram':v.id==='elm-f055'?'Auditorium diagram':v.id==='elm-f054'?'Inner entrance diagram':v.id==='elm-f053'?'Box-office diagram':v.id==='elm-f052'?'Rear wall diagram':v.id==='elm-f051'?'Arch diagram':v.id==='elm-f049'?'Banner diagram':v.id==='elm-f048'?'Aisle diagram':v.id==='elm-f045'?'Lounge diagram':v.id==='elm-f044'?'Lobby diagram':v.id==='elm-f043'?'Seating diagram':v.id==='elm-f042'?'Counter diagram':'Source record'
  const art=v=>v.preview||v.original||v.thumb
  // F005. A schematic of visible relationships only. No survey or model coordinates.
  function lobbyStair(small=false){
@@ -353,7 +353,19 @@ function createPhotoPages({views,sites},buildings){
   <path d="M40 105H57M40 118H57M40 131H57M40 144H57" stroke="#d6caac" stroke-width="3"/>
   <path d="M30 245H390" stroke="#857665" stroke-width="2" stroke-dasharray="7 7"/>
  </svg>`
- const slip=v=>v.id==='elm-f054'?towerPassage(true):v.id==='elm-f053'?towerKiosk(true):v.id==='elm-f052'?towerRear(true):v.id==='elm-f051'?palaceArch(true):v.id==='elm-f049'?palaceBanner(true):v.id==='elm-f048'?palaceAisle(true):v.id==='elm-f046'?palaceCampaign(true):v.id==='elm-f045'?palaceLounge(true):v.id==='elm-f044'?palaceLobby(true):v.id==='elm-f043'?palaceHall(true):v.id==='elm-f042'?popcorn(true):v.id==='elm-f036'?auditorium(true):v.id==='elm-f005'?lobbyStair(true):`<span class="phSlip">${esc(v.id.slice(4).toUpperCase())}<small>${esc(v.kind)}</small></span>`
+ const towerHall=(small=false)=>`<svg class="phStair" viewBox="0 0 420 270" ${small?'aria-hidden="true"':'role="img" aria-label="Auditorium diagram. A central seat bank between two aisles faces the viewer, beneath a probable rear balcony."'} >
+  <rect width="420" height="270" fill="#d9d3c4"/>
+  <path d="M15 13Q210 -12 405 13V167H15Z" fill="#606765"/>
+  <path d="M15 30Q210 -12 405 30M38 48Q210 13 382 48M65 71Q210 35 355 71" fill="none" stroke="#c0b7a3" stroke-width="7"/>
+  <path d="M15 35V175M41 50V167M72 70V158M405 35V175M379 50V167M348 70V158" fill="none" stroke="#afa393" stroke-width="9"/>
+  <path d="M72 86H348V154H72Z" fill="#303e41"/>
+  <path d="M65 103Q210 116 355 103V121Q210 139 65 121Z" fill="#e0d9bc"/>
+  <path d="M84 132H336" stroke="#c7b997" stroke-width="5"/>
+  <path d="M15 155H405L420 270H0Z" fill="#4e5653"/>
+  <path d="M163 155L86 270H113L179 155ZM257 155L334 270H307L241 155Z" fill="#b69f80"/>
+  <g fill="#c7b9a1" stroke="#5b5f59" stroke-width="1.4">${Array.from({length:6},(_,i)=>{const y=155+i*17,w=70+i*20,h=6+i*1.3;return Array.from({length:7},(_,j)=>`<rect x="${210-w/2+j*w/7}" y="${y}" width="${w/7-1}" height="${h}" rx="2"/>`).join('')+Array.from({length:4},(_,j)=>`<rect x="${9+j*(130-i*13)/4}" y="${y}" width="${(130-i*13)/4-2}" height="${h}" rx="2"/><rect x="${411-(j+1)*(130-i*13)/4}" y="${y}" width="${(130-i*13)/4-2}" height="${h}" rx="2"/>`).join('')}).join('')}</g>
+ </svg>`
+ const slip=v=>v.id==='elm-f055'?towerHall(true):v.id==='elm-f054'?towerPassage(true):v.id==='elm-f053'?towerKiosk(true):v.id==='elm-f052'?towerRear(true):v.id==='elm-f051'?palaceArch(true):v.id==='elm-f049'?palaceBanner(true):v.id==='elm-f048'?palaceAisle(true):v.id==='elm-f046'?palaceCampaign(true):v.id==='elm-f045'?palaceLounge(true):v.id==='elm-f044'?palaceLobby(true):v.id==='elm-f043'?palaceHall(true):v.id==='elm-f042'?popcorn(true):v.id==='elm-f036'?auditorium(true):v.id==='elm-f005'?lobbyStair(true):`<span class="phSlip">${esc(v.id.slice(4).toUpperCase())}<small>${esc(v.kind)}</small></span>`
  const card=(v,origin='')=>`<a class="phCard" href="#${v.route}" data-entity="${v.route}" data-ph-from="${origin}">
   <span class="phPrint">${art(v)?`<img loading="lazy" alt="" src="${art(v)}">`:slip(v)}<b>${label(v)}</b></span>
   <span class="phMeta">${esc(v.date)} · ${v.advertised?'Advertised venue':v.seen.length?v.seen.length+(v.seen.length===1?' building':' buildings'):'No building links'}</span>
@@ -452,6 +464,7 @@ const tip=([key,x,y,hint],i)=>`<aside hidden class="phTip" aria-label="${esc(nam
     ${v.id==='elm-f005'?`<figure class="phStairStudy">${lobbyStair()}<figcaption>Reading the 1920s stair · Diagram only. The step count and dimensions are illustrative.</figcaption></figure>`:''}
     ${v.id==='elm-f036'?`<figure class="phStairStudy">${auditorium()}<figcaption>Facing the audience · The dots show where people sit. The spacing, colors and number of seats are illustrative.</figcaption></figure>`:''}
     ${v.id==='elm-f046'?`<figure class="phStairStudy">${palaceCampaign()}<figcaption>Marquee diagram · The film title appears twice in the 1926 photograph. This sketch simplifies the lettering, windows and trim. Colors are illustrative.</figcaption></figure>`:''}
+    ${v.id==='elm-f055'?`<figure class="phStairStudy">${towerHall()}<figcaption>Auditorium diagram · Probable rearward view, central seat bank and two aisles beneath the broad upper front. Illustrative arrangement, not measured seat counts, a model render or a verified 1947 interior.</figcaption></figure>`:''}
     ${v.id==='elm-f054'?`<figure class="phStairStudy">${towerPassage()}<figcaption>Inner entrance diagram · A door leaf stands angled beside the stairs; the closed pair has a split circular light. Schematic opening-era arrangement, not a model render or surveyed 1947 route.</figcaption></figure>`:''}
     ${v.id==='elm-f053'?`<figure class="phStairStudy">${towerKiosk()}<figcaption>Box-office diagram · Segmented ceiling strip, small lamps, kiosk and two visible floor inlays. Schematic opening-era arrangement, not a new game render or measured 1947 layout.</figcaption></figure>`:''}
     ${v.id==='elm-f052'?`<figure class="phStairStudy">${towerRear()}<figcaption>Rear wall diagram · Louvers, display and base band on Pacific. Colors, spacing and depth are schematic. Compare the Elm kiosk; the display was not a public entrance.</figcaption></figure>`:''}
