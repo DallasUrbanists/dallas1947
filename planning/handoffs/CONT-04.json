@@ -1,0 +1,28 @@
+{
+  "id": "CONT-04",
+  "owner": "Planning maintainer",
+  "branch": "planning/cont-04",
+  "testedRevision": "9fde84259021c408b53d911574fd199adb08fd88",
+  "checks": [
+    {
+      "check": "node tools/planning.mjs check upstream/main",
+      "result": "passed",
+      "evidence": "64 records checked against 7c1b7a9. CONT-05 was ready in the proposal."
+    },
+    {
+      "check": "node tools/recovery.mjs check",
+      "result": "passed",
+      "evidence": "The bootstrap, generated entry points and method routes matched before adding this note."
+    },
+    {
+      "check": "node --test tests/automations.mjs tests/recovery.mjs tests/planning.mjs",
+      "result": "passed",
+      "evidence": "All 18 tests passed after the street release. The local Git exercise verified an unchanged main and one simulated PR after a retry. Windows required local Git transport outside the sandbox."
+    }
+  ],
+  "summary": "Reconciled the three writer prompts and checked saved settings. Added reviewed-method routes, job bindings, queue-specific procedures and a read-only delivery check. The existing street run finished independently. Archive monitors were unchanged.",
+  "remaining": "After acceptance verify main, replace transitional procedure detail with the short bindings while preserving private settings and check the next normal run receipts. Recheck the pending World Map review separately.",
+  "blockers": "Private Library policy and integration ledger ownership were not independently verified. Prompt limits do not enforce server protections. No live research run was triggered for testing.",
+  "nextAction": "Once accepted, check the merged instructions and active jobs. For CONT-05 inventory repository protections, contributor identity and required checks before testing independent review and owner exceptions.",
+  "expected": "Each writer preserves its checkpoint and submits a fixed PR for independent review. CONT-05 should verify recovery of unfinished remote work and prevent unauthorized changes to main."
+}
