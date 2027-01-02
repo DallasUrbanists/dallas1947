@@ -54,7 +54,10 @@ export function photoCollection(buildings,survey){
   return {...entry,model:read(''),thumb:read('-small')}
  })
  for(const v of views)if(v.related)assert(ids.has(v.related)&&v.id!==v.related)
- for(const v of views)if(v.companion)assert(v.companion!==v.related&&views.find(w=>w.id===v.companion)?.related===v.id)
+ for(const v of views)if(v.companion){
+  const other=views.find(w=>w.id===v.companion)
+  assert(other&&other!==v&&v.companion!==v.related&&(other.related===v.id||other.companion===v.id),v.id)
+ }
  for(const id in cameras)assert(ids.has(id))
  return {sites,views}
 }
