@@ -1,0 +1,1085 @@
+{
+  "review": [],
+  "unmatched": {
+    "pavement": [
+      8139,
+      91760,
+      8212,
+      13177,
+      13176,
+      8254,
+      8258,
+      8260,
+      8269,
+      8213,
+      8218,
+      7915,
+      14034,
+      14033,
+      88004,
+      14032,
+      8040,
+      104245,
+      12693,
+      12694,
+      12697,
+      12698,
+      12699,
+      12519,
+      12520,
+      82399,
+      20498,
+      20500,
+      23591,
+      23590,
+      99070,
+      20533,
+      20534,
+      20465,
+      92773,
+      20466,
+      20518
+    ],
+    "ways": [
+      91242381,
+      599937505,
+      547767559,
+      91242477,
+      91242628,
+      91242646,
+      1570644710,
+      552699456,
+      28672517,
+      1051447566,
+      1051447567,
+      552699454,
+      9974908,
+      1051433184,
+      552699445,
+      552699449,
+      552699459,
+      552699443,
+      552699451,
+      1175110659,
+      28672497,
+      9984841,
+      1078510587,
+      9984840,
+      9962358,
+      1421050736,
+      1421050735,
+      488547256,
+      1040768636,
+      488547258
+    ],
+    "cbd": []
+  },
+  "target": "1947-03-02",
+  "status": "in-progress",
+  "direction": "Kenwell east to Hillcrest",
+  "units": "Atlas feet for traces. Grid offsets in metres. Grid profiles are provisional.",
+  "history": [
+    {
+      "id": "university-kaywood",
+      "sheets": "Route 25 p48-university. Dallas ordinance index pp.75,80,118,190. https://greenwayparks.com/neighborhood/overview/ . Compare Preston Road and Hillcrest drafts.",
+      "note": "Use the 1978 bends only as proxies. Verify both Greenway corners and both faces against subdivision plans.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "university-caillet",
+      "sheets": "Route 25 p48-university. Dallas ordinance index pp.75,80,118,190. https://greenwayparks.com/neighborhood/overview/ . Compare Preston Road and Hillcrest drafts.",
+      "note": "Use the 1978 bends only as proxies. Verify both Greenway corners and both faces against subdivision plans.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "university-morton",
+      "sheets": "Route 25 p48-university. Dallas ordinance index pp.75,80,118,190. https://greenwayparks.com/neighborhood/overview/ . Compare Preston Road and Hillcrest drafts.",
+      "note": "Use the 1978 bends only as proxies. Verify both Greenway corners and both faces against subdivision plans.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "university-robin",
+      "sheets": "Route 25 p48-university. Dallas ordinance index pp.75,80,118,190. https://greenwayparks.com/neighborhood/overview/ . Compare Preston Road and Hillcrest drafts.",
+      "note": "Use the 1978 bends only as proxies. Verify both Greenway corners and both faces against subdivision plans.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "university-inwood",
+      "sheets": "Route 25 p48-university. Dallas ordinance index pp.75,80,118,190. https://greenwayparks.com/neighborhood/overview/ . Compare Preston Road and Hillcrest drafts.",
+      "note": "Use the 1978 bends only as proxies. Verify both Greenway corners and both faces against subdivision plans.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "university-west-greenway",
+      "sheets": "Route 25 p48-university. Dallas ordinance index pp.75,80,118,190. https://greenwayparks.com/neighborhood/overview/ . Compare Preston Road and Hillcrest drafts.",
+      "note": "Use the 1978 bends only as proxies. Verify both Greenway corners and both faces against subdivision plans.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "university-east-greenway",
+      "sheets": "Route 25 p48-university. Dallas ordinance index pp.75,80,118,190. https://greenwayparks.com/neighborhood/overview/ . Compare Preston Road and Hillcrest drafts.",
+      "note": "Use the 1978 bends only as proxies. Verify both Greenway corners and both faces against subdivision plans.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "university-eastern",
+      "sheets": "Route 25 p48-university. Dallas ordinance index pp.75,80,118,190. https://greenwayparks.com/neighborhood/overview/ . Compare Preston Road and Hillcrest drafts.",
+      "note": "Use the 1978 bends only as proxies. Verify both Greenway corners and both faces against subdivision plans.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "university-preston",
+      "sheets": "Route 25 p48-university. Dallas ordinance index pp.75,80,118,190. https://greenwayparks.com/neighborhood/overview/ . Compare Preston Road and Hillcrest drafts.",
+      "note": "Use OSM 1421196652, 207272878, 39798865, -488547255, -1442307339 between controls. Eastern width carried east. Check railway grade, median, faces and SMU gate against town plans.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "university-hillcrest",
+      "sheets": "Route 25 p48-university. Dallas ordinance index pp.75,80,118,190. https://greenwayparks.com/neighborhood/overview/ . Compare Preston Road and Hillcrest drafts.",
+      "note": "Use OSM 488547253, -152596770 between controls. Eastern width carried east. Check railway grade, median, faces and SMU gate against town plans.",
+      "measured1947WidthFt": null
+    }
+  ],
+  "segments": [
+    {
+      "id": "university-kaywood",
+      "from": "university-kaywood-start",
+      "to": "university-kaywood-end",
+      "trace": [
+        [
+          -8491.465,
+          -24513.319
+        ],
+        [
+          -8101.945,
+          -24508.516
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "stationFt": [
+        0,
+        389.55
+      ],
+      "basis": "Corridor proxy from car-link-1, 44 ft. Modern split lanes and 1994 pavement excluded. Period width unknown.",
+      "section": {
+        "block": "Kenwell to Kaywood",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 20489,
+            "year": 2025,
+            "widthFt": 44
+          }
+        ],
+        "access": [
+          {
+            "id": 569571905,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          20489
+        ],
+        "ways": [
+          569571905
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "university-caillet",
+      "from": "university-caillet-start",
+      "to": "university-caillet-end",
+      "trace": [
+        [
+          -8101.945,
+          -24508.516
+        ],
+        [
+          -7902.836,
+          -24506.333
+        ],
+        [
+          -7720.785,
+          -24505.35
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "stationFt": [
+        389.55,
+        770.72
+      ],
+      "basis": "Corridor proxy from car-link-1, 44 ft. Modern split lanes and 1994 pavement excluded. Period width unknown.",
+      "section": {
+        "block": "Kaywood to Caillet",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 20486,
+            "year": 2025,
+            "widthFt": 44
+          },
+          {
+            "id": 92774,
+            "year": 2025,
+            "widthFt": 44
+          }
+        ],
+        "access": [
+          {
+            "id": 569571905,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          20486,
+          92774
+        ],
+        "ways": [
+          569571905
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "university-morton",
+      "from": "university-morton-start",
+      "to": "university-morton-end",
+      "trace": [
+        [
+          -7720.785,
+          -24505.35
+        ],
+        [
+          -7596.734,
+          -24504.95
+        ],
+        [
+          -7541.501,
+          -24504.441
+        ],
+        [
+          -7356.807,
+          -24502.767
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "stationFt": [
+        770.72,
+        1134.71
+      ],
+      "basis": "Corridor proxy from car-link-1, 44 ft. Modern split lanes and 1994 pavement excluded. Period width unknown.",
+      "section": {
+        "block": "Caillet to Morton",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 20517,
+            "year": 2025,
+            "widthFt": 44
+          },
+          {
+            "id": 92775,
+            "year": 2025,
+            "widthFt": 44
+          }
+        ],
+        "access": [
+          {
+            "id": 569571905,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          20517,
+          92775
+        ],
+        "ways": [
+          569571905
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "university-robin",
+      "from": "university-robin-start",
+      "to": "university-robin-end",
+      "trace": [
+        [
+          -7356.807,
+          -24502.767
+        ],
+        [
+          -7174.387,
+          -24500.256
+        ],
+        [
+          -7003.801,
+          -24497.6
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "stationFt": [
+        1134.71,
+        1487.76
+      ],
+      "basis": "Corridor proxy from car-link-1, 44 ft. Modern split lanes and 1994 pavement excluded. Period width unknown.",
+      "section": {
+        "block": "Morton to Robin",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 20516,
+            "year": 2025,
+            "widthFt": 44
+          },
+          {
+            "id": 20515,
+            "year": 2025,
+            "widthFt": 44
+          }
+        ],
+        "access": [
+          {
+            "id": 569571905,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          20516,
+          20515
+        ],
+        "ways": [
+          569571905
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "university-inwood",
+      "from": "university-inwood-start",
+      "to": "university-inwood-end",
+      "trace": [
+        [
+          -7003.801,
+          -24497.6
+        ],
+        [
+          -6819.414,
+          -24497.636
+        ],
+        [
+          -6651.318,
+          -24497.09
+        ],
+        [
+          -6607.642,
+          -24497.345
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "stationFt": [
+        1487.76,
+        1883.92
+      ],
+      "basis": "Corridor proxy from car-link-1, 44 ft. Modern split lanes and 1994 pavement excluded. Period width unknown.",
+      "section": {
+        "block": "Robin to Inwood",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 20514,
+            "year": 2025,
+            "widthFt": 44
+          },
+          {
+            "id": 92776,
+            "year": 2025,
+            "widthFt": 44
+          },
+          {
+            "id": 20511,
+            "year": null,
+            "widthFt": null
+          }
+        ],
+        "access": [
+          {
+            "id": 569571903,
+            "type": "tertiary"
+          },
+          {
+            "id": 569571905,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          20514,
+          92776,
+          20511
+        ],
+        "ways": [
+          569571903,
+          569571905
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "university-west-greenway",
+      "from": "university-west-greenway-start",
+      "to": "university-west-greenway-end",
+      "trace": [
+        [
+          -6607.642,
+          -24497.345
+        ],
+        [
+          -6528.896,
+          -24498.364
+        ],
+        [
+          -6436.503,
+          -24499.492
+        ],
+        [
+          -6408.287,
+          -24500.875
+        ],
+        [
+          -6357.91,
+          -24505.132
+        ],
+        [
+          -6321.119,
+          -24508.807
+        ],
+        [
+          -6291.274,
+          -24512.846
+        ],
+        [
+          -6249.104,
+          -24519.868
+        ],
+        [
+          -6217.538,
+          -24525.799
+        ],
+        [
+          -6187.416,
+          -24532.458
+        ],
+        [
+          -6161.506,
+          -24538.426
+        ],
+        [
+          -6118.168,
+          -24549.196
+        ],
+        [
+          -6045.692,
+          -24567.717
+        ],
+        [
+          -5949.61,
+          -24593.151
+        ],
+        [
+          -5925.452,
+          -24600.101
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "stationFt": [
+        1883.92,
+        2577.26
+      ],
+      "basis": "Corridor proxy from car-link-1, 44 ft. Modern split lanes and 1994 pavement excluded. Period width unknown.",
+      "section": {
+        "block": "Inwood to West Greenway",
+        "provisionalFt": 30,
+        "readings": [
+          {
+            "id": 20512,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 1421196647,
+            "type": "tertiary"
+          },
+          {
+            "id": 1421196645,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          20512
+        ],
+        "ways": [
+          1421196647,
+          1421196645
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "university-east-greenway",
+      "from": "university-east-greenway-start",
+      "to": "university-east-greenway-end",
+      "trace": [
+        [
+          -5925.452,
+          -24600.101
+        ],
+        [
+          -5831.798,
+          -24621.751
+        ],
+        [
+          -5784.28,
+          -24631.611
+        ],
+        [
+          -5733.842,
+          -24641.763
+        ],
+        [
+          -5686.016,
+          -24650.023
+        ],
+        [
+          -5643.723,
+          -24655.772
+        ],
+        [
+          -5614.985,
+          -24658.865
+        ],
+        [
+          -5587.876,
+          -24661.339
+        ],
+        [
+          -5561.442,
+          -24663.486
+        ],
+        [
+          -5535.624,
+          -24664.978
+        ],
+        [
+          -5460.443,
+          -24664.505
+        ],
+        [
+          -5149.454,
+          -24665.16
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "stationFt": [
+        2577.26,
+        3359.26
+      ],
+      "basis": "Corridor proxy from car-link-1, 44 ft. Modern split lanes and 1994 pavement excluded. Period width unknown.",
+      "section": {
+        "block": "West Greenway to East Greenway",
+        "provisionalFt": 30,
+        "readings": [
+          {
+            "id": 20506,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 39798868,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          20506
+        ],
+        "ways": [
+          39798868
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "university-eastern",
+      "from": "university-eastern-start",
+      "to": "university-eastern-end",
+      "trace": [
+        [
+          -5149.454,
+          -24665.16
+        ],
+        [
+          -4419.285,
+          -24656.718
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "stationFt": [
+        3359.26,
+        4089.48
+      ],
+      "basis": "Corridor proxy from car-link-1, 44 ft. Modern split lanes and 1994 pavement excluded. Period width unknown.",
+      "section": {
+        "block": "East Greenway to Eastern",
+        "provisionalFt": 30,
+        "readings": [
+          {
+            "id": 20502,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 39798868,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          20502
+        ],
+        "ways": [
+          39798868
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "university-preston",
+      "from": "university-preston-start",
+      "to": "university-preston-end",
+      "trace": [
+        [
+          -4419.285,
+          -24656.718
+        ],
+        [
+          -4395.802,
+          -24657.045
+        ],
+        [
+          -4298.46,
+          -24655.044
+        ],
+        [
+          -4270.275,
+          -24654.389
+        ],
+        [
+          -4140.691,
+          -24653.079
+        ],
+        [
+          -4043.596,
+          -24652.897
+        ],
+        [
+          -3954.707,
+          -24652.352
+        ],
+        [
+          -3794.202,
+          -24651.478
+        ],
+        [
+          -3245.622,
+          -24649.113
+        ],
+        [
+          -2694.89,
+          -24641.872
+        ],
+        [
+          -2604.372,
+          -24642.163
+        ],
+        [
+          -2551.045,
+          -24642.345
+        ],
+        [
+          -2045.741,
+          -24640.999
+        ],
+        [
+          -1734.076,
+          -24639.107
+        ],
+        [
+          -1611.223,
+          -24640.635
+        ],
+        [
+          -1464.98,
+          -24642.454
+        ],
+        [
+          -1417.432,
+          -24643.437
+        ],
+        [
+          -1389.615,
+          -24640.017
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "stationFt": [
+        4089.48,
+        7119.49
+      ],
+      "basis": "Corridor proxy from car-link-1, 44 ft. Modern split lanes and 1994 pavement excluded. Period width unknown.",
+      "section": {
+        "block": "Eastern to Preston Road",
+        "provisionalFt": 30,
+        "readings": [],
+        "access": [
+          {
+            "id": 1442307339,
+            "type": "tertiary"
+          },
+          {
+            "id": 488547255,
+            "type": "tertiary"
+          },
+          {
+            "id": 39798865,
+            "type": "tertiary"
+          },
+          {
+            "id": 207272878,
+            "type": "tertiary"
+          },
+          {
+            "id": 1421196652,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [],
+        "ways": [
+          1442307339,
+          488547255,
+          39798865,
+          207272878,
+          1421196652
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "university-hillcrest",
+      "from": "university-hillcrest-start",
+      "to": "university-hillcrest-end",
+      "trace": [
+        [
+          -1389.615,
+          -24640.017
+        ],
+        [
+          -1353.408,
+          -24624.953
+        ],
+        [
+          -1316.371,
+          -24624.807
+        ],
+        [
+          -697.251,
+          -24621.86
+        ],
+        [
+          -267.436,
+          -24619.822
+        ],
+        [
+          -52.928,
+          -24618.803
+        ],
+        [
+          -29.046,
+          -24618.694
+        ],
+        [
+          238.298,
+          -24617.421
+        ],
+        [
+          290.672,
+          -24617.166
+        ],
+        [
+          314.677,
+          -24641.8
+        ],
+        [
+          484.095,
+          -24658.683
+        ],
+        [
+          748.15,
+          -24658.865
+        ],
+        [
+          876.628,
+          -24657.373
+        ],
+        [
+          898.789,
+          -24657.446
+        ],
+        [
+          916.001,
+          -24655.117
+        ],
+        [
+          966.961,
+          -24644.892
+        ],
+        [
+          1054.498,
+          -24612.945
+        ],
+        [
+          1204.307,
+          -24552.798
+        ],
+        [
+          1254.376,
+          -24539.735
+        ],
+        [
+          1306.228,
+          -24535.515
+        ],
+        [
+          2158.789,
+          -24535.369
+        ],
+        [
+          3009.66,
+          -24531.512
+        ],
+        [
+          3136.416,
+          -24534.532
+        ],
+        [
+          3282.475,
+          -24549.669
+        ],
+        [
+          3681.677,
+          -24608.142
+        ],
+        [
+          3720.835,
+          -24613.6
+        ],
+        [
+          3738.446,
+          -24616.074
+        ],
+        [
+          3843.841,
+          -24619.604
+        ],
+        [
+          3878.296,
+          -24619.822
+        ],
+        [
+          3924.308,
+          -24622.478
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "stationFt": [
+        7119.49,
+        12473.75
+      ],
+      "basis": "Corridor proxy from car-link-1, 44 ft. Modern split lanes and 1994 pavement excluded. Period width unknown.",
+      "section": {
+        "block": "Preston Road to Hillcrest",
+        "provisionalFt": 30,
+        "readings": [],
+        "access": [
+          {
+            "id": 9984838,
+            "type": "unclassified"
+          },
+          {
+            "id": 152596770,
+            "type": "tertiary"
+          },
+          {
+            "id": 488547254,
+            "type": "tertiary"
+          },
+          {
+            "id": 1074464687,
+            "type": "tertiary"
+          },
+          {
+            "id": 488547253,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [],
+        "ways": [
+          9984838,
+          152596770,
+          488547254,
+          1074464687,
+          488547253
+        ],
+        "cbd": []
+      }
+    }
+  ],
+  "gaps": []
+}

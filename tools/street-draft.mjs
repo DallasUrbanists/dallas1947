@@ -9,6 +9,7 @@ import {compareStreet} from '../atlas/main-street.mjs'
 // Review only. Never allocate permanent IDs from a provisional graph limit.
 const [slug,dir='atlas/drafts']=process.argv.slice(2)
 const runs={
+ university:[null],
  prestonrd:[null],
  good:[null],
  swiss:[null],
@@ -104,7 +105,7 @@ const city=read('dallas'),osm=read('osm')
 const feet=vm.runInNewContext(fs.readFileSync('roadmap/registration.js','utf8')+';surveyFeet')
 const input=streetInputs(),{junctions}=compileStreets(input),g=input.network.graph
 const surveys=input.observations.filter(o=>o.name.toLowerCase().replace(/[. ]/g,'')===slug).sort((a,b)=>a.points[0][1]-b.points[0][1])
-assert.equal(surveys.length,slug==='griffin'?1:slug==='liveoak'?1:slug==='olive'?1:slug==='browder'?3:slug==='murphy'?2:slug==='kendall'?1:slug==='prather'?1:['brooklyn','burlington','eighth','hillcrest','marlborough','tremont','tyler','brandon','cantegral','tate','waverly','lancaster','paulus','prescott','exline','forney','fairview','marsalis','viaduct','gaston','beckley','abrams','hawkins','preston','sixth','abramsparkway','ross','maple','peak','henderson','skillman','saner','bryanparkway','lemmon','douglas','latimer','mcmillan','swiss','good','prestonrd','throckmorton','columbia','bishop','state','corinth','bryan','matilda','cedarsprings','colorado','colonial','lindsley','myrtle','seventh','cole','second','beacon','edgefield','jeffersonblvd','mckinney','exposition','parry','haskell','bowen','forest'].includes(slug)?0:slug==='stone'?1:slug==='lane'?1:slug==='parkavenue'?1:slug==='martin'?1:6)
+assert.equal(surveys.length,slug==='griffin'?1:slug==='liveoak'?1:slug==='olive'?1:slug==='browder'?3:slug==='murphy'?2:slug==='kendall'?1:slug==='prather'?1:['brooklyn','burlington','eighth','hillcrest','marlborough','tremont','tyler','brandon','cantegral','tate','waverly','lancaster','paulus','prescott','exline','forney','fairview','marsalis','viaduct','gaston','beckley','abrams','hawkins','preston','sixth','abramsparkway','ross','maple','peak','henderson','skillman','saner','bryanparkway','lemmon','douglas','latimer','mcmillan','swiss','good','prestonrd','university','throckmorton','columbia','bishop','state','corinth','bryan','matilda','cedarsprings','colorado','colonial','lindsley','myrtle','seventh','cole','second','beacon','edgefield','jeffersonblvd','mckinney','exposition','parry','haskell','bowen','forest'].includes(slug)?0:slug==='stone'?1:slug==='lane'?1:slug==='parkavenue'?1:slug==='martin'?1:6)
 const segments=[],gaps=[],history=[]
 const distance=([x,y],[u,v])=>Math.hypot(x-u,y-v)
 const paulSource='1941 directory p. 1323 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1331/ . Compare 1944-45 p. 1436 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3209/ and 1955 p. 1609 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1603/'
@@ -2529,6 +2530,30 @@ if(slug==='prestonrd'){
  checkTargetYear([])
  checkNarrowReadings([])
  checkContinuousSpan('Armstrong Parkway','Mail turnaround vicinity',54)
+}
+
+if(slug==='university'){
+ direction='Kenwell east to Hillcrest'
+ checkRoadCoverage()
+ checkNamedWays(/^(East |West )?University Boulevard$/)
+ const src='Route 25 p48-university. Dallas ordinance index pp.75,80,118,190. https://greenwayparks.com/neighborhood/overview/ . Compare Preston Road and Hillcrest drafts.'
+ pavementRun('Kenwell',[['Kaywood',20489],['Caillet',20486,92774],['Morton',20517,92775],['Robin',20516,20515],['Inwood',20514,92776,20511],['West Greenway',20512],['East Greenway',20506],['Eastern',20502]],src,'Use the 1978 bends only as proxies. Verify both Greenway corners and both faces against subdivision plans.')
+ for(const s of segments)s.width=proxy(20512)[0][0]<=s.trace[0][0]?30:44
+ function east(key,block,ids,end){
+  const path=[segments.at(-1).trace.at(-1)]
+  for(const id of ids){
+   const line=osm.ways.find(w=>w.way===Math.abs(id)).geometry.map(p=>feet(p).map(n=>+n.toFixed(3)))
+   if(id<0)line.reverse()
+   assert(distance(path.at(-1),line[0])<10)
+   path.push(...line.slice(1))
+  }
+  assert(distance(path.at(-1),end)<10)
+  path[path.length-1]=end
+  reach(key,block,path,30,src,'Use OSM '+ids.join(', ')+' between controls. Eastern width carried east. Check railway grade, median, faces and SMU gate against town plans.',[])
+ }
+ east('preston','Eastern to Preston Road',[1421196652,207272878,39798865,-488547255,-1442307339],[-1389.615,-24640.017])
+ east('hillcrest','Preston Road to Hillcrest',[488547253,-152596770],[3924.308,-24622.478])
+ checkContinuousSpan('Kenwell','Hillcrest',10)
 }
 
 if(slug==='seventh'){

@@ -3951,7 +3951,7 @@
       "rank": 88,
       "group": 3,
       "street": "University",
-      "status": "available",
+      "status": "in-progress",
       "landmarks": [],
       "streetcars": [],
       "buses": [
@@ -3972,7 +3972,16 @@
         "Stop"
       ],
       "unconfirmed": [],
-      "jobStatus": "available"
+      "jobStatus": "complete",
+      "draft": "university",
+      "note": "Check the Cotton Belt crossing file (ordinance index p.80), University Park plats and SMU campus plans for access, curves and both faces. Compare Lemmon and Mabel–Roper records pp.118,190 with 1946 aerials before extending west. Check Greenville and Abrams on county sheets before using 1960–62 pavement. Reconcile route 25 at Douglas and the two Greenway arms on operating sheets.",
+      "visitor": {
+        "slug": "university",
+        "name": "University Boulevard",
+        "type": "Boulevard",
+        "story": "University Boulevard marks the north edge of Greenway Parks. Bus 25 followed the bend past Eastern and Greenway, crossed Inwood and went west past Morton and Kaywood to Kenwell. East of the railway the street also served University Park, crossing Preston Road on the way to Hillcrest.",
+        "limits": "The map stops at the Kenwell turn and at Hillcrest by the campus. Neither proves where the street ended. The railroad crossing and the divided stretch at Preston need period plans. The widths west of Eastern come from much later paving."
+      }
     },
     {
       "rank": 89,

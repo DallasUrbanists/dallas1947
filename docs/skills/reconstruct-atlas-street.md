@@ -531,3 +531,7 @@ Use checkMileage on the full polyline between the named crossing and a candidate
 Split long contour queries by axis leg as on Preston Road when a response stops inside a coordinate. Replay every leg and retain the common vertex only once in the terrain layer.
 
 Check raw spelling separately from the visitor heading when a namesake gets a page. The graph retains Preston Rd while the World Map shows Preston Road. Require both the Road and Street search results and test each direct link.
+
+### Check the suffix before accepting an empty result
+
+Compare the road layer with the full OSM suffix and directional names. University needs Boulevard. Use a fresh cache key for a changed query, split truncated city envelopes and run checkNamedWays before using a proxy.
