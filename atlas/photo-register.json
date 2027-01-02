@@ -536,8 +536,12 @@
     },
     {
       "id": "elm-f049",
-      "status": "awaiting",
-      "priority": 20
+      "status": "claimed",
+      "priority": 20,
+      "claim": {
+        "owner": "palace-banner-16711f27-25d4-4be2-80ba-c8a9561a44ca",
+        "until": "2027-01-02T02:14:10.579Z"
+      }
     },
     {
       "id": "elm-f050",
