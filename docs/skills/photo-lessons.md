@@ -125,3 +125,7 @@ In [F055](../photogrammetry-f055.md), visible seat faces and the broad upper rea
 ### F056 · Separate a campaign-date proof from a room-location proof
 
 In [F056](../photogrammetry-f056.md), the venue-name strip, advertised June 26 and cast names identify a 1963 campaign when checked against AFI. The uploader's 2013 date is not the exposure; the gallery's lobby attribution is not a room tie. The image is dominated by temporary advertising, and no fixed structural control is visible. Do not use four poster corners as building controls or confuse rectification with a calibrated camera. A defensible later-campaign exclusion can be reviewed without inventing permanent fabric. Test the venue-name pin, clearly source-only chronology thumbnail, reciprocal companion and unchanged camera inventory.
+
+### F057 · Check moving traffic after fitting static crop differences
+
+In [F057](../photogrammetry-f057.md), the two differently exposed reproductions align on 18 static high-pass patches to within 1.6 px, with held-out vehicles and pedestrians requiring at most 2.3 px local correction. Scale, shear, crop and tonal edits are not independent cameras; use the brighter print to read the film title, retain each credit and map each marker into its own full frame. A 1957 film and the documented 1948 marquee exclude those features from the 1947 city. Do not infer neon color from adjusted prints. A shared-exposure diagram and two-way links make the dependency explicit; check advertising companion link labels against their actual subject.
