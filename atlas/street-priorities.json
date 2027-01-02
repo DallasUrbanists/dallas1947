@@ -3570,7 +3570,7 @@
       "rank": 79,
       "group": 3,
       "street": "Bryan Pkwy",
-      "status": "available",
+      "status": "in-progress",
       "landmarks": [],
       "streetcars": [],
       "buses": [
@@ -3587,7 +3587,20 @@
         "Stop"
       ],
       "unconfirmed": [],
-      "jobStatus": "available"
+      "jobStatus": "complete",
+      "draft": "bryanparkway",
+      "note": "Check the Linden–Oram assessment (index p.48) against the accepted plan for the La Vista offset and 6417 lot. Compare Henderson and Greenville with the 5300 postal range on the addition plat. Verify March paving dates and both faces from contracts and aerials, especially the four-foot reading at 6300.",
+      "visitor": {
+        "slug": "bryanparkway",
+        "name": "Bryan Parkway",
+        "type": "Parkway",
+        "story": "At Matilda the parkway ran about 380 feet north of Bryan Street. Buses 20 and 22 used the stretch from Beacon to Skillman. The houses continued farther. The 1930 directory lists homes on both sides beyond Skillman and three addresses past La Vista, ending at 6417.",
+        "limits": "At La Vista the two approaches are about 79 feet apart today. The map leaves the turn open. A city assessment names Oram, but the exact end of public pavement in March 1947 is uncertain. The map follows later surveys, including the short approach from Henderson.",
+        "directory": {
+          "label": "1930 directory beyond Skillman and La Vista",
+          "url": "https://texashistory.unt.edu/ark:/67531/metapth806919/m1/2135/"
+        }
+      }
     },
     {
       "rank": 80,

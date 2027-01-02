@@ -1,5 +1,5 @@
 // Two visitor names can describe the same historic right of way.
-export const draftReference=slug=>slug==='abramsparkway'?'abrams':slug
+export const draftReference=slug=>slug==='bryanparkway'?'bryan':slug==='abramsparkway'?'abrams':slug
 
 import fs from 'node:fs'
 

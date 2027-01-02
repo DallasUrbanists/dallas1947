@@ -1,0 +1,806 @@
+{
+  "review": [],
+  "unmatched": {
+    "pavement": [
+      41519,
+      29613,
+      89089,
+      29615,
+      29379,
+      41435,
+      41434,
+      65502,
+      65501,
+      65500,
+      29694,
+      29554,
+      29776,
+      29942,
+      30013,
+      29726,
+      30112,
+      30031,
+      30057,
+      30067,
+      30392,
+      30411,
+      30336,
+      90649,
+      30375,
+      30614,
+      30715,
+      30206,
+      30546,
+      64952,
+      64951,
+      64947,
+      64940,
+      64939,
+      30743,
+      30928,
+      31052,
+      30984,
+      30584,
+      108261,
+      43661,
+      31191,
+      64617,
+      64616,
+      64615,
+      64543,
+      43856,
+      43858,
+      44525,
+      45429,
+      45428,
+      84195,
+      108260,
+      31634,
+      44573,
+      45183,
+      45112,
+      45111,
+      45182,
+      82664,
+      110635,
+      82636,
+      43668,
+      86966,
+      86965,
+      61154,
+      110634,
+      62583,
+      110633,
+      86964,
+      62582,
+      59214
+    ],
+    "ways": [
+      91242659,
+      1082120027,
+      91242623,
+      10014129,
+      9996919,
+      9996942,
+      1421666739,
+      963683661,
+      1056004897,
+      625082194,
+      1262590410,
+      1554056583,
+      1088544050,
+      1483992472,
+      91319981,
+      1462173090,
+      1462173091,
+      1268705175,
+      1483992469,
+      72335316,
+      9997832,
+      72323991,
+      1215115276,
+      1427421596,
+      1427421592,
+      1427421593,
+      72323856,
+      915475795,
+      1215115275,
+      915475794,
+      1215115274,
+      1443655667,
+      1215115273,
+      1215159500,
+      1215115272,
+      1215179467,
+      366360997,
+      1215179468,
+      1215115271,
+      441530383,
+      1215115265,
+      1215115264,
+      1317301582,
+      1215115269,
+      1215139047,
+      1029614404,
+      1215139048,
+      202261268,
+      1215139046
+    ],
+    "cbd": [
+      "1005.09",
+      "1005.08",
+      "1005.07",
+      "1005.06",
+      "1005.05",
+      "1005.04",
+      "1005.03",
+      "1005.02",
+      "1005.01"
+    ]
+  },
+  "target": "1947-03-02",
+  "status": "in-progress",
+  "direction": "Henderson east and northeast to La Vista, then north to Oram",
+  "units": "Atlas feet for traces. Grid offsets in metres. Grid profiles are provisional.",
+  "history": [
+    {
+      "id": "bryanparkway-greenville",
+      "sheets": "1930 https://texashistory.unt.edu/ark:/67531/metapth806919/m1/2135/ and 1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1154/ . 1955 metapth806917/m1/1192/ at 6326. D35 routes 20 and 22. Ordinance index pp.24,37,48.",
+      "note": "Follow Dallas corners. Verify both faces and 5300 start with the plat. Compare the 1947 work with March paving acceptances. Retain the surveyed Skillman crossing about 40 ft beyond the bus fit.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "bryanparkway-madrigal",
+      "sheets": "1930 https://texashistory.unt.edu/ark:/67531/metapth806919/m1/2135/ and 1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1154/ . 1955 metapth806917/m1/1192/ at 6326. D35 routes 20 and 22. Ordinance index pp.24,37,48.",
+      "note": "Follow Dallas corners. Verify both faces and 5300 start with the plat. Compare the 1947 work with March paving acceptances. Retain the surveyed Skillman crossing about 40 ft beyond the bus fit.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "bryanparkway-matilda",
+      "sheets": "1930 https://texashistory.unt.edu/ark:/67531/metapth806919/m1/2135/ and 1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1154/ . 1955 metapth806917/m1/1192/ at 6326. D35 routes 20 and 22. Ordinance index pp.24,37,48.",
+      "note": "Follow Dallas corners. Verify both faces and 5300 start with the plat. Compare the 1947 work with March paving acceptances. Retain the surveyed Skillman crossing about 40 ft beyond the bus fit.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "bryanparkway-hubert",
+      "sheets": "1930 https://texashistory.unt.edu/ark:/67531/metapth806919/m1/2135/ and 1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1154/ . 1955 metapth806917/m1/1192/ at 6326. D35 routes 20 and 22. Ordinance index pp.24,37,48.",
+      "note": "Follow Dallas corners. Verify both faces and 5300 start with the plat. Compare the 1947 work with March paving acceptances. Retain the surveyed Skillman crossing about 40 ft beyond the bus fit.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "bryanparkway-live-oak",
+      "sheets": "1930 https://texashistory.unt.edu/ark:/67531/metapth806919/m1/2135/ and 1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1154/ . 1955 metapth806917/m1/1192/ at 6326. D35 routes 20 and 22. Ordinance index pp.24,37,48.",
+      "note": "Follow Dallas corners. Verify both faces and 5300 start with the plat. Compare the 1947 work with March paving acceptances. Retain the surveyed Skillman crossing about 40 ft beyond the bus fit.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "bryanparkway-beacon",
+      "sheets": "1930 https://texashistory.unt.edu/ark:/67531/metapth806919/m1/2135/ and 1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1154/ . 1955 metapth806917/m1/1192/ at 6326. D35 routes 20 and 22. Ordinance index pp.24,37,48.",
+      "note": "Follow Dallas corners. Verify both faces and 5300 start with the plat. Compare the 1947 work with March paving acceptances. Retain the surveyed Skillman crossing about 40 ft beyond the bus fit.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "bryanparkway-glendale",
+      "sheets": "1930 https://texashistory.unt.edu/ark:/67531/metapth806919/m1/2135/ and 1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1154/ . 1955 metapth806917/m1/1192/ at 6326. D35 routes 20 and 22. Ordinance index pp.24,37,48.",
+      "note": "Follow Dallas corners. Verify both faces and 5300 start with the plat. Compare the 1947 work with March paving acceptances. Retain the surveyed Skillman crossing about 40 ft beyond the bus fit.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "bryanparkway-skillman",
+      "sheets": "1930 https://texashistory.unt.edu/ark:/67531/metapth806919/m1/2135/ and 1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1154/ . 1955 metapth806917/m1/1192/ at 6326. D35 routes 20 and 22. Ordinance index pp.24,37,48.",
+      "note": "Follow Dallas corners. Verify both faces and 5300 start with the plat. Compare the 1947 work with March paving acceptances. Retain the surveyed Skillman crossing about 40 ft beyond the bus fit.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "bryanparkway-la-vista-west",
+      "sheets": "1930 https://texashistory.unt.edu/ark:/67531/metapth806919/m1/2135/ and 1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1154/ . 1955 metapth806917/m1/1192/ at 6326. D35 routes 20 and 22. Ordinance index pp.24,37,48.",
+      "note": "Follow Dallas corners. Verify both faces and 5300 start with the plat. Compare the 1947 work with March paving acceptances. Retain the surveyed Skillman crossing about 40 ft beyond the bus fit.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "bryanparkway-oram",
+      "sheets": "1930 https://texashistory.unt.edu/ark:/67531/metapth806919/m1/2135/ and 1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1154/ . 1955 metapth806917/m1/1192/ at 6326. D35 routes 20 and 22. Ordinance index pp.24,37,48.",
+      "note": "Use the Linden to Oram assessment and the 6414–6417 listings. Verify the offset and north end with acceptance plans.",
+      "measured1947WidthFt": null
+    }
+  ],
+  "segments": [
+    {
+      "id": "bryanparkway-greenville",
+      "from": "bryanparkway-greenville-start",
+      "to": "bryanparkway-greenville-end",
+      "trace": [
+        [
+          9009.37,
+          -11031.909
+        ],
+        [
+          9043.518,
+          -11043.079
+        ],
+        [
+          9073.179,
+          -11047.518
+        ],
+        [
+          9105.974,
+          -11049.265
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "Use typical nearby pavement, excluding the anomalous four feet at 6300 and wider 36 ft sections pending plans. Walks, grades and flow unknown.",
+      "stationFt": [
+        0,
+        98.76
+      ],
+      "section": {
+        "block": "Henderson to Greenville",
+        "provisionalFt": 26,
+        "readings": [
+          {
+            "id": 44317,
+            "year": 2025,
+            "widthFt": 26
+          }
+        ],
+        "access": []
+      },
+      "comparison": {
+        "pavement": [
+          44317
+        ],
+        "ways": [],
+        "cbd": []
+      }
+    },
+    {
+      "id": "bryanparkway-madrigal",
+      "from": "bryanparkway-madrigal-start",
+      "to": "bryanparkway-madrigal-end",
+      "trace": [
+        [
+          9105.974,
+          -11049.265
+        ],
+        [
+          9321.066,
+          -11049.811
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "Use typical nearby pavement, excluding the anomalous four feet at 6300 and wider 36 ft sections pending plans. Walks, grades and flow unknown.",
+      "stationFt": [
+        98.76,
+        313.85
+      ],
+      "section": {
+        "block": "Greenville to Madrigal",
+        "provisionalFt": 26,
+        "readings": [
+          {
+            "id": 41826,
+            "year": 2025,
+            "widthFt": 36
+          }
+        ],
+        "access": [
+          {
+            "id": 9990794,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          41826
+        ],
+        "ways": [
+          9990794
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "bryanparkway-matilda",
+      "from": "bryanparkway-matilda-start",
+      "to": "bryanparkway-matilda-end",
+      "trace": [
+        [
+          9321.066,
+          -11049.811
+        ],
+        [
+          9609.864,
+          -11050.575
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "Use typical nearby pavement, excluding the anomalous four feet at 6300 and wider 36 ft sections pending plans. Walks, grades and flow unknown.",
+      "stationFt": [
+        313.85,
+        602.65
+      ],
+      "section": {
+        "block": "Madrigal to Matilda",
+        "provisionalFt": 26,
+        "readings": [
+          {
+            "id": 41827,
+            "year": 2025,
+            "widthFt": 26
+          }
+        ],
+        "access": [
+          {
+            "id": 9990794,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          41827
+        ],
+        "ways": [
+          9990794
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "bryanparkway-hubert",
+      "from": "bryanparkway-hubert-start",
+      "to": "bryanparkway-hubert-end",
+      "trace": [
+        [
+          9609.864,
+          -11050.575
+        ],
+        [
+          9837.097,
+          -11050.284
+        ],
+        [
+          10110.157,
+          -11049.956
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "Use typical nearby pavement, excluding the anomalous four feet at 6300 and wider 36 ft sections pending plans. Walks, grades and flow unknown.",
+      "stationFt": [
+        602.65,
+        1102.95
+      ],
+      "section": {
+        "block": "Matilda to Hubert",
+        "provisionalFt": 26,
+        "readings": [
+          {
+            "id": 41824,
+            "year": 2025,
+            "widthFt": 26
+          },
+          {
+            "id": 41825,
+            "year": 2025,
+            "widthFt": 36
+          }
+        ],
+        "access": [
+          {
+            "id": 9990794,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          41824,
+          41825
+        ],
+        "ways": [
+          9990794
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "bryanparkway-live-oak",
+      "from": "bryanparkway-live-oak-start",
+      "to": "bryanparkway-live-oak-end",
+      "trace": [
+        [
+          10110.157,
+          -11049.956
+        ],
+        [
+          10297.74,
+          -11049.702
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "Use typical nearby pavement, excluding the anomalous four feet at 6300 and wider 36 ft sections pending plans. Walks, grades and flow unknown.",
+      "stationFt": [
+        1102.95,
+        1290.53
+      ],
+      "section": {
+        "block": "Hubert to Live Oak",
+        "provisionalFt": 26,
+        "readings": [
+          {
+            "id": 29670,
+            "year": 2025,
+            "widthFt": 26
+          }
+        ],
+        "access": [
+          {
+            "id": 9990794,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          29670
+        ],
+        "ways": [
+          9990794
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "bryanparkway-beacon",
+      "from": "bryanparkway-beacon-start",
+      "to": "bryanparkway-beacon-end",
+      "trace": [
+        [
+          10297.74,
+          -11049.702
+        ],
+        [
+          10561.303,
+          -11049.01
+        ],
+        [
+          10721.07,
+          -11048.283
+        ],
+        [
+          10730.537,
+          -11049.629
+        ],
+        [
+          10741.356,
+          -11055.742
+        ],
+        [
+          10750.884,
+          -11064.22
+        ],
+        [
+          10838.759,
+          -11152.93
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "Use typical nearby pavement, excluding the anomalous four feet at 6300 and wider 36 ft sections pending plans. Walks, grades and flow unknown.",
+      "stationFt": [
+        1290.53,
+        1873.47
+      ],
+      "section": {
+        "block": "Live Oak to Beacon",
+        "provisionalFt": 26,
+        "readings": [
+          {
+            "id": 91460,
+            "year": 2025,
+            "widthFt": 26
+          },
+          {
+            "id": 29666,
+            "year": 2025,
+            "widthFt": 26
+          }
+        ],
+        "access": [
+          {
+            "id": 589744851,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          91460,
+          29666
+        ],
+        "ways": [
+          589744851
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "bryanparkway-glendale",
+      "from": "bryanparkway-glendale-start",
+      "to": "bryanparkway-glendale-end",
+      "trace": [
+        [
+          10838.759,
+          -11152.93
+        ],
+        [
+          11156.111,
+          -11463.198
+        ],
+        [
+          11356.634,
+          -11659.903
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "Use typical nearby pavement, excluding the anomalous four feet at 6300 and wider 36 ft sections pending plans. Walks, grades and flow unknown.",
+      "stationFt": [
+        1873.47,
+        2598.19
+      ],
+      "section": {
+        "block": "Beacon to Glendale",
+        "provisionalFt": 26,
+        "readings": [
+          {
+            "id": 44312,
+            "year": 2025,
+            "widthFt": 26
+          }
+        ],
+        "access": [
+          {
+            "id": 1123555261,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          44312
+        ],
+        "ways": [
+          1123555261
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "bryanparkway-skillman",
+      "from": "bryanparkway-skillman-start",
+      "to": "bryanparkway-skillman-end",
+      "trace": [
+        [
+          11356.634,
+          -11659.903
+        ],
+        [
+          11867.285,
+          -12165.093
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "Use typical nearby pavement, excluding the anomalous four feet at 6300 and wider 36 ft sections pending plans. Walks, grades and flow unknown.",
+      "stationFt": [
+        2598.19,
+        3316.51
+      ],
+      "section": {
+        "block": "Glendale to Skillman",
+        "provisionalFt": 26,
+        "readings": [
+          {
+            "id": 29193,
+            "year": 2025,
+            "widthFt": 26
+          }
+        ],
+        "access": [
+          {
+            "id": 1123555261,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          29193
+        ],
+        "ways": [
+          1123555261
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "bryanparkway-la-vista-west",
+      "from": "bryanparkway-la-vista-west-start",
+      "to": "bryanparkway-la-vista-west-end",
+      "trace": [
+        [
+          11867.285,
+          -12165.093
+        ],
+        [
+          12129.496,
+          -12417.979
+        ],
+        [
+          12247.738,
+          -12539.51
+        ],
+        [
+          12492.583,
+          -12780.752
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "Use typical nearby pavement, excluding the anomalous four feet at 6300 and wider 36 ft sections pending plans. Walks, grades and flow unknown.",
+      "stationFt": [
+        3316.51,
+        4194.08
+      ],
+      "section": {
+        "block": "Skillman to La Vista west",
+        "provisionalFt": 24,
+        "readings": [
+          {
+            "id": 65822,
+            "year": 2025,
+            "widthFt": 24
+          },
+          {
+            "id": 65823,
+            "year": 2025,
+            "widthFt": 4
+          }
+        ],
+        "access": [
+          {
+            "id": 1123555261,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          65822,
+          65823
+        ],
+        "ways": [
+          1123555261
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "bryanparkway-oram",
+      "from": "bryanparkway-oram-start",
+      "to": "bryanparkway-oram-end",
+      "trace": [
+        [
+          12571.483,
+          -12780.607
+        ],
+        [
+          12571.053,
+          -12986.336
+        ],
+        [
+          12573.819,
+          -13194.503
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "Use typical nearby pavement, excluding the anomalous four feet at 6300 and wider 36 ft sections pending plans. Walks, grades and flow unknown.",
+      "stationFt": [
+        4194.08,
+        4608
+      ],
+      "section": {
+        "block": "La Vista east to Oram",
+        "provisionalFt": 24,
+        "readings": [
+          {
+            "id": 93375,
+            "year": 2025,
+            "widthFt": 24
+          },
+          {
+            "id": 28792,
+            "year": 2025,
+            "widthFt": 24
+          }
+        ],
+        "access": [
+          {
+            "id": 9990792,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          93375,
+          28792
+        ],
+        "ways": [
+          9990792
+        ],
+        "cbd": []
+      }
+    }
+  ],
+  "gaps": [
+    {
+      "from": "bryanparkway-la-vista-west-end",
+      "to": "bryanparkway-oram-start",
+      "ft": 78.9,
+      "kind": "offset",
+      "source": "1930 guide p.2135 and ordinance index p.48",
+      "reason": "La Vista separates the diagonal approach from the northbound block. Check the accepted Linden to Oram plan before drawing the turn."
+    }
+  ]
+}

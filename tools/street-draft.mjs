@@ -9,6 +9,7 @@ import {compareStreet} from '../atlas/main-street.mjs'
 // Review only. Never allocate permanent IDs from a provisional graph limit.
 const [slug,dir='atlas/drafts']=process.argv.slice(2)
 const runs={
+ bryanparkway:[null],
  saner:[null],
  griffin:[null],
  skillman:[null],
@@ -95,7 +96,7 @@ const city=read('dallas'),osm=read('osm')
 const feet=vm.runInNewContext(fs.readFileSync('roadmap/registration.js','utf8')+';surveyFeet')
 const input=streetInputs(),{junctions}=compileStreets(input),g=input.network.graph
 const surveys=input.observations.filter(o=>o.name.toLowerCase().replace(/[. ]/g,'')===slug).sort((a,b)=>a.points[0][1]-b.points[0][1])
-assert.equal(surveys.length,slug==='griffin'?1:slug==='liveoak'?1:slug==='olive'?1:slug==='browder'?3:slug==='murphy'?2:slug==='kendall'?1:slug==='prather'?1:['brooklyn','burlington','eighth','hillcrest','marlborough','tremont','tyler','brandon','cantegral','tate','waverly','lancaster','paulus','prescott','exline','forney','fairview','marsalis','viaduct','gaston','beckley','abrams','hawkins','preston','sixth','abramsparkway','ross','maple','peak','henderson','skillman','saner','throckmorton','columbia','bishop','state','corinth','bryan','matilda','cedarsprings','colorado','colonial','lindsley','myrtle','seventh','cole','second','beacon','edgefield','jeffersonblvd','mckinney','exposition','parry','haskell','bowen','forest'].includes(slug)?0:slug==='stone'?1:slug==='lane'?1:slug==='parkavenue'?1:slug==='martin'?1:6)
+assert.equal(surveys.length,slug==='griffin'?1:slug==='liveoak'?1:slug==='olive'?1:slug==='browder'?3:slug==='murphy'?2:slug==='kendall'?1:slug==='prather'?1:['brooklyn','burlington','eighth','hillcrest','marlborough','tremont','tyler','brandon','cantegral','tate','waverly','lancaster','paulus','prescott','exline','forney','fairview','marsalis','viaduct','gaston','beckley','abrams','hawkins','preston','sixth','abramsparkway','ross','maple','peak','henderson','skillman','saner','bryanparkway','throckmorton','columbia','bishop','state','corinth','bryan','matilda','cedarsprings','colorado','colonial','lindsley','myrtle','seventh','cole','second','beacon','edgefield','jeffersonblvd','mckinney','exposition','parry','haskell','bowen','forest'].includes(slug)?0:slug==='stone'?1:slug==='lane'?1:slug==='parkavenue'?1:slug==='martin'?1:6)
 const segments=[],gaps=[],history=[]
 const distance=([x,y],[u,v])=>Math.hypot(x-u,y-v)
 const paulSource='1941 directory p. 1323 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1331/ . Compare 1944-45 p. 1436 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3209/ and 1955 p. 1609 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1603/'
@@ -2201,6 +2202,28 @@ if(slug==='saner'){
  }
 }
 
+
+function checkNarrowReadings(expected){
+ const selected=new Set(segments.flatMap(s=>s.ids))
+ const narrow=city.pavement.filter(p=>selected.has(p.sb_id)&&p.width_ft>0&&p.width_ft<10)
+ assert.deepEqual(narrow.map(p=>[p.sb_id,p.width_ft]).sort((a,b)=>a[0]-b[0]),expected,'Review narrow positive readings before setting carriageway widths')
+}
+if(slug==='bryanparkway'){
+ direction='Henderson east and northeast to La Vista, then north to Oram'
+ const src='1930 https://texashistory.unt.edu/ark:/67531/metapth806919/m1/2135/ and 1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1154/ . 1955 metapth806917/m1/1192/ at 6326. D35 routes 20 and 22. Ordinance index pp.24,37,48.'
+ const note='Follow Dallas corners. Verify both faces and 5300 start with the plat. Compare the 1947 work with March paving acceptances. Retain the surveyed Skillman crossing about 40 ft beyond the bus fit.'
+ pavementRun('Henderson',[['Greenville',44317],['Madrigal',41826],['Matilda',41827],['Hubert',41824,41825],['Live Oak',29670],['Beacon',91460,29666],['Glendale',44312],['Skillman',29193],['La Vista west',65822,65823]],src,note)
+ pavementRun('La Vista east',[['Oram',93375,28792]],src,'Use the Linden to Oram assessment and the 6414–6417 listings. Verify the offset and north end with acceptance plans.')
+ checkDraftSpan('Henderson','Oram',10)
+ checkSingleUse()
+ checkVertex('bryan','skillman',segments[7].trace.at(-1),41)
+ checkTargetYear([29193,29666,29670,41824,41825,41826,41827,44312,44317,91460])
+ checkNarrowReadings([[65823,4]])
+ for(const [i,s] of segments.entries()){
+  s.width=i<8?26:24
+  s.basis='Use typical nearby pavement, excluding the anomalous four feet at 6300 and wider 36 ft sections pending plans. Walks, grades and flow unknown.'
+ }
+}
 
 if(slug==='seventh'){
  direction='West from Beckley to Rosemont, then east from Patton to Denley'

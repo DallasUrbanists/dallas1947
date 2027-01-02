@@ -120,6 +120,6 @@ for(const slug of ['cedarsprings','harwood']){
  assert(connected(paths,from,to),slug+' missing map connection')
  assert(row.sections.every((s,i)=>!i||distance(s.points[0],row.sections[i-1].points.at(-1))===0),slug)
 }
-assert(roads.some(f=>f.name==='Bryan Pkwy'))
+assert(city.objects.some(f=>f.name==='Bryan Pkwy'&&f.streetTitle==='Bryan Parkway'))
 assert(roads.some(f=>f.name==='Lemmon approach'&&String(f.paths[0][0])==='156,-10577'))
 console.log(rows.length,'drafts,',sections,'sections,',breaks,'reviewed breaks')

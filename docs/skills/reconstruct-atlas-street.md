@@ -483,3 +483,7 @@ Use checkDisplacedPair with two distinct survey IDs starting at the same crossin
 ### Verify the seam before fitting a bus turn
 
 Check the raw end of the arriving block against the start of the median record before changing either point. Bound the adjustment to the bus turn, then use the same corner for both sections. On Saner only 62526 carries zero width in the selected run. Check the construction years of the other pieces separately so a divider cannot obscure the date of the surrounding work.
+
+### Review narrow positive widths
+
+Run checkNarrowReadings on the selected pavement IDs. Bryan Parkway 65823 reads four feet, yet the directory continues past La Vista. Check the width separately from the 78.90 ft offset to 93375. Use a nearby block provisionally until a paving plan establishes the section.

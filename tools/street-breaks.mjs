@@ -3,6 +3,9 @@ import assert from 'node:assert/strict'
 // Review in travel order. A gap measures the separation of the saved controls,
 // never mileage on the street. See docs/atlas-street-continuity.md for the plates.
 const reviewed={
+ bryanparkway:[
+  ['bryanparkway-la-vista-west','bryanparkway-oram',78.9,'offset','1930 guide p.2135 and ordinance index p.48','La Vista separates the diagonal approach from the northbound block. Check the accepted Linden to Oram plan before drawing the turn.']
+ ],
  henderson:[
   ['henderson-junius','henderson-bryan-parkway',2582.56,'separate runs','1936 scan 1623, east-henderson and estimate-58094bb1e79e23','Listings jump from 616 to 1520. Check both ends and the intervening Munger Place plats before drawing a connection.']
  ],
