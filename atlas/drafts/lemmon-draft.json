@@ -1,0 +1,5630 @@
+{
+  "review": [],
+  "unmatched": {
+    "pavement": [
+      29950,
+      30044,
+      92353,
+      30021,
+      29857,
+      30101,
+      30125,
+      30102,
+      29494,
+      30129,
+      62552,
+      62548,
+      63317,
+      62549,
+      62550,
+      62551,
+      29994,
+      44343,
+      29828,
+      44342,
+      44346,
+      44209,
+      44213,
+      44208,
+      44210,
+      44206,
+      29489,
+      30015,
+      30010,
+      87148,
+      88211,
+      29802,
+      45117,
+      42173,
+      60060,
+      46288,
+      46231,
+      45533,
+      28603,
+      64475,
+      109622,
+      46102,
+      46042,
+      60777,
+      46036,
+      45975,
+      45940,
+      45902,
+      45720,
+      45781,
+      45606,
+      45540,
+      24222,
+      24910,
+      24911,
+      104124,
+      104125,
+      24815,
+      84855,
+      21339,
+      103923,
+      21430,
+      21303,
+      21121,
+      82791,
+      86265,
+      83663,
+      21114,
+      21330,
+      21269,
+      21257,
+      21012,
+      20944,
+      21079,
+      92354,
+      21163,
+      20988,
+      86274,
+      86271,
+      86270,
+      21107,
+      21097,
+      22203,
+      22204,
+      86275,
+      22042,
+      22039,
+      22040,
+      22035,
+      22036,
+      22032,
+      20781,
+      20824,
+      20819,
+      20761,
+      102391,
+      20689,
+      24367,
+      21926,
+      97781,
+      97784,
+      20617,
+      20580,
+      20408,
+      87199,
+      97786,
+      97785,
+      87200,
+      97788,
+      87201,
+      119864,
+      20405,
+      20417,
+      26045,
+      103927,
+      103925,
+      21855,
+      20250,
+      103929,
+      103931,
+      20240,
+      103933,
+      20075,
+      21632,
+      103935,
+      109618,
+      83482,
+      82660,
+      83381,
+      82658,
+      19923,
+      23838,
+      115691,
+      24407,
+      24403,
+      110067,
+      116720,
+      20035,
+      23410,
+      23779,
+      110069,
+      24217,
+      24387,
+      23802,
+      24102,
+      28251,
+      110070,
+      28421,
+      113614,
+      28419,
+      28220,
+      19172,
+      19001,
+      19149,
+      90475,
+      19232,
+      19114,
+      19347,
+      19434,
+      110074,
+      19127,
+      18849,
+      19369,
+      22879,
+      113618,
+      113615,
+      28164,
+      24676,
+      110072,
+      113619,
+      24729,
+      24728,
+      101126,
+      19099,
+      101125,
+      19000,
+      19193,
+      28165,
+      19245,
+      90474,
+      19116,
+      19349,
+      19130,
+      18802,
+      19433,
+      21706,
+      24731,
+      113617,
+      113616,
+      110073,
+      24730,
+      113620,
+      101127,
+      24498,
+      24261,
+      18808,
+      19048,
+      19027,
+      101132,
+      18907,
+      101131,
+      18592,
+      113622,
+      18739,
+      113623,
+      101128,
+      18591,
+      101133,
+      101129,
+      18908,
+      18925,
+      101130,
+      113621,
+      18741,
+      21966,
+      21967,
+      117719,
+      101134,
+      117720,
+      101135,
+      101138,
+      101137,
+      101136,
+      113625,
+      113624,
+      21965,
+      18351,
+      17580,
+      23759,
+      28229,
+      101139,
+      17777,
+      18331,
+      101141,
+      17855,
+      24234,
+      17949,
+      101140,
+      18295,
+      18333,
+      102774,
+      102776,
+      102775,
+      102777,
+      17677,
+      17679,
+      102778,
+      102779,
+      86662,
+      17661,
+      108838,
+      17510,
+      102782,
+      17253,
+      101145,
+      102786,
+      17279,
+      86660,
+      102784,
+      101143,
+      17551,
+      17448,
+      101144,
+      17662,
+      16842,
+      102785,
+      86661,
+      108836,
+      102780,
+      102781,
+      17596,
+      16904,
+      102783,
+      25765,
+      17281,
+      17342,
+      86659,
+      101142,
+      17450,
+      16844,
+      102787,
+      16906,
+      102788,
+      108840,
+      108835,
+      25635,
+      108832,
+      16822,
+      113611,
+      108834,
+      16694,
+      21824,
+      108839,
+      21823,
+      16817,
+      108837,
+      108831,
+      16826,
+      113612,
+      108833,
+      16776
+    ],
+    "ways": [
+      10008795,
+      419760587,
+      572346060,
+      90990801,
+      90990581,
+      572346061,
+      599564600,
+      10008792,
+      983193027,
+      924139876,
+      924139877,
+      1472550822,
+      1472550825,
+      599564599,
+      26329298,
+      425717448,
+      10007608,
+      1055302822,
+      753752345,
+      954926546
+    ],
+    "cbd": []
+  },
+  "target": "1947-03-02",
+  "status": "in-progress",
+  "direction": "Central northwest to Northwest Highway and the Webb Chapel fork",
+  "units": "Atlas feet for traces. Grid offsets in metres. Grid profiles are provisional.",
+  "history": [
+    {
+      "id": "lemmon-howell",
+      "sheets": "1934–35 https://texashistory.unt.edu/ark:/67531/metapth806916/m1/1809/ and 1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1233/ . Crown Hill 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/3479/ . Ordinance index pp.27,38,42,65,110,118,122,158,190. D35 bus 28.",
+      "note": "Use the southbound survey in increasing address order. Exclude the later East bypass, Haskell connection and parallel lanes. Check both faces against pre-widening plats. Modern names locate sections only.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "lemmon-oak-grove",
+      "sheets": "1934–35 https://texashistory.unt.edu/ark:/67531/metapth806916/m1/1809/ and 1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1233/ . Crown Hill 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/3479/ . Ordinance index pp.27,38,42,65,110,118,122,158,190. D35 bus 28.",
+      "note": "Use the southbound survey in increasing address order. Exclude the later East bypass, Haskell connection and parallel lanes. Check both faces against pre-widening plats. Modern names locate sections only.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "lemmon-noble",
+      "sheets": "1934–35 https://texashistory.unt.edu/ark:/67531/metapth806916/m1/1809/ and 1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1233/ . Crown Hill 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/3479/ . Ordinance index pp.27,38,42,65,110,118,122,158,190. D35 bus 28.",
+      "note": "Use the southbound survey in increasing address order. Exclude the later East bypass, Haskell connection and parallel lanes. Check both faces against pre-widening plats. Modern names locate sections only.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "lemmon-mckinney",
+      "sheets": "1934–35 https://texashistory.unt.edu/ark:/67531/metapth806916/m1/1809/ and 1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1233/ . Crown Hill 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/3479/ . Ordinance index pp.27,38,42,65,110,118,122,158,190. D35 bus 28.",
+      "note": "Use the southbound survey in increasing address order. Exclude the later East bypass, Haskell connection and parallel lanes. Check both faces against pre-widening plats. Modern names locate sections only.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "lemmon-cole-south",
+      "sheets": "1934–35 https://texashistory.unt.edu/ark:/67531/metapth806916/m1/1809/ and 1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1233/ . Crown Hill 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/3479/ . Ordinance index pp.27,38,42,65,110,118,122,158,190. D35 bus 28.",
+      "note": "Use the southbound survey in increasing address order. Exclude the later East bypass, Haskell connection and parallel lanes. Check both faces against pre-widening plats. Modern names locate sections only.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "lemmon-cole-north",
+      "sheets": "1934–35 https://texashistory.unt.edu/ark:/67531/metapth806916/m1/1809/ and 1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1233/ . Crown Hill 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/3479/ . Ordinance index pp.27,38,42,65,110,118,122,158,190. D35 bus 28.",
+      "note": "Use the southbound survey in increasing address order. Exclude the later East bypass, Haskell connection and parallel lanes. Check both faces against pre-widening plats. Modern names locate sections only. Fit the Cole transfer to both streetcar turns, within four feet of the survey.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "lemmon-travis",
+      "sheets": "1934–35 https://texashistory.unt.edu/ark:/67531/metapth806916/m1/1809/ and 1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1233/ . Crown Hill 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/3479/ . Ordinance index pp.27,38,42,65,110,118,122,158,190. D35 bus 28.",
+      "note": "Use the southbound survey in increasing address order. Exclude the later East bypass, Haskell connection and parallel lanes. Check both faces against pre-widening plats. Modern names locate sections only.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "lemmon-turtle-creek",
+      "sheets": "1934–35 https://texashistory.unt.edu/ark:/67531/metapth806916/m1/1809/ and 1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1233/ . Crown Hill 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/3479/ . Ordinance index pp.27,38,42,65,110,118,122,158,190. D35 bus 28.",
+      "note": "Use the southbound survey in increasing address order. Exclude the later East bypass, Haskell connection and parallel lanes. Check both faces against pre-widening plats. Modern names locate sections only.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "lemmon-welborn",
+      "sheets": "1934–35 https://texashistory.unt.edu/ark:/67531/metapth806916/m1/1809/ and 1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1233/ . Crown Hill 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/3479/ . Ordinance index pp.27,38,42,65,110,118,122,158,190. D35 bus 28.",
+      "note": "Use the southbound survey in increasing address order. Exclude the later East bypass, Haskell connection and parallel lanes. Check both faces against pre-widening plats. Modern names locate sections only.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "lemmon-oak-lawn",
+      "sheets": "1934–35 https://texashistory.unt.edu/ark:/67531/metapth806916/m1/1809/ and 1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1233/ . Crown Hill 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/3479/ . Ordinance index pp.27,38,42,65,110,118,122,158,190. D35 bus 28.",
+      "note": "Use the southbound survey in increasing address order. Exclude the later East bypass, Haskell connection and parallel lanes. Check both faces against pre-widening plats. Modern names locate sections only.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "lemmon-reagan",
+      "sheets": "1934–35 https://texashistory.unt.edu/ark:/67531/metapth806916/m1/1809/ and 1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1233/ . Crown Hill 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/3479/ . Ordinance index pp.27,38,42,65,110,118,122,158,190. D35 bus 28.",
+      "note": "Use the southbound survey in increasing address order. Exclude the later East bypass, Haskell connection and parallel lanes. Check both faces against pre-widening plats. Modern names locate sections only.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "lemmon-throckmorton",
+      "sheets": "1934–35 https://texashistory.unt.edu/ark:/67531/metapth806916/m1/1809/ and 1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1233/ . Crown Hill 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/3479/ . Ordinance index pp.27,38,42,65,110,118,122,158,190. D35 bus 28.",
+      "note": "Use the southbound survey in increasing address order. Exclude the later East bypass, Haskell connection and parallel lanes. Check both faces against pre-widening plats. Modern names locate sections only.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "lemmon-knight",
+      "sheets": "1934–35 https://texashistory.unt.edu/ark:/67531/metapth806916/m1/1809/ and 1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1233/ . Crown Hill 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/3479/ . Ordinance index pp.27,38,42,65,110,118,122,158,190. D35 bus 28.",
+      "note": "Use the southbound survey in increasing address order. Exclude the later East bypass, Haskell connection and parallel lanes. Check both faces against pre-widening plats. Modern names locate sections only.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "lemmon-douglas",
+      "sheets": "1934–35 https://texashistory.unt.edu/ark:/67531/metapth806916/m1/1809/ and 1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1233/ . Crown Hill 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/3479/ . Ordinance index pp.27,38,42,65,110,118,122,158,190. D35 bus 28.",
+      "note": "Use the southbound survey in increasing address order. Exclude the later East bypass, Haskell connection and parallel lanes. Check both faces against pre-widening plats. Modern names locate sections only.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "lemmon-wycliff",
+      "sheets": "1934–35 https://texashistory.unt.edu/ark:/67531/metapth806916/m1/1809/ and 1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1233/ . Crown Hill 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/3479/ . Ordinance index pp.27,38,42,65,110,118,122,158,190. D35 bus 28.",
+      "note": "Use the southbound survey in increasing address order. Exclude the later East bypass, Haskell connection and parallel lanes. Check both faces against pre-widening plats. Modern names locate sections only.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "lemmon-herschel",
+      "sheets": "1934–35 https://texashistory.unt.edu/ark:/67531/metapth806916/m1/1809/ and 1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1233/ . Crown Hill 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/3479/ . Ordinance index pp.27,38,42,65,110,118,122,158,190. D35 bus 28.",
+      "note": "Use the southbound survey in increasing address order. Exclude the later East bypass, Haskell connection and parallel lanes. Check both faces against pre-widening plats. Modern names locate sections only.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "lemmon-prescott",
+      "sheets": "1934–35 https://texashistory.unt.edu/ark:/67531/metapth806916/m1/1809/ and 1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1233/ . Crown Hill 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/3479/ . Ordinance index pp.27,38,42,65,110,118,122,158,190. D35 bus 28.",
+      "note": "Use the southbound survey in increasing address order. Exclude the later East bypass, Haskell connection and parallel lanes. Check both faces against pre-widening plats. Modern names locate sections only.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "lemmon-hawthorne",
+      "sheets": "1934–35 https://texashistory.unt.edu/ark:/67531/metapth806916/m1/1809/ and 1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1233/ . Crown Hill 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/3479/ . Ordinance index pp.27,38,42,65,110,118,122,158,190. D35 bus 28.",
+      "note": "Use the southbound survey in increasing address order. Exclude the later East bypass, Haskell connection and parallel lanes. Check both faces against pre-widening plats. Modern names locate sections only.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "lemmon-cotton-belt-vicinity",
+      "sheets": "1934–35 https://texashistory.unt.edu/ark:/67531/metapth806916/m1/1809/ and 1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1233/ . Crown Hill 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/3479/ . Ordinance index pp.27,38,42,65,110,118,122,158,190. D35 bus 28.",
+      "note": "Use the southbound survey in increasing address order. Exclude the later East bypass, Haskell connection and parallel lanes. Check both faces against pre-widening plats. Modern names locate sections only. Replace the tollway with the Cotton Belt crossing only after checking rail grade.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "lemmon-kings",
+      "sheets": "1934–35 https://texashistory.unt.edu/ark:/67531/metapth806916/m1/1809/ and 1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1233/ . Crown Hill 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/3479/ . Ordinance index pp.27,38,42,65,110,118,122,158,190. D35 bus 28.",
+      "note": "Use the southbound survey in increasing address order. Exclude the later East bypass, Haskell connection and parallel lanes. Check both faces against pre-widening plats. Modern names locate sections only.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "lemmon-westside",
+      "sheets": "1934–35 https://texashistory.unt.edu/ark:/67531/metapth806916/m1/1809/ and 1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1233/ . Crown Hill 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/3479/ . Ordinance index pp.27,38,42,65,110,118,122,158,190. D35 bus 28.",
+      "note": "Use the southbound survey in increasing address order. Exclude the later East bypass, Haskell connection and parallel lanes. Check both faces against pre-widening plats. Modern names locate sections only.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "lemmon-mahanna",
+      "sheets": "1934–35 https://texashistory.unt.edu/ark:/67531/metapth806916/m1/1809/ and 1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1233/ . Crown Hill 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/3479/ . Ordinance index pp.27,38,42,65,110,118,122,158,190. D35 bus 28.",
+      "note": "Use the southbound survey in increasing address order. Exclude the later East bypass, Haskell connection and parallel lanes. Check both faces against pre-widening plats. Modern names locate sections only.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "lemmon-wheeler",
+      "sheets": "1934–35 https://texashistory.unt.edu/ark:/67531/metapth806916/m1/1809/ and 1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1233/ . Crown Hill 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/3479/ . Ordinance index pp.27,38,42,65,110,118,122,158,190. D35 bus 28.",
+      "note": "Use the southbound survey in increasing address order. Exclude the later East bypass, Haskell connection and parallel lanes. Check both faces against pre-widening plats. Modern names locate sections only.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "lemmon-cedarplaza",
+      "sheets": "1934–35 https://texashistory.unt.edu/ark:/67531/metapth806916/m1/1809/ and 1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1233/ . Crown Hill 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/3479/ . Ordinance index pp.27,38,42,65,110,118,122,158,190. D35 bus 28.",
+      "note": "Use the southbound survey in increasing address order. Exclude the later East bypass, Haskell connection and parallel lanes. Check both faces against pre-widening plats. Modern names locate sections only.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "lemmon-miles",
+      "sheets": "1934–35 https://texashistory.unt.edu/ark:/67531/metapth806916/m1/1809/ and 1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1233/ . Crown Hill 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/3479/ . Ordinance index pp.27,38,42,65,110,118,122,158,190. D35 bus 28.",
+      "note": "Use the southbound survey in increasing address order. Exclude the later East bypass, Haskell connection and parallel lanes. Check both faces against pre-widening plats. Modern names locate sections only.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "lemmon-hudnall",
+      "sheets": "1934–35 https://texashistory.unt.edu/ark:/67531/metapth806916/m1/1809/ and 1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1233/ . Crown Hill 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/3479/ . Ordinance index pp.27,38,42,65,110,118,122,158,190. D35 bus 28.",
+      "note": "Use the southbound survey in increasing address order. Exclude the later East bypass, Haskell connection and parallel lanes. Check both faces against pre-widening plats. Modern names locate sections only.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "lemmon-dorothy",
+      "sheets": "1934–35 https://texashistory.unt.edu/ark:/67531/metapth806916/m1/1809/ and 1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1233/ . Crown Hill 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/3479/ . Ordinance index pp.27,38,42,65,110,118,122,158,190. D35 bus 28.",
+      "note": "Use the southbound survey in increasing address order. Exclude the later East bypass, Haskell connection and parallel lanes. Check both faces against pre-widening plats. Modern names locate sections only.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "lemmon-south-versailles",
+      "sheets": "1934–35 https://texashistory.unt.edu/ark:/67531/metapth806916/m1/1809/ and 1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1233/ . Crown Hill 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/3479/ . Ordinance index pp.27,38,42,65,110,118,122,158,190. D35 bus 28.",
+      "note": "Use the southbound survey in increasing address order. Exclude the later East bypass, Haskell connection and parallel lanes. Check both faces against pre-widening plats. Modern names locate sections only.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "lemmon-hedgerow",
+      "sheets": "1934–35 https://texashistory.unt.edu/ark:/67531/metapth806916/m1/1809/ and 1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1233/ . Crown Hill 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/3479/ . Ordinance index pp.27,38,42,65,110,118,122,158,190. D35 bus 28.",
+      "note": "Use the southbound survey in increasing address order. Exclude the later East bypass, Haskell connection and parallel lanes. Check both faces against pre-widening plats. Modern names locate sections only.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "lemmon-north-versailles",
+      "sheets": "1934–35 https://texashistory.unt.edu/ark:/67531/metapth806916/m1/1809/ and 1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1233/ . Crown Hill 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/3479/ . Ordinance index pp.27,38,42,65,110,118,122,158,190. D35 bus 28.",
+      "note": "Use the southbound survey in increasing address order. Exclude the later East bypass, Haskell connection and parallel lanes. Check both faces against pre-widening plats. Modern names locate sections only.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "lemmon-inwood",
+      "sheets": "1934–35 https://texashistory.unt.edu/ark:/67531/metapth806916/m1/1809/ and 1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1233/ . Crown Hill 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/3479/ . Ordinance index pp.27,38,42,65,110,118,122,158,190. D35 bus 28.",
+      "note": "Use the southbound survey in increasing address order. Exclude the later East bypass, Haskell connection and parallel lanes. Check both faces against pre-widening plats. Modern names locate sections only.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "lemmon-atwell",
+      "sheets": "1934–35 https://texashistory.unt.edu/ark:/67531/metapth806916/m1/1809/ and 1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1233/ . Crown Hill 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/3479/ . Ordinance index pp.27,38,42,65,110,118,122,158,190. D35 bus 28.",
+      "note": "Use the southbound survey in increasing address order. Exclude the later East bypass, Haskell connection and parallel lanes. Check both faces against pre-widening plats. Modern names locate sections only.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "lemmon-haggar",
+      "sheets": "1934–35 https://texashistory.unt.edu/ark:/67531/metapth806916/m1/1809/ and 1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1233/ . Crown Hill 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/3479/ . Ordinance index pp.27,38,42,65,110,118,122,158,190. D35 bus 28.",
+      "note": "Use the southbound survey in increasing address order. Exclude the later East bypass, Haskell connection and parallel lanes. Check both faces against pre-widening plats. Modern names locate sections only.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "lemmon-manor",
+      "sheets": "1934–35 https://texashistory.unt.edu/ark:/67531/metapth806916/m1/1809/ and 1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1233/ . Crown Hill 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/3479/ . Ordinance index pp.27,38,42,65,110,118,122,158,190. D35 bus 28.",
+      "note": "Use the southbound survey in increasing address order. Exclude the later East bypass, Haskell connection and parallel lanes. Check both faces against pre-widening plats. Modern names locate sections only.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "lemmon-mockingbird",
+      "sheets": "1934–35 https://texashistory.unt.edu/ark:/67531/metapth806916/m1/1809/ and 1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1233/ . Crown Hill 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/3479/ . Ordinance index pp.27,38,42,65,110,118,122,158,190. D35 bus 28.",
+      "note": "Use the southbound survey in increasing address order. Exclude the later East bypass, Haskell connection and parallel lanes. Check both faces against pre-widening plats. Modern names locate sections only.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "lemmon-tyree",
+      "sheets": "1934–35 https://texashistory.unt.edu/ark:/67531/metapth806916/m1/1809/ and 1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1233/ . Crown Hill 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/3479/ . Ordinance index pp.27,38,42,65,110,118,122,158,190. D35 bus 28.",
+      "note": "Use the southbound survey in increasing address order. Exclude the later East bypass, Haskell connection and parallel lanes. Check both faces against pre-widening plats. Modern names locate sections only.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "lemmon-savage",
+      "sheets": "1934–35 https://texashistory.unt.edu/ark:/67531/metapth806916/m1/1809/ and 1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1233/ . Crown Hill 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/3479/ . Ordinance index pp.27,38,42,65,110,118,122,158,190. D35 bus 28.",
+      "note": "Use the southbound survey in increasing address order. Exclude the later East bypass, Haskell connection and parallel lanes. Check both faces against pre-widening plats. Modern names locate sections only.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "lemmon-airdrome",
+      "sheets": "1934–35 https://texashistory.unt.edu/ark:/67531/metapth806916/m1/1809/ and 1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1233/ . Crown Hill 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/3479/ . Ordinance index pp.27,38,42,65,110,118,122,158,190. D35 bus 28.",
+      "note": "Use the southbound survey in increasing address order. Exclude the later East bypass, Haskell connection and parallel lanes. Check both faces against pre-widening plats. Modern names locate sections only.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "lemmon-university",
+      "sheets": "1934–35 https://texashistory.unt.edu/ark:/67531/metapth806916/m1/1809/ and 1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1233/ . Crown Hill 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/3479/ . Ordinance index pp.27,38,42,65,110,118,122,158,190. D35 bus 28.",
+      "note": "Use the southbound survey in increasing address order. Exclude the later East bypass, Haskell connection and parallel lanes. Check both faces against pre-widening plats. Modern names locate sections only.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "lemmon-bluffview",
+      "sheets": "1934–35 https://texashistory.unt.edu/ark:/67531/metapth806916/m1/1809/ and 1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1233/ . Crown Hill 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/3479/ . Ordinance index pp.27,38,42,65,110,118,122,158,190. D35 bus 28.",
+      "note": "Use the southbound survey in increasing address order. Exclude the later East bypass, Haskell connection and parallel lanes. Check both faces against pre-widening plats. Modern names locate sections only.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "lemmon-lovers",
+      "sheets": "1934–35 https://texashistory.unt.edu/ark:/67531/metapth806916/m1/1809/ and 1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1233/ . Crown Hill 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/3479/ . Ordinance index pp.27,38,42,65,110,118,122,158,190. D35 bus 28.",
+      "note": "Use the southbound survey in increasing address order. Exclude the later East bypass, Haskell connection and parallel lanes. Check both faces against pre-widening plats. Modern names locate sections only. Check the lost Midway tie and Love Field entrance on airport plans.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "lemmon-crest-haven",
+      "sheets": "1934–35 https://texashistory.unt.edu/ark:/67531/metapth806916/m1/1809/ and 1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1233/ . Crown Hill 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/3479/ . Ordinance index pp.27,38,42,65,110,118,122,158,190. D35 bus 28.",
+      "note": "Use the southbound survey in increasing address order. Exclude the later East bypass, Haskell connection and parallel lanes. Check both faces against pre-widening plats. Modern names locate sections only.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "lemmon-george-coker",
+      "sheets": "1934–35 https://texashistory.unt.edu/ark:/67531/metapth806916/m1/1809/ and 1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1233/ . Crown Hill 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/3479/ . Ordinance index pp.27,38,42,65,110,118,122,158,190. D35 bus 28.",
+      "note": "Use the southbound survey in increasing address order. Exclude the later East bypass, Haskell connection and parallel lanes. Check both faces against pre-widening plats. Modern names locate sections only.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "lemmon-capps",
+      "sheets": "1934–35 https://texashistory.unt.edu/ark:/67531/metapth806916/m1/1809/ and 1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1233/ . Crown Hill 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/3479/ . Ordinance index pp.27,38,42,65,110,118,122,158,190. D35 bus 28.",
+      "note": "Use the southbound survey in increasing address order. Exclude the later East bypass, Haskell connection and parallel lanes. Check both faces against pre-widening plats. Modern names locate sections only.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "lemmon-shorecrest",
+      "sheets": "1934–35 https://texashistory.unt.edu/ark:/67531/metapth806916/m1/1809/ and 1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1233/ . Crown Hill 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/3479/ . Ordinance index pp.27,38,42,65,110,118,122,158,190. D35 bus 28.",
+      "note": "Use the southbound survey in increasing address order. Exclude the later East bypass, Haskell connection and parallel lanes. Check both faces against pre-widening plats. Modern names locate sections only.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "lemmon-northwest-highway",
+      "sheets": "1934–35 https://texashistory.unt.edu/ark:/67531/metapth806916/m1/1809/ and 1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1233/ . Crown Hill 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/3479/ . Ordinance index pp.27,38,42,65,110,118,122,158,190. D35 bus 28.",
+      "note": "Use the southbound survey in increasing address order. Exclude the later East bypass, Haskell connection and parallel lanes. Check both faces against pre-widening plats. Modern names locate sections only.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "lemmon-el-centro",
+      "sheets": "1934–35 https://texashistory.unt.edu/ark:/67531/metapth806916/m1/1809/ and 1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1233/ . Crown Hill 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/3479/ . Ordinance index pp.27,38,42,65,110,118,122,158,190. D35 bus 28.",
+      "note": "Follow the later Webb Chapel Road survey to the 9718 cemetery frontage. The 1941 guide places stables beyond the turn. Verify the northern name boundary on county maps.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "lemmon-almazan",
+      "sheets": "1934–35 https://texashistory.unt.edu/ark:/67531/metapth806916/m1/1809/ and 1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1233/ . Crown Hill 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/3479/ . Ordinance index pp.27,38,42,65,110,118,122,158,190. D35 bus 28.",
+      "note": "Follow the later Webb Chapel Road survey to the 9718 cemetery frontage. The 1941 guide places stables beyond the turn. Verify the northern name boundary on county maps.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "lemmon-larga",
+      "sheets": "1934–35 https://texashistory.unt.edu/ark:/67531/metapth806916/m1/1809/ and 1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1233/ . Crown Hill 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/3479/ . Ordinance index pp.27,38,42,65,110,118,122,158,190. D35 bus 28.",
+      "note": "Follow the later Webb Chapel Road survey to the 9718 cemetery frontage. The 1941 guide places stables beyond the turn. Verify the northern name boundary on county maps.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "lemmon-crown-hill",
+      "sheets": "1934–35 https://texashistory.unt.edu/ark:/67531/metapth806916/m1/1809/ and 1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1233/ . Crown Hill 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/3479/ . Ordinance index pp.27,38,42,65,110,118,122,158,190. D35 bus 28.",
+      "note": "Follow the later Webb Chapel Road survey to the 9718 cemetery frontage. The 1941 guide places stables beyond the turn. Verify the northern name boundary on county maps.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "lemmon-storey",
+      "sheets": "1934–35 https://texashistory.unt.edu/ark:/67531/metapth806916/m1/1809/ and 1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1233/ . Crown Hill 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/3479/ . Ordinance index pp.27,38,42,65,110,118,122,158,190. D35 bus 28.",
+      "note": "Follow the later Webb Chapel Road survey to the 9718 cemetery frontage. The 1941 guide places stables beyond the turn. Verify the northern name boundary on county maps.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "lemmon-webb-chapel-fork",
+      "sheets": "1934–35 https://texashistory.unt.edu/ark:/67531/metapth806916/m1/1809/ and 1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1233/ . Crown Hill 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/3479/ . Ordinance index pp.27,38,42,65,110,118,122,158,190. D35 bus 28.",
+      "note": "Follow the later Webb Chapel Road survey to the 9718 cemetery frontage. The 1941 guide places stables beyond the turn. Verify the northern name boundary on county maps.",
+      "measured1947WidthFt": null
+    }
+  ],
+  "segments": [
+    {
+      "id": "lemmon-howell",
+      "from": "lemmon-howell-start",
+      "to": "lemmon-howell-end",
+      "trace": [
+        [
+          1922.735,
+          -9435.852
+        ],
+        [
+          1696.271,
+          -9552.289
+        ],
+        [
+          1641.468,
+          -9574.63
+        ],
+        [
+          1606.459,
+          -9584.527
+        ],
+        [
+          1539.577,
+          -9593.114
+        ],
+        [
+          1479.765,
+          -9597.153
+        ],
+        [
+          1370.989,
+          -9602.284
+        ],
+        [
+          1286.403,
+          -9606.868
+        ],
+        [
+          1226.529,
+          -9611.126
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "Use the Howell approach as a temporary width. Later divided arms and zero-width median records do not establish old widths, walks or flow.",
+      "stationFt": [
+        0,
+        731.22
+      ],
+      "section": {
+        "block": "Central vicinity to Howell",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 44203,
+            "year": 2025,
+            "widthFt": 33
+          },
+          {
+            "id": 30037,
+            "year": 2025,
+            "widthFt": 40
+          }
+        ],
+        "access": [
+          {
+            "id": 10008774,
+            "type": "secondary"
+          },
+          {
+            "id": 576607777,
+            "type": "secondary"
+          },
+          {
+            "id": 26329297,
+            "type": "secondary"
+          },
+          {
+            "id": 599564595,
+            "type": "secondary"
+          },
+          {
+            "id": 9998557,
+            "type": "secondary"
+          },
+          {
+            "id": 419536230,
+            "type": "secondary"
+          },
+          {
+            "id": 871356646,
+            "type": "secondary"
+          },
+          {
+            "id": 871356647,
+            "type": "secondary"
+          },
+          {
+            "id": 1159775449,
+            "type": "secondary"
+          },
+          {
+            "id": 10008798,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          44203,
+          30037
+        ],
+        "ways": [
+          10008774,
+          576607777,
+          26329297,
+          599564595,
+          9998557,
+          419536230,
+          871356646,
+          871356647,
+          1159775449,
+          10008798
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "lemmon-oak-grove",
+      "from": "lemmon-oak-grove-start",
+      "to": "lemmon-oak-grove-end",
+      "trace": [
+        [
+          1226.529,
+          -9611.126
+        ],
+        [
+          1192.442,
+          -9612.836
+        ],
+        [
+          1161.553,
+          -9617.639
+        ],
+        [
+          1129.249,
+          -9626.845
+        ],
+        [
+          1093.441,
+          -9640.38
+        ],
+        [
+          1061.291,
+          -9658.901
+        ],
+        [
+          1032.829,
+          -9680.26
+        ],
+        [
+          1016.355,
+          -9695.324
+        ],
+        [
+          965.978,
+          -9742.881
+        ],
+        [
+          867.13,
+          -9841.743
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "Use the Howell approach as a temporary width. Later divided arms and zero-width median records do not establish old widths, walks or flow.",
+      "stationFt": [
+        731.22,
+        1172.57
+      ],
+      "section": {
+        "block": "Howell to Oak Grove",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 29962,
+            "year": 2025,
+            "widthFt": 40
+          },
+          {
+            "id": 89599,
+            "year": 2025,
+            "widthFt": 40
+          }
+        ],
+        "access": [
+          {
+            "id": 9998557,
+            "type": "secondary"
+          },
+          {
+            "id": 10008798,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          29962,
+          89599
+        ],
+        "ways": [
+          9998557,
+          10008798
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "lemmon-noble",
+      "from": "lemmon-noble-start",
+      "to": "lemmon-noble-end",
+      "trace": [
+        [
+          867.13,
+          -9841.743
+        ],
+        [
+          727.004,
+          -9986.561
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "Use the Howell approach as a temporary width. Later divided arms and zero-width median records do not establish old widths, walks or flow.",
+      "stationFt": [
+        1172.57,
+        1374.08
+      ],
+      "section": {
+        "block": "Oak Grove to Noble",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 46368,
+            "year": 2025,
+            "widthFt": 40
+          }
+        ],
+        "access": [
+          {
+            "id": 9998557,
+            "type": "secondary"
+          },
+          {
+            "id": 419536229,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          46368
+        ],
+        "ways": [
+          9998557,
+          419536229
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "lemmon-mckinney",
+      "from": "lemmon-mckinney-start",
+      "to": "lemmon-mckinney-end",
+      "trace": [
+        [
+          727.004,
+          -9986.561
+        ],
+        [
+          441.218,
+          -10282.347
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "Use the Howell approach as a temporary width. Later divided arms and zero-width median records do not establish old widths, walks or flow.",
+      "stationFt": [
+        1374.08,
+        1785.38
+      ],
+      "section": {
+        "block": "Noble to McKinney",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 46358,
+            "year": 2025,
+            "widthFt": 40
+          }
+        ],
+        "access": [
+          {
+            "id": 9998557,
+            "type": "secondary"
+          },
+          {
+            "id": 871211772,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          46358
+        ],
+        "ways": [
+          9998557,
+          871211772
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "lemmon-cole-south",
+      "from": "lemmon-cole-south-start",
+      "to": "lemmon-cole-south-end",
+      "trace": [
+        [
+          441.218,
+          -10282.347
+        ],
+        [
+          296.82,
+          -10431.131
+        ],
+        [
+          156,
+          -10577
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "Use the Howell approach as a temporary width. Later divided arms and zero-width median records do not establish old widths, walks or flow.",
+      "stationFt": [
+        1785.38,
+        2195.46
+      ],
+      "section": {
+        "block": "McKinney to Cole south",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 89600,
+            "year": 2025,
+            "widthFt": 40
+          },
+          {
+            "id": 46077,
+            "year": 2025,
+            "widthFt": 40
+          }
+        ],
+        "access": [
+          {
+            "id": 9998557,
+            "type": "secondary"
+          },
+          {
+            "id": 419536228,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          89600,
+          46077
+        ],
+        "ways": [
+          9998557,
+          419536228
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "lemmon-cole-north",
+      "from": "lemmon-cole-north-start",
+      "to": "lemmon-cole-north-end",
+      "trace": [
+        [
+          156,
+          -10577
+        ],
+        [
+          -13,
+          -10747
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "Use the Howell approach as a temporary width. Later divided arms and zero-width median records do not establish old widths, walks or flow.",
+      "stationFt": [
+        2195.46,
+        2435.17
+      ],
+      "section": {
+        "block": "Cole south to Cole north",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 46299,
+            "year": 2025,
+            "widthFt": 40
+          }
+        ],
+        "access": [
+          {
+            "id": 9998557,
+            "type": "secondary"
+          },
+          {
+            "id": 866947452,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          46299
+        ],
+        "ways": [
+          9998557,
+          866947452
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "lemmon-travis",
+      "from": "lemmon-travis-start",
+      "to": "lemmon-travis-end",
+      "trace": [
+        [
+          -13,
+          -10747
+        ],
+        [
+          -305.18,
+          -11044.935
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "Use the Howell approach as a temporary width. Later divided arms and zero-width median records do not establish old widths, walks or flow.",
+      "stationFt": [
+        2435.17,
+        2852.47
+      ],
+      "section": {
+        "block": "Cole north to Travis",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 45877,
+            "year": 2025,
+            "widthFt": 40
+          }
+        ],
+        "access": [
+          {
+            "id": 601191572,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          45877
+        ],
+        "ways": [
+          601191572
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "lemmon-turtle-creek",
+      "from": "lemmon-turtle-creek-start",
+      "to": "lemmon-turtle-creek-end",
+      "trace": [
+        [
+          -305.18,
+          -11044.935
+        ],
+        [
+          -370.433,
+          -11111.777
+        ],
+        [
+          -401.138,
+          -11145.689
+        ],
+        [
+          -445.214,
+          -11188.516
+        ],
+        [
+          -477.641,
+          -11219.408
+        ],
+        [
+          -493.163,
+          -11232.944
+        ],
+        [
+          -510.897,
+          -11248.008
+        ],
+        [
+          -536.47,
+          -11270.022
+        ],
+        [
+          -578.794,
+          -11307.755
+        ],
+        [
+          -593.393,
+          -11319.325
+        ],
+        [
+          -787.892,
+          -11486.558
+        ],
+        [
+          -926.297,
+          -11605.578
+        ],
+        [
+          -976.951,
+          -11649.133
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "Use the Howell approach as a temporary width. Later divided arms and zero-width median records do not establish old widths, walks or flow.",
+      "stationFt": [
+        2852.47,
+        3756.66
+      ],
+      "section": {
+        "block": "Travis to Turtle Creek",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 46233,
+            "year": 2025,
+            "widthFt": 40
+          },
+          {
+            "id": 46185,
+            "year": 2025,
+            "widthFt": 66
+          },
+          {
+            "id": 106700,
+            "year": 2025,
+            "widthFt": 66
+          },
+          {
+            "id": 109617,
+            "year": 2025,
+            "widthFt": 66
+          }
+        ],
+        "access": [
+          {
+            "id": 601191572,
+            "type": "secondary"
+          },
+          {
+            "id": 1352429902,
+            "type": "secondary"
+          },
+          {
+            "id": 26565508,
+            "type": "secondary"
+          },
+          {
+            "id": 1352429901,
+            "type": "secondary"
+          },
+          {
+            "id": 26565505,
+            "type": "secondary"
+          },
+          {
+            "id": 1051758363,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          46233,
+          46185,
+          106700,
+          109617
+        ],
+        "ways": [
+          601191572,
+          1352429902,
+          26565508,
+          1352429901,
+          26565505,
+          1051758363
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "lemmon-welborn",
+      "from": "lemmon-welborn-start",
+      "to": "lemmon-welborn-end",
+      "trace": [
+        [
+          -976.951,
+          -11649.133
+        ],
+        [
+          -1020.965,
+          -11689.194
+        ],
+        [
+          -1055.635,
+          -11720.377
+        ],
+        [
+          -1128.634,
+          -11780.852
+        ],
+        [
+          -1154.76,
+          -11806.14
+        ],
+        [
+          -1182.269,
+          -11831.865
+        ],
+        [
+          -1484.529,
+          -12140.678
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "Use the Howell approach as a temporary width. Later divided arms and zero-width median records do not establish old widths, walks or flow.",
+      "stationFt": [
+        3756.66,
+        4463.74
+      ],
+      "section": {
+        "block": "Turtle Creek to Welborn",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 46030,
+            "year": 2025,
+            "widthFt": 33
+          },
+          {
+            "id": 46043,
+            "year": 2025,
+            "widthFt": 33
+          },
+          {
+            "id": 46119,
+            "year": 2025,
+            "widthFt": 33
+          }
+        ],
+        "access": [
+          {
+            "id": 1159775454,
+            "type": "secondary"
+          },
+          {
+            "id": 560693758,
+            "type": "secondary"
+          },
+          {
+            "id": 1159775452,
+            "type": "secondary"
+          },
+          {
+            "id": 1159775453,
+            "type": "secondary"
+          },
+          {
+            "id": 1159775447,
+            "type": "secondary"
+          },
+          {
+            "id": 1159775445,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          46030,
+          46043,
+          46119
+        ],
+        "ways": [
+          1159775454,
+          560693758,
+          1159775452,
+          1159775453,
+          1159775447,
+          1159775445
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "lemmon-oak-lawn",
+      "from": "lemmon-oak-lawn-start",
+      "to": "lemmon-oak-lawn-end",
+      "trace": [
+        [
+          -1484.529,
+          -12140.678
+        ],
+        [
+          -1668.239,
+          -12328.323
+        ],
+        [
+          -1800.374,
+          -12463.316
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "Use the Howell approach as a temporary width. Later divided arms and zero-width median records do not establish old widths, walks or flow.",
+      "stationFt": [
+        4463.74,
+        4915.25
+      ],
+      "section": {
+        "block": "Welborn to Oak Lawn",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 45999,
+            "year": 2025,
+            "widthFt": 33
+          },
+          {
+            "id": 89601,
+            "year": 2025,
+            "widthFt": 33
+          }
+        ],
+        "access": [
+          {
+            "id": 1159775443,
+            "type": "secondary"
+          },
+          {
+            "id": 1159775446,
+            "type": "secondary"
+          },
+          {
+            "id": 1159775448,
+            "type": "secondary"
+          },
+          {
+            "id": 239023336,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          45999,
+          89601
+        ],
+        "ways": [
+          1159775443,
+          1159775446,
+          1159775448,
+          239023336
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "lemmon-reagan",
+      "from": "lemmon-reagan-start",
+      "to": "lemmon-reagan-end",
+      "trace": [
+        [
+          -1800.374,
+          -12463.316
+        ],
+        [
+          -1824.686,
+          -12488.059
+        ],
+        [
+          -2142.13,
+          -12814.482
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "Use the Howell approach as a temporary width. Later divided arms and zero-width median records do not establish old widths, walks or flow.",
+      "stationFt": [
+        4915.25,
+        5405.26
+      ],
+      "section": {
+        "block": "Oak Lawn to Reagan",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 45769,
+            "year": 2025,
+            "widthFt": 33
+          },
+          {
+            "id": 45976,
+            "year": 2025,
+            "widthFt": 33
+          }
+        ],
+        "access": [
+          {
+            "id": 585441681,
+            "type": "secondary"
+          },
+          {
+            "id": 585441707,
+            "type": "secondary"
+          },
+          {
+            "id": 585441664,
+            "type": "secondary"
+          },
+          {
+            "id": 924670838,
+            "type": "secondary"
+          },
+          {
+            "id": 1159775444,
+            "type": "secondary"
+          },
+          {
+            "id": 585441702,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          45769,
+          45976
+        ],
+        "ways": [
+          585441681,
+          585441707,
+          585441664,
+          924670838,
+          1159775444,
+          585441702
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "lemmon-throckmorton",
+      "from": "lemmon-throckmorton-start",
+      "to": "lemmon-throckmorton-end",
+      "trace": [
+        [
+          -2142.13,
+          -12814.482
+        ],
+        [
+          -2462.863,
+          -13140.323
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "Use the Howell approach as a temporary width. Later divided arms and zero-width median records do not establish old widths, walks or flow.",
+      "stationFt": [
+        5405.26,
+        5862.47
+      ],
+      "section": {
+        "block": "Reagan to Throckmorton",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 45931,
+            "year": 2025,
+            "widthFt": 33
+          }
+        ],
+        "access": [
+          {
+            "id": 585441707,
+            "type": "secondary"
+          },
+          {
+            "id": 585441702,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          45931
+        ],
+        "ways": [
+          585441707,
+          585441702
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "lemmon-knight",
+      "from": "lemmon-knight-start",
+      "to": "lemmon-knight-end",
+      "trace": [
+        [
+          -2462.863,
+          -13140.323
+        ],
+        [
+          -2849.647,
+          -13536.281
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "Use the Howell approach as a temporary width. Later divided arms and zero-width median records do not establish old widths, walks or flow.",
+      "stationFt": [
+        5862.47,
+        6415.99
+      ],
+      "section": {
+        "block": "Throckmorton to Knight",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 45767,
+            "year": 2025,
+            "widthFt": 33
+          }
+        ],
+        "access": [
+          {
+            "id": 585441707,
+            "type": "secondary"
+          },
+          {
+            "id": 585441702,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          45767
+        ],
+        "ways": [
+          585441707,
+          585441702
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "lemmon-douglas",
+      "from": "lemmon-douglas-start",
+      "to": "lemmon-douglas-end",
+      "trace": [
+        [
+          -2849.647,
+          -13536.281
+        ],
+        [
+          -3168.566,
+          -13862.486
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "Use the Howell approach as a temporary width. Later divided arms and zero-width median records do not establish old widths, walks or flow.",
+      "stationFt": [
+        6415.99,
+        6872.19
+      ],
+      "section": {
+        "block": "Knight to Douglas",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 45676,
+            "year": 2025,
+            "widthFt": 33
+          }
+        ],
+        "access": [
+          {
+            "id": 585441726,
+            "type": "secondary"
+          },
+          {
+            "id": 585441721,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          45676
+        ],
+        "ways": [
+          585441726,
+          585441721
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "lemmon-wycliff",
+      "from": "lemmon-wycliff-start",
+      "to": "lemmon-wycliff-end",
+      "trace": [
+        [
+          -3168.566,
+          -13862.486
+        ],
+        [
+          -3556.273,
+          -14258.917
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "Use the Howell approach as a temporary width. Later divided arms and zero-width median records do not establish old widths, walks or flow.",
+      "stationFt": [
+        6872.19,
+        7426.7
+      ],
+      "section": {
+        "block": "Douglas to Wycliff",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 45593,
+            "year": 2025,
+            "widthFt": 33
+          }
+        ],
+        "access": [
+          {
+            "id": 753416932,
+            "type": "secondary"
+          },
+          {
+            "id": 765318681,
+            "type": "secondary"
+          },
+          {
+            "id": 1159775434,
+            "type": "secondary"
+          },
+          {
+            "id": 765318683,
+            "type": "secondary"
+          },
+          {
+            "id": 560693770,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          45593
+        ],
+        "ways": [
+          753416932,
+          765318681,
+          1159775434,
+          765318683,
+          560693770
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "lemmon-herschel",
+      "from": "lemmon-herschel-start",
+      "to": "lemmon-herschel-end",
+      "trace": [
+        [
+          -3556.273,
+          -14258.917
+        ],
+        [
+          -3943.058,
+          -14654.656
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "Use the Howell approach as a temporary width. Later divided arms and zero-width median records do not establish old widths, walks or flow.",
+      "stationFt": [
+        7426.7,
+        7980.06
+      ],
+      "section": {
+        "block": "Wycliff to Herschel",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 45518,
+            "year": 2025,
+            "widthFt": 33
+          }
+        ],
+        "access": [
+          {
+            "id": 1159775436,
+            "type": "secondary"
+          },
+          {
+            "id": 1159775435,
+            "type": "secondary"
+          },
+          {
+            "id": 753416933,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          45518
+        ],
+        "ways": [
+          1159775436,
+          1159775435,
+          753416933
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "lemmon-prescott",
+      "from": "lemmon-prescott-start",
+      "to": "lemmon-prescott-end",
+      "trace": [
+        [
+          -3943.058,
+          -14654.656
+        ],
+        [
+          -4327.107,
+          -15049.304
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "Use the Howell approach as a temporary width. Later divided arms and zero-width median records do not establish old widths, walks or flow.",
+      "stationFt": [
+        7980.06,
+        8530.73
+      ],
+      "section": {
+        "block": "Herschel to Prescott",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 24223,
+            "year": 2025,
+            "widthFt": 33
+          }
+        ],
+        "access": [
+          {
+            "id": 26565509,
+            "type": "secondary"
+          },
+          {
+            "id": 1159775437,
+            "type": "secondary"
+          },
+          {
+            "id": 1159775439,
+            "type": "secondary"
+          },
+          {
+            "id": 748699487,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          24223
+        ],
+        "ways": [
+          26565509,
+          1159775437,
+          1159775439,
+          748699487
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "lemmon-hawthorne",
+      "from": "lemmon-hawthorne-start",
+      "to": "lemmon-hawthorne-end",
+      "trace": [
+        [
+          -4327.107,
+          -15049.304
+        ],
+        [
+          -4602.442,
+          -15331.59
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "Use the Howell approach as a temporary width. Later divided arms and zero-width median records do not establish old widths, walks or flow.",
+      "stationFt": [
+        8530.73,
+        8925.06
+      ],
+      "section": {
+        "block": "Prescott to Hawthorne",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 23965,
+            "year": 2025,
+            "widthFt": 33
+          }
+        ],
+        "access": [
+          {
+            "id": 1159775438,
+            "type": "secondary"
+          },
+          {
+            "id": 1159775440,
+            "type": "secondary"
+          },
+          {
+            "id": 1159775441,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          23965
+        ],
+        "ways": [
+          1159775438,
+          1159775440,
+          1159775441
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "lemmon-cotton-belt-vicinity",
+      "from": "lemmon-cotton-belt-vicinity-start",
+      "to": "lemmon-cotton-belt-vicinity-end",
+      "trace": [
+        [
+          -4602.442,
+          -15331.59
+        ],
+        [
+          -4675.532,
+          -15403.963
+        ],
+        [
+          -4697.324,
+          -15424.303
+        ],
+        [
+          -4722.067,
+          -15446.389
+        ],
+        [
+          -4774.564,
+          -15488.889
+        ],
+        [
+          -4801.828,
+          -15512.722
+        ],
+        [
+          -4865.943,
+          -15572.505
+        ],
+        [
+          -4885.123,
+          -15591.753
+        ],
+        [
+          -4935.376,
+          -15642.258
+        ],
+        [
+          -5221.992,
+          -15941.901
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "Use the Howell approach as a temporary width. Later divided arms and zero-width median records do not establish old widths, walks or flow.",
+      "stationFt": [
+        8925.06,
+        9795.39
+      ],
+      "section": {
+        "block": "Hawthorne to Cotton Belt vicinity",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 23956,
+            "year": 2025,
+            "widthFt": 33
+          },
+          {
+            "id": 24913,
+            "year": 2020,
+            "widthFt": 33
+          },
+          {
+            "id": 24914,
+            "year": 2025,
+            "widthFt": 33
+          },
+          {
+            "id": 23955,
+            "year": 2025,
+            "widthFt": 33
+          }
+        ],
+        "access": [
+          {
+            "id": 753354578,
+            "type": "secondary"
+          },
+          {
+            "id": 996232481,
+            "type": "secondary"
+          },
+          {
+            "id": 819860005,
+            "type": "secondary"
+          },
+          {
+            "id": 819860011,
+            "type": "secondary"
+          },
+          {
+            "id": 819860009,
+            "type": "secondary"
+          },
+          {
+            "id": 819860006,
+            "type": "secondary"
+          },
+          {
+            "id": 821880735,
+            "type": "secondary"
+          },
+          {
+            "id": 753354575,
+            "type": "secondary"
+          },
+          {
+            "id": 26565507,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          23956,
+          24913,
+          24914,
+          23955
+        ],
+        "ways": [
+          753354578,
+          996232481,
+          819860005,
+          819860011,
+          819860009,
+          819860006,
+          821880735,
+          753354575,
+          26565507
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "lemmon-kings",
+      "from": "lemmon-kings-start",
+      "to": "lemmon-kings-end",
+      "trace": [
+        [
+          -5221.992,
+          -15941.901
+        ],
+        [
+          -5240.341,
+          -15961.95
+        ],
+        [
+          -5245.29,
+          -15967.371
+        ],
+        [
+          -5262.563,
+          -15983.636
+        ],
+        [
+          -5348.471,
+          -16071.145
+        ],
+        [
+          -5594.238,
+          -16321.557
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "Use the Howell approach as a temporary width. Later divided arms and zero-width median records do not establish old widths, walks or flow.",
+      "stationFt": [
+        9795.39,
+        10327.13
+      ],
+      "section": {
+        "block": "Cotton Belt vicinity to Kings",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 84854,
+            "year": 2020,
+            "widthFt": 33
+          },
+          {
+            "id": 21387,
+            "year": 2020,
+            "widthFt": 33
+          },
+          {
+            "id": 103924,
+            "year": 2025,
+            "widthFt": 33
+          },
+          {
+            "id": 23945,
+            "year": 2025,
+            "widthFt": 33
+          }
+        ],
+        "access": [
+          {
+            "id": 1177928948,
+            "type": "secondary"
+          },
+          {
+            "id": 1177928947,
+            "type": "secondary"
+          },
+          {
+            "id": 1177928954,
+            "type": "secondary"
+          },
+          {
+            "id": 1177928953,
+            "type": "secondary"
+          },
+          {
+            "id": 26565507,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          84854,
+          21387,
+          103924,
+          23945
+        ],
+        "ways": [
+          1177928948,
+          1177928947,
+          1177928954,
+          1177928953,
+          26565507
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "lemmon-westside",
+      "from": "lemmon-westside-start",
+      "to": "lemmon-westside-end",
+      "trace": [
+        [
+          -5594.238,
+          -16321.557
+        ],
+        [
+          -5640.25,
+          -16367.404
+        ],
+        [
+          -5666.468,
+          -16394.985
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "Use the Howell approach as a temporary width. Later divided arms and zero-width median records do not establish old widths, walks or flow.",
+      "stationFt": [
+        10327.13,
+        10430.13
+      ],
+      "section": {
+        "block": "Kings to Westside",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 21403,
+            "year": 2025,
+            "widthFt": 33
+          }
+        ],
+        "access": [
+          {
+            "id": 1177928952,
+            "type": "secondary"
+          },
+          {
+            "id": 26565507,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          21403
+        ],
+        "ways": [
+          1177928952,
+          26565507
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "lemmon-mahanna",
+      "from": "lemmon-mahanna-start",
+      "to": "lemmon-mahanna-end",
+      "trace": [
+        [
+          -5666.468,
+          -16394.985
+        ],
+        [
+          -5780.561,
+          -16511.931
+        ],
+        [
+          -5823.407,
+          -16555.85
+        ],
+        [
+          -6135.134,
+          -16875.359
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "Use the Howell approach as a temporary width. Later divided arms and zero-width median records do not establish old widths, walks or flow.",
+      "stationFt": [
+        10430.13,
+        11101.26
+      ],
+      "section": {
+        "block": "Westside to Mahanna",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 82792,
+            "year": 2025,
+            "widthFt": 33
+          },
+          {
+            "id": 86264,
+            "year": 2025,
+            "widthFt": 33
+          },
+          {
+            "id": 82365,
+            "year": 2025,
+            "widthFt": 33
+          }
+        ],
+        "access": [
+          {
+            "id": 1177928952,
+            "type": "secondary"
+          },
+          {
+            "id": 1177928951,
+            "type": "secondary"
+          },
+          {
+            "id": 753354577,
+            "type": "secondary"
+          },
+          {
+            "id": 1177928950,
+            "type": "secondary"
+          },
+          {
+            "id": 1177928949,
+            "type": "secondary"
+          },
+          {
+            "id": 26565507,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          82792,
+          86264,
+          82365
+        ],
+        "ways": [
+          1177928952,
+          1177928951,
+          753354577,
+          1177928950,
+          1177928949,
+          26565507
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "lemmon-wheeler",
+      "from": "lemmon-wheeler-start",
+      "to": "lemmon-wheeler-end",
+      "trace": [
+        [
+          -6135.134,
+          -16875.359
+        ],
+        [
+          -6191.289,
+          -16933.359
+        ],
+        [
+          -6535.227,
+          -17290.566
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "Use the Howell approach as a temporary width. Later divided arms and zero-width median records do not establish old widths, walks or flow.",
+      "stationFt": [
+        11101.26,
+        11677.86
+      ],
+      "section": {
+        "block": "Mahanna to Wheeler",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 21334,
+            "year": 2025,
+            "widthFt": 33
+          },
+          {
+            "id": 21113,
+            "year": 2025,
+            "widthFt": 33
+          }
+        ],
+        "access": [
+          {
+            "id": 1443283734,
+            "type": "secondary"
+          },
+          {
+            "id": 748699483,
+            "type": "secondary"
+          },
+          {
+            "id": 1055005145,
+            "type": "secondary"
+          },
+          {
+            "id": 1055005144,
+            "type": "secondary"
+          },
+          {
+            "id": 1163918001,
+            "type": "secondary"
+          },
+          {
+            "id": 753354576,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          21334,
+          21113
+        ],
+        "ways": [
+          1443283734,
+          748699483,
+          1055005145,
+          1055005144,
+          1163918001,
+          753354576
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "lemmon-cedarplaza",
+      "from": "lemmon-cedarplaza-start",
+      "to": "lemmon-cedarplaza-end",
+      "trace": [
+        [
+          -6535.227,
+          -17290.566
+        ],
+        [
+          -6755.637,
+          -17523.475
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "Use the Howell approach as a temporary width. Later divided arms and zero-width median records do not establish old widths, walks or flow.",
+      "stationFt": [
+        11677.86,
+        11998.53
+      ],
+      "section": {
+        "block": "Wheeler to Cedarplaza",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 21084,
+            "year": 2025,
+            "widthFt": 33
+          }
+        ],
+        "access": [
+          {
+            "id": 1163918000,
+            "type": "secondary"
+          },
+          {
+            "id": 1163918003,
+            "type": "secondary"
+          },
+          {
+            "id": 753354576,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          21084
+        ],
+        "ways": [
+          1163918000,
+          1163918003,
+          753354576
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "lemmon-miles",
+      "from": "lemmon-miles-start",
+      "to": "lemmon-miles-end",
+      "trace": [
+        [
+          -6755.637,
+          -17523.475
+        ],
+        [
+          -6975.77,
+          -17758.023
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "Use the Howell approach as a temporary width. Later divided arms and zero-width median records do not establish old widths, walks or flow.",
+      "stationFt": [
+        11998.53,
+        12320.2
+      ],
+      "section": {
+        "block": "Cedarplaza to Miles",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 21215,
+            "year": 2025,
+            "widthFt": 33
+          }
+        ],
+        "access": [
+          {
+            "id": 1163918002,
+            "type": "secondary"
+          },
+          {
+            "id": 1055005143,
+            "type": "secondary"
+          },
+          {
+            "id": 1055005141,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          21215
+        ],
+        "ways": [
+          1163918002,
+          1055005143,
+          1055005141
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "lemmon-hudnall",
+      "from": "lemmon-hudnall-start",
+      "to": "lemmon-hudnall-end",
+      "trace": [
+        [
+          -6975.77,
+          -17758.023
+        ],
+        [
+          -7102.895,
+          -17892.362
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "Use the Howell approach as a temporary width. Later divided arms and zero-width median records do not establish old widths, walks or flow.",
+      "stationFt": [
+        12320.2,
+        12505.15
+      ],
+      "section": {
+        "block": "Miles to Hudnall",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 21014,
+            "year": 2025,
+            "widthFt": 33
+          }
+        ],
+        "access": [
+          {
+            "id": 1163918004,
+            "type": "secondary"
+          },
+          {
+            "id": 1055005141,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          21014
+        ],
+        "ways": [
+          1163918004,
+          1055005141
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "lemmon-dorothy",
+      "from": "lemmon-dorothy-start",
+      "to": "lemmon-dorothy-end",
+      "trace": [
+        [
+          -7102.895,
+          -17892.362
+        ],
+        [
+          -7164.029,
+          -17955.237
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "Use the Howell approach as a temporary width. Later divided arms and zero-width median records do not establish old widths, walks or flow.",
+      "stationFt": [
+        12505.15,
+        12592.85
+      ],
+      "section": {
+        "block": "Hudnall to Dorothy",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 21771,
+            "year": 2025,
+            "widthFt": 33
+          }
+        ],
+        "access": [
+          {
+            "id": 90285626,
+            "type": "secondary"
+          },
+          {
+            "id": 90285648,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          21771
+        ],
+        "ways": [
+          90285626,
+          90285648
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "lemmon-south-versailles",
+      "from": "lemmon-south-versailles-start",
+      "to": "lemmon-south-versailles-end",
+      "trace": [
+        [
+          -7164.029,
+          -17955.237
+        ],
+        [
+          -7362.155,
+          -18159.511
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "Use the Howell approach as a temporary width. Later divided arms and zero-width median records do not establish old widths, walks or flow.",
+      "stationFt": [
+        12592.85,
+        12877.42
+      ],
+      "section": {
+        "block": "Dorothy to South Versailles",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 21850,
+            "year": 2025,
+            "widthFt": 33
+          }
+        ],
+        "access": [
+          {
+            "id": 599564594,
+            "type": "secondary"
+          },
+          {
+            "id": 996227766,
+            "type": "secondary"
+          },
+          {
+            "id": 996227765,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          21850
+        ],
+        "ways": [
+          599564594,
+          996227766,
+          996227765
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "lemmon-hedgerow",
+      "from": "lemmon-hedgerow-start",
+      "to": "lemmon-hedgerow-end",
+      "trace": [
+        [
+          -7362.155,
+          -18159.511
+        ],
+        [
+          -7472.037,
+          -18270.672
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "Use the Howell approach as a temporary width. Later divided arms and zero-width median records do not establish old widths, walks or flow.",
+      "stationFt": [
+        12877.42,
+        13033.72
+      ],
+      "section": {
+        "block": "South Versailles to Hedgerow",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 21162,
+            "year": 2025,
+            "widthFt": 33
+          }
+        ],
+        "access": [
+          {
+            "id": 599564594,
+            "type": "secondary"
+          },
+          {
+            "id": 996227765,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          21162
+        ],
+        "ways": [
+          599564594,
+          996227765
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "lemmon-north-versailles",
+      "from": "lemmon-north-versailles-start",
+      "to": "lemmon-north-versailles-end",
+      "trace": [
+        [
+          -7472.037,
+          -18270.672
+        ],
+        [
+          -7599.285,
+          -18397.37
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "Use the Howell approach as a temporary width. Later divided arms and zero-width median records do not establish old widths, walks or flow.",
+      "stationFt": [
+        13033.72,
+        13213.29
+      ],
+      "section": {
+        "block": "Hedgerow to North Versailles",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 21189,
+            "year": 2025,
+            "widthFt": 33
+          }
+        ],
+        "access": [
+          {
+            "id": 599564594,
+            "type": "secondary"
+          },
+          {
+            "id": 996227764,
+            "type": "secondary"
+          },
+          {
+            "id": 996227763,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          21189
+        ],
+        "ways": [
+          599564594,
+          996227764,
+          996227763
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "lemmon-inwood",
+      "from": "lemmon-inwood-start",
+      "to": "lemmon-inwood-end",
+      "trace": [
+        [
+          -7599.285,
+          -18397.37
+        ],
+        [
+          -7715.191,
+          -18516.281
+        ],
+        [
+          -7897.119,
+          -18702.943
+        ],
+        [
+          -7992.309,
+          -18800.605
+        ],
+        [
+          -8175.497,
+          -18988.541
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "Use the Howell approach as a temporary width. Later divided arms and zero-width median records do not establish old widths, walks or flow.",
+      "stationFt": [
+        13213.29,
+        14038.82
+      ],
+      "section": {
+        "block": "North Versailles to Inwood",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 86273,
+            "year": 2025,
+            "widthFt": 33
+          },
+          {
+            "id": 86272,
+            "year": 2025,
+            "widthFt": 33
+          },
+          {
+            "id": 86269,
+            "year": 2025,
+            "widthFt": 33
+          },
+          {
+            "id": 21077,
+            "year": 2025,
+            "widthFt": 33
+          }
+        ],
+        "access": [
+          {
+            "id": 599564594,
+            "type": "secondary"
+          },
+          {
+            "id": 996227762,
+            "type": "secondary"
+          },
+          {
+            "id": 599564593,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          86273,
+          86272,
+          86269,
+          21077
+        ],
+        "ways": [
+          599564594,
+          996227762,
+          599564593
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "lemmon-atwell",
+      "from": "lemmon-atwell-start",
+      "to": "lemmon-atwell-end",
+      "trace": [
+        [
+          -8175.497,
+          -18988.541
+        ],
+        [
+          -8211.151,
+          -19022.635
+        ],
+        [
+          -8269.918,
+          -19083.146
+        ],
+        [
+          -8294.507,
+          -19108.18
+        ],
+        [
+          -8320.541,
+          -19136.707
+        ],
+        [
+          -8346.052,
+          -19165.088
+        ],
+        [
+          -8365.323,
+          -19187.866
+        ],
+        [
+          -8370.825,
+          -19194.379
+        ],
+        [
+          -8391.511,
+          -19219.304
+        ],
+        [
+          -8413.641,
+          -19245.975
+        ],
+        [
+          -8437.984,
+          -19276.795
+        ],
+        [
+          -8460.421,
+          -19307.614
+        ],
+        [
+          -8492.418,
+          -19353.243
+        ],
+        [
+          -8527.703,
+          -19406.44
+        ],
+        [
+          -8544.946,
+          -19433.402
+        ],
+        [
+          -8580.907,
+          -19489.583
+        ],
+        [
+          -8623.446,
+          -19558.681
+        ],
+        [
+          -8667.307,
+          -19628.506
+        ],
+        [
+          -8677.358,
+          -19644.516
+        ],
+        [
+          -8752.17,
+          -19765.247
+        ],
+        [
+          -8810.722,
+          -19860.215
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "Use the Howell approach as a temporary width. Later divided arms and zero-width median records do not establish old widths, walks or flow.",
+      "stationFt": [
+        14038.82,
+        15121.56
+      ],
+      "section": {
+        "block": "Inwood to Atwell",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 24462,
+            "year": 2008,
+            "widthFt": null
+          },
+          {
+            "id": 22201,
+            "year": 2025,
+            "widthFt": 33
+          },
+          {
+            "id": 22202,
+            "year": 2025,
+            "widthFt": 33
+          },
+          {
+            "id": 86276,
+            "year": 2025,
+            "widthFt": 33
+          },
+          {
+            "id": 22041,
+            "year": 2025,
+            "widthFt": 33
+          }
+        ],
+        "access": [
+          {
+            "id": 1148085156,
+            "type": "secondary"
+          },
+          {
+            "id": 560047889,
+            "type": "secondary"
+          },
+          {
+            "id": 1051783931,
+            "type": "secondary"
+          },
+          {
+            "id": 1055594017,
+            "type": "secondary"
+          },
+          {
+            "id": 560047888,
+            "type": "secondary"
+          },
+          {
+            "id": 1055594016,
+            "type": "secondary"
+          },
+          {
+            "id": 1055594015,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          24462,
+          22201,
+          22202,
+          86276,
+          22041
+        ],
+        "ways": [
+          1148085156,
+          560047889,
+          1051783931,
+          1055594017,
+          560047888,
+          1055594016,
+          1055594015
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "lemmon-haggar",
+      "from": "lemmon-haggar-start",
+      "to": "lemmon-haggar-end",
+      "trace": [
+        [
+          -8810.722,
+          -19860.215
+        ],
+        [
+          -8864.387,
+          -19945.978
+        ],
+        [
+          -8903.269,
+          -20008.236
+        ],
+        [
+          -8980.663,
+          -20130.894
+        ],
+        [
+          -9032.515,
+          -20213.71
+        ],
+        [
+          -9052.923,
+          -20246.312
+        ],
+        [
+          -9089.622,
+          -20305.186
+        ],
+        [
+          -9155.613,
+          -20413.981
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "Use the Howell approach as a temporary width. Later divided arms and zero-width median records do not establish old widths, walks or flow.",
+      "stationFt": [
+        15121.56,
+        15773.96
+      ],
+      "section": {
+        "block": "Atwell to Haggar",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 22037,
+            "year": 2025,
+            "widthFt": 33
+          },
+          {
+            "id": 22038,
+            "year": 2025,
+            "widthFt": 33
+          }
+        ],
+        "access": [
+          {
+            "id": 560047889,
+            "type": "secondary"
+          },
+          {
+            "id": 1055594014,
+            "type": "secondary"
+          },
+          {
+            "id": 1055594012,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          22037,
+          22038
+        ],
+        "ways": [
+          560047889,
+          1055594014,
+          1055594012
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "lemmon-manor",
+      "from": "lemmon-manor-start",
+      "to": "lemmon-manor-end",
+      "trace": [
+        [
+          -9155.613,
+          -20413.981
+        ],
+        [
+          -9339.139,
+          -20706.238
+        ],
+        [
+          -9512.276,
+          -20974.843
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "Use the Howell approach as a temporary width. Later divided arms and zero-width median records do not establish old widths, walks or flow.",
+      "stationFt": [
+        15773.96,
+        16438.63
+      ],
+      "section": {
+        "block": "Haggar to Manor",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 22033,
+            "year": 2025,
+            "widthFt": 33
+          },
+          {
+            "id": 22034,
+            "year": 2025,
+            "widthFt": 33
+          }
+        ],
+        "access": [
+          {
+            "id": 970118905,
+            "type": "secondary"
+          },
+          {
+            "id": 1055383789,
+            "type": "secondary"
+          },
+          {
+            "id": 1379276800,
+            "type": "secondary"
+          },
+          {
+            "id": 1379276801,
+            "type": "secondary"
+          },
+          {
+            "id": 1051537236,
+            "type": "secondary"
+          },
+          {
+            "id": 1051537237,
+            "type": "secondary"
+          },
+          {
+            "id": 758989816,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          22033,
+          22034
+        ],
+        "ways": [
+          970118905,
+          1055383789,
+          1379276800,
+          1379276801,
+          1051537236,
+          1051537237,
+          758989816
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "lemmon-mockingbird",
+      "from": "lemmon-mockingbird-start",
+      "to": "lemmon-mockingbird-end",
+      "trace": [
+        [
+          -9512.276,
+          -20974.843
+        ],
+        [
+          -9631.779,
+          -21164.38
+        ],
+        [
+          -9692.421,
+          -21260.586
+        ],
+        [
+          -9771.014,
+          -21379.86
+        ],
+        [
+          -9814.475,
+          -21441.244
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "Use the Howell approach as a temporary width. Later divided arms and zero-width median records do not establish old widths, walks or flow.",
+      "stationFt": [
+        16438.63,
+        16994.47
+      ],
+      "section": {
+        "block": "Manor to Mockingbird",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 22030,
+            "year": 2025,
+            "widthFt": 33
+          },
+          {
+            "id": 22031,
+            "year": 2025,
+            "widthFt": 33
+          }
+        ],
+        "access": [
+          {
+            "id": 1051537237,
+            "type": "secondary"
+          },
+          {
+            "id": 1051537238,
+            "type": "secondary"
+          },
+          {
+            "id": 1051537239,
+            "type": "secondary"
+          },
+          {
+            "id": 758989825,
+            "type": "secondary"
+          },
+          {
+            "id": 1051537240,
+            "type": "secondary"
+          },
+          {
+            "id": 567421568,
+            "type": "secondary"
+          },
+          {
+            "id": 758989824,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          22030,
+          22031
+        ],
+        "ways": [
+          1051537237,
+          1051537238,
+          1051537239,
+          758989825,
+          1051537240,
+          567421568,
+          758989824
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "lemmon-tyree",
+      "from": "lemmon-tyree-start",
+      "to": "lemmon-tyree-end",
+      "trace": [
+        [
+          -9814.475,
+          -21441.244
+        ],
+        [
+          -9825.325,
+          -21456.236
+        ],
+        [
+          -9845.18,
+          -21481.888
+        ],
+        [
+          -9930.104,
+          -21583.261
+        ],
+        [
+          -9955.185,
+          -21611.497
+        ],
+        [
+          -10009.219,
+          -21671.971
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "Use the Howell approach as a temporary width. Later divided arms and zero-width median records do not establish old widths, walks or flow.",
+      "stationFt": [
+        16994.47,
+        17296.52
+      ],
+      "section": {
+        "block": "Mockingbird to Tyree",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 20831,
+            "year": 2009,
+            "widthFt": null
+          },
+          {
+            "id": 20821,
+            "year": 2025,
+            "widthFt": 33
+          }
+        ],
+        "access": [
+          {
+            "id": 567421568,
+            "type": "secondary"
+          },
+          {
+            "id": 742967178,
+            "type": "secondary"
+          },
+          {
+            "id": 567421540,
+            "type": "secondary"
+          },
+          {
+            "id": 1055094384,
+            "type": "secondary"
+          },
+          {
+            "id": 742967188,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          20831,
+          20821
+        ],
+        "ways": [
+          567421568,
+          742967178,
+          567421540,
+          1055094384,
+          742967188
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "lemmon-savage",
+      "from": "lemmon-savage-start",
+      "to": "lemmon-savage-end",
+      "trace": [
+        [
+          -10009.219,
+          -21671.971
+        ],
+        [
+          -10046.933,
+          -21717.745
+        ],
+        [
+          -10320.086,
+          -22062.107
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "Use the Howell approach as a temporary width. Later divided arms and zero-width median records do not establish old widths, walks or flow.",
+      "stationFt": [
+        17296.52,
+        17795.38
+      ],
+      "section": {
+        "block": "Tyree to Savage",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 20768,
+            "year": 2025,
+            "widthFt": 33
+          }
+        ],
+        "access": [
+          {
+            "id": 742967178,
+            "type": "secondary"
+          },
+          {
+            "id": 742967188,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          20768
+        ],
+        "ways": [
+          742967178,
+          742967188
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "lemmon-airdrome",
+      "from": "lemmon-airdrome-start",
+      "to": "lemmon-airdrome-end",
+      "trace": [
+        [
+          -10320.086,
+          -22062.107
+        ],
+        [
+          -10464.392,
+          -22251.353
+        ],
+        [
+          -10563.947,
+          -22381.216
+        ],
+        [
+          -10600.707,
+          -22428.956
+        ],
+        [
+          -10655.049,
+          -22501.11
+        ],
+        [
+          -10679.208,
+          -22533.639
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "Use the Howell approach as a temporary width. Later divided arms and zero-width median records do not establish old widths, walks or flow.",
+      "stationFt": [
+        17795.38,
+        18388.1
+      ],
+      "section": {
+        "block": "Savage to Airdrome",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 20691,
+            "year": 2025,
+            "widthFt": 33
+          },
+          {
+            "id": 20676,
+            "year": 2025,
+            "widthFt": 33
+          }
+        ],
+        "access": [
+          {
+            "id": 1059806093,
+            "type": "secondary"
+          },
+          {
+            "id": 1059806092,
+            "type": "secondary"
+          },
+          {
+            "id": 742967188,
+            "type": "secondary"
+          },
+          {
+            "id": 90285563,
+            "type": "secondary"
+          },
+          {
+            "id": 1055094383,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          20691,
+          20676
+        ],
+        "ways": [
+          1059806093,
+          1059806092,
+          742967188,
+          90285563,
+          1055094383
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "lemmon-university",
+      "from": "lemmon-university-start",
+      "to": "lemmon-university-end",
+      "trace": [
+        [
+          -10679.208,
+          -22533.639
+        ],
+        [
+          -10694.514,
+          -22556.599
+        ],
+        [
+          -10714.493,
+          -22586.837
+        ],
+        [
+          -10724.882,
+          -22606.704
+        ],
+        [
+          -10730.199,
+          -22619.548
+        ],
+        [
+          -10735.854,
+          -22634.503
+        ],
+        [
+          -10740.158,
+          -22646.656
+        ],
+        [
+          -10747.042,
+          -22668.852
+        ],
+        [
+          -10753.282,
+          -22691.411
+        ],
+        [
+          -10759.398,
+          -22718.083
+        ],
+        [
+          -10762.226,
+          -22735.366
+        ],
+        [
+          -10764.285,
+          -22757.526
+        ],
+        [
+          -10766.683,
+          -22802.426
+        ],
+        [
+          -10763.978,
+          -22859.699
+        ],
+        [
+          -10754.142,
+          -23039.557
+        ],
+        [
+          -10735.916,
+          -23139.547
+        ],
+        [
+          -10728.324,
+          -23199.548
+        ],
+        [
+          -10726.173,
+          -23253.073
+        ],
+        [
+          -10722.792,
+          -23402.985
+        ],
+        [
+          -10722.331,
+          -23496.28
+        ],
+        [
+          -10721.347,
+          -23782.023
+        ],
+        [
+          -10720.21,
+          -23933.318
+        ],
+        [
+          -10719.411,
+          -23977.31
+        ],
+        [
+          -10719.195,
+          -24021.01
+        ],
+        [
+          -10719.687,
+          -24064.164
+        ],
+        [
+          -10723.007,
+          -24118.707
+        ],
+        [
+          -10724.882,
+          -24152.11
+        ],
+        [
+          -10727.064,
+          -24174.015
+        ],
+        [
+          -10730.045,
+          -24202.578
+        ],
+        [
+          -10735.609,
+          -24235.945
+        ],
+        [
+          -10741.879,
+          -24265.236
+        ],
+        [
+          -10748.149,
+          -24296.273
+        ],
+        [
+          -10756.786,
+          -24329.749
+        ],
+        [
+          -10767.912,
+          -24368.282
+        ],
+        [
+          -10782.727,
+          -24412.856
+        ],
+        [
+          -10795.606,
+          -24449.643
+        ],
+        [
+          -10802.736,
+          -24469.91
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "Use the Howell approach as a temporary width. Later divided arms and zero-width median records do not establish old widths, walks or flow.",
+      "stationFt": [
+        18388.1,
+        20356.56
+      ],
+      "section": {
+        "block": "Airdrome to University",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 20635,
+            "year": 2025,
+            "widthFt": 33
+          },
+          {
+            "id": 20663,
+            "year": 2025,
+            "widthFt": 33
+          },
+          {
+            "id": 20525,
+            "year": 2025,
+            "widthFt": 33
+          },
+          {
+            "id": 97782,
+            "year": 2025,
+            "widthFt": 33
+          },
+          {
+            "id": 97783,
+            "year": 2025,
+            "widthFt": 33
+          }
+        ],
+        "access": [
+          {
+            "id": 90285563,
+            "type": "secondary"
+          },
+          {
+            "id": 742967187,
+            "type": "secondary"
+          },
+          {
+            "id": 1055094385,
+            "type": "secondary"
+          },
+          {
+            "id": 1055094382,
+            "type": "secondary"
+          },
+          {
+            "id": 742967186,
+            "type": "secondary"
+          },
+          {
+            "id": 1085099702,
+            "type": "unclassified"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          20635,
+          20663,
+          20525,
+          97782,
+          97783
+        ],
+        "ways": [
+          90285563,
+          742967187,
+          1055094385,
+          1055094382,
+          742967186,
+          1085099702
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "lemmon-bluffview",
+      "from": "lemmon-bluffview-start",
+      "to": "lemmon-bluffview-end",
+      "trace": [
+        [
+          -10802.736,
+          -24469.91
+        ],
+        [
+          -10821.731,
+          -24514.629
+        ],
+        [
+          -10847.704,
+          -24565.352
+        ],
+        [
+          -10876.258,
+          -24616.656
+        ],
+        [
+          -10898.265,
+          -24650.569
+        ],
+        [
+          -10921.348,
+          -24683.935
+        ],
+        [
+          -10948.58,
+          -24719.485
+        ],
+        [
+          -10978.578,
+          -24758.746
+        ],
+        [
+          -11009.376,
+          -24795.241
+        ],
+        [
+          -11044.262,
+          -24831.228
+        ],
+        [
+          -11207.563,
+          -24996.968
+        ],
+        [
+          -11331.277,
+          -25123.193
+        ],
+        [
+          -11391.55,
+          -25184.504
+        ],
+        [
+          -11425.145,
+          -25218.125
+        ],
+        [
+          -11462.09,
+          -25250.764
+        ],
+        [
+          -11480.716,
+          -25267.865
+        ],
+        [
+          -11510.161,
+          -25292.281
+        ],
+        [
+          -11566.501,
+          -25338.71
+        ],
+        [
+          -11620.197,
+          -25378.444
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "Use the Howell approach as a temporary width. Later divided arms and zero-width median records do not establish old widths, walks or flow.",
+      "stationFt": [
+        20356.56,
+        21589.47
+      ],
+      "section": {
+        "block": "University to Bluffview",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 20456,
+            "year": 2025,
+            "widthFt": 33
+          },
+          {
+            "id": 97787,
+            "year": 2025,
+            "widthFt": 33
+          },
+          {
+            "id": 97790,
+            "year": 2025,
+            "widthFt": 33
+          },
+          {
+            "id": 97789,
+            "year": 2025,
+            "widthFt": 33
+          },
+          {
+            "id": 87198,
+            "year": 2025,
+            "widthFt": 33
+          }
+        ],
+        "access": [
+          {
+            "id": 1040768635,
+            "type": "secondary"
+          },
+          {
+            "id": 742967186,
+            "type": "secondary"
+          },
+          {
+            "id": 1162109050,
+            "type": "secondary"
+          },
+          {
+            "id": 1162109053,
+            "type": "secondary"
+          },
+          {
+            "id": 1162109052,
+            "type": "secondary"
+          },
+          {
+            "id": 1162109051,
+            "type": "secondary"
+          },
+          {
+            "id": 1085099702,
+            "type": "unclassified"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          20456,
+          97787,
+          97790,
+          97789,
+          87198
+        ],
+        "ways": [
+          1040768635,
+          742967186,
+          1162109050,
+          1162109053,
+          1162109052,
+          1162109051,
+          1085099702
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "lemmon-lovers",
+      "from": "lemmon-lovers-start",
+      "to": "lemmon-lovers-end",
+      "trace": [
+        [
+          -11620.197,
+          -25378.444
+        ],
+        [
+          -11660.83,
+          -25407.771
+        ],
+        [
+          -11690.614,
+          -25430.804
+        ],
+        [
+          -11727.927,
+          -25461.26
+        ],
+        [
+          -11747.906,
+          -25479.307
+        ],
+        [
+          -11781.04,
+          -25510.454
+        ],
+        [
+          -11816.079,
+          -25545.785
+        ],
+        [
+          -11858.495,
+          -25595.962
+        ],
+        [
+          -11893.227,
+          -25642.901
+        ],
+        [
+          -11959.924,
+          -25737.506
+        ],
+        [
+          -11996.593,
+          -25788.119
+        ],
+        [
+          -12040.884,
+          -25843.281
+        ],
+        [
+          -12099.19,
+          -25908.413
+        ],
+        [
+          -12278.536,
+          -26092.929
+        ],
+        [
+          -12307.889,
+          -26123.13
+        ],
+        [
+          -12412.915,
+          -26231.343
+        ],
+        [
+          -12611.471,
+          -26433.943
+        ],
+        [
+          -12672.359,
+          -26496.637
+        ],
+        [
+          -12769.332,
+          -26595.208
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "Use the Howell approach as a temporary width. Later divided arms and zero-width median records do not establish old widths, walks or flow.",
+      "stationFt": [
+        21589.47,
+        23267.64
+      ],
+      "section": {
+        "block": "Bluffview to Lovers",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 20461,
+            "year": 2025,
+            "widthFt": 33
+          },
+          {
+            "id": 21856,
+            "year": 2025,
+            "widthFt": 33
+          },
+          {
+            "id": 103928,
+            "year": 2025,
+            "widthFt": 33
+          },
+          {
+            "id": 103926,
+            "year": 2025,
+            "widthFt": 33
+          },
+          {
+            "id": 21857,
+            "year": 2025,
+            "widthFt": 39
+          }
+        ],
+        "access": [
+          {
+            "id": 1162109052,
+            "type": "secondary"
+          },
+          {
+            "id": 1162109051,
+            "type": "secondary"
+          },
+          {
+            "id": 1085099700,
+            "type": "secondary"
+          },
+          {
+            "id": 1055630568,
+            "type": "secondary"
+          },
+          {
+            "id": 1085099702,
+            "type": "unclassified"
+          },
+          {
+            "id": 61734356,
+            "type": "unclassified"
+          },
+          {
+            "id": 684062972,
+            "type": "secondary"
+          },
+          {
+            "id": 1162109056,
+            "type": "secondary"
+          },
+          {
+            "id": 1055630569,
+            "type": "secondary"
+          },
+          {
+            "id": 1055630570,
+            "type": "secondary"
+          },
+          {
+            "id": 1162109057,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          20461,
+          21856,
+          103928,
+          103926,
+          21857
+        ],
+        "ways": [
+          1162109052,
+          1162109051,
+          1085099700,
+          1055630568,
+          1085099702,
+          61734356,
+          684062972,
+          1162109056,
+          1055630569,
+          1055630570,
+          1162109057
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "lemmon-crest-haven",
+      "from": "lemmon-crest-haven-start",
+      "to": "lemmon-crest-haven-end",
+      "trace": [
+        [
+          -12769.332,
+          -26595.208
+        ],
+        [
+          -13082.411,
+          -26914.245
+        ],
+        [
+          -13406.094,
+          -27247.254
+        ],
+        [
+          -13652.568,
+          -27499.048
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "Use the Howell approach as a temporary width. Later divided arms and zero-width median records do not establish old widths, walks or flow.",
+      "stationFt": [
+        23267.64,
+        24531.38
+      ],
+      "section": {
+        "block": "Lovers to Crest Haven",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 20296,
+            "year": 2025,
+            "widthFt": 33
+          },
+          {
+            "id": 103930,
+            "year": 2025,
+            "widthFt": 33
+          }
+        ],
+        "access": [
+          {
+            "id": 1055630570,
+            "type": "secondary"
+          },
+          {
+            "id": 1055630571,
+            "type": "secondary"
+          },
+          {
+            "id": 969597897,
+            "type": "secondary"
+          },
+          {
+            "id": 1055630573,
+            "type": "secondary"
+          },
+          {
+            "id": 1162109048,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          20296,
+          103930
+        ],
+        "ways": [
+          1055630570,
+          1055630571,
+          969597897,
+          1055630573,
+          1162109048
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "lemmon-george-coker",
+      "from": "lemmon-george-coker-start",
+      "to": "lemmon-george-coker-end",
+      "trace": [
+        [
+          -13652.568,
+          -27499.048
+        ],
+        [
+          -13982.491,
+          -27836.496
+        ],
+        [
+          -14178.434,
+          -28035.385
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "Use the Howell approach as a temporary width. Later divided arms and zero-width median records do not establish old widths, walks or flow.",
+      "stationFt": [
+        24531.38,
+        25282.51
+      ],
+      "section": {
+        "block": "Crest Haven to George Coker",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 103932,
+            "year": 2025,
+            "widthFt": 33
+          },
+          {
+            "id": 20180,
+            "year": 2025,
+            "widthFt": 33
+          }
+        ],
+        "access": [
+          {
+            "id": 1055630574,
+            "type": "secondary"
+          },
+          {
+            "id": 1162109049,
+            "type": "secondary"
+          },
+          {
+            "id": 1055630575,
+            "type": "secondary"
+          },
+          {
+            "id": 1055630576,
+            "type": "secondary"
+          },
+          {
+            "id": 1162109046,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          103932,
+          20180
+        ],
+        "ways": [
+          1055630574,
+          1162109049,
+          1055630575,
+          1055630576,
+          1162109046
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "lemmon-capps",
+      "from": "lemmon-capps-start",
+      "to": "lemmon-capps-end",
+      "trace": [
+        [
+          -14178.434,
+          -28035.385
+        ],
+        [
+          -14252.539,
+          -28110.923
+        ],
+        [
+          -14375.791,
+          -28235.838
+        ],
+        [
+          -14549.697,
+          -28415.478
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "Use the Howell approach as a temporary width. Later divided arms and zero-width median records do not establish old widths, walks or flow.",
+      "stationFt": [
+        25282.51,
+        25813.84
+      ],
+      "section": {
+        "block": "George Coker to Capps",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 103934,
+            "year": 2025,
+            "widthFt": 33
+          },
+          {
+            "id": 20171,
+            "year": 2025,
+            "widthFt": 33
+          }
+        ],
+        "access": [
+          {
+            "id": 1055630576,
+            "type": "secondary"
+          },
+          {
+            "id": 1055630577,
+            "type": "secondary"
+          },
+          {
+            "id": 1055630579,
+            "type": "secondary"
+          },
+          {
+            "id": 1055630580,
+            "type": "secondary"
+          },
+          {
+            "id": 1162109046,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          103934,
+          20171
+        ],
+        "ways": [
+          1055630576,
+          1055630577,
+          1055630579,
+          1055630580,
+          1162109046
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "lemmon-shorecrest",
+      "from": "lemmon-shorecrest-start",
+      "to": "lemmon-shorecrest-end",
+      "trace": [
+        [
+          -14549.697,
+          -28415.478
+        ],
+        [
+          -14833.515,
+          -28703.513
+        ],
+        [
+          -15077.407,
+          -28951.051
+        ],
+        [
+          -15424.296,
+          -29307.711
+        ],
+        [
+          -15435.945,
+          -29319.755
+        ],
+        [
+          -15463.946,
+          -29346.135
+        ],
+        [
+          -15483.863,
+          -29363.31
+        ],
+        [
+          -15503.811,
+          -29379.283
+        ],
+        [
+          -15542.969,
+          -29408.574
+        ],
+        [
+          -15626.325,
+          -29468.066
+        ],
+        [
+          -15678.392,
+          -29504.817
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "Use the Howell approach as a temporary width. Later divided arms and zero-width median records do not establish old widths, walks or flow.",
+      "stationFt": [
+        25813.84,
+        27385.37
+      ],
+      "section": {
+        "block": "Capps to Shorecrest",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 21634,
+            "year": 2025,
+            "widthFt": 33
+          },
+          {
+            "id": 103936,
+            "year": 2025,
+            "widthFt": 33
+          },
+          {
+            "id": 109619,
+            "year": 2025,
+            "widthFt": 33
+          },
+          {
+            "id": 20116,
+            "year": 2025,
+            "widthFt": 33
+          },
+          {
+            "id": 109620,
+            "year": 2025,
+            "widthFt": 33
+          }
+        ],
+        "access": [
+          {
+            "id": 1055630580,
+            "type": "secondary"
+          },
+          {
+            "id": 1162109047,
+            "type": "secondary"
+          },
+          {
+            "id": 1055630581,
+            "type": "secondary"
+          },
+          {
+            "id": 742967177,
+            "type": "secondary"
+          },
+          {
+            "id": 1055630582,
+            "type": "secondary"
+          },
+          {
+            "id": 969597898,
+            "type": "secondary"
+          },
+          {
+            "id": 684062970,
+            "type": "secondary"
+          },
+          {
+            "id": 684062968,
+            "type": "secondary"
+          },
+          {
+            "id": 684062973,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          21634,
+          103936,
+          109619,
+          20116,
+          109620
+        ],
+        "ways": [
+          1055630580,
+          1162109047,
+          1055630581,
+          742967177,
+          1055630582,
+          969597898,
+          684062970,
+          684062968,
+          684062973
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "lemmon-northwest-highway",
+      "from": "lemmon-northwest-highway-start",
+      "to": "lemmon-northwest-highway-end",
+      "trace": [
+        [
+          -15678.392,
+          -29504.817
+        ],
+        [
+          -15750.008,
+          -29554.448
+        ],
+        [
+          -15812.095,
+          -29594.473
+        ],
+        [
+          -15855.74,
+          -29621.763
+        ],
+        [
+          -15913.524,
+          -29659.641
+        ],
+        [
+          -15937.806,
+          -29674.56
+        ],
+        [
+          -15960.244,
+          -29687.295
+        ],
+        [
+          -15988.213,
+          -29702.213
+        ],
+        [
+          -16009.452,
+          -29713.238
+        ],
+        [
+          -16035.055,
+          -29723.718
+        ],
+        [
+          -16064.132,
+          -29736.198
+        ],
+        [
+          -16100.063,
+          -29748.715
+        ],
+        [
+          -16141.218,
+          -29761.742
+        ],
+        [
+          -16178.962,
+          -29771.711
+        ],
+        [
+          -16228.694,
+          -29781.136
+        ],
+        [
+          -16282.421,
+          -29789.577
+        ],
+        [
+          -16335.041,
+          -29794.926
+        ],
+        [
+          -16385.909,
+          -29800.384
+        ],
+        [
+          -16442.372,
+          -29805.769
+        ],
+        [
+          -16492.656,
+          -29815.848
+        ],
+        [
+          -16499.049,
+          -29816.794
+        ],
+        [
+          -16518.198,
+          -29822.034
+        ],
+        [
+          -16527.019,
+          -29824.435
+        ],
+        [
+          -16552.838,
+          -29831.749
+        ],
+        [
+          -16580.316,
+          -29842.665
+        ],
+        [
+          -16590.336,
+          -29846.631
+        ],
+        [
+          -16599.618,
+          -29851.034
+        ],
+        [
+          -16625.683,
+          -29863.405
+        ],
+        [
+          -16628.203,
+          -29864.679
+        ],
+        [
+          -16650.456,
+          -29876.25
+        ],
+        [
+          -16692.78,
+          -29901.684
+        ],
+        [
+          -16722.348,
+          -29924.316
+        ],
+        [
+          -16750.718,
+          -29948.513
+        ],
+        [
+          -16779.825,
+          -29976.167
+        ],
+        [
+          -16790.951,
+          -29986.756
+        ],
+        [
+          -16826.175,
+          -30027.581
+        ],
+        [
+          -16852.762,
+          -30062.257
+        ],
+        [
+          -16874.769,
+          -30093.441
+        ],
+        [
+          -16882.637,
+          -30105.739
+        ],
+        [
+          -16930.463,
+          -30184.989
+        ],
+        [
+          -16951.763,
+          -30220.575
+        ],
+        [
+          -16995.194,
+          -30294.221
+        ],
+        [
+          -17018.399,
+          -30333.41
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "Use the Howell approach as a temporary width. Later divided arms and zero-width median records do not establish old widths, walks or flow.",
+      "stationFt": [
+        27385.37,
+        29038.02
+      ],
+      "section": {
+        "block": "Shorecrest to Northwest Highway",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 109621,
+            "year": 2025,
+            "widthFt": 33
+          },
+          {
+            "id": 19685,
+            "year": 2025,
+            "widthFt": 33
+          },
+          {
+            "id": 23413,
+            "year": 2025,
+            "widthFt": 33
+          },
+          {
+            "id": 23840,
+            "year": 2023,
+            "widthFt": 33
+          },
+          {
+            "id": 115690,
+            "year": 2023,
+            "widthFt": 33
+          },
+          {
+            "id": 23774,
+            "year": 2025,
+            "widthFt": 33
+          },
+          {
+            "id": 24410,
+            "year": 2017,
+            "widthFt": 33
+          }
+        ],
+        "access": [
+          {
+            "id": 684062971,
+            "type": "secondary"
+          },
+          {
+            "id": 1162109045,
+            "type": "secondary"
+          },
+          {
+            "id": 25662653,
+            "type": "secondary"
+          },
+          {
+            "id": 25662651,
+            "type": "secondary"
+          },
+          {
+            "id": 25662652,
+            "type": "secondary"
+          },
+          {
+            "id": 9998564,
+            "type": "secondary"
+          },
+          {
+            "id": 25662650,
+            "type": "secondary"
+          },
+          {
+            "id": 90990539,
+            "type": "secondary"
+          },
+          {
+            "id": 39276487,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          109621,
+          19685,
+          23413,
+          23840,
+          115690,
+          23774,
+          24410
+        ],
+        "ways": [
+          684062971,
+          1162109045,
+          25662653,
+          25662651,
+          25662652,
+          9998564,
+          25662650,
+          90990539,
+          39276487
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "lemmon-el-centro",
+      "from": "lemmon-el-centro-start",
+      "to": "lemmon-el-centro-end",
+      "trace": [
+        [
+          -17661.524,
+          -30131.028
+        ],
+        [
+          -17699.698,
+          -30169.343
+        ],
+        [
+          -17726.9,
+          -30201.217
+        ],
+        [
+          -17928.868,
+          -30410.549
+        ],
+        [
+          -18186.284,
+          -30681.228
+        ],
+        [
+          -18273.052,
+          -30773.54
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "Use the Howell approach as a temporary width. Later divided arms and zero-width median records do not establish old widths, walks or flow.",
+      "stationFt": [
+        29038.02,
+        29925.12
+      ],
+      "section": {
+        "block": "Northwest Highway west to El Centro",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 23780,
+            "year": null,
+            "widthFt": null
+          },
+          {
+            "id": 110068,
+            "year": 2025,
+            "widthFt": 22
+          },
+          {
+            "id": 24214,
+            "year": 2025,
+            "widthFt": 22
+          },
+          {
+            "id": 19409,
+            "year": 2025,
+            "widthFt": 22
+          }
+        ],
+        "access": []
+      },
+      "comparison": {
+        "pavement": [
+          23780,
+          110068,
+          24214,
+          19409
+        ],
+        "ways": [],
+        "cbd": []
+      }
+    },
+    {
+      "id": "lemmon-almazan",
+      "from": "lemmon-almazan-start",
+      "to": "lemmon-almazan-end",
+      "trace": [
+        [
+          -18273.052,
+          -30773.54
+        ],
+        [
+          -18621.201,
+          -31139.77
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "Use the Howell approach as a temporary width. Later divided arms and zero-width median records do not establish old widths, walks or flow.",
+      "stationFt": [
+        29925.12,
+        30430.42
+      ],
+      "section": {
+        "block": "El Centro to Almazan",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 19990,
+            "year": 2025,
+            "widthFt": 22
+          }
+        ],
+        "access": []
+      },
+      "comparison": {
+        "pavement": [
+          19990
+        ],
+        "ways": [],
+        "cbd": []
+      }
+    },
+    {
+      "id": "lemmon-larga",
+      "from": "lemmon-larga-start",
+      "to": "lemmon-larga-end",
+      "trace": [
+        [
+          -18621.201,
+          -31139.77
+        ],
+        [
+          -18719.987,
+          -31242.526
+        ],
+        [
+          -18846.805,
+          -31376.392
+        ],
+        [
+          -18953.89,
+          -31492.61
+        ],
+        [
+          -18987.3,
+          -31528.051
+        ],
+        [
+          -19231.192,
+          -31782.065
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "Use the Howell approach as a temporary width. Later divided arms and zero-width median records do not establish old widths, walks or flow.",
+      "stationFt": [
+        30430.42,
+        31316.24
+      ],
+      "section": {
+        "block": "Almazan to Larga",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 19773,
+            "year": 2025,
+            "widthFt": 22
+          },
+          {
+            "id": 22494,
+            "year": 2025,
+            "widthFt": 22
+          },
+          {
+            "id": 110071,
+            "year": 2025,
+            "widthFt": 22
+          },
+          {
+            "id": 28209,
+            "year": 2025,
+            "widthFt": 22
+          }
+        ],
+        "access": []
+      },
+      "comparison": {
+        "pavement": [
+          19773,
+          22494,
+          110071,
+          28209
+        ],
+        "ways": [],
+        "cbd": []
+      }
+    },
+    {
+      "id": "lemmon-crown-hill",
+      "from": "lemmon-crown-hill-start",
+      "to": "lemmon-crown-hill-end",
+      "trace": [
+        [
+          -19231.192,
+          -31782.065
+        ],
+        [
+          -19436.725,
+          -31997.873
+        ],
+        [
+          -19558.594,
+          -32126.281
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "Use the Howell approach as a temporary width. Later divided arms and zero-width median records do not establish old widths, walks or flow.",
+      "stationFt": [
+        31316.24,
+        31791.3
+      ],
+      "section": {
+        "block": "Larga to Crown Hill",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 113613,
+            "year": 2025,
+            "widthFt": 22
+          },
+          {
+            "id": 28225,
+            "year": 2025,
+            "widthFt": 22
+          }
+        ],
+        "access": []
+      },
+      "comparison": {
+        "pavement": [
+          113613,
+          28225
+        ],
+        "ways": [],
+        "cbd": []
+      }
+    },
+    {
+      "id": "lemmon-storey",
+      "from": "lemmon-storey-start",
+      "to": "lemmon-storey-end",
+      "trace": [
+        [
+          -19558.594,
+          -32126.281
+        ],
+        [
+          -19628.673,
+          -32197.162
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "Use the Howell approach as a temporary width. Later divided arms and zero-width median records do not establish old widths, walks or flow.",
+      "stationFt": [
+        31791.3,
+        31890.97
+      ],
+      "section": {
+        "block": "Crown Hill to Storey",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 84478,
+            "year": 2025,
+            "widthFt": 22
+          }
+        ],
+        "access": []
+      },
+      "comparison": {
+        "pavement": [
+          84478
+        ],
+        "ways": [],
+        "cbd": []
+      }
+    },
+    {
+      "id": "lemmon-webb-chapel-fork",
+      "from": "lemmon-webb-chapel-fork-start",
+      "to": "lemmon-webb-chapel-fork-end",
+      "trace": [
+        [
+          -19628.673,
+          -32197.162
+        ],
+        [
+          -19674.992,
+          -32244.5
+        ],
+        [
+          -19683.967,
+          -32251.523
+        ],
+        [
+          -19707.511,
+          -32270.553
+        ],
+        [
+          -19728.873,
+          -32282.051
+        ],
+        [
+          -19749.589,
+          -32294.059
+        ],
+        [
+          -19777.098,
+          -32309.996
+        ],
+        [
+          -19800.949,
+          -32320.112
+        ],
+        [
+          -19829.319,
+          -32330.918
+        ],
+        [
+          -19851.265,
+          -32337.723
+        ],
+        [
+          -19877.114,
+          -32343.981
+        ],
+        [
+          -19908.188,
+          -32348.347
+        ],
+        [
+          -19950.635,
+          -32352.386
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "Use the Howell approach as a temporary width. Later divided arms and zero-width median records do not establish old widths, walks or flow.",
+      "stationFt": [
+        31890.97,
+        32258.72
+      ],
+      "section": {
+        "block": "Storey to Webb Chapel fork",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 24812,
+            "year": 2025,
+            "widthFt": 33
+          },
+          {
+            "id": 24679,
+            "year": 2025,
+            "widthFt": 33
+          }
+        ],
+        "access": []
+      },
+      "comparison": {
+        "pavement": [
+          24812,
+          24679
+        ],
+        "ways": [],
+        "cbd": []
+      }
+    }
+  ],
+  "gaps": [
+    {
+      "from": "lemmon-northwest-highway-end",
+      "to": "lemmon-el-centro-start",
+      "ft": 674.22,
+      "kind": "offset",
+      "source": "1941 guide scan 1233, index pp.122,158, Dallas 24410 and 23780",
+      "reason": "The old road crossed Northwest Highway. Modern Lemmon and renamed Webb Chapel meet it at different places. Hold the transfer pending a pre-interchange plan."
+    }
+  ]
+}

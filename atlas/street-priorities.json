@@ -3606,7 +3606,7 @@
       "rank": 80,
       "group": 3,
       "street": "Lemmon",
-      "status": "available",
+      "status": "in-progress",
       "landmarks": [],
       "streetcars": [],
       "buses": [
@@ -3637,7 +3637,20 @@
         "Stop"
       ],
       "unconfirmed": [],
-      "jobStatus": "available"
+      "jobStatus": "complete",
+      "draft": "lemmon",
+      "note": "Check the Central start and exclude the later Haskell link pending the 1965 assessment (index p.190). Compare D35 and track plans at Cole, railroad plans at Turtle Creek and the Cotton Belt, and 1946–48 aerials for both faces and the Love Field shift. Locate the old Northwest Highway crossing and Heady’s Stables beyond Crown Hill on county plats. Read the Webb Chapel renaming order (p.122) before extending past the fork.",
+      "visitor": {
+        "slug": "lemmon",
+        "name": "Lemmon Avenue",
+        "type": "Avenue",
+        "story": "Streetcars followed Lemmon for about 240 feet between the two parts of Cole. Farther northwest, the avenue passed Love Field and crossed Northwest Highway. The 1941 guide lists Crown Hill Memorial Park beyond the highway. A 1956 listing still gives its address as 9718 Lemmon, on what is now Webb Chapel Road.",
+        "limits": "The map starts near old Central Avenue. It uses one side of the later divided road to show the route. The two approaches at Northwest Highway are now about 675 feet apart. We leave the old crossing open and stop near the Webb Chapel fork. The exact road past the cemetery and the route through the airport area still need checking.",
+        "directory": {
+          "label": "1941 directory from Oak Lawn through Crown Hill",
+          "url": "https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1233/"
+        }
+      }
     },
     {
       "rank": 81,

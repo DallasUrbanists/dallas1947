@@ -9,6 +9,7 @@ import {compareStreet} from '../atlas/main-street.mjs'
 // Review only. Never allocate permanent IDs from a provisional graph limit.
 const [slug,dir='atlas/drafts']=process.argv.slice(2)
 const runs={
+ lemmon:[null],
  bryanparkway:[null],
  saner:[null],
  griffin:[null],
@@ -96,7 +97,7 @@ const city=read('dallas'),osm=read('osm')
 const feet=vm.runInNewContext(fs.readFileSync('roadmap/registration.js','utf8')+';surveyFeet')
 const input=streetInputs(),{junctions}=compileStreets(input),g=input.network.graph
 const surveys=input.observations.filter(o=>o.name.toLowerCase().replace(/[. ]/g,'')===slug).sort((a,b)=>a.points[0][1]-b.points[0][1])
-assert.equal(surveys.length,slug==='griffin'?1:slug==='liveoak'?1:slug==='olive'?1:slug==='browder'?3:slug==='murphy'?2:slug==='kendall'?1:slug==='prather'?1:['brooklyn','burlington','eighth','hillcrest','marlborough','tremont','tyler','brandon','cantegral','tate','waverly','lancaster','paulus','prescott','exline','forney','fairview','marsalis','viaduct','gaston','beckley','abrams','hawkins','preston','sixth','abramsparkway','ross','maple','peak','henderson','skillman','saner','bryanparkway','throckmorton','columbia','bishop','state','corinth','bryan','matilda','cedarsprings','colorado','colonial','lindsley','myrtle','seventh','cole','second','beacon','edgefield','jeffersonblvd','mckinney','exposition','parry','haskell','bowen','forest'].includes(slug)?0:slug==='stone'?1:slug==='lane'?1:slug==='parkavenue'?1:slug==='martin'?1:6)
+assert.equal(surveys.length,slug==='griffin'?1:slug==='liveoak'?1:slug==='olive'?1:slug==='browder'?3:slug==='murphy'?2:slug==='kendall'?1:slug==='prather'?1:['brooklyn','burlington','eighth','hillcrest','marlborough','tremont','tyler','brandon','cantegral','tate','waverly','lancaster','paulus','prescott','exline','forney','fairview','marsalis','viaduct','gaston','beckley','abrams','hawkins','preston','sixth','abramsparkway','ross','maple','peak','henderson','skillman','saner','bryanparkway','lemmon','throckmorton','columbia','bishop','state','corinth','bryan','matilda','cedarsprings','colorado','colonial','lindsley','myrtle','seventh','cole','second','beacon','edgefield','jeffersonblvd','mckinney','exposition','parry','haskell','bowen','forest'].includes(slug)?0:slug==='stone'?1:slug==='lane'?1:slug==='parkavenue'?1:slug==='martin'?1:6)
 const segments=[],gaps=[],history=[]
 const distance=([x,y],[u,v])=>Math.hypot(x-u,y-v)
 const paulSource='1941 directory p. 1323 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1331/ . Compare 1944-45 p. 1436 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3209/ and 1955 p. 1609 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1603/'
@@ -2222,6 +2223,38 @@ if(slug==='bryanparkway'){
  for(const [i,s] of segments.entries()){
   s.width=i<8?26:24
   s.basis='Use typical nearby pavement, excluding the anomalous four feet at 6300 and wider 36 ft sections pending plans. Walks, grades and flow unknown.'
+ }
+}
+
+function checkSurveyCorner(id,next,corner,maxFt){
+ const a=proxy(id).at(-1)
+ assert.deepEqual(a,proxy(next)[0])
+ assert(distance(a,corner)<=maxFt,'Check the surveyed intersection before adopting a transit tie')
+}
+if(slug==='lemmon'){
+ direction='Central northwest to Northwest Highway and the Webb Chapel fork'
+ checkSurveyNames(['LEMMON AVE','LEMMON AVE E','WEBB CHAPEL RD'],['Lemmon Avenue','Lemmon Avenue East'],[16694,16776,16817,16822,16826,25635,108831,108832,108833,108834,108835,108837,113611,113612])
+ const src='1934–35 https://texashistory.unt.edu/ark:/67531/metapth806916/m1/1809/ and 1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1233/ . Crown Hill 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/3479/ . Ordinance index pp.27,38,42,65,110,118,122,158,190. D35 bus 28.'
+ const note='Use the southbound survey in increasing address order. Exclude the later East bypass, Haskell connection and parallel lanes. Check both faces against pre-widening plats. Modern names locate sections only.'
+ const rows=[['Howell',44203,30037],['Oak Grove',29962,89599],['Noble',46368],['McKinney',46358],['Cole south',89600,46077],['Cole north',46299],['Travis',45877],['Turtle Creek',46233,46185,106700,109617],['Welborn',46030,46043,46119],['Oak Lawn',45999,89601],['Reagan',45769,45976],['Throckmorton',45931],['Knight',45767],['Douglas',45676],['Wycliff',45593],['Herschel',45518],['Prescott',24223],['Hawthorne',23965],['Cotton Belt vicinity',23956,24913,24914,23955],['Kings',84854,21387,103924,23945],['Westside',21403],['Mahanna',82792,86264,82365],['Wheeler',21334,21113],['Cedarplaza',21084],['Miles',21215],['Hudnall',21014],['Dorothy',21771],['South Versailles',21850],['Hedgerow',21162],['North Versailles',21189],['Inwood',86273,86272,86269,21077],['Atwell',24462,22201,22202,86276,22041],['Haggar',22037,22038],['Manor',22033,22034],['Mockingbird',22030,22031],['Tyree',20831,20821],['Savage',20768],['Airdrome',20691,20676],['University',20635,20663,20525,97782,97783],['Bluffview',20456,97787,97790,97789,87198],['Lovers',20461,21856,103928,103926,21857],['Crest Haven',20296,103930],['George Coker',103932,20180],['Capps',103934,20171],['Shorecrest',21634,103936,109619,20116,109620],['Northwest Highway',109621,19685,23413,23840,115690,23774,24410]]
+ pavementRun('Central vicinity',rows,src,note)
+ checkSurveyCorner(46077,46299,[156,-10577],3)
+ checkSurveyCorner(46299,45877,[-13,-10747],4)
+ for(const [i,p] of [[4,[156,-10577]],[5,[-13,-10747]]]){
+  const a=segments[i].trace
+  a[a.length-1]=segments[i+1].trace[0]=p
+ }
+ history[5].note+=' Fit the Cole transfer to both streetcar turns, within four feet of the survey.'
+ history[18].note+=' Replace the tollway with the Cotton Belt crossing only after checking rail grade.'
+ history[40].note+=' Check the lost Midway tie and Love Field entrance on airport plans.'
+ pavementRun('Northwest Highway west',[['El Centro',23780,110068,24214,19409],['Almazan',19990],['Larga',19773,22494,110071,28209],['Crown Hill',113613,28225],['Storey',84478],['Webb Chapel fork',24812,24679]],src,'Follow the later Webb Chapel Road survey to the 9718 cemetery frontage. The 1941 guide places stables beyond the turn. Verify the northern name boundary on county maps.')
+ checkDraftSpan('Central vicinity','Webb Chapel fork',52)
+ checkSingleUse()
+ checkNarrowReadings([])
+ checkTargetYear([])
+ for(const s of segments){
+  s.width=40
+  s.basis='Use the Howell approach as a temporary width. Later divided arms and zero-width median records do not establish old widths, walks or flow.'
  }
 }
 

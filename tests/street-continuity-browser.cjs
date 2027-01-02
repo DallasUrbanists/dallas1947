@@ -13,7 +13,7 @@ async function check(){
    await p.goto(atlas+'#world-map')
    await p.waitForSelector('#gmCanvas')
    assert(!await p.isChecked('#auditTools input'))
-   for(const [term,name] of [['Skillman St', 'Skillman Street'],['Griffin St', 'Griffin Street'],['Saner Ave', 'Saner Avenue'],['Maple Ave','Maple Avenue'],['N Peak St','Peak Street'],['N Henderson Ave','Henderson Avenue'],['Abrams Pkwy','Abrams Parkway'],['Abrams','Abrams Road'],['Hawkins','Hawkins Street'],['Preston','Preston Street'],['Ross Ave','Ross Avenue'],['Sixth','Sixth Street'],['Beckley','Beckley Avenue'],['Gaston','Gaston Avenue'],['Houston Street Viaduct','Houston Street Viaduct'],['N Marsalis Ave','Marsalis Avenue'],['Fairview Ave','Fairview Avenue'],['Forney','Forney Road'],['Exline','Exline Street'],['Prescott Ave','Prescott Avenue'],['N Paulus Ave','Paulus Avenue'],['E 8th St','Eighth Street'],['Burlington Blvd','Burlington Boulevard'],['W Brooklyn Ave','Brooklyn Avenue'],['Throckmorton St','Throckmorton Street'],['Columbia Ave','Columbia Avenue'],['N Bishop Ave','Bishop Avenue'],['Cedar Springs Rd','Cedar Springs Road'],['S Harwood St','Harwood Street'],['Cole Ave','Cole Avenue'],['Bryan Pkwy','Bryan Parkway'],['Pacific Ave','Pacific Avenue']]){
+   for(const [term,name] of [['Skillman St', 'Skillman Street'],['Griffin St', 'Griffin Street'],['Saner Ave', 'Saner Avenue'],['Lemmon Ave', 'Lemmon Avenue'],['Maple Ave','Maple Avenue'],['N Peak St','Peak Street'],['N Henderson Ave','Henderson Avenue'],['Abrams Pkwy','Abrams Parkway'],['Abrams','Abrams Road'],['Hawkins','Hawkins Street'],['Preston','Preston Street'],['Ross Ave','Ross Avenue'],['Sixth','Sixth Street'],['Beckley','Beckley Avenue'],['Gaston','Gaston Avenue'],['Houston Street Viaduct','Houston Street Viaduct'],['N Marsalis Ave','Marsalis Avenue'],['Fairview Ave','Fairview Avenue'],['Forney','Forney Road'],['Exline','Exline Street'],['Prescott Ave','Prescott Avenue'],['N Paulus Ave','Paulus Avenue'],['E 8th St','Eighth Street'],['Burlington Blvd','Burlington Boulevard'],['W Brooklyn Ave','Brooklyn Avenue'],['Throckmorton St','Throckmorton Street'],['Columbia Ave','Columbia Avenue'],['N Bishop Ave','Bishop Avenue'],['Cedar Springs Rd','Cedar Springs Road'],['S Harwood St','Harwood Street'],['Cole Ave','Cole Avenue'],['Bryan Pkwy','Bryan Parkway'],['Pacific Ave','Pacific Avenue']]){
     const input=p.locator('#gmSearch')
     if(!await input.isVisible())await p.click('#atlasSearch button')
     await input.fill(term)
@@ -26,14 +26,14 @@ async function check(){
     assert.equal(await p.innerText('#gmInfo h2'),name)
     console.log(width,term,name)
    }
-   for(const slug of ['bryanparkway','saner','griffin','skillman','maple','peak','henderson','hawkins','beckley','marsalis','marsalis','marsalis','fairview','forney','exline','prescott','paulus','lancaster','waverly','tate','tyler','tremont','marlborough','hillcrest','eighth','burlington','brooklyn','throckmorton','columbia','bishop','cedarsprings','harwood','browder','beacon','stpaul']){
+   for(const slug of ['lemmon','bryanparkway','saner','griffin','skillman','maple','peak','henderson','hawkins','beckley','marsalis','marsalis','marsalis','fairview','forney','exline','prescott','paulus','lancaster','waverly','tate','tyler','tremont','marlborough','hillcrest','eighth','burlington','brooklyn','throckmorton','columbia','bishop','cedarsprings','harwood','browder','beacon','stpaul']){
     await p.goto(atlas+'#streets/progress-'+slug)
     await p.waitForSelector('.rdProgress svg')
     const paths=await p.locator('.rdProgress svg path[stroke="#176951"]').evaluateAll(paths=>paths.map(p=>[p.getPointAtLength(0),p.getPointAtLength(p.getTotalLength())].map(q=>[q.x,q.y])))
     assert(paths.length>1)
     const breaks=paths.flatMap(([a],i)=>i&&Math.hypot(a[0]-paths[i-1][1][0],a[1]-paths[i-1][1][1])>.01?[i]:[])
     // Browder shifts on McKee after the restored Beaumont block.
-    assert.deepEqual(breaks,slug==='bryanparkway'?[9]:slug==='henderson'?[21]:slug==='hawkins'?[4]:slug==='fairview'?[11]:slug==='tremont'?[5,6]:slug==='eighth'?[5,6]:slug==='burlington'?[20]:slug==='brooklyn'?[12,15,20,22]:slug==='bishop'?[4,16]:slug==='browder'?[2]:slug==='stpaul'?[2,4]:[],slug+' reviewed turns')
+    assert.deepEqual(breaks,slug==='lemmon'?[46]:slug==='bryanparkway'?[9]:slug==='henderson'?[21]:slug==='hawkins'?[4]:slug==='fairview'?[11]:slug==='tremont'?[5,6]:slug==='eighth'?[5,6]:slug==='burlington'?[20]:slug==='brooklyn'?[12,15,20,22]:slug==='bishop'?[4,16]:slug==='browder'?[2]:slug==='stpaul'?[2,4]:[],slug+' reviewed turns')
     console.log(width,slug,paths.length,'paths, breaks at',breaks)
    }
    assert.deepEqual(errors,[])

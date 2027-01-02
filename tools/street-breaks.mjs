@@ -3,6 +3,9 @@ import assert from 'node:assert/strict'
 // Review in travel order. A gap measures the separation of the saved controls,
 // never mileage on the street. See docs/atlas-street-continuity.md for the plates.
 const reviewed={
+ lemmon:[
+  ['lemmon-northwest-highway','lemmon-el-centro',674.22,'offset','1941 guide scan 1233, index pp.122,158, Dallas 24410 and 23780','The old road crossed Northwest Highway. Modern Lemmon and renamed Webb Chapel meet it at different places. Hold the transfer pending a pre-interchange plan.']
+ ],
  bryanparkway:[
   ['bryanparkway-la-vista-west','bryanparkway-oram',78.9,'offset','1930 guide p.2135 and ordinance index p.48','La Vista separates the diagonal approach from the northbound block. Check the accepted Linden to Oram plan before drawing the turn.']
  ],

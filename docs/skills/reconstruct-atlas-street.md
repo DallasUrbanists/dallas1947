@@ -487,3 +487,7 @@ Check the raw end of the arriving block against the start of the median record b
 ### Review narrow positive widths
 
 Run checkNarrowReadings on the selected pavement IDs. Bryan Parkway 65823 reads four feet, yet the directory continues past La Vista. Check the width separately from the 78.90 ft offset to 93375. Use a nearby block provisionally until a paving plan establishes the section.
+
+### Verify the two ends of a short transfer
+
+Use checkSurveyCorner at both ends before fitting a transit chord. Lemmon 46299 meets 46077 and 45877 at different Cole turns. Preserve those two vertices within three and four feet respectively. A different street name beyond a highway needs its own name search and gap check.
