@@ -1,0 +1,33 @@
+{
+  "id": "CONT-06",
+  "owner": "Planning maintainer",
+  "branch": "planning/cont-06",
+  "testedRevision": "183d243df16f307561f68cba3de188dd07ebf015",
+  "checks": [
+    {
+      "check": "node tools/planning.mjs check upstream/main",
+      "result": "passed",
+      "evidence": "67 planning records validated against 251fb95. Formal status remains planned while CONT-05 is active."
+    },
+    {
+      "check": "node tools/recovery.mjs check",
+      "result": "passed",
+      "evidence": "Shared guidance and the previous three handoffs validated before this record."
+    },
+    {
+      "check": "node --test tests/planning.mjs tests/recovery.mjs",
+      "result": "passed",
+      "evidence": "All 12 tests passed at the inventory revision."
+    },
+    {
+      "check": "Private inventory reconciliation",
+      "result": "passed",
+      "evidence": "Recounted logical bytes, hash groups, catalog and Drive entries, branch and working file counts. Local links resolved. Product paths were checked against the accepted snapshot."
+    }
+  ],
+  "summary": "Read-only survey of local Git stores, working copies, builds, research references, external storage and camera, preview and evidence tools. See planning/inventory.md. Raw manifests remain private.",
+  "remaining": "Reconcile this draft with accepted CONT-05 before advancement. Resolve custody of local changes and missing commit tips. Confirm the private archive, recovery ownership, active processes, browser data and last good previews before retirement.",
+  "blockers": "The public inventory cannot establish independent restoration or exclusive ownership. No deletion is authorized by the inventory.",
+  "nextAction": "Verify CONT-05 rollout and check the actual branch and main heads. Ask the archive custodian to correlate source IDs with the private register and preserve high-risk work before any cleanup.",
+  "expected": "A private record for each proposed replacement shows responsible users, origin, backup evidence, validation and outstanding holds. Keep unresolved items intact."
+}
