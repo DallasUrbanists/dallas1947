@@ -1,5 +1,7 @@
 # Unattended street reconstruction in Dallas 1947
 
+These local controls describe research access. Follow the [automation procedure](../governance/automations.md) on accepted main before writing. If branch or review access is unavailable, preserve a private checkpoint and report the missing step. Never widen permissions.
+
 Start a **fresh local Codex session** in Dallas 1947 or its active atlas-stage5-release checkout. Invoke `$reconstruct-atlas-street` with a street name. These settings depend on project trust. On this machine the user configuration trusts those two exact folders. No global policy or global network setting is required. When moving the checkout, review and trust the new project locally before expecting its project settings to load. The parent workspace files belong to this machine. The files in this checkout travel with the project.
 
 ## Four controls

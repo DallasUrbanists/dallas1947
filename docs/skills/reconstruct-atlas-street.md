@@ -1,5 +1,7 @@
 # Reconstruct a Dallas 1947 Atlas street
 
+For scheduled batches follow the [street queue and review procedure](../../governance/automations.md) on verified main. Prepare visitor files for review. Only check live routes after an independently authorized release.
+
 Deliver a continuous, inspectable street wherever the period alignment is defensible. Distinguish geometric completeness, historical confidence and playable coverage. A missing measurement can have a provisional model value. A documented interruption stays visible.
 
 Work from the repository root containing both `atlas/street-register.json` and `package.json`. If the workspace contains several checkouts, locate the active worktree by its branch, existing edits and previous Atlas work. Use the named street and any requested bounds, sides or date. Default to the full historical corridor and the target in `atlas/street-register.json`. For a narrower request, inspect adjacent dependencies and change only the requested scope. For a different date, keep the March 1947 edition intact unless the user asks to change it.
@@ -151,7 +153,7 @@ See the [continuity review](../atlas-street-continuity.md) for worked examples a
 
 ## Visitor drafts and completion
 
-Publish useful findings after every pass, including unfinished or blocked work. In atlas/street-priorities.json keep a visitor object with a stable lowercase slug, full name, type, story and limits. Explain the street to a visitor in plain language. Separate period facts, modern observations and model assumptions. Write the note for the research queue separately. A row with no defensible geometry can omit draft. It still gets a Streets card and a page explaining the findings and limits.
+Prepare useful findings after every pass, including unfinished or blocked work. In atlas/street-priorities.json keep a visitor object with a stable lowercase slug, full name, type, story and limits. Explain the street to a visitor in plain language. Separate period facts, modern observations and model assumptions. Write the note for the research queue separately. A row with no defensible geometry can omit draft. It still gets a Streets card and a page explaining the findings and limits.
 
 For mapped work, set draft to the saved file slug. Each defensible section needs its own trace, section.provisionalFt in feet, readings and access. Supply section.block as “Start to End” for multiword labels or IDs outside the downtown convention. Keep separate traces at offsets and gaps. Check the order and visible labels. Do not describe a model edge as a historical terminus. Preserve visitor.slug on promotion so #streets/progress-<slug> resolves to the permanent page. Remove draft when promoting. Never use a temporary road ID.
 

@@ -13,8 +13,8 @@
 | CONT-01 | done | — | Consolidate current decisions, plans and requirements. The repository index leads to the controlling product boundaries, evidence rules, Alpha gates, open questions and continuation plan. |
 | CONT-02 | done | CONT-01 | Define persistent requirement, decision, initiative and work IDs with structured records. Validate them by inserting and splitting work without breaking references. |
 | CONT-03 | done | CONT-02 | Establish the root recovery guide, assistant entry points and handoff process. A new session identifies the last tested checkpoint and next action. |
-| CONT-04 | ready | CONT-03 | Reconcile instructions and active automations, preserving in-flight work. Demonstrate a job that checkpoints safely and submits for review. |
-| CONT-05 | planned | CONT-04 | Enforce PR integrity checks and independent contributor review with the owner exception. Verify recovery of a pushed unfinished branch. |
+| CONT-04 | done | CONT-03 | Reconcile instructions and active automations, preserving in-flight work. Demonstrate a job that checkpoints safely and submits for review. |
+| CONT-05 | ready | CONT-04 | Enforce PR integrity checks and independent contributor review with the owner exception. Verify recovery of a pushed unfinished branch. |
 | CONT-06 | planned | CONT-05 | Inventory repositories, worktrees, original research, untracked material, temporary builds and backups. Identify the only copies and all active users before cleanup. |
 | CONT-07 | planned | CONT-06 | Establish stable preview addresses, shared caches and retention rules. A failed update leaves the last good preview intact. |
 | CONT-08 | planned | CONT-06, CONT-07 | Retire redundant artifacts only after review, appropriate authorization and restore checks. Account for reclaimed space and retained exceptions. |

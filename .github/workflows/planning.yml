@@ -11,6 +11,8 @@ on:
       - '.agents/skills/**'
       - 'docs/**'
       - 'tools/recovery.mjs'
+      - 'tools/automations.mjs'
+      - 'tests/automations.mjs'
       - 'tests/recovery.mjs'
       - 'planning/**'
       - 'tools/planning.mjs'
@@ -39,3 +41,5 @@ jobs:
         run: node tools/recovery.mjs check
       - name: Exercise recovery without chat history
         run: node --test tests/recovery.mjs
+      - name: Exercise offline job checkpoints and review retries
+        run: node --test tests/automations.mjs

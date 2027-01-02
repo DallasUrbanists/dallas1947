@@ -38,7 +38,7 @@
   },
   {
     "id": "CONT-04",
-    "status": "planned",
+    "status": "done",
     "outcome": "Reconcile instructions and active automations, preserving in-flight work.",
     "acceptance": "Demonstrate a job that checkpoints safely and submits for review.",
     "requirements": [
@@ -46,7 +46,8 @@
     ],
     "dependsOn": [
       "CONT-03"
-    ]
+    ],
+    "evidence": "tests/automations.mjs"
   },
   {
     "id": "CONT-05",

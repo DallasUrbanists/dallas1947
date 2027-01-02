@@ -1,0 +1,23 @@
+{
+  "streets": {
+    "method": "streets",
+    "queue": "atlas/street-priorities.json",
+    "branch": "street-reconstruction",
+    "prefix": "review/streets-",
+    "scope": "Resume up to five ranked street passes sequentially. Preserve visitor drafts, overlap checks and pending World Map review."
+  },
+  "photograph": {
+    "method": "photographs",
+    "queue": "atlas/photo-register.json",
+    "branch": "photogrammetry",
+    "prefix": "review/photograph-",
+    "scope": "Process one eligible photograph under a verified lease. Reconcile private Library rules and catalog first."
+  },
+  "buildings": {
+    "method": "buildings",
+    "queue": "private integration ledger",
+    "branch": null,
+    "prefix": "review/buildings-",
+    "scope": "Integrate stable completed building survey inputs only. Check the private Library and ledger. Preserve earlier builds. Stay silent on unchanged state without a new blocker."
+  }
+}

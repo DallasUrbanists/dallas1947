@@ -1,5 +1,7 @@
 # Dallas 1947 · GitHub Pages delivery
 
+Release steps require separate authorization for an accepted revision. [Scheduled writers](../governance/automations.md) may build, test and submit for review only. Live verification is read-only.
+
 The optimized game uses the existing Pages site at the root of main. The game and Atlas have independent entry points and share world data and rendering code. The separate three-host package has its own [instructions](atlas-release.md).
 
 ## Release workflow

@@ -25,6 +25,14 @@
     "docs/skills/reconstruct-atlas-photo.md",
     "docs/skills/photo-lessons.md"
   ],
+  "automation": [
+    "governance/automations.md",
+    "docs/atlas-autonomy.md"
+  ],
+  "buildings": [
+    "governance/automations.md",
+    "docs/skills/building-sync.md"
+  ],
   "release": [
     "docs/loading-pages.md",
     "docs/atlas-release.md"

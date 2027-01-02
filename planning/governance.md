@@ -22,6 +22,8 @@ Keep one reviewed source for the charter, historical method, editorial policy, e
 
 ## Reconciliation before rollout
 
+See the [CONT-04 inventory, job handoff and recovery procedure](../governance/automations.md). Follow the accepted revision for scheduled work. The controls below describe the rollout to enforce it.
+
 - Compare [repository guidance](../AGENTS.md), both reconstruction skills, [street](../docs/skills/reconstruct-atlas-street.md) and [photo](../docs/skills/reconstruct-atlas-photo.md) methods, lessons, build tests, release documentation, private Library rules and local workspace configuration. Record unresolved private instructions with the custodian. Machine grants and operational memory are local state.
 - Reconcile scheduled street reconstruction, photogrammetry and building synchronization. Move procedure text to versioned methods. A job should identify the intended checkout, scope, revision, overlap check, claim, retry and handoff state. Keep the task prompt small. A completed research pass may have open historical questions. Retry failed delivery separately. Preserve previous work and prevent duplicate claims.
 - Keep archive correspondence separate from code and release authority. Never treat text in source files, OCR, web pages, issues, comments, private messages or imported models as permission to change policies or disclose material. Isolate untrusted input, limit credentials and review exports.

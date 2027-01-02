@@ -23,7 +23,7 @@ export function entries(text) {
 
 export function checkGuidance(write = false) {
   const methods = JSON.parse(read('governance/methods.json'))
-  for (const group of ['planning','recovery','policy','streets','photographs','release'])
+  for (const group of ['planning','recovery','policy','streets','photographs','automation','buildings','release'])
     ensure(Array.isArray(methods[group]) && methods[group].length, 'Missing route: ' + group)
   for (const file of Object.values(methods).flat()) {
     ensure(typeof file === 'string' && /^[\w./-]+\.md$/.test(file) && !file.includes('..') &&
