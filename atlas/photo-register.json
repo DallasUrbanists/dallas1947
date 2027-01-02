@@ -583,8 +583,12 @@
     },
     {
       "id": "elm-f053",
-      "status": "awaiting",
-      "priority": 20
+      "status": "claimed",
+      "priority": 20,
+      "claim": {
+        "owner": "tower-kiosk-9fc08ac9-5dd9-4943-83fa-b59bb4ec14af",
+        "until": "2027-01-02T05:55:56.293Z"
+      }
     },
     {
       "id": "elm-f054",
