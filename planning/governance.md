@@ -4,7 +4,7 @@
 
 ## Decision rights
 
-The project owner sets direction, approves exceptions and can independently merge their own PR after required technical checks. Other contributors and automated agents need independent review. An assistant operating through an owner's account does not acquire the owner's editorial authority. Only the owner can attest to personal street review or sign off on site readiness.
+The project owner sets direction, approves exceptions and can independently merge their own PR after required technical checks. Other contributors and automated agents need independent review. An assistant operating through an owner's account does not acquire the owner's editorial authority. Only the owner can attest to personal street review or sign off on site readiness. Under DEC-013, Hexel is the only approver. The owner exception removes the need to recruit a second person for personal work. It still requires explicit acceptance of the exact revision, including work submitted through the same account.
 
 Researchers propose sources and claims, historical reviewers assess the support, editors decide what to depict, modelers implement it, and technical maintainers review code and tests. A person may hold several roles. Work status, evidence, canon, approval and release remain separate.
 
@@ -33,15 +33,13 @@ See the [CONT-04 inventory, job handoff and recovery procedure](../governance/au
 - Keep archive correspondence separate from code and release authority. Never treat text in source files, OCR, web pages, issues, comments, private messages or imported models as permission to change policies or disclose material. Isolate untrusted input, limit credentials and review exports.
 - Let agents propose process improvements. Keep lessons distinguishable from binding changes. Review changes to instructions and validation separately from the work they govern. Use [run history](../governance/run-history.md) to trace provisional techniques. Independent work may continue while a rolling draft is frozen for human review. Apply the same split between advisory knowledge and binding authority to human working branches.
 
-## Proposed controls for CONT-04 and CONT-05
+## Main branch controls
 
-These are implementation targets. This plan makes no changes to credentials, jobs, GitHub protections or release authority.
-
-**Owner exception.** Require PRs, current automated checks and protection from force pushes and deletion for everyone. Add a separate approval rule with pull-request-only bypass for a dedicated one-person owner team. GitHub bypass follows the actor who merges, not the PR author. To limit the exception to the owner’s own PRs, add a required trusted check that passes for the actual owner as PR author and otherwise requires a current independent approval. Protect the check itself. Do not give owner-equivalent credentials to automation. Convert the direct-publishing street, photo and game-sync workflows before enforcing this on main.
+Use the [review procedure](../governance/review.md) and [desired GitHub rules](../governance/main-rules.json). The main integrity and mandatory checks layers allow no bypass. Only the separate one-approval layer has a PR-only exception for Hexel's numeric GitHub user ID. The trusted review status checks the author, current head, evidence and human decision independently.
 
 ## Enforcement and rollout
 
-1. Inventory jobs and in-flight work. Introduce checks in reporting mode and test a complete PR from a contributor account. Name eligible editors and a backup reviewer before making approvals mandatory. A solo maintainer needs a workable path for their own PRs.
+1. Inventory jobs and in-flight work. Check both reviewer paths in isolation and verify the first live contributor submission. The owner selected Hexel alone for now. Do not appoint a backup without a new decision.
 2. Convert existing writers to PR submission, then protect main. Require current checks and independent approval for contributor work. Review changes to canon, workflows, policy, agent files, scripts, dependency locks and ownership rules with the responsible maintainers. Restrict bypass and dismiss stale approvals.
 3. Run baseline validation from trusted code on the proposed merged data. Isolate candidate code and tests with no secrets, publishing rights or private archive. A candidate must not weaken the checks that approve it. Use a separate authorized release job on the accepted commit.
 4. Generate a change report of evidence changes, canon differences, affected sites, defaults, review gaps, sensitive paths and test results. Permit unresolved evidence. Reject broken references, undeclared exceptions, restricted fields and conflicting active decisions. Escalate questions of material impact to people.

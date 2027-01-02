@@ -1,0 +1,14 @@
+{
+  "id": "photo-f063-20270102",
+  "job": "photograph",
+  "entities": ["elm-f063", "Majestic", "Melba", "Titche", "Volk"],
+  "governanceRevision": "7c1b7a92c521e97b9358427e35913210d3c3b630",
+  "methodStatus": "accepted",
+  "methodRevision": "7c1b7a92c521e97b9358427e35913210d3c3b630",
+  "dependsOn": [],
+  "lesson": {
+    "kind": "interpretation",
+    "observation": "A repeated dated exposure can provide a projected spacing illustration without a second reconstruction or a second independent observation. Keep the distinct fascia row and canopy rim separate.",
+    "check": "F063 reviewed the exposure already cited by F004. Two adjacent projected lamp gaps are about 9 and 18 pixels. They support perspective variation only, not metric pitch, depth or a new canopy model."
+  }
+}

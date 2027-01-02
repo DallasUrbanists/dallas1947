@@ -1,0 +1,58 @@
+name: Dallas 1947 owner review
+on:
+  pull_request_target:
+    branches: [main]
+    types: [opened, reopened, synchronize, edited, ready_for_review, converted_to_draft]
+  issue_comment:
+    types: [created, edited, deleted]
+  workflow_run:
+    workflows: ["Review state changed"]
+    types: [completed]
+  workflow_dispatch:
+    inputs:
+      number:
+        type: string
+        description: Pull request number
+        required: true
+
+# Ignore all fork code, artifacts, caches and PR-controlled setup.
+permissions:
+  contents: read
+  pull-requests: read
+  issues: read
+  statuses: write
+jobs:
+  verify:
+    if: >-
+      github.repository == 'DallasUrbanists/dallas1947' &&
+      (github.event_name != 'issue_comment' || github.event.issue.pull_request) &&
+      (github.event_name != 'workflow_dispatch' || github.ref == 'refs/heads/main')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      NUMBER: ${{ github.event.pull_request.number || github.event.issue.number || github.event.workflow_run.pull_requests[0].number || inputs.number }}
+    concurrency:
+      group: owner-review-${{ github.event.pull_request.number || github.event.issue.number || github.event.workflow_run.pull_requests[0].number || inputs.number || github.run_id }}
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: refs/heads/main
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/review-gate.mjs
+            /tools/review-policy.mjs
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 24
+      - name: Check fresh GitHub metadata and publish the head status
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REVIEW_SHA: ${{ github.event.workflow_run.head_sha }}
+        run: |
+          if [[ -z "$NUMBER" && "$REVIEW_SHA" =~ ^[a-f0-9]{40}$ ]]; then
+            # GitHub may omit pull_requests for fork runs. Resolve by SHA, never by an artifact.
+            NUMBER=$(gh api "repos/DallasUrbanists/dallas1947/commits/$REVIEW_SHA/pulls" --jq '[.[] | select(.base.ref=="main" and .state=="open")] | if length==1 then .[0].number else empty end')
+          fi
+          node tools/review-gate.mjs "$NUMBER" --publish

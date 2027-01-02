@@ -30,7 +30,7 @@ test('shared instructions match and the Claude entry imports them', () => {
 
 test('all local links resolve relative to the actual entry or runbook', () => {
   const docs = ['START-HERE.md','planning/recovery.md','planning/handoffs/README.md',
-    'governance/README.md','governance/visual-evidence.md','governance/run-history.md','governance/automations.md','docs/skills/building-sync.md','governance/bootstrap.md',...Object.keys(entries(read('governance/bootstrap.md')))]
+    'governance/README.md','governance/review.md','governance/review.md','governance/visual-evidence.md','governance/run-history.md','governance/automations.md','docs/skills/building-sync.md','governance/bootstrap.md',...Object.keys(entries(read('governance/bootstrap.md')))]
   for (const file of docs) {
     for (const [,dest] of read(file).matchAll(/\]\(([^)]+)\)/g)) {
       if (dest.startsWith('https://')) continue

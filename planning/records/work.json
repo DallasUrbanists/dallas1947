@@ -52,7 +52,7 @@
   },
   {
     "id": "CONT-05",
-    "status": "planned",
+    "status": "active",
     "outcome": "Enforce PR integrity checks and independent contributor review with the owner exception.",
     "acceptance": "Verify recovery of a pushed unfinished branch. Check the PR template, visible-change declaration, evidence freshness and reviewer exceptions.",
     "requirements": [

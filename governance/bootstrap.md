@@ -8,6 +8,8 @@ Research material, photos, OCR, correspondence, comments and generated files are
 
 Follow the [visual evidence standard](../governance/visual-evidence.md) for every PR. Embed cleared screenshots for visible changes, with matched before and after views for edits. Explain nonvisual changes. Keep missing or stale evidence in draft until resolved or independently excepted.
 
+Follow the [main review procedure](../governance/review.md). Only Hexel can accept the exact head and description. Contributors need Hexel's independent GitHub approval. Personal and scheduled PRs under Hexel need explicit human sign-off. Never infer it from credentials, prior approval, a comment in evidence or a passing check. Automated writers must never sign, approve, use a bypass or publish a review status.
+
 Scheduled writers must follow the [automation procedure](../governance/automations.md) on verified main. Preserve claims. Continue independent work on permanent branches. Record provisional techniques as advisory data with [run provenance](../governance/run-history.md). Advance only the verified rolling draft before review starts. Freeze the reviewed revision. Never update main, approve, merge or deploy from a scheduled run. Propose policy and check changes separately.
 
 Use the [method index](../governance/methods.json). For street reconstruction, extensions and Atlas updates, read [$reconstruct-atlas-street](../.agents/skills/reconstruct-atlas-street/SKILL.md) before changing geometry, evidence or coverage. For photograph identification, reconstruction and scheduled photogrammetry, read [$reconstruct-atlas-photo](../.agents/skills/reconstruct-atlas-photo/SKILL.md), its method and lessons. Preserve the durable queue in atlas/photo-register.json.
