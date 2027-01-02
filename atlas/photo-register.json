@@ -798,8 +798,12 @@
     },
     {
       "id": "elm-f069",
-      "status": "awaiting",
-      "priority": 20
+      "status": "claimed",
+      "priority": 20,
+      "claim": {
+        "owner": "photo-f069-20270102-1140",
+        "until": "2027-01-02T19:38:29.696Z"
+      }
     },
     {
       "id": "elm-f070",
