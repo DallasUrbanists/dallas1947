@@ -5,6 +5,10 @@
     "node": ">=24.0.0"
   },
   "scripts": {
+    "plan": "node tools/planning.mjs",
+    "plan:sync": "node tools/planning.mjs sync",
+    "plan:check": "node tools/planning.mjs check",
+    "test:planning": "node --test tests/planning.mjs",
     "sites:build": "node deploy/build.mjs",
     "sites:preview": "node deploy/build.mjs --preview && node deploy/server.mjs --preview --invite",
     "sites:serve": "node deploy/server.mjs",

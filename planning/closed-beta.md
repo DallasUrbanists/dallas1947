@@ -6,25 +6,29 @@
 
 ## Required gates
 
-**Release policy.** Evaluate one named candidate against frozen inventory versions. Every gate must pass. Unknown, stale or unmeasured stays open. Do not average a failing gate into a passing overall percentage. Preserve measured values, denominator definitions, exclusions, failed IDs, owner decisions and the tested revision. Rerun affected checks when inputs change. No gate is certified here. All 15 gates apply. The third column and counting conventions are proposals for owner review.
+**Release policy.** Evaluate one named candidate against frozen inventory versions. Every gate must pass. Unknown, stale or unmeasured stays open. Do not average a failing gate into a passing overall percentage. Preserve measured values, denominator definitions, exclusions, failed IDs, owner decisions and the tested revision. Rerun affected checks when inputs change. All 15 gates apply. Evidence methods and counting conventions await owner review.
 
-| Gate | Owner requirement | Proposed acceptance evidence |
-|---|---|---|
-| CB-P1 | Portal on Dallas1947.com, global navigation, descriptions of all sites, blog feed and owner greenlight | Public smoke test, section inclusion/exclusion check and recorded sign-off |
-| CB-K1 | Every street inside the March 2, 1947 city limits researched against historical evidence. Owner personally reviews and accepts each street, name and alignment as the best estimate | Reconciled historical coverage map, candidate disposition register, evidence and explicit owner acceptance tied to each accepted street revision |
-| CB-K2 | At least 80% high-confidence alignment on March 2, 1947 | Ratio of verified centerline length to all in-scope canonical centerline length, with gaps mapped |
-| CB-K3 | At least 90% high-confidence names on March 2, 1947 | Ratio of verified name assignments to all required dated street-name assignments, including unresolved names |
-| CB-K4 | Canonized Downtown boundary for planning | Versioned polygon, purpose and inclusion rule approved. No historical boundary claim |
-| CB-K5 | Search attempted on 100% of modern standing Downtown buildings | One documented search or more for every inventory ID, including negative results |
-| CB-K6 | Evidence cataloged on at least 90% of those same buildings | At least one qualifying cataloged item linked to each counted building, without requiring it to verify survival in 1947 |
-| CB-K7 | Canonized reconstruction for 100% of modern Downtown buildings verified standing in 1947 | Every qualifying building has an accepted reconstruction linked to the same historical structure, with unresolved identity cases reported separately |
-| CB-G1 | Game on its own subdomain with all core mechanics established | Actual host check, owner-defined mechanics list and end-to-end scenarios on supported devices |
-| CB-G2 | Full parity of the game map and transit services with canon | Compare IDs, alignments, names, stops, route patterns, service calendars and playable connections with the same resolved canon. Report missing, extra and divergent records |
-| CB-G3 | Every mapped street reachable on foot and citywide access by walking and transit | Compare map to actual pedestrian collision/navigation paths, test barriers and disconnected components, verify transit plus walking journeys across the city |
-| CB-G4 | All services rideable | For every operating service and relevant pattern, check reachable boarding, scheduled ride, alighting and onward movement in the game |
-| CB-G5 | Canonical structures placed as expected, believable buildings, streets and streetscapes citywide | Automated placement, clipping, scale, repetition and coverage checks plus reviewed scenes across every district type, street class and boundary condition |
-| CB-A1 | Atlas displays zero stale knowledgebase content, global header and owner greenlight | Clean build resolves every published assertion and revision. No stale displayed records. Unpublished records need no article. Test deployed outputs and owner review |
-| CB-W1 | Workshop global header and owner greenlight | Working site and cross-site navigation reviewed by owner. Advanced editing, training and collaboration features are not automatically launch blockers |
+<!-- planning:begin -->
+
+| Gate | State | Owner requirement | Proposed acceptance evidence | Requirements |
+| --- | --- | --- | --- | --- |
+| CB-P1 | open | Portal on Dallas1947.com, global navigation, descriptions of all sites, blog feed and owner greenlight | Public smoke test, section inclusion/exclusion check and recorded sign-off | REQ-WEB-001, REQ-PORTAL-001 |
+| CB-K1 | open | Every street inside the March 2, 1947 city limits researched against historical evidence. Owner personally reviews and accepts each street, name and alignment as the best estimate | Reconciled historical coverage map, candidate disposition register, evidence and explicit owner acceptance tied to each accepted street revision | REQ-MAP-001 |
+| CB-K2 | open | At least 80% high-confidence alignment on March 2, 1947 | Ratio of verified centerline length to all in-scope canonical centerline length, with gaps mapped | REQ-MAP-002 |
+| CB-K3 | open | At least 90% high-confidence names on March 2, 1947 | Ratio of verified name assignments to all required dated street-name assignments, including unresolved names | REQ-MAP-002 |
+| CB-K4 | open | Canonized Downtown boundary for planning | Versioned polygon, purpose and inclusion rule approved. No historical boundary claim | REQ-DT-001 |
+| CB-K5 | open | Search attempted on 100% of modern standing Downtown buildings | One documented search or more for every inventory ID, including negative results | REQ-DT-002 |
+| CB-K6 | open | Evidence cataloged on at least 90% of those same buildings | At least one qualifying cataloged item linked to each counted building, without requiring it to verify survival in 1947 | REQ-DT-002 |
+| CB-K7 | open | Canonized reconstruction for 100% of modern Downtown buildings verified standing in 1947 | Every qualifying building has an accepted reconstruction linked to the same historical structure, with unresolved identity cases reported separately | REQ-DT-003 |
+| CB-G1 | open | Game on its own subdomain with all core mechanics established | Actual host check, owner-defined mechanics list and end-to-end scenarios on supported devices | REQ-GAME-001 |
+| CB-G2 | open | Full parity of the game map and transit services with canon | Compare IDs, alignments, names, stops, route patterns, service calendars and playable connections with the same resolved canon. Report missing, extra and divergent records | REQ-GAME-003 |
+| CB-G3 | open | Every mapped street reachable on foot and citywide access by walking and transit | Compare map to actual pedestrian collision/navigation paths, test barriers and disconnected components, verify transit plus walking journeys across the city | REQ-GAME-004 |
+| CB-G4 | open | All services rideable | For every operating service and relevant pattern, check reachable boarding, scheduled ride, alighting and onward movement in the game | REQ-GAME-005 |
+| CB-G5 | open | Canonical structures placed as expected, believable buildings, streets and streetscapes citywide | Automated placement, clipping, scale, repetition and coverage checks plus reviewed scenes across every district type, street class and boundary condition | REQ-ZONE-001, REQ-GAME-006 |
+| CB-A1 | open | Atlas displays zero stale knowledgebase content, global header and owner greenlight | Clean build resolves every published assertion and revision. No stale displayed records. Unpublished records need no article. Test deployed outputs and owner review | REQ-WEB-001, REQ-ATLAS-001 |
+| CB-W1 | open | Workshop global header and owner greenlight | Working site and cross-site navigation reviewed by owner. Advanced editing, training and collaboration features are not automatically launch blockers | REQ-WEB-001, REQ-WS-001 |
+
+<!-- planning:end -->
 
 ### Counting rules to settle before scoring
 

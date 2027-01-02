@@ -1,0 +1,27 @@
+name: Planning records
+on:
+  pull_request:
+    paths:
+      - 'planning/**'
+      - 'tools/planning.mjs'
+      - 'tests/planning.mjs'
+      - '.github/workflows/planning.yml'
+      - 'package.json'
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Check the merged plan against its target parent
+        run: node tools/planning.mjs check HEAD^1
+      - name: Exercise insertions, splits and invalid plans
+        run: node --test tests/planning.mjs

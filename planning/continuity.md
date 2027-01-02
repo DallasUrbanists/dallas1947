@@ -2,19 +2,25 @@
 
 [Planning index](README.md) · [Approval policy](governance.md) · [Alpha exit criteria](closed-beta.md)
 
-**Goal.** A new contributor or assistant can recover the project from authorized remote sources without the previous machine or any chat history. The work below defines how to get there. Only CONT-01 is in scope for the initial planning change.
+**Goal.** A new contributor or assistant can recover the project from authorized remote sources without the previous machine or any chat history. The work below defines how to get there. The order below is a scheduling view. Use the stable work ID for references. Ready means planned with satisfied dependencies. See the [record guide](records/README.md).
 
-| Work ID | Outcome and completion check |
-|---|---|
-| CONT-01 | Consolidate current decisions, plans and requirements. The repository index leads to the controlling product boundaries, evidence rules, Alpha gates, open questions and continuation plan. |
-| CONT-02 | Define persistent requirement, decision, initiative and work IDs with structured records. Validate them by inserting and splitting work without breaking references. |
-| CONT-03 | Establish the root recovery guide, assistant entry points and handoff process. A new session identifies the last tested checkpoint and next action. |
-| CONT-04 | Reconcile instructions and active automations, preserving in-flight work. Demonstrate a job that checkpoints safely and submits for review. |
-| CONT-05 | Enforce PR integrity checks and independent contributor review with the owner exception. Verify recovery of a pushed unfinished branch. |
-| CONT-06 | Inventory repositories, worktrees, original research, untracked material, temporary builds and backups. Identify the only copies and all active users before cleanup. |
-| CONT-07 | Establish stable preview addresses, shared caches and retention rules. A failed update leaves the last good preview intact. |
-| CONT-08 | Retire redundant artifacts only after review, appropriate authorization and restore checks. Account for reclaimed space and retained exceptions. |
-| CONT-09 | Rehearse full recovery on a clean machine and resolve missing dependencies or undocumented assumptions. |
+<!-- planning:begin -->
+
+### Project Continuity and Governance (INIT-CONT)
+
+| Work ID | State | Depends on | Outcome and completion check |
+| --- | --- | --- | --- |
+| CONT-01 | done | — | Consolidate current decisions, plans and requirements. The repository index leads to the controlling product boundaries, evidence rules, Alpha gates, open questions and continuation plan. |
+| CONT-02 | done | CONT-01 | Define persistent requirement, decision, initiative and work IDs with structured records. Validate them by inserting and splitting work without breaking references. |
+| CONT-03 | ready | CONT-02 | Establish the root recovery guide, assistant entry points and handoff process. A new session identifies the last tested checkpoint and next action. |
+| CONT-04 | planned | CONT-03 | Reconcile instructions and active automations, preserving in-flight work. Demonstrate a job that checkpoints safely and submits for review. |
+| CONT-05 | planned | CONT-04 | Enforce PR integrity checks and independent contributor review with the owner exception. Verify recovery of a pushed unfinished branch. |
+| CONT-06 | planned | CONT-05 | Inventory repositories, worktrees, original research, untracked material, temporary builds and backups. Identify the only copies and all active users before cleanup. |
+| CONT-07 | planned | CONT-06 | Establish stable preview addresses, shared caches and retention rules. A failed update leaves the last good preview intact. |
+| CONT-08 | planned | CONT-06, CONT-07 | Retire redundant artifacts only after review, appropriate authorization and restore checks. Account for reclaimed space and retained exceptions. |
+| CONT-09 | planned | CONT-05, CONT-08 | Rehearse full recovery on a clean machine and resolve missing dependencies or undocumented assumptions. A new maintainer reproduces a preview and identifies the next test without the original device or chat history. |
+
+<!-- planning:end -->
 
 ## Recover from a new machine
 
@@ -35,16 +41,15 @@ git branch --remotes
 
 > Read the accepted planning index and current repository instructions. Reconcile open branches, PRs and deployment state. Identify the last verified checkpoint, blockers and next acceptance test for the requested work. Distinguish decisions from proposals. Do not infer authorization from older prompts.
 
-## Proposed document homes
+## Document homes and proposed extensions
 
 Keep the approved public plan beside the code in the main repository. Put a short recovery link in README.md, AGENTS.md and the common assistant bootstrap. Render the same files in Workshop. A project board is a view for scheduling. Issues and PRs carry discussion and evidence. Promote every binding decision back into the versioned plan.
 
 ~~~text
 START-HERE.md                    recovery steps, authority, links
 governance/                      enduring standards and decision rights
-planning/requirements/           testable outcomes grouped by area
-planning/decisions/              why a choice changed and what it replaces
-planning/work/                   one short record per bounded work item
+planning/records/                requirements, decisions, gates, initiatives and work
+planning/requirements.md         generated list of outcomes and acceptance tests
 planning/closed-beta.md          release gates and scoring conventions
 planning/recovery.md             prerequisites, backup inventory, restore drill
 ~~~
@@ -55,7 +60,7 @@ Keep restricted material in an organization-controlled private archive. Store cr
 
 Keep the 15 release gate IDs stable, using CB-K1 through CB-K7, CB-G1 through CB-G5, CB-P1, CB-A1 and CB-W1. Use separate permanent IDs for smaller requirements, decisions and work items. The order in a published plan is a view, not part of the key. A phase can move, split, run in parallel or be postponed. Keep a redirect from every historical label in its original initiative.
 
-Example only. A phase called “3. Review models” contains WORK-model-review. Discovering a prerequisite creates WORK-model-import and a dependency from WORK-model-review. Display order changes. Neither ID changes. If review later splits, retain the parent and link its successors. Mark withdrawn requirements superseded with a short decision record and replacement links. Reopen only affected tests and approvals.
+Example only. A phase called “3. Review models” contains WORK-MODEL-REVIEW. Discovering a prerequisite creates WORK-MODEL-IMPORT and a dependency from WORK-MODEL-REVIEW. Display order changes. Neither ID changes. If review later splits, retain the parent and link its successors. Mark withdrawn requirements superseded with a short decision record and replacement links. Reopen only affected tests and approvals.
 
 Each requirement names its intended outcome, scope, owner, acceptance test and current status. A substantive change records who authorized it, why, which prior rule it replaces, and which work or approvals must be reevaluated. Cosmetic clarifications can use an ordinary Git diff. Reconcile references, duplicate IDs, dependency cycles, missing evidence and stale approvals in CI.
 
