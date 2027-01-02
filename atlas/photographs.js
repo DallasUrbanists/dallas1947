@@ -43,7 +43,7 @@ function createPhotoPages({views,sites},buildings){
   }
  }
 
- const label=v=>v.original?v.model?'Compare':v.kind||'Photograph':v.model?'Model preview':v.id==='elm-f005'?'Stair diagram':v.id==='elm-f036'?'Balcony diagram':v.id==='elm-f046'?'Marquee diagram':v.id==='elm-f052'?'Rear wall diagram':v.id==='elm-f051'?'Arch diagram':v.id==='elm-f049'?'Banner diagram':v.id==='elm-f048'?'Aisle diagram':v.id==='elm-f045'?'Lounge diagram':v.id==='elm-f044'?'Lobby diagram':v.id==='elm-f043'?'Seating diagram':v.id==='elm-f042'?'Counter diagram':'Source record'
+ const label=v=>v.original?v.model?'Compare':v.kind||'Photograph':v.model?'Model preview':v.id==='elm-f005'?'Stair diagram':v.id==='elm-f036'?'Balcony diagram':v.id==='elm-f046'?'Marquee diagram':v.id==='elm-f053'?'Box-office diagram':v.id==='elm-f052'?'Rear wall diagram':v.id==='elm-f051'?'Arch diagram':v.id==='elm-f049'?'Banner diagram':v.id==='elm-f048'?'Aisle diagram':v.id==='elm-f045'?'Lounge diagram':v.id==='elm-f044'?'Lobby diagram':v.id==='elm-f043'?'Seating diagram':v.id==='elm-f042'?'Counter diagram':'Source record'
  const art=v=>v.preview||v.original||v.thumb
  // F005. A schematic of visible relationships only. No survey or model coordinates.
  function lobbyStair(small=false){
@@ -321,7 +321,22 @@ function createPhotoPages({views,sites},buildings){
   <rect x="364" y="177" width="29" height="35" fill="#2d3a3a"/>
   <path d="M0 212H420V250H0" fill="#9ca39b"/><path d="M0 218H420" stroke="#e7dfca" stroke-width="3"/>
  </svg>`
- const slip=v=>v.id==='elm-f052'?towerRear(true):v.id==='elm-f051'?palaceArch(true):v.id==='elm-f049'?palaceBanner(true):v.id==='elm-f048'?palaceAisle(true):v.id==='elm-f046'?palaceCampaign(true):v.id==='elm-f045'?palaceLounge(true):v.id==='elm-f044'?palaceLobby(true):v.id==='elm-f043'?palaceHall(true):v.id==='elm-f042'?popcorn(true):v.id==='elm-f036'?auditorium(true):v.id==='elm-f005'?lobbyStair(true):`<span class="phSlip">${esc(v.id.slice(4).toUpperCase())}<small>${esc(v.kind)}</small></span>`
+ const towerKiosk=(small=false)=>`<svg class="phStair" viewBox="0 0 420 300" ${small?'aria-hidden="true"':'role="img" aria-label="Box-office diagram. A segmented light strip separates rows of lamps; a faceted kiosk stands beside two visible dark floor inlays."'} >
+  <rect width="420" height="300" fill="#d6cbb5"/>
+  <path d="M0 0H420V132L85 137 0 100Z" fill="#344849"/>
+  <g fill="#f2d9a0">${Array.from({length:8},(_,row)=>Array.from({length:9},(_,col)=>`<circle cx="${11+col*47}" cy="${7+row*14}" r="3"/>`).join('')).join('')}</g>
+  <g stroke="#c5b58b" fill="#fff1c6" stroke-width="1.5"><path d="M26 120L293 0H360L58 127Z"/>
+  ${Array.from({length:8},(_,i)=>`<path d="M${26+i*33.4} ${120-i*15}L${58+i*37.75} ${127-i*15.875}" fill="none"/>`).join('')}</g>
+  <path d="M0 139H230V219H0Z" fill="#5b6760"/><g fill="#384d4d" stroke="#ae9c78" stroke-width="5"><rect x="12" y="146" width="64" height="67"/><rect x="81" y="146" width="64" height="67"/><rect x="150" y="146" width="61" height="67"/></g>
+  <path d="M0 219H230L420 245V300H0Z" fill="#bdb5a1"/><path d="M0 280L343 225M5 239L420 285" stroke="#8c8d7d" stroke-width="9"/>
+  <g fill="#445757"><ellipse cx="130" cy="252" rx="36" ry="12"/><ellipse cx="245" cy="245" rx="34" ry="11"/></g>
+  <path d="M298 112L346 99L402 115V249L354 261L298 240Z" fill="#566764" stroke="#b0a185" stroke-width="4"/>
+  <path d="M298 116L346 107L402 118V142L345 130L298 143Z" fill="#e4d4b2"/>
+  <path d="M304 149L344 142L396 151V198L344 191L304 198Z" fill="#233a3b" stroke="#c8b89a" stroke-width="3"/>
+  <path d="M345 143V193M304 215L344 209L396 217" stroke="#d6c6a6" stroke-width="4"/>
+  <path d="M302 136L313 128 325 132 337 123 350 133 365 129 380 138 394 132" stroke="#657471" fill="none" stroke-width="2"/>
+ </svg>`
+ const slip=v=>v.id==='elm-f053'?towerKiosk(true):v.id==='elm-f052'?towerRear(true):v.id==='elm-f051'?palaceArch(true):v.id==='elm-f049'?palaceBanner(true):v.id==='elm-f048'?palaceAisle(true):v.id==='elm-f046'?palaceCampaign(true):v.id==='elm-f045'?palaceLounge(true):v.id==='elm-f044'?palaceLobby(true):v.id==='elm-f043'?palaceHall(true):v.id==='elm-f042'?popcorn(true):v.id==='elm-f036'?auditorium(true):v.id==='elm-f005'?lobbyStair(true):`<span class="phSlip">${esc(v.id.slice(4).toUpperCase())}<small>${esc(v.kind)}</small></span>`
  const card=(v,origin='')=>`<a class="phCard" href="#${v.route}" data-entity="${v.route}" data-ph-from="${origin}">
   <span class="phPrint">${art(v)?`<img loading="lazy" alt="" src="${art(v)}">`:slip(v)}<b>${label(v)}</b></span>
   <span class="phMeta">${esc(v.date)} · ${v.advertised?'Advertised venue':v.seen.length?v.seen.length+(v.seen.length===1?' building':' buildings'):'No building links'}</span>
@@ -420,6 +435,7 @@ const tip=([key,x,y,hint],i)=>`<aside hidden class="phTip" aria-label="${esc(nam
     ${v.id==='elm-f005'?`<figure class="phStairStudy">${lobbyStair()}<figcaption>Reading the 1920s stair · Diagram only. The step count and dimensions are illustrative.</figcaption></figure>`:''}
     ${v.id==='elm-f036'?`<figure class="phStairStudy">${auditorium()}<figcaption>Facing the audience · The dots show where people sit. The spacing, colors and number of seats are illustrative.</figcaption></figure>`:''}
     ${v.id==='elm-f046'?`<figure class="phStairStudy">${palaceCampaign()}<figcaption>Marquee diagram · The film title appears twice in the 1926 photograph. This sketch simplifies the lettering, windows and trim. Colors are illustrative.</figcaption></figure>`:''}
+    ${v.id==='elm-f053'?`<figure class="phStairStudy">${towerKiosk()}<figcaption>Box-office diagram · Segmented ceiling strip, small lamps, kiosk and two visible floor inlays. Schematic opening-era arrangement, not a new game render or measured 1947 layout.</figcaption></figure>`:''}
     ${v.id==='elm-f052'?`<figure class="phStairStudy">${towerRear()}<figcaption>Rear wall diagram · Louvers, display and base band on Pacific. Colors, spacing and depth are schematic. Compare the Elm kiosk; the display was not a public entrance.</figcaption></figure>`:''}
     ${v.id==='elm-f051'?`<figure class="phStairStudy">${palaceArch()}<figcaption>Arch diagram · Compare the three stacked levels with the right edge of the auditorium view. Colors, ornament and spacing are schematic; the surveyed bay is unknown.</figcaption></figure>`:''}
     ${v.id==='elm-f049'?`<figure class="phStairStudy">${palaceBanner()}<figcaption>Banner diagram · The two signs slope in opposite directions. Colors and lettering are illustrative. The supports are unknown.</figcaption></figure>`:''}

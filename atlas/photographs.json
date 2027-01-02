@@ -2015,30 +2015,32 @@
   },
   {
     "id": "elm-f053",
-    "title": "Tower — box-office glazing and soffit",
-    "date": "February 1937",
-    "place": "Elm Street",
-    "credit": "Cinema Treasures · posted by dallasmovietheaters",
+    "title": "Tower Theatre box office and ceiling lights",
+    "date": "February 1937 · opening view attributed",
+    "place": "1907 Elm Street · recessed entrance",
+    "credit": "Cinema Treasures · dallasmovietheaters · photo 197347 · photographer unknown",
     "source": "https://cinematreasures.org/theaters/19850/photos/197347",
     "ratio": 0.7328125,
     "light": "Other",
     "seen": [
       [
         "Petroleum",
-        58,
-        52,
-        "Tower box office and lights, gallery attribution"
+        86.4,
+        59.5,
+        "Faceted ticket-window kiosk on the right of the Elm approach."
       ]
     ],
-    "look": "Tower box office and lights, gallery attribution",
-    "caveat": "The gallery attributes this box office and soffit to February 1937. The public approach was through the Tower Petroleum building from Elm. The related Pacific advertising-wall view F052 is not a second entrance or another viewpoint of the same fixture. The specific finish on March 2, 1947 remains to be verified.",
+    "look": "A long segmented luminous strip divides rows of small lamps overhead. A faceted glazed ticket kiosk has a decorated upper band; two dark round floor inlays are visible. Compare the inner lobby doors in F054, not the Pacific rear wall.",
+    "caveat": "The opening caption is attributed, not a verified exposure date. This same image informed the existing inferred box-office model. A planar pitch comparison suggests denser lamps in 1937 than the game, but the ceiling is not surveyed and the attachment depth and 1947 survival remain uncertain. No calibrated camera or new model is supplied. F052 shows the Pacific advertising wall, not a second entrance.",
     "rights": "No explicit reuse license verified for this upload. Trace the photographer or underlying publication.",
     "policy": "https://cinematreasures.org/terms",
     "ref": "ELM093",
     "dimensions": "469 × 640",
     "upgrade": false,
     "kind": "Photograph",
-    "related": "elm-f052"
+    "related": "elm-f052",
+    "companion": "elm-f054",
+    "evidence": "https://txarchives.org/dalpub/finding_aids/07701.xml"
   },
   {
     "id": "elm-f054",
@@ -2058,13 +2060,14 @@
       ]
     ],
     "look": "Entrance passage, gallery attribution",
-    "caveat": "Use the photograph’s own date when reading signs and storefronts. The model represents March 2, 1947.",
+    "caveat": "This opening-group view shows circular door lights, mirrored surfaces and steps farther into the Elm approach. Compare the ticket kiosk and lamp ceiling in F053. The common threshold, exact room dimensions and March 1947 finish are unresolved.",
     "rights": "No explicit reuse license verified for this upload. Trace the photographer or underlying publication.",
     "policy": "https://cinematreasures.org/terms",
     "ref": "ELM094",
     "dimensions": "640 × 449",
     "upgrade": false,
-    "kind": "Photograph"
+    "kind": "Photograph",
+    "companion": "elm-f053"
   },
   {
     "id": "elm-f055",
