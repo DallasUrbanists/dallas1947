@@ -106,3 +106,7 @@ In [F049](../photogrammetry-f049.md) the old Palace pin landed on a roof below a
 ### F051 · Withhold the middle feature of a stacked ornament
 
 When a detailed opening lacks neighboring bays, compare the spring and doorway head against a wider view, then predict the height of a separate roundel. [F051](../photogrammetry-f051.md) predicts 207.6 pixels against an indistinct spot at about 208 in F043. Vary the final pick by three pixels and compare another doorway. A small one-axis residual establishes compatible proportions, not unique ownership, absolute scale or a camera. Test the reciprocal link, private roundel pin and source-only arch diagram; retain the other aisle comparison.
+
+### F052 · Check the rear wall against the street edge before fitting the sign
+
+For an apparent front-on view, compute the surveyed street-edge aspect with the active metric registration, not the logical grid. Anchor the visible corner and height, then hold out the other side and a fixed opening. In [F052](../photogrammetry-f052.md) the 16.87 × 10.973 m envelope predicts about 529 px at the right edge's 344 px height; the visible span is at least 611 px. The projected left edge intersects a grille. A stepped parapet and cropped return could be multiple planes; do not stretch the survey or assign a second entrance. Check the film bill against release dates separately from the opening date. The plan finding aid identifies a two-sheet 1936 conversion, not a verified elevation. Tests distinguish the rear display from the Elm entrance and preserve the next claim.
