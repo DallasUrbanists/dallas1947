@@ -1,0 +1,18 @@
+{
+  "id": "photo-f068-20270102",
+  "job": "photograph",
+  "entities": [
+    "elm-f068",
+    "Melba",
+    "A10-P05"
+  ],
+  "governanceRevision": "3ab5140607551b5155fe0fff5a9375c553b56a13",
+  "methodStatus": "accepted",
+  "methodRevision": "3ab5140607551b5155fe0fff5a9375c553b56a13",
+  "dependsOn": [],
+  "lesson": {
+    "kind": "interpretation",
+    "observation": "A national re-release date need not conflict with an archive year. First verify the local engagement from institution research with dated local newspaper references, preserve the catalog date, and distinguish campaign installation and exposure from opening day. Temporary publicity covering stable landmarks is not a camera control.",
+    "check": "Irby-035 catalog 1952; UNT article documents a December 25, 1952 Dallas opening and a run into January 1953; AFI confirms original 1952 release and 1953 re-release. Exact exposure unknown. F016, F059, F030 and 1948 Homecoming support the earlier name/crown without fitting later display edges."
+  }
+}

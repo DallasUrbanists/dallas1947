@@ -784,12 +784,17 @@
     },
     {
       "id": "elm-f068",
-      "status": "claimed",
+      "status": "reviewed",
       "priority": 20,
-      "claim": {
-        "owner": "photo-f068-20270102-1105",
-        "until": "2027-01-02T19:05:50.599Z"
-      }
+      "reason": "Distinct exterior, Melba Elm entrance A10-P05. UNT dates the Dallas opening December 25, 1952; exact exposure unknown. Earlier blade/crown and scalloped name retained; removable promotion and obscured access provide no supported March 1947 geometry or calibrated camera.",
+      "runs": [
+        {
+          "date": "2027-01-02",
+          "base": "3ab5140607551b5155fe0fff5a9375c553b56a13",
+          "scope": "Exterior source and local engagement verification; duplicate screening; temporary sign frame versus earlier frontage; source-only Atlas, no geometry/camera change.",
+          "evidence": "docs/photogrammetry-f068.md"
+        }
+      ]
     },
     {
       "id": "elm-f069",

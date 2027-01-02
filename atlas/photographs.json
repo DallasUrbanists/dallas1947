@@ -741,7 +741,8 @@
     "dimensions": "495 × 640",
     "upgrade": false,
     "kind": "Photograph",
-    "evidence": "https://texashistory.unt.edu/ark:/67531/metapth1034579/"
+    "evidence": "https://texashistory.unt.edu/ark:/67531/metapth1034579/",
+    "companion": "elm-f068"
   },
   {
     "id": "elm-f017",
@@ -2533,29 +2534,31 @@
   },
   {
     "id": "elm-f068",
-    "title": "Melba and early 3-D publicity",
-    "date": "1952 catalog label",
-    "place": "Elm Street",
-    "credit": "UNT · Spotlight on North Texas · UNT Media Library",
+    "title": "Melba Theatre · Bwana Devil 3-D campaign",
+    "date": "1952 catalog · December 25 local opening",
+    "place": "1913 Elm Street · looking across Elm at the entrance",
+    "credit": "Creator unknown · UNT Media Library · Spotlight on North Texas · Irby-035",
     "source": "https://texashistory.unt.edu/ark:/67531/metapth1034835/",
     "ratio": 1.2594458438287153,
     "light": "Day",
     "seen": [
       [
         "Melba",
-        57,
-        35,
-        "Bwana Devil display under the Melba name"
+        57.5,
+        23.5,
+        "Round M crest centered above the illuminated theater name; the arches behind it belong to the Elm frontage. The temporary sign frame at left is later publicity."
       ]
     ],
-    "look": "Bwana Devil display under the Melba name",
-    "caveat": "Use the photograph’s own date when reading signs and storefronts. The model represents March 2, 1947.",
-    "rights": "UNT provides research access. Check reproduction with the contributing collection.",
+    "look": "The central M and scalloped crown rise above the illuminated MELBA name. The separate raised publicity frame and portable panels disguise much of the entrance below. Compare the earlier F016 view; bright lamps alone do not date the hardware or indicate an exact hour.",
+    "caveat": "UNT catalogs Irby-035 as 1952, creator unknown. Its own October 4, 2018 research article, citing Dallas Morning News dates, establishes the Melba opening of Bwana Devil on December 25, 1952 and a run into January 1953. That supports the catalog year, but neither the exact exposure date nor whether the display was assembled before opening is established. AFI distinguishes the original 1952 release from the 1953 United Artists re-release. The curb and sidewalk, lighted MELBA marquee, central M crest and masonry arches identify the Elm entrance of Melba (A10-P05); the auditorium on Pacific is not visible. The raised temporary sign frame obscures the upper west blade area. F016 and the 1948 Homecoming view support the existing earlier blade and marquee; later F030 retains a related crest and name but shows a different program and entrance display. No stable four distributed surveyed depth controls or clear entrance jambs for a camera solve. Do not transfer the removable publicity, promotional gantry, booth enclosure, lights or any later program to March 2, 1947. No model change. Reproduction rights unverified; original private.",
+    "rights": "UNT provides research access; item-specific reproduction permission is unverified. Keep the original private.",
     "policy": "https://texashistory.unt.edu/about/portal/policies/",
     "ref": "ELM110",
     "dimensions": "1000 × 794",
     "upgrade": false,
-    "kind": "Photograph"
+    "kind": "Photograph",
+    "related": "elm-f016",
+    "evidence": "https://blogs.library.unt.edu/spotlight-north-texas/2018/10/04/bwanadevil/"
   },
   {
     "id": "elm-f069",
