@@ -1,0 +1,2514 @@
+{
+  "review": [],
+  "unmatched": {
+    "pavement": [
+      3667,
+      3702,
+      3700,
+      3836,
+      3399,
+      28585,
+      28586,
+      28588,
+      28587,
+      28582,
+      28580,
+      28581,
+      28578,
+      28577,
+      28573,
+      28574,
+      120109,
+      120111,
+      120108,
+      12080,
+      120496,
+      120110,
+      120107,
+      120113,
+      120202,
+      120112,
+      120081,
+      120087,
+      120259,
+      120260,
+      120089,
+      120085,
+      120258,
+      120261,
+      120088,
+      120092,
+      120090,
+      120490,
+      120491,
+      120094,
+      120101,
+      120103,
+      120489,
+      120086,
+      120096,
+      120100,
+      120098,
+      120083,
+      4402,
+      12090,
+      4455,
+      102619,
+      102618,
+      4625,
+      4556,
+      4651,
+      4431,
+      4656,
+      4703,
+      102617,
+      102616,
+      102615,
+      102614,
+      4602,
+      4662,
+      102612,
+      102613,
+      98711,
+      98710,
+      98708,
+      98709,
+      4902,
+      4946,
+      98705,
+      98704,
+      98707,
+      98706,
+      4993,
+      4860,
+      98703,
+      98702,
+      11644,
+      11642,
+      105061,
+      105060,
+      116426,
+      86698,
+      11643,
+      86699,
+      11641,
+      13828,
+      98701,
+      13829,
+      86696,
+      11581,
+      107488,
+      5452,
+      6081,
+      11582,
+      107490,
+      83141,
+      86695,
+      107491,
+      107495,
+      107487,
+      107496,
+      107485,
+      5395,
+      10834,
+      107489,
+      83222,
+      107492,
+      107494,
+      107486,
+      107493,
+      118962,
+      118961,
+      5879,
+      6124,
+      102611,
+      102610,
+      6500,
+      6154,
+      6591,
+      6583,
+      6669,
+      6128,
+      6409,
+      6378,
+      6829,
+      6827,
+      6532,
+      6853,
+      83035,
+      83034,
+      11119,
+      6771,
+      11118,
+      11117,
+      6989,
+      6966,
+      6883,
+      6999,
+      7116,
+      6895,
+      7019,
+      7118,
+      7226,
+      7220,
+      7078,
+      6949,
+      11534,
+      11532,
+      11533,
+      11531,
+      7004,
+      7383,
+      92620,
+      7456,
+      92619,
+      7177,
+      7449,
+      7523,
+      92618,
+      7404,
+      7652,
+      7527,
+      7654,
+      92616,
+      7526,
+      92617,
+      88691,
+      8092,
+      92615,
+      92613,
+      7941,
+      11268,
+      92614,
+      11269,
+      8279,
+      8380,
+      8638,
+      116424,
+      116425,
+      87446,
+      8683,
+      8763,
+      11265,
+      8852,
+      11354,
+      8977,
+      88692,
+      87447,
+      11267,
+      116422,
+      8640,
+      116423,
+      87448,
+      90175,
+      11266,
+      8135,
+      8382,
+      87449,
+      8970,
+      92612,
+      9265,
+      92611,
+      8915,
+      92610,
+      9370,
+      8967,
+      8752,
+      90174,
+      9139
+    ],
+    "ways": [
+      600934348,
+      922464443,
+      600934349,
+      1032552936,
+      1034792046,
+      1032552937,
+      446930426,
+      446930424,
+      1034792044,
+      1034792043,
+      446930425,
+      90990572,
+      446930423,
+      1041073997,
+      1041073994,
+      1041073996,
+      1041073995,
+      9975706,
+      1424320118,
+      1041073993,
+      1041073992,
+      600934347,
+      1424320119,
+      615471262,
+      1424320154,
+      1424320153,
+      1424320139,
+      39657098,
+      1424320138,
+      1395861850,
+      1424320140,
+      419751880,
+      1424320150,
+      1424320157,
+      308918987,
+      1596558061,
+      1436682213,
+      1424320155,
+      39657097,
+      1595444224,
+      1424320156,
+      308918985,
+      441530513,
+      1554536908,
+      1554536904,
+      1554536912,
+      871186335,
+      1390742427,
+      576652014,
+      1554536913,
+      1005995172,
+      987406979,
+      934270740,
+      934270741,
+      934270742,
+      934270743,
+      934270744,
+      601383410,
+      1055601171,
+      1055601169,
+      601383417,
+      1161541606,
+      441530518,
+      819739222,
+      819739221,
+      819739219,
+      1059482633,
+      708668251,
+      1059482632,
+      708668250,
+      1059482631,
+      708668252,
+      708668249,
+      441530508,
+      451423131,
+      441530527,
+      1059881191,
+      1059881190,
+      1059881189,
+      1059881188,
+      441530542,
+      934193990,
+      1059881187,
+      934193991,
+      913451512,
+      913451513,
+      1059881186,
+      1059881184,
+      419051664,
+      1059881185,
+      934287725,
+      601383379,
+      934287724,
+      934287726,
+      913451511,
+      934193992,
+      934287723,
+      934193993,
+      1059881183,
+      934287722,
+      1161541541,
+      1161541542,
+      867002638,
+      1161541540,
+      934287721,
+      913451510,
+      934287727,
+      934287720,
+      934193994,
+      934287719,
+      450150614,
+      934287718,
+      1059581923,
+      934197875,
+      9975730,
+      1136854579,
+      934287728,
+      913451509,
+      934287729,
+      913451508,
+      934288044,
+      913451507,
+      934288042,
+      913451506,
+      419043018,
+      27452587,
+      27452589,
+      419051667,
+      934268881,
+      913463956,
+      934268882,
+      913463955,
+      934268883,
+      913463954,
+      934268884,
+      913463952,
+      419051666,
+      441530523,
+      419051668,
+      601180359,
+      572296762,
+      934208775,
+      934208776,
+      419051665,
+      934208777,
+      601180358,
+      934223141,
+      936705303,
+      934223142,
+      936705302,
+      9975764,
+      936705300,
+      934223144,
+      936705299,
+      934223143,
+      936705298,
+      419053095,
+      207372976,
+      441530531,
+      419053100,
+      866945065,
+      419053104,
+      419053106,
+      207372973,
+      207372974,
+      866945067,
+      601180363,
+      934271895,
+      934271894,
+      934271893,
+      915074907,
+      601180362,
+      1082040953,
+      1029978833,
+      1031979073,
+      1029978834,
+      1029978835,
+      1029978836,
+      207372975,
+      27452590,
+      1031979075,
+      1029978837,
+      1031979074,
+      1031979076,
+      1029978839,
+      831546610,
+      419048322,
+      419048321,
+      1042857543,
+      1029997533,
+      1042857541,
+      1042857540,
+      1042857539,
+      1029997532,
+      1267229119,
+      1267229120,
+      1267229117,
+      1267229118,
+      560973213,
+      599937504,
+      90990707,
+      560973210,
+      560973208,
+      1029997534,
+      560973209,
+      1329762579,
+      1057564812,
+      1059780403,
+      560973211,
+      599937503,
+      1059780402,
+      1029605383,
+      1029605382,
+      1029605381,
+      419047628,
+      560973212,
+      419047630,
+      1069588962,
+      1069588963
+    ],
+    "cbd": []
+  },
+  "target": "1947-03-02",
+  "status": "in-progress",
+  "direction": "Junius north to Penrose",
+  "units": "Atlas feet for traces. Grid offsets in metres. Grid profiles are provisional.",
+  "history": [
+    {
+      "id": "skillman-gaston",
+      "sheets": "1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1341/ and 1944-45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3220/ . D35 routes 20 and 22. Ordinance index pp.37,40,75.",
+      "note": "Follow the guide through former Lindbergh. Treat later intersections as locators. Check both faces against plats, especially the Swiss crossing and 1947 Lewis to Oram work. Verify access beyond Penrose on a dated aerial.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "skillman-swiss",
+      "sheets": "1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1341/ and 1944-45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3220/ . D35 routes 20 and 22. Ordinance index pp.37,40,75.",
+      "note": "Follow the guide through former Lindbergh. Treat later intersections as locators. Check both faces against plats, especially the Swiss crossing and 1947 Lewis to Oram work. Verify access beyond Penrose on a dated aerial.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "skillman-bryan-parkway",
+      "sheets": "1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1341/ and 1944-45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3220/ . D35 routes 20 and 22. Ordinance index pp.37,40,75.",
+      "note": "Follow the guide through former Lindbergh. Treat later intersections as locators. Check both faces against plats, especially the Swiss crossing and 1947 Lewis to Oram work. Verify access beyond Penrose on a dated aerial.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "skillman-live-oak",
+      "sheets": "1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1341/ and 1944-45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3220/ . D35 routes 20 and 22. Ordinance index pp.37,40,75.",
+      "note": "Follow the guide through former Lindbergh. Treat later intersections as locators. Check both faces against plats, especially the Swiss crossing and 1947 Lewis to Oram work. Verify access beyond Penrose on a dated aerial.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "skillman-lewis",
+      "sheets": "1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1341/ and 1944-45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3220/ . D35 routes 20 and 22. Ordinance index pp.37,40,75.",
+      "note": "Follow the guide through former Lindbergh. Treat later intersections as locators. Check both faces against plats, especially the Swiss crossing and 1947 Lewis to Oram work. Verify access beyond Penrose on a dated aerial.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "skillman-la-vista",
+      "sheets": "1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1341/ and 1944-45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3220/ . D35 routes 20 and 22. Ordinance index pp.37,40,75.",
+      "note": "Follow the guide through former Lindbergh. Treat later intersections as locators. Check both faces against plats, especially the Swiss crossing and 1947 Lewis to Oram work. Verify access beyond Penrose on a dated aerial.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "skillman-oram",
+      "sheets": "1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1341/ and 1944-45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3220/ . D35 routes 20 and 22. Ordinance index pp.37,40,75.",
+      "note": "Follow the guide through former Lindbergh. Treat later intersections as locators. Check both faces against plats, especially the Swiss crossing and 1947 Lewis to Oram work. Verify access beyond Penrose on a dated aerial.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "skillman-prospect",
+      "sheets": "1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1341/ and 1944-45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3220/ . D35 routes 20 and 22. Ordinance index pp.37,40,75.",
+      "note": "Follow the guide through former Lindbergh. Treat later intersections as locators. Check both faces against plats, especially the Swiss crossing and 1947 Lewis to Oram work. Verify access beyond Penrose on a dated aerial.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "skillman-richmond",
+      "sheets": "1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1341/ and 1944-45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3220/ . D35 routes 20 and 22. Ordinance index pp.37,40,75.",
+      "note": "Follow the guide through former Lindbergh. Treat later intersections as locators. Check both faces against plats, especially the Swiss crossing and 1947 Lewis to Oram work. Verify access beyond Penrose on a dated aerial.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "skillman-belmont",
+      "sheets": "1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1341/ and 1944-45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3220/ . D35 routes 20 and 22. Ordinance index pp.37,40,75.",
+      "note": "Follow the guide through former Lindbergh. Treat later intersections as locators. Check both faces against plats, especially the Swiss crossing and 1947 Lewis to Oram work. Verify access beyond Penrose on a dated aerial.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "skillman-goliad",
+      "sheets": "1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1341/ and 1944-45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3220/ . D35 routes 20 and 22. Ordinance index pp.37,40,75.",
+      "note": "Follow the guide through former Lindbergh. Treat later intersections as locators. Check both faces against plats, especially the Swiss crossing and 1947 Lewis to Oram work. Verify access beyond Penrose on a dated aerial.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "skillman-lakeshore",
+      "sheets": "1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1341/ and 1944-45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3220/ . D35 routes 20 and 22. Ordinance index pp.37,40,75.",
+      "note": "Follow the guide through former Lindbergh. Treat later intersections as locators. Check both faces against plats, especially the Swiss crossing and 1947 Lewis to Oram work. Verify access beyond Penrose on a dated aerial.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "skillman-palo-pinto",
+      "sheets": "1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1341/ and 1944-45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3220/ . D35 routes 20 and 22. Ordinance index pp.37,40,75.",
+      "note": "Follow the guide through former Lindbergh. Treat later intersections as locators. Check both faces against plats, especially the Swiss crossing and 1947 Lewis to Oram work. Verify access beyond Penrose on a dated aerial.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "skillman-velasco",
+      "sheets": "1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1341/ and 1944-45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3220/ . D35 routes 20 and 22. Ordinance index pp.37,40,75.",
+      "note": "Follow the guide through former Lindbergh. Treat later intersections as locators. Check both faces against plats, especially the Swiss crossing and 1947 Lewis to Oram work. Verify access beyond Penrose on a dated aerial.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "skillman-llano",
+      "sheets": "1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1341/ and 1944-45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3220/ . D35 routes 20 and 22. Ordinance index pp.37,40,75.",
+      "note": "Follow the guide through former Lindbergh. Treat later intersections as locators. Check both faces against plats, especially the Swiss crossing and 1947 Lewis to Oram work. Verify access beyond Penrose on a dated aerial.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "skillman-vickery",
+      "sheets": "1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1341/ and 1944-45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3220/ . D35 routes 20 and 22. Ordinance index pp.37,40,75.",
+      "note": "Follow the guide through former Lindbergh. Treat later intersections as locators. Check both faces against plats, especially the Swiss crossing and 1947 Lewis to Oram work. Verify access beyond Penrose on a dated aerial.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "skillman-goodwin",
+      "sheets": "1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1341/ and 1944-45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3220/ . D35 routes 20 and 22. Ordinance index pp.37,40,75.",
+      "note": "Follow the guide through former Lindbergh. Treat later intersections as locators. Check both faces against plats, especially the Swiss crossing and 1947 Lewis to Oram work. Verify access beyond Penrose on a dated aerial.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "skillman-vanderbilt",
+      "sheets": "1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1341/ and 1944-45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3220/ . D35 routes 20 and 22. Ordinance index pp.37,40,75.",
+      "note": "Follow the guide through former Lindbergh. Treat later intersections as locators. Check both faces against plats, especially the Swiss crossing and 1947 Lewis to Oram work. Verify access beyond Penrose on a dated aerial.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "skillman-marquita",
+      "sheets": "1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1341/ and 1944-45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3220/ . D35 routes 20 and 22. Ordinance index pp.37,40,75.",
+      "note": "Follow the guide through former Lindbergh. Treat later intersections as locators. Check both faces against plats, especially the Swiss crossing and 1947 Lewis to Oram work. Verify access beyond Penrose on a dated aerial.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "skillman-monticello",
+      "sheets": "1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1341/ and 1944-45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3220/ . D35 routes 20 and 22. Ordinance index pp.37,40,75.",
+      "note": "Follow the guide through former Lindbergh. Treat later intersections as locators. Check both faces against plats, especially the Swiss crossing and 1947 Lewis to Oram work. Verify access beyond Penrose on a dated aerial.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "skillman-mercedes",
+      "sheets": "1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1341/ and 1944-45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3220/ . D35 routes 20 and 22. Ordinance index pp.37,40,75.",
+      "note": "Follow the guide through former Lindbergh. Treat later intersections as locators. Check both faces against plats, especially the Swiss crossing and 1947 Lewis to Oram work. Verify access beyond Penrose on a dated aerial.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "skillman-morningside",
+      "sheets": "1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1341/ and 1944-45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3220/ . D35 routes 20 and 22. Ordinance index pp.37,40,75.",
+      "note": "Follow the guide through former Lindbergh. Treat later intersections as locators. Check both faces against plats, especially the Swiss crossing and 1947 Lewis to Oram work. Verify access beyond Penrose on a dated aerial.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "skillman-mccommas",
+      "sheets": "1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1341/ and 1944-45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3220/ . D35 routes 20 and 22. Ordinance index pp.37,40,75.",
+      "note": "Follow the guide through former Lindbergh. Treat later intersections as locators. Check both faces against plats, especially the Swiss crossing and 1947 Lewis to Oram work. Verify access beyond Penrose on a dated aerial.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "skillman-revere",
+      "sheets": "1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1341/ and 1944-45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3220/ . D35 routes 20 and 22. Ordinance index pp.37,40,75.",
+      "note": "Follow the guide through former Lindbergh. Treat later intersections as locators. Check both faces against plats, especially the Swiss crossing and 1947 Lewis to Oram work. Verify access beyond Penrose on a dated aerial.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "skillman-martel",
+      "sheets": "1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1341/ and 1944-45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3220/ . D35 routes 20 and 22. Ordinance index pp.37,40,75.",
+      "note": "Follow the guide through former Lindbergh. Treat later intersections as locators. Check both faces against plats, especially the Swiss crossing and 1947 Lewis to Oram work. Verify access beyond Penrose on a dated aerial.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "skillman-penrose",
+      "sheets": "1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1341/ and 1944-45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3220/ . D35 routes 20 and 22. Ordinance index pp.37,40,75.",
+      "note": "Follow the guide through former Lindbergh. Treat later intersections as locators. Check both faces against plats, especially the Swiss crossing and 1947 Lewis to Oram work. Verify access beyond Penrose on a dated aerial.",
+      "measured1947WidthFt": null
+    }
+  ],
+  "segments": [
+    {
+      "id": "skillman-gaston",
+      "from": "skillman-gaston-start",
+      "to": "skillman-gaston-end",
+      "trace": [
+        [
+          13077.985,
+          -10940.506
+        ],
+        [
+          12775.602,
+          -11247.935
+        ],
+        [
+          12620.015,
+          -11406.362
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "Use the 1925 Bryan Parkway approach as a local analogue. The 50 ft readings farther north may include later work. Walks and flow unknown.",
+      "stationFt": [
+        0,
+        653.27
+      ],
+      "section": {
+        "block": "Junius to Gaston",
+        "provisionalFt": 26,
+        "readings": [
+          {
+            "id": 29298,
+            "year": 2025,
+            "widthFt": 26
+          },
+          {
+            "id": 85954,
+            "year": 2025,
+            "widthFt": 26
+          }
+        ],
+        "access": [
+          {
+            "id": 1148098201,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          29298,
+          85954
+        ],
+        "ways": [
+          1148098201
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "skillman-swiss",
+      "from": "skillman-swiss-start",
+      "to": "skillman-swiss-end",
+      "trace": [
+        [
+          12620.015,
+          -11406.362
+        ],
+        [
+          12412.331,
+          -11621.079
+        ],
+        [
+          12207.658,
+          -11832.084
+        ],
+        [
+          12158.296,
+          -11877.057
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "Use the 1925 Bryan Parkway approach as a local analogue. The 50 ft readings farther north may include later work. Walks and flow unknown.",
+      "stationFt": [
+        653.27,
+        1312.73
+      ],
+      "section": {
+        "block": "Gaston to Swiss",
+        "provisionalFt": 26,
+        "readings": [
+          {
+            "id": 64065,
+            "year": 2025,
+            "widthFt": 26
+          },
+          {
+            "id": 88693,
+            "year": 2025,
+            "widthFt": 26
+          },
+          {
+            "id": 64068,
+            "year": 2008,
+            "widthFt": null
+          }
+        ],
+        "access": [
+          {
+            "id": 91242634,
+            "type": "tertiary"
+          },
+          {
+            "id": 91242546,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          64065,
+          88693,
+          64068
+        ],
+        "ways": [
+          91242634,
+          91242546
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "skillman-bryan-parkway",
+      "from": "skillman-bryan-parkway-start",
+      "to": "skillman-bryan-parkway-end",
+      "trace": [
+        [
+          12158.296,
+          -11877.057
+        ],
+        [
+          11990.077,
+          -12043.671
+        ],
+        [
+          11867.285,
+          -12165.093
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "Use the 1925 Bryan Parkway approach as a local analogue. The 50 ft readings farther north may include later work. Walks and flow unknown.",
+      "stationFt": [
+        1312.73,
+        1722.18
+      ],
+      "section": {
+        "block": "Swiss to Bryan Parkway",
+        "provisionalFt": 26,
+        "readings": [
+          {
+            "id": 64069,
+            "year": 2025,
+            "widthFt": 26
+          },
+          {
+            "id": 88694,
+            "year": 2025,
+            "widthFt": 26
+          }
+        ],
+        "access": [
+          {
+            "id": 419083645,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          64069,
+          88694
+        ],
+        "ways": [
+          419083645
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "skillman-live-oak",
+      "from": "skillman-live-oak-start",
+      "to": "skillman-live-oak-end",
+      "trace": [
+        [
+          11867.285,
+          -12165.093
+        ],
+        [
+          11749.012,
+          -12289.753
+        ],
+        [
+          11692.612,
+          -12348.772
+        ],
+        [
+          11683.298,
+          -12359.215
+        ],
+        [
+          11673.955,
+          -12371.077
+        ],
+        [
+          11664.119,
+          -12389.052
+        ],
+        [
+          11646.292,
+          -12427.148
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "Use the 1925 Bryan Parkway approach as a local analogue. The 50 ft readings farther north may include later work. Walks and flow unknown.",
+      "stationFt": [
+        1722.18,
+        2067.3
+      ],
+      "section": {
+        "block": "Bryan Parkway to Live Oak",
+        "provisionalFt": 26,
+        "readings": [
+          {
+            "id": 88695,
+            "year": 2025,
+            "widthFt": 26
+          },
+          {
+            "id": 29258,
+            "year": 2025,
+            "widthFt": 26
+          }
+        ],
+        "access": [
+          {
+            "id": 419083645,
+            "type": "tertiary"
+          },
+          {
+            "id": 1423415917,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          88695,
+          29258
+        ],
+        "ways": [
+          419083645,
+          1423415917
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "skillman-lewis",
+      "from": "skillman-lewis-start",
+      "to": "skillman-lewis-end",
+      "trace": [
+        [
+          11646.292,
+          -12427.148
+        ],
+        [
+          11653.146,
+          -12464.263
+        ],
+        [
+          11656.773,
+          -12511.274
+        ],
+        [
+          11657.357,
+          -12564.071
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "Use the 1925 Bryan Parkway approach as a local analogue. The 50 ft readings farther north may include later work. Walks and flow unknown.",
+      "stationFt": [
+        2067.3,
+        2205
+      ],
+      "section": {
+        "block": "Live Oak to Lewis",
+        "provisionalFt": 26,
+        "readings": [
+          {
+            "id": 29340,
+            "year": 2025,
+            "widthFt": 50
+          }
+        ],
+        "access": [
+          {
+            "id": 419083642,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          29340
+        ],
+        "ways": [
+          419083642
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "skillman-la-vista",
+      "from": "skillman-la-vista-start",
+      "to": "skillman-la-vista-end",
+      "trace": [
+        [
+          11657.357,
+          -12564.071
+        ],
+        [
+          11658.31,
+          -12763.032
+        ],
+        [
+          11658.402,
+          -12782.681
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "Use the 1925 Bryan Parkway approach as a local analogue. The 50 ft readings farther north may include later work. Walks and flow unknown.",
+      "stationFt": [
+        2205,
+        2423.61
+      ],
+      "section": {
+        "block": "Lewis to La Vista",
+        "provisionalFt": 26,
+        "readings": [
+          {
+            "id": 41636,
+            "year": 2025,
+            "widthFt": 50
+          },
+          {
+            "id": 41637,
+            "year": 2025,
+            "widthFt": 50
+          }
+        ],
+        "access": [
+          {
+            "id": 419083640,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          41636,
+          41637
+        ],
+        "ways": [
+          419083640
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "skillman-oram",
+      "from": "skillman-oram-start",
+      "to": "skillman-oram-end",
+      "trace": [
+        [
+          11658.402,
+          -12782.681
+        ],
+        [
+          11660.8,
+          -12825.216
+        ],
+        [
+          11662.828,
+          -12847.63
+        ],
+        [
+          11664.488,
+          -12863.677
+        ],
+        [
+          11666.609,
+          -12878.85
+        ],
+        [
+          11669.467,
+          -12893.114
+        ],
+        [
+          11673.985,
+          -12909.306
+        ],
+        [
+          11682.192,
+          -12933.284
+        ],
+        [
+          11694.947,
+          -12963.594
+        ],
+        [
+          11709.732,
+          -12995.432
+        ],
+        [
+          11728.972,
+          -13037.204
+        ],
+        [
+          11740.222,
+          -13069.115
+        ],
+        [
+          11746.646,
+          -13093.967
+        ],
+        [
+          11748.428,
+          -13104.665
+        ],
+        [
+          11750.334,
+          -13116.672
+        ],
+        [
+          11752.393,
+          -13139.887
+        ],
+        [
+          11753.715,
+          -13165.758
+        ],
+        [
+          11753.592,
+          -13202.617
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "Use the 1925 Bryan Parkway approach as a local analogue. The 50 ft readings farther north may include later work. Walks and flow unknown.",
+      "stationFt": [
+        2423.61,
+        2859.43
+      ],
+      "section": {
+        "block": "La Vista to Oram",
+        "provisionalFt": 26,
+        "readings": [
+          {
+            "id": 28799,
+            "year": 2025,
+            "widthFt": 50
+          }
+        ],
+        "access": [
+          {
+            "id": 419083640,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          28799
+        ],
+        "ways": [
+          419083640
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "skillman-prospect",
+      "from": "skillman-prospect-start",
+      "to": "skillman-prospect-end",
+      "trace": [
+        [
+          11753.592,
+          -13202.617
+        ],
+        [
+          11755.129,
+          -13364.974
+        ],
+        [
+          11754.76,
+          -13423.01
+        ],
+        [
+          11756.143,
+          -13532.315
+        ],
+        [
+          11757.158,
+          -13638.709
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "Use the 1925 Bryan Parkway approach as a local analogue. The 50 ft readings farther north may include later work. Walks and flow unknown.",
+      "stationFt": [
+        2859.43,
+        3295.54
+      ],
+      "section": {
+        "block": "Oram to Prospect",
+        "provisionalFt": 26,
+        "readings": [
+          {
+            "id": 29021,
+            "year": 2025,
+            "widthFt": 50
+          },
+          {
+            "id": 95530,
+            "year": 2025,
+            "widthFt": 50
+          },
+          {
+            "id": 95533,
+            "year": 2025,
+            "widthFt": 50
+          },
+          {
+            "id": 28659,
+            "year": 2025,
+            "widthFt": 50
+          }
+        ],
+        "access": [
+          {
+            "id": 419759967,
+            "type": "secondary"
+          },
+          {
+            "id": 1156328112,
+            "type": "secondary"
+          },
+          {
+            "id": 419759966,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          29021,
+          95530,
+          95533,
+          28659
+        ],
+        "ways": [
+          419759967,
+          1156328112,
+          419759966
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "skillman-richmond",
+      "from": "skillman-richmond-start",
+      "to": "skillman-richmond-end",
+      "trace": [
+        [
+          11757.158,
+          -13638.709
+        ],
+        [
+          11758.51,
+          -13749.542
+        ],
+        [
+          11758.602,
+          -13839.308
+        ],
+        [
+          11758.356,
+          -13911.935
+        ],
+        [
+          11758.479,
+          -14022.113
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "Use the 1925 Bryan Parkway approach as a local analogue. The 50 ft readings farther north may include later work. Walks and flow unknown.",
+      "stationFt": [
+        3295.54,
+        3678.95
+      ],
+      "section": {
+        "block": "Prospect to Richmond",
+        "provisionalFt": 26,
+        "readings": [
+          {
+            "id": 29000,
+            "year": 2025,
+            "widthFt": 50
+          },
+          {
+            "id": 95534,
+            "year": 2025,
+            "widthFt": 50
+          },
+          {
+            "id": 95535,
+            "year": 2025,
+            "widthFt": 50
+          },
+          {
+            "id": 28678,
+            "year": 2025,
+            "widthFt": 50
+          }
+        ],
+        "access": [
+          {
+            "id": 419083643,
+            "type": "secondary"
+          },
+          {
+            "id": 419759967,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          29000,
+          95534,
+          95535,
+          28678
+        ],
+        "ways": [
+          419083643,
+          419759967
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "skillman-belmont",
+      "from": "skillman-belmont-start",
+      "to": "skillman-belmont-end",
+      "trace": [
+        [
+          11758.479,
+          -14022.113
+        ],
+        [
+          11758.91,
+          -14208.157
+        ],
+        [
+          11759.125,
+          -14245.163
+        ],
+        [
+          11759.217,
+          -14354.468
+        ],
+        [
+          11759.186,
+          -14436.046
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "Use the 1925 Bryan Parkway approach as a local analogue. The 50 ft readings farther north may include later work. Walks and flow unknown.",
+      "stationFt": [
+        3678.95,
+        4092.89
+      ],
+      "section": {
+        "block": "Richmond to Belmont",
+        "provisionalFt": 26,
+        "readings": [
+          {
+            "id": 28846,
+            "year": 2025,
+            "widthFt": 50
+          },
+          {
+            "id": 98694,
+            "year": 2025,
+            "widthFt": 50
+          },
+          {
+            "id": 98695,
+            "year": 2025,
+            "widthFt": 50
+          }
+        ],
+        "access": [
+          {
+            "id": 1156328157,
+            "type": "secondary"
+          },
+          {
+            "id": 1156328163,
+            "type": "secondary"
+          },
+          {
+            "id": 419083641,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          28846,
+          98694,
+          98695
+        ],
+        "ways": [
+          1156328157,
+          1156328163,
+          419083641
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "skillman-goliad",
+      "from": "skillman-goliad-start",
+      "to": "skillman-goliad-end",
+      "trace": [
+        [
+          11759.186,
+          -14436.046
+        ],
+        [
+          11759.709,
+          -14593.781
+        ],
+        [
+          11760.877,
+          -14710.764
+        ],
+        [
+          11761.461,
+          -14767.563
+        ],
+        [
+          11761.676,
+          -14936.615
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "Use the 1925 Bryan Parkway approach as a local analogue. The 50 ft readings farther north may include later work. Walks and flow unknown.",
+      "stationFt": [
+        4092.89,
+        4593.47
+      ],
+      "section": {
+        "block": "Belmont to Goliad",
+        "provisionalFt": 26,
+        "readings": [
+          {
+            "id": 10231,
+            "year": 2025,
+            "widthFt": 50
+          },
+          {
+            "id": 98696,
+            "year": 2025,
+            "widthFt": 50
+          },
+          {
+            "id": 98697,
+            "year": 2025,
+            "widthFt": 50
+          },
+          {
+            "id": 10579,
+            "year": 2025,
+            "widthFt": 50
+          }
+        ],
+        "access": [
+          {
+            "id": 1156328158,
+            "type": "secondary"
+          },
+          {
+            "id": 1393525841,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          10231,
+          98696,
+          98697,
+          10579
+        ],
+        "ways": [
+          1156328158,
+          1393525841
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "skillman-lakeshore",
+      "from": "skillman-lakeshore-start",
+      "to": "skillman-lakeshore-end",
+      "trace": [
+        [
+          11761.676,
+          -14936.615
+        ],
+        [
+          11761.707,
+          -14942.837
+        ],
+        [
+          11762.26,
+          -15116.182
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "Use the 1925 Bryan Parkway approach as a local analogue. The 50 ft readings farther north may include later work. Walks and flow unknown.",
+      "stationFt": [
+        4593.47,
+        4773.03
+      ],
+      "section": {
+        "block": "Goliad to Lakeshore",
+        "provisionalFt": 26,
+        "readings": [
+          {
+            "id": 10521,
+            "year": 2025,
+            "widthFt": 50
+          }
+        ],
+        "access": [
+          {
+            "id": 1393525841,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          10521
+        ],
+        "ways": [
+          1393525841
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "skillman-palo-pinto",
+      "from": "skillman-palo-pinto-start",
+      "to": "skillman-palo-pinto-end",
+      "trace": [
+        [
+          11762.26,
+          -15116.182
+        ],
+        [
+          11762.629,
+          -15152.387
+        ],
+        [
+          11763.243,
+          -15295.422
+        ],
+        [
+          11763.827,
+          -15366.485
+        ],
+        [
+          11765.149,
+          -15466.293
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "Use the 1925 Bryan Parkway approach as a local analogue. The 50 ft readings farther north may include later work. Walks and flow unknown.",
+      "stationFt": [
+        4773.03,
+        5123.16
+      ],
+      "section": {
+        "block": "Lakeshore to Palo Pinto",
+        "provisionalFt": 26,
+        "readings": [
+          {
+            "id": 10226,
+            "year": 2025,
+            "widthFt": 50
+          },
+          {
+            "id": 95536,
+            "year": 2025,
+            "widthFt": 50
+          },
+          {
+            "id": 95537,
+            "year": 2025,
+            "widthFt": 50
+          },
+          {
+            "id": 10452,
+            "year": 2025,
+            "widthFt": 50
+          }
+        ],
+        "access": [
+          {
+            "id": 1393525841,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          10226,
+          95536,
+          95537,
+          10452
+        ],
+        "ways": [
+          1393525841
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "skillman-velasco",
+      "from": "skillman-velasco-start",
+      "to": "skillman-velasco-end",
+      "trace": [
+        [
+          11765.149,
+          -15466.293
+        ],
+        [
+          11765.364,
+          -15579.964
+        ],
+        [
+          11764.657,
+          -15645.496
+        ],
+        [
+          11764.35,
+          -15774.814
+        ],
+        [
+          11764.196,
+          -15813.747
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "Use the 1925 Bryan Parkway approach as a local analogue. The 50 ft readings farther north may include later work. Walks and flow unknown.",
+      "stationFt": [
+        5123.16,
+        5470.62
+      ],
+      "section": {
+        "block": "Palo Pinto to Velasco",
+        "provisionalFt": 26,
+        "readings": [
+          {
+            "id": 98698,
+            "year": 2025,
+            "widthFt": 50
+          },
+          {
+            "id": 98699,
+            "year": 2025,
+            "widthFt": 50
+          },
+          {
+            "id": 10370,
+            "year": 2025,
+            "widthFt": 50
+          },
+          {
+            "id": 10354,
+            "year": 2025,
+            "widthFt": 50
+          }
+        ],
+        "access": [
+          {
+            "id": 1393525841,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          98698,
+          98699,
+          10370,
+          10354
+        ],
+        "ways": [
+          1393525841
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "skillman-llano",
+      "from": "skillman-llano-start",
+      "to": "skillman-llano-end",
+      "trace": [
+        [
+          11764.196,
+          -15813.747
+        ],
+        [
+          11762.229,
+          -15979.961
+        ],
+        [
+          11761.153,
+          -16158.691
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "Use the 1925 Bryan Parkway approach as a local analogue. The 50 ft readings farther north may include later work. Walks and flow unknown.",
+      "stationFt": [
+        5470.62,
+        5815.58
+      ],
+      "section": {
+        "block": "Velasco to Llano",
+        "provisionalFt": 26,
+        "readings": [
+          {
+            "id": 9873,
+            "year": 2025,
+            "widthFt": 50
+          },
+          {
+            "id": 98700,
+            "year": 2025,
+            "widthFt": 50
+          }
+        ],
+        "access": [
+          {
+            "id": 1393525841,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          9873,
+          98700
+        ],
+        "ways": [
+          1393525841
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "skillman-vickery",
+      "from": "skillman-vickery-start",
+      "to": "skillman-vickery-end",
+      "trace": [
+        [
+          11761.153,
+          -16158.691
+        ],
+        [
+          11760.477,
+          -16324.25
+        ],
+        [
+          11760.477,
+          -16324.468
+        ],
+        [
+          11761.153,
+          -16494.138
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "Use the 1925 Bryan Parkway approach as a local analogue. The 50 ft readings farther north may include later work. Walks and flow unknown.",
+      "stationFt": [
+        5815.58,
+        6151.03
+      ],
+      "section": {
+        "block": "Llano to Vickery",
+        "provisionalFt": 26,
+        "readings": [
+          {
+            "id": 10012,
+            "year": 2025,
+            "widthFt": 50
+          },
+          {
+            "id": 95540,
+            "year": 2025,
+            "widthFt": 50
+          }
+        ],
+        "access": [
+          {
+            "id": 90990644,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          10012,
+          95540
+        ],
+        "ways": [
+          90990644
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "skillman-goodwin",
+      "from": "skillman-goodwin-start",
+      "to": "skillman-goodwin-end",
+      "trace": [
+        [
+          11761.153,
+          -16494.138
+        ],
+        [
+          11760.6,
+          -16530.707
+        ],
+        [
+          11759.34,
+          -16576.263
+        ],
+        [
+          11756.789,
+          -16635.682
+        ],
+        [
+          11755.682,
+          -16662.244
+        ],
+        [
+          11751.01,
+          -16825.692
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "Use the 1925 Bryan Parkway approach as a local analogue. The 50 ft readings farther north may include later work. Walks and flow unknown.",
+      "stationFt": [
+        6151.03,
+        6482.75
+      ],
+      "section": {
+        "block": "Vickery to Goodwin",
+        "provisionalFt": 26,
+        "readings": [
+          {
+            "id": 9982,
+            "year": 2025,
+            "widthFt": 50
+          },
+          {
+            "id": 95542,
+            "year": 2025,
+            "widthFt": 50
+          }
+        ],
+        "access": [
+          {
+            "id": 90990644,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          9982,
+          95542
+        ],
+        "ways": [
+          90990644
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "skillman-vanderbilt",
+      "from": "skillman-vanderbilt-start",
+      "to": "skillman-vanderbilt-end",
+      "trace": [
+        [
+          11751.01,
+          -16825.692
+        ],
+        [
+          11750.795,
+          -16989.722
+        ],
+        [
+          11750.795,
+          -16994.052
+        ],
+        [
+          11750.611,
+          -17195.342
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "Use the 1925 Bryan Parkway approach as a local analogue. The 50 ft readings farther north may include later work. Walks and flow unknown.",
+      "stationFt": [
+        6482.75,
+        6852.4
+      ],
+      "section": {
+        "block": "Goodwin to Vanderbilt",
+        "provisionalFt": 26,
+        "readings": [
+          {
+            "id": 10092,
+            "year": 2025,
+            "widthFt": 50
+          },
+          {
+            "id": 92602,
+            "year": 2025,
+            "widthFt": 50
+          }
+        ],
+        "access": [
+          {
+            "id": 90990644,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          10092,
+          92602
+        ],
+        "ways": [
+          90990644
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "skillman-marquita",
+      "from": "skillman-marquita-start",
+      "to": "skillman-marquita-end",
+      "trace": [
+        [
+          11750.611,
+          -17195.342
+        ],
+        [
+          11752.086,
+          -17400.234
+        ],
+        [
+          11752.086,
+          -17613.714
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "Use the 1925 Bryan Parkway approach as a local analogue. The 50 ft readings farther north may include later work. Walks and flow unknown.",
+      "stationFt": [
+        6852.4,
+        7270.77
+      ],
+      "section": {
+        "block": "Vanderbilt to Marquita",
+        "provisionalFt": 26,
+        "readings": [
+          {
+            "id": 9783,
+            "year": 2025,
+            "widthFt": 50
+          },
+          {
+            "id": 92603,
+            "year": 2025,
+            "widthFt": 50
+          }
+        ],
+        "access": [
+          {
+            "id": 90990644,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          9783,
+          92603
+        ],
+        "ways": [
+          90990644
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "skillman-monticello",
+      "from": "skillman-monticello-start",
+      "to": "skillman-monticello-end",
+      "trace": [
+        [
+          11752.086,
+          -17613.714
+        ],
+        [
+          11752.363,
+          -17788.369
+        ],
+        [
+          11752.547,
+          -17963.679
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "Use the 1925 Bryan Parkway approach as a local analogue. The 50 ft readings farther north may include later work. Walks and flow unknown.",
+      "stationFt": [
+        7270.77,
+        7620.74
+      ],
+      "section": {
+        "block": "Marquita to Monticello",
+        "provisionalFt": 26,
+        "readings": [
+          {
+            "id": 9890,
+            "year": 2025,
+            "widthFt": 50
+          },
+          {
+            "id": 92604,
+            "year": 2025,
+            "widthFt": 50
+          }
+        ],
+        "access": [
+          {
+            "id": 1156328135,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          9890,
+          92604
+        ],
+        "ways": [
+          1156328135
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "skillman-mercedes",
+      "from": "skillman-mercedes-start",
+      "to": "skillman-mercedes-end",
+      "trace": [
+        [
+          11752.547,
+          -17963.679
+        ],
+        [
+          11753.5,
+          -18135.933
+        ],
+        [
+          11753.285,
+          -18312.334
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "Use the 1925 Bryan Parkway approach as a local analogue. The 50 ft readings farther north may include later work. Walks and flow unknown.",
+      "stationFt": [
+        7620.74,
+        7969.4
+      ],
+      "section": {
+        "block": "Monticello to Mercedes",
+        "provisionalFt": 26,
+        "readings": [
+          {
+            "id": 9508,
+            "year": 2025,
+            "widthFt": 50
+          },
+          {
+            "id": 92606,
+            "year": 2025,
+            "widthFt": 50
+          }
+        ],
+        "access": [
+          {
+            "id": 1156328143,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          9508,
+          92606
+        ],
+        "ways": [
+          1156328143
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "skillman-morningside",
+      "from": "skillman-morningside-start",
+      "to": "skillman-morningside-end",
+      "trace": [
+        [
+          11753.285,
+          -18312.334
+        ],
+        [
+          11753.746,
+          -18484.042
+        ],
+        [
+          11753.5,
+          -18663.027
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "Use the 1925 Bryan Parkway approach as a local analogue. The 50 ft readings farther north may include later work. Walks and flow unknown.",
+      "stationFt": [
+        7969.4,
+        8320.09
+      ],
+      "section": {
+        "block": "Mercedes to Morningside",
+        "provisionalFt": 26,
+        "readings": [
+          {
+            "id": 9748,
+            "year": 2025,
+            "widthFt": 50
+          },
+          {
+            "id": 92605,
+            "year": 2025,
+            "widthFt": 50
+          }
+        ],
+        "access": [
+          {
+            "id": 1156328143,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          9748,
+          92605
+        ],
+        "ways": [
+          1156328143
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "skillman-mccommas",
+      "from": "skillman-mccommas-start",
+      "to": "skillman-mccommas-end",
+      "trace": [
+        [
+          11753.5,
+          -18663.027
+        ],
+        [
+          11753.869,
+          -18837.646
+        ],
+        [
+          11753.869,
+          -18837.719
+        ],
+        [
+          11755.252,
+          -19030.021
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "Use the 1925 Bryan Parkway approach as a local analogue. The 50 ft readings farther north may include later work. Walks and flow unknown.",
+      "stationFt": [
+        8320.09,
+        8687.09
+      ],
+      "section": {
+        "block": "Morningside to McCommas",
+        "provisionalFt": 26,
+        "readings": [
+          {
+            "id": 9606,
+            "year": 2025,
+            "widthFt": 50
+          },
+          {
+            "id": 92607,
+            "year": 2025,
+            "widthFt": 50
+          }
+        ],
+        "access": [
+          {
+            "id": 1156328143,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          9606,
+          92607
+        ],
+        "ways": [
+          1156328143
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "skillman-revere",
+      "from": "skillman-revere-start",
+      "to": "skillman-revere-end",
+      "trace": [
+        [
+          11755.252,
+          -19030.021
+        ],
+        [
+          11757.188,
+          -19209.516
+        ],
+        [
+          11758.51,
+          -19362.194
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "Use the 1925 Bryan Parkway approach as a local analogue. The 50 ft readings farther north may include later work. Walks and flow unknown.",
+      "stationFt": [
+        8687.09,
+        9019.28
+      ],
+      "section": {
+        "block": "McCommas to Revere",
+        "provisionalFt": 26,
+        "readings": [
+          {
+            "id": 95553,
+            "year": 2025,
+            "widthFt": 50
+          },
+          {
+            "id": 9670,
+            "year": 2025,
+            "widthFt": 50
+          }
+        ],
+        "access": [
+          {
+            "id": 1156328150,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          95553,
+          9670
+        ],
+        "ways": [
+          1156328150
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "skillman-martel",
+      "from": "skillman-martel-start",
+      "to": "skillman-martel-end",
+      "trace": [
+        [
+          11758.51,
+          -19362.194
+        ],
+        [
+          11760.446,
+          -19516.763
+        ],
+        [
+          11760.446,
+          -19516.763
+        ],
+        [
+          11761.307,
+          -19661.582
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "Use the 1925 Bryan Parkway approach as a local analogue. The 50 ft readings farther north may include later work. Walks and flow unknown.",
+      "stationFt": [
+        9019.28,
+        9318.68
+      ],
+      "section": {
+        "block": "Revere to Martel",
+        "provisionalFt": 26,
+        "readings": [
+          {
+            "id": 9398,
+            "year": 2025,
+            "widthFt": 50
+          },
+          {
+            "id": 92608,
+            "year": 2025,
+            "widthFt": 50
+          }
+        ],
+        "access": [
+          {
+            "id": 1156328150,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          9398,
+          92608
+        ],
+        "ways": [
+          1156328150
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "skillman-penrose",
+      "from": "skillman-penrose-start",
+      "to": "skillman-penrose-end",
+      "trace": [
+        [
+          11761.307,
+          -19661.582
+        ],
+        [
+          11762.629,
+          -19821.464
+        ],
+        [
+          11764.903,
+          -19970.175
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "Use the 1925 Bryan Parkway approach as a local analogue. The 50 ft readings farther north may include later work. Walks and flow unknown.",
+      "stationFt": [
+        9318.68,
+        9627.3
+      ],
+      "section": {
+        "block": "Martel to Penrose",
+        "provisionalFt": 26,
+        "readings": [
+          {
+            "id": 9475,
+            "year": 2025,
+            "widthFt": 50
+          },
+          {
+            "id": 92609,
+            "year": 2025,
+            "widthFt": 50
+          }
+        ],
+        "access": [
+          {
+            "id": 1156328150,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          9475,
+          92609
+        ],
+        "ways": [
+          1156328150
+        ],
+        "cbd": []
+      }
+    }
+  ],
+  "gaps": []
+}

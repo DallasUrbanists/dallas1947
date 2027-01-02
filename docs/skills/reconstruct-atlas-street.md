@@ -470,3 +470,8 @@ Use checkSplitNumbering at the first section after the numbering change. Peak ch
 
 ### Check an interior corner on the numbering boundary
 Use checkCrossingControl when the saved cross street meets the interior of a short crossing record. Verify both distances and the chord before moving either tip. At Columbia, keep 43681 on North Henderson and preserve the shared Columbia point on both approaches.
+
+### Distinguish a paving year from an opening date
+
+Run checkTargetYear after assembling all sections, including the short pieces inside junctions. On Skillman, the record inside La Vista carries the same 1947 date as both approaches. Record all three IDs and seek the dated acceptance or traffic order before assigning March access. Pass an empty list when no selected record has that date.
+Compare both neighboring ties before moving a corner. Skillman agrees exactly with Gaston and Live Oak. The Bryan Parkway estimate differs by 40.7 ft. Keep the independent lines until the Bryan Parkway plat resolves that discrepancy.

@@ -3450,7 +3450,7 @@
       "rank": 76,
       "group": 3,
       "street": "Skillman",
-      "status": "available",
+      "status": "in-progress",
       "landmarks": [],
       "streetcars": [],
       "buses": [
@@ -3473,7 +3473,20 @@
         "Stop"
       ],
       "unconfirmed": [],
-      "jobStatus": "available"
+      "jobStatus": "complete",
+      "draft": "skillman",
+      "note": "Junius to Penrose via the former Lindbergh. Check the Penrose to Mockingbird extension against 1947 aerials and paving acceptances, the Lewis to Oram work order for March access and Swiss curb plans for the crossing. D35 ends service at Llano. Exclude the later divided arms.",
+      "visitor": {
+        "slug": "skillman",
+        "name": "Skillman Street",
+        "type": "Street",
+        "story": "Start at Junius and follow the houses in the 700 block. The 1941 guide stops the street at Swiss. By 1944 the guide carries Skillman to Penrose and explains the jump in house numbers. The blocks farther north had been called Lindbergh. Buses on routes 20 and 22 met at Llano.",
+        "limits": "The map ends at Penrose. The city lists the name change as far as Mockingbird, but a name alone cannot tell us which blocks were open. Near La Vista the paving record says 1947 without giving a month. The line and widths are estimates.",
+        "directory": {
+          "label": "1944–45 street guide, Skillman and former Lindbergh",
+          "url": "https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3220/"
+        }
+      }
     },
     {
       "rank": 77,

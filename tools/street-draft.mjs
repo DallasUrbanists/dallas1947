@@ -9,6 +9,7 @@ import {compareStreet} from '../atlas/main-street.mjs'
 // Review only. Never allocate permanent IDs from a provisional graph limit.
 const [slug,dir='atlas/drafts']=process.argv.slice(2)
 const runs={
+ skillman:[null],
  henderson:[null],
  peak:[null],
  maple:[null],
@@ -92,7 +93,7 @@ const city=read('dallas'),osm=read('osm')
 const feet=vm.runInNewContext(fs.readFileSync('roadmap/registration.js','utf8')+';surveyFeet')
 const input=streetInputs(),{junctions}=compileStreets(input),g=input.network.graph
 const surveys=input.observations.filter(o=>o.name.toLowerCase().replace(/[. ]/g,'')===slug).sort((a,b)=>a.points[0][1]-b.points[0][1])
-assert.equal(surveys.length,slug==='liveoak'?1:slug==='olive'?1:slug==='browder'?3:slug==='murphy'?2:slug==='kendall'?1:slug==='prather'?1:['brooklyn','burlington','eighth','hillcrest','marlborough','tremont','tyler','brandon','cantegral','tate','waverly','lancaster','paulus','prescott','exline','forney','fairview','marsalis','viaduct','gaston','beckley','abrams','hawkins','preston','sixth','abramsparkway','ross','maple','peak','henderson','throckmorton','columbia','bishop','state','corinth','bryan','matilda','cedarsprings','colorado','colonial','lindsley','myrtle','seventh','cole','second','beacon','edgefield','jeffersonblvd','mckinney','exposition','parry','haskell','bowen','forest'].includes(slug)?0:slug==='stone'?1:slug==='lane'?1:slug==='parkavenue'?1:slug==='martin'?1:6)
+assert.equal(surveys.length,slug==='liveoak'?1:slug==='olive'?1:slug==='browder'?3:slug==='murphy'?2:slug==='kendall'?1:slug==='prather'?1:['brooklyn','burlington','eighth','hillcrest','marlborough','tremont','tyler','brandon','cantegral','tate','waverly','lancaster','paulus','prescott','exline','forney','fairview','marsalis','viaduct','gaston','beckley','abrams','hawkins','preston','sixth','abramsparkway','ross','maple','peak','henderson','skillman','throckmorton','columbia','bishop','state','corinth','bryan','matilda','cedarsprings','colorado','colonial','lindsley','myrtle','seventh','cole','second','beacon','edgefield','jeffersonblvd','mckinney','exposition','parry','haskell','bowen','forest'].includes(slug)?0:slug==='stone'?1:slug==='lane'?1:slug==='parkavenue'?1:slug==='martin'?1:6)
 const segments=[],gaps=[],history=[]
 const distance=([x,y],[u,v])=>Math.hypot(x-u,y-v)
 const paulSource='1941 directory p. 1323 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1331/ . Compare 1944-45 p. 1436 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3209/ and 1955 p. 1609 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1603/'
@@ -2111,6 +2112,26 @@ if(slug==='henderson'){
  for(const [i,s] of segments.entries()){
   s.width=i<12?24:i<restart?28:i<restart+2?30:36
   s.basis='Scale from the 1925 Terry, Columbia and Ross approaches. Walks, grade and access unknown.'
+ }
+}
+
+function checkTargetYear(ids){
+ const used=new Set(segments.flatMap(s=>s.ids))
+ assert.deepEqual(city.pavement.filter(p=>used.has(p.sb_id)&&p.cons_year===1947).map(p=>p.sb_id).sort((a,b)=>a-b),ids,'Check the month of each target-year paving record')
+}
+if(slug==='skillman'){
+ direction='Junius north to Penrose'
+ const src='1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1341/ and 1944-45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3220/ . D35 routes 20 and 22. Ordinance index pp.37,40,75.'
+ const rows=[['Gaston',29298,85954],['Swiss',64065,88693,64068],['Bryan Parkway',64069,88694],['Live Oak',88695,29258],['Lewis',29340],['La Vista',41636,41637],['Oram',28799],['Prospect',29021,95530,95533,28659],['Richmond',29000,95534,95535,28678],['Belmont',28846,98694,98695],['Goliad',10231,98696,98697,10579],['Lakeshore',10521],['Palo Pinto',10226,95536,95537,10452],['Velasco',98698,98699,10370,10354],['Llano',9873,98700],['Vickery',10012,95540],['Goodwin',9982,95542],['Vanderbilt',10092,92602],['Marquita',9783,92603],['Monticello',9890,92604],['Mercedes',9508,92606],['Morningside',9748,92605],['McCommas',9606,92607],['Revere',95553,9670],['Martel',9398,92608],['Penrose',9475,92609]]
+ pavementRun('Junius',rows,src,'Follow the guide through former Lindbergh. Treat later intersections as locators. Check both faces against plats, especially the Swiss crossing and 1947 Lewis to Oram work. Verify access beyond Penrose on a dated aerial.')
+ checkContinuousSpan('Junius','Penrose',26)
+ checkTargetYear([28799,41636,41637])
+ checkVertex('gaston','skillman',segments[0].trace.at(-1))
+ checkVertex('bryan','skillman',segments[2].trace.at(-1),41)
+ checkVertex('liveoak','skillman',segments[3].trace.at(-1))
+ for(const s of segments){
+  s.width=26
+  s.basis='Use the 1925 Bryan Parkway approach as a local analogue. The 50 ft readings farther north may include later work. Walks and flow unknown.'
  }
 }
 
