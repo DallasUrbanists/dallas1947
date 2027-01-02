@@ -97,5 +97,14 @@
     "outcome": "Require all Closed Beta gates for the same candidate and keep unknowns open.",
     "rationale": "Make release readiness measurable without averaging away missing neighborhoods or unmet goals.",
     "source": "closed-beta.md"
+  },
+  {
+    "id": "DEC-012",
+    "status": "accepted",
+    "authority": "Project owner",
+    "previous": "Screenshots and interactive previews at the contributor's discretion",
+    "outcome": "Require current visual evidence in PRs for visible changes. Allow drafts and research to continue while evidence is pending.",
+    "rationale": "Review visible results directly in GitHub and preserve the comparison that informed acceptance.",
+    "source": "governance.md"
   }
 ]

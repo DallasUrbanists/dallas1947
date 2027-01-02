@@ -77,6 +77,8 @@ The public application, published task index, documentation and approved assets 
 
 ## Visual pull request review and manual contributions
 
+Apply the [PR visual evidence standard](../governance/visual-evidence.md). Embed the core comparisons directly in GitHub. Reuse their entity IDs, camera presets, revisions and checksums in Workshop for synchronized views, overlays, measurements, annotations and history.
+
 **One review package for work by hand or by AI.** Record the source revision, proposed patch, affected entities, intended outcome, rights, attribution, tool versions, evidence, rationale and acceptance criteria. Assign a durable submission ID for later PR and credit links. A suggestion, a direct map edit and a complete replacement model have different validation needs but can enter the same review queue.
 
 | Intake | Workshop behavior | Checks before acceptance |

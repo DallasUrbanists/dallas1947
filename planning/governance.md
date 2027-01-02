@@ -8,6 +8,10 @@ The project owner sets direction, approves exceptions and can independently merg
 
 Researchers propose sources and claims, historical reviewers assess the support, editors decide what to depict, modelers implement it, and technical maintainers review code and tests. A person may hold several roles. Work status, evidence, canon, approval and release remain separate.
 
+## Visual evidence for pull requests
+
+DEC-012 and REQ-GOV-003 apply the [visual evidence standard](../governance/visual-evidence.md) to people and automations, including the owner. Embed current screenshots in the PR description for visible changes. Keep incomplete work in draft until verified or an authorized reviewer records a justified exception. The [Workshop review package](workshop.md) can use the same captures.
+
 ## Shared guidance for people and assistants
 
 Maintain one small normative core, a machine-readable index of applicable methods and a policy change log. Generate the short common text in AGENTS.md, CONTRIBUTING.md and .github/copilot-instructions.md. Use CLAUDE.md to import AGENTS.md. Offer the same text as a plain bootstrap for tools without repository discovery. Keep essential restrictions in the short text. Link to detail with exact paths and stable rule IDs.

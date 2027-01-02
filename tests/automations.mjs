@@ -6,6 +6,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { jobs, prompt, nextAction } from '../tools/automations.mjs'
 import { readRuns,impact,checkHistory } from '../tools/job-runs.mjs'
+import { visualEvidence } from '../tools/visual-evidence.mjs'
 
 const repo = 'DallasUrbanists/dallas1947'
 function fixture(t, patch = {}) {
@@ -56,6 +57,8 @@ test('all bindings route to trusted methods and produce bounded prompts', () => 
     assert(methods[job.method]?.length)
     assert.equal(job.prefix,'review/'+key+'-')
     assert.match(prompt(key),/verified remote main.*Never update main.*rolling draft PR.*Freeze/)
+    assert.match(prompt(key),/REQ-GOV-003.*screenshots directly in the PR body/)
+    assert(prompt(key).includes(job.views))
   }
   assert.throws(() => prompt('constructor'))
 })
@@ -68,6 +71,7 @@ test('checkpoint, interrupted submission, retry once and verify review without c
   assert.equal(state.queueHead,state.head)
   const step = run()
   assert.equal(step.action,'create-branch')
+  assert.equal(step.visual.status,'pending')
   git('push','origin',state.head + ':refs/heads/' + step.branch)
   state.reviewHead = remote(step.branch)
   assert.equal(run().action,'open-draft')
@@ -146,6 +150,10 @@ test('two runs advance one draft, then freeze at review while the queue advances
   next('pass-2',{methodRevision,methodStatus:'provisional'})
   const step = run()
   assert.equal(step.action,'advance-draft')
+  assert.equal(step.visual.status,'pending')
+  const compared = run({visual:{base:state.base,head:state.head,previous:state.reviewHead,impact:'visual',
+    views:[{...scene,before:capture(state.base),after:capture(state.head),prior:capture(state.reviewHead)}]}})
+  assert.equal(compared.visual.status,'assembled')
   assert.equal(step.expectedHead,remote(branch))
   assert.equal(step.branch,branch)
   assert.equal(step.url,state.pr.url)
@@ -158,6 +166,7 @@ test('two runs advance one draft, then freeze at review while the queue advances
   state.pr.draft = false
   const freeze = run()
   assert.equal(freeze.action,'hold-review')
+  assert.equal(freeze.visual,undefined)
   state.frozenAt = freeze.frozenAt
   next('pass-3',{dependsOn:['pass-2']})
   state.pr.draft = true
@@ -205,4 +214,55 @@ test('trusted history reads data from both Git trees and rejects edits to accept
   assert.deepEqual(checkHistory(dir,state.head,next),{records:2,added:1})
   const changed = record('pass-1',{entities:['another']})
   assert.throws(()=>checkHistory(dir,state.head,changed),/changed accepted record/)
+})
+
+const baseSha = 'a'.repeat(40), headSha = 'b'.repeat(40), priorSha = 'c'.repeat(40)
+const capture = revision => ({
+  revision, url:'https://example.org/'+revision+'.png', sha256:'d'.repeat(64),
+  capturedAt:'2027-01-02T12:00:00Z',tool:'fixture 1.0',source:'automated',cleared:true
+})
+const scene = {
+  entity:'RD-005', view:'Street level', preset:'intersection-1', settings:'day-high',
+  before:capture(baseSha), after:capture(headSha)
+}
+const visual = {base:baseSha,head:headSha,previous:null,impact:'visual',views:[scene]}
+
+test('visual evidence embeds matched views and a new illustration directly in Markdown', () => {
+  const result = visualEvidence({...visual,views:[scene,{...scene,entity:'ILL-1',view:'Full',before:null}]},
+    baseSha,headSha)
+  assert.equal(result.status,'assembled')
+  assert(result.markdown.includes('![RD-005 — Street level before]('+scene.before.url+')'))
+  assert(result.markdown.includes('| New | ![ILL-1 — Full proposed]('))
+  assert.equal(result.markdown.match(/!\[/g).length,3)
+})
+
+test('missing, stale or unsafe evidence only renders a pending notice', () => {
+  for (const patch of [null,{...visual,views:[]},{...visual,base:priorSha},{...visual,head:priorSha},
+    {...visual,views:[{...scene,before:undefined}]},{...visual,views:[{...scene,entity:'![injected]'}]},
+    ...[{cleared:false},{url:'https://example.org/image?token=private'},{url:'file:///private'},
+      {sha256:'bad'},{capturedAt:'invalid'},{revision:priorSha}].map(change =>
+      ({...visual,views:[{...scene,after:{...scene.after,...change}}]}))]) {
+    const result = visualEvidence(patch,baseSha,headSha)
+    assert.equal(result.status,'pending')
+    assert.doesNotMatch(result.markdown,/https:|private|!\[/)
+  }
+})
+
+test('rolling evidence includes prior and cumulative views without relabeling stale pictures', () => {
+  const update = {...visual,previous:priorSha}
+  const check = patch => visualEvidence({...update,...patch},baseSha,headSha,priorSha)
+  assert.equal(check({}).status,'pending')
+  assert.equal(check({views:[{...scene,prior:scene.before}]}).status,'pending')
+  assert.equal(check({noNewVisualChange:'Only added a test'}).status,'assembled')
+  const result = check({views:[{...scene,prior:capture(priorSha)}]})
+  assert.equal(result.status,'assembled')
+  for (const revision of [baseSha,headSha,priorSha]) assert(result.markdown.includes(capture(revision).url))
+})
+
+test('nonvisual work needs a reason and an author cannot self-exempt', () => {
+  const check = patch => visualEvidence({base:baseSha,head:headSha,previous:null,impact:'none',...patch},
+    baseSha,headSha)
+  assert.equal(check({}).status,'pending')
+  assert.equal(check({reason:'Internal runbook only'}).status,'declared-nonvisual')
+  assert.equal(check({impact:'exception',approved:true}).status,'pending')
 })

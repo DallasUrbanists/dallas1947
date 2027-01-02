@@ -40,9 +40,10 @@
     "id": "CONT-04",
     "status": "done",
     "outcome": "Reconcile instructions and active automations, preserving in-flight work.",
-    "acceptance": "Demonstrate a job that checkpoints safely and submits for review.",
+    "acceptance": "Demonstrate safe checkpoints, rolling drafts, review freeze and visual evidence instructions for scheduled writers.",
     "requirements": [
-      "REQ-GOV-001"
+      "REQ-GOV-001",
+      "REQ-GOV-003"
     ],
     "dependsOn": [
       "CONT-03"
@@ -53,9 +54,10 @@
     "id": "CONT-05",
     "status": "planned",
     "outcome": "Enforce PR integrity checks and independent contributor review with the owner exception.",
-    "acceptance": "Verify recovery of a pushed unfinished branch.",
+    "acceptance": "Verify recovery of a pushed unfinished branch. Check the PR template, visible-change declaration, evidence freshness and reviewer exceptions.",
     "requirements": [
-      "REQ-GOV-002"
+      "REQ-GOV-002",
+      "REQ-GOV-003"
     ],
     "dependsOn": [
       "CONT-04"
@@ -65,9 +67,10 @@
     "id": "CONT-06",
     "status": "planned",
     "outcome": "Inventory repositories, worktrees, original research, untracked material, temporary builds and backups.",
-    "acceptance": "Identify the only copies and all active users before cleanup.",
+    "acceptance": "Identify the only copies and all active users before cleanup. Inventory screenshot, camera and review tools.",
     "requirements": [
-      "REQ-PLAN-003"
+      "REQ-PLAN-003",
+      "REQ-GOV-003"
     ],
     "dependsOn": [
       "CONT-05"
@@ -77,9 +80,10 @@
     "id": "CONT-07",
     "status": "planned",
     "outcome": "Establish stable preview addresses, shared caches and retention rules.",
-    "acceptance": "A failed update leaves the last good preview intact.",
+    "acceptance": "A failed update leaves the last good preview intact. Reuse captures, deduplicate assets and retain review evidence.",
     "requirements": [
-      "REQ-PLAN-003"
+      "REQ-PLAN-003",
+      "REQ-GOV-003"
     ],
     "dependsOn": [
       "CONT-06"

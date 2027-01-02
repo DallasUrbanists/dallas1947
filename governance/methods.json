@@ -10,6 +10,7 @@
     "planning/handoffs/README.md"
   ],
   "policy": [
+    "governance/visual-evidence.md",
     "governance/bootstrap.md",
     "planning/governance.md",
     "planning/products.md",

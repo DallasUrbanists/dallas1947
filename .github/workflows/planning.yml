@@ -12,6 +12,7 @@ on:
       - 'docs/**'
       - 'tools/recovery.mjs'
       - 'tools/automations.mjs'
+      - 'tools/visual-evidence.mjs'
       - 'tools/job-runs.mjs'
       - 'research/runs/**'
       - 'tests/automations.mjs'

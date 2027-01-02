@@ -10,3 +10,4 @@ Use `git log -- governance AGENTS.md CLAUDE.md CONTRIBUTING.md .github/copilot-i
 
 - **CONT-03** introduces shared discovery, recovery and handoff instructions under DEC-008 and DEC-010. Retains the street and photo skill routes. This does not reconcile scheduled prompts (CONT-04) or enforce branch protections (CONT-05).
 - **CONT-04** applies REQ-GOV-001 to [scheduled work](automations.md). Writers accumulate independent work, update rolling drafts until review and record [techniques and their downstream effects](run-history.md). [Job bindings](jobs.json) select methods and branches. Release authority and CONT-05 enforcement remain separate.
+- **DEC-012 / REQ-GOV-003** adds [visual evidence](visual-evidence.md) to the same process. Research and draft updates can continue while screenshots are pending. Readiness requires current evidence or a documented authorized exception.

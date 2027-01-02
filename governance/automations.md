@@ -42,6 +42,10 @@ Record a private receipt with stable IDs, input versions, base, branch, tested S
 
 Run the method checks and full npm test on the final candidate incorporating current main. Recheck the exact base, input versions, cleared claims, branch ownership, public diff and tests. On drift reconcile and retest. On failure preserve the checkpoint and report the blocker. With no changes, skip submission.
 
+### Visual review on every batch
+
+Apply [REQ-GOV-003](visual-evidence.md) even when a change is driven by data. Use the job-specific views and update the PR description in place. Keep the latest draft comparison and the cumulative comparison to main. Preserve the old draft head in the private receipt before advancing. If evidence is missing or stale, keep the draft open, identify the affected views and retry capture separately from the research. Freeze the evidence with the reviewed head. Report a stale frozen review to its reviewer without editing it.
+
 ### One rolling draft per delivery batch
 
 1. Reserve a unique lowercase batch slug privately once and retain it across runs. Check open and closed reviews and the exact GitHub repository and heads before acting. Use the job prefix and slug for the review branch, for example review/streets-batch-012. Keep the moving queue separate. The initial branch points at the completed tested SHA. Open one **draft** PR to main with run IDs, rationale, assumptions, base, head, checks, provisional lessons, gaps and next action. Never duplicate it after a lost response.
@@ -63,6 +67,7 @@ Run `node --test tests/automations.mjs` for a local Git checkpoint and simulated
 From a trusted base checkout run `node tools/automations.mjs check PATH_TO_CLEAN_CANDIDATE` with a private JSON receipt on standard input. See the [executable fixture](../tests/automations.mjs) for the full sequence. Use an isolated candidate repository with trusted local Git configuration.
 
 - Supply repository, job, actual checkout, stable batch slug and full SHAs for base, observed main, policy, candidate head, tested revision and confirmed queueHead. Confirm owned, inputsCurrent, claimsClear, checksPassed and publicSafe independently. Provide rejections with methods and runs arrays including pending human dispositions. The helper also applies the trusted [rejection register](rejections.json).
+- Supply visual as the [capture manifest](visual-evidence.md) and previousDraft as the preceding published draft SHA or confirmed null for a first draft. An advance uses the observed old review head. Check the visual result before updating the PR body. A pending result allows draft delivery only. A held review never authorizes a description change.
 - Supply reviewHead, lastPublished, frozenAt and pr. Use null only for confirmed absence. Verify prior receipts, review events and ownership before setting lastPublished. On a lost response, reconcile the recorded attempt against the live SHA and PR before acknowledging success. Never adopt an unknown PR.
 - Normalize pr with repository, headRepository, base, baseSha, branch, head, state, url, draft and reviewStarted from actual observations. Set reviewStarted on any freeze signal including earlier review history. Omit no fields. Unknown history or a mismatched receipt requires investigation.
 - **create-branch** creates only the dedicated review ref. Verify it, then **open-draft** submits once. **advance-draft** requires a fresh comparison to expectedHead and all freeze signals. **await-review** means the draft is current. **hold-review** records frozenAt without changing the review. **reassess** blocks affected submission. Check flags even during a freeze. Every result is advisory. Preserve the checkpoint on any error.
