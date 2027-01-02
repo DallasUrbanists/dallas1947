@@ -3221,7 +3221,7 @@
       "rank": 71,
       "group": 3,
       "street": "Abrams Pkwy",
-      "status": "available",
+      "status": "in-progress",
       "landmarks": [],
       "streetcars": [],
       "buses": [
@@ -3238,7 +3238,20 @@
         "Drawn"
       ],
       "unconfirmed": [],
-      "jobStatus": "available"
+      "jobStatus": "complete",
+      "draft": "abramsparkway",
+      "note": "Article 281 defines Junius to Prospect as old Abrams Road. Compare the 1943 Gaston entry on ordinance index p.77 and Oram on p.75 with the original plats for both faces. Find the bypass dedication and naming ordinance for the date, the acquisition plan for the fork at Junius and assessors’ plans for the widths. Check routes 23 and 30 against D35 and 19 against D80 before dating service. Exclude parking aisles and the eastern bypass.",
+      "visitor": {
+        "slug": "abramsparkway",
+        "name": "Abrams Parkway",
+        "type": "Parkway",
+        "story": "Follow the old road from Junius through La Vista and Gaston to Prospect. Dallas calls this stretch Abrams Parkway today. In the 1944–45 street guide it was part of Abrams Road. At Lakewood, a bicycle shop and a rationing office stood on opposite sides of the street.",
+        "limits": "These four blocks also appear on the Abrams Road page. They show one route through Lakewood. The map uses the western side of the later divided street to estimate the old line. The bypass curves east. The original curbs and the date the Parkway name came into use are still uncertain.",
+        "directory": {
+          "label": "1944–45 street guide, Abrams Road at Lakewood",
+          "url": "https://texashistory.unt.edu/ark:/67531/metapth806908/m1/2939/"
+        }
+      }
     },
     {
       "rank": 72,

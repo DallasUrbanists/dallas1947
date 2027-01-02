@@ -1,3 +1,6 @@
+// Two visitor names can describe the same historic right of way.
+export const draftReference=slug=>slug==='abramsparkway'?'abrams':slug
+
 import fs from 'node:fs'
 
 // [a,b,c,d,e,f] maps Atlas feet to source pixels, with y positive south.
@@ -42,9 +45,9 @@ export function streetMaps(read){
  // same named extracts used by the Atlas, including mapped progress pages.
  const names=['main','commerce','elm','jackson','wood','young','pacific']
  for(const row of JSON.parse(read('street-priorities.json')).streets){
-  if(row.draft)names.push('drafts/'+row.draft)
+  if(row.draft)names.push('drafts/'+draftReference(row.draft))
  }
- for(const name of names){
+ for(const name of new Set(names)){
   for(const row of JSON.parse(read(name+'-dallas.json')).city){
    roads.push(row.geometry.flatMap(([lon,lat])=>[Math.round((lon+96.7998)*93684/.3048),Math.round((32.7776-lat)*110906/.3048)]))
   }

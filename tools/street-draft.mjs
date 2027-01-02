@@ -1,3 +1,4 @@
+import {draftReference} from '../atlas/street-maps.mjs'
 import {reviewedBreaks} from './street-breaks.mjs'
 import fs from 'node:fs'
 import vm from 'node:vm'
@@ -8,6 +9,7 @@ import {compareStreet} from '../atlas/main-street.mjs'
 // Review only. Never allocate permanent IDs from a provisional graph limit.
 const [slug,dir='atlas/drafts']=process.argv.slice(2)
 const runs={
+ abramsparkway:[null],
  sixth:[null],
  preston:[null],
  hawkins:[null],
@@ -80,12 +82,13 @@ const runs={
  record:['record-south-young','return-record']
 }
 assert(Object.hasOwn(runs,slug))
-const read=key=>JSON.parse(fs.readFileSync(dir+'/'+slug+'-'+key+'.json'))
+const referenceSlug=draftReference(slug)
+const read=key=>JSON.parse(fs.readFileSync(dir+'/'+referenceSlug+'-'+key+'.json'))
 const city=read('dallas'),osm=read('osm')
 const feet=vm.runInNewContext(fs.readFileSync('roadmap/registration.js','utf8')+';surveyFeet')
 const input=streetInputs(),{junctions}=compileStreets(input),g=input.network.graph
 const surveys=input.observations.filter(o=>o.name.toLowerCase().replace(/[. ]/g,'')===slug).sort((a,b)=>a.points[0][1]-b.points[0][1])
-assert.equal(surveys.length,slug==='liveoak'?1:slug==='olive'?1:slug==='browder'?3:slug==='murphy'?2:slug==='kendall'?1:slug==='prather'?1:['brooklyn','burlington','eighth','hillcrest','marlborough','tremont','tyler','brandon','cantegral','tate','waverly','lancaster','paulus','prescott','exline','forney','fairview','marsalis','viaduct','gaston','beckley','abrams','hawkins','preston','sixth','throckmorton','columbia','bishop','state','corinth','bryan','matilda','cedarsprings','colorado','colonial','lindsley','myrtle','seventh','cole','second','beacon','edgefield','jeffersonblvd','mckinney','exposition','parry','haskell','bowen','forest'].includes(slug)?0:slug==='stone'?1:slug==='lane'?1:slug==='parkavenue'?1:slug==='martin'?1:6)
+assert.equal(surveys.length,slug==='liveoak'?1:slug==='olive'?1:slug==='browder'?3:slug==='murphy'?2:slug==='kendall'?1:slug==='prather'?1:['brooklyn','burlington','eighth','hillcrest','marlborough','tremont','tyler','brandon','cantegral','tate','waverly','lancaster','paulus','prescott','exline','forney','fairview','marsalis','viaduct','gaston','beckley','abrams','hawkins','preston','sixth','abramsparkway','throckmorton','columbia','bishop','state','corinth','bryan','matilda','cedarsprings','colorado','colonial','lindsley','myrtle','seventh','cole','second','beacon','edgefield','jeffersonblvd','mckinney','exposition','parry','haskell','bowen','forest'].includes(slug)?0:slug==='stone'?1:slug==='lane'?1:slug==='parkavenue'?1:slug==='martin'?1:6)
 const segments=[],gaps=[],history=[]
 const distance=([x,y],[u,v])=>Math.hypot(x-u,y-v)
 const paulSource='1941 directory p. 1323 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1331/ . Compare 1944-45 p. 1436 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3209/ and 1955 p. 1609 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1603/'
@@ -1929,6 +1932,31 @@ if(slug==='sixth'){
  }
 }
 
+
+function checkSharedTrace(other,first,count){
+ const adjacent=JSON.parse(fs.readFileSync('atlas/drafts/'+other+'-draft.json')).segments
+ assert.equal(segments.length,count)
+ for(const [i,s] of segments.entries()){
+  const peer=adjacent[first+i]
+  assert.equal(s.block,peer.section.block)
+  assert.deepEqual(s.trace.map(p=>[...p]),peer.trace,other+' shared alignment at '+s.block)
+ }
+}
+if(slug==='abramsparkway'){
+ direction='Junius north to Prospect along old Abrams Road'
+ checkCorridor(['ABRAMS PKWY','ABRAMS RD'],['Abrams Parkway','Abrams Road'])
+ const src='Dallas Article 281 p.2 https://dallascityhall.com/departments/city-attorney/Articles/PDF/Article%20281.pdf#page=2 and 1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/2939/ . Ordinance index pp.71,75,77. Compare D35 with D80.'
+ const note='Use only the shared old road. The western arm locates both faces provisionally. Exclude parallel parking circulation, bypass and through road north of Prospect. Verify the fork against the acquisition plat.'
+ checkPavementTransfer(87780,44277,0,0)
+ checkPavementTransfer(44273,110459,0,0)
+ pavementRun('Junius',[['La Vista',44285,87780,44277],['Gaston',44273],['Oram',110459],['Prospect',44172,110461]],src,note)
+ checkContinuousSpan('Junius','Prospect',4)
+ checkSharedTrace('abrams',0,4)
+ for(const s of segments){
+  s.width=40
+  s.basis='Same 40 ft proxy as Abrams Road from the 1950 Belmont block. Modern 24 ft arms are separate. Walks, parking, grade and access uncertain.'
+ }
+}
 
 if(slug==='seventh'){
  direction='West from Beckley to Rosemont, then east from Patton to Denley'

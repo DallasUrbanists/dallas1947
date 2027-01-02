@@ -455,3 +455,6 @@ Use checkProjectedEnd where the directory supplies a destination but the final c
 
 ### Measure the distance between source pieces
 Before joining stubs inside a section, use checkPavementTransfer with the oriented Dallas IDs and a reviewed distance range. A continuous output trace can hide an unsupported connection. Sixth crosses about 306 feet between 60809 and 49569 on the strength of the pre-freeway listings. Use zero for a shared vertex and check the source direction first.
+
+### Test overlapping names against the same source
+Read the legal limits before making a second trace. Article 281 identifies the Parkway as the Junius to Prospect portion of old Abrams Road. Replay the abrams reference cache and preflight for abramsparkway. Compare every shared block and vertex with checkSharedTrace. For a crossing instead of an overlap, test only the common point with checkSharedCorner and check the pavement seams separately.
