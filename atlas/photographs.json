@@ -81,7 +81,8 @@
     "dimensions": "739 × 1000",
     "upgrade": false,
     "kind": "Photograph",
-    "related": "elm-f017"
+    "related": "elm-f017",
+    "companion": "elm-f066"
   },
   {
     "id": "elm-f002",
@@ -2439,41 +2440,55 @@
   },
   {
     "id": "elm-f066",
-    "title": "Palace and Dairy Queen — late exterior",
-    "date": "1969",
-    "place": "Elm Street",
-    "credit": "UNT · Spotlight on North Texas · UNT Media Library",
+    "title": "The later Palace blade and Dairy Queen",
+    "date": "1969 · autumn probable",
+    "place": "Elm Street · looking east toward Ervay and Live Oak",
+    "credit": "Photographer unknown · UNT Media Library · Spotlight on North Texas · Irby-055",
     "source": "https://texashistory.unt.edu/ark:/67531/metapth1034555/",
     "ratio": 0.778642936596218,
     "light": "Night",
     "seen": [
       [
         "Palace",
-        47,
-        46,
-        "Illuminated Palace blade"
+        47.4,
+        35.9,
+        "Vertical PALACE lettering within a later rounded, banded blade; the 1969 film bill is below."
+      ],
+      [
+        "@cabell",
+        18.9,
+        63.1,
+        "Dairy Queen sign at 1621 Elm, the earlier Cabell’s site."
+      ],
+      [
+        "@wedge",
+        73.4,
+        64.7,
+        "Large LEE Optical sign at the Elm–Live Oak triangle."
       ],
       [
         "@haverty",
-        88,
-        67,
-        "Haverty’s blade"
+        88.4,
+        67.2,
+        "Probable distant Haverty’s blade, supported by catalog and street order."
       ],
       [
         "Petroleum",
-        95,
-        69,
-        "Tower sign at edge, probable"
+        94.9,
+        69.4,
+        "Probable Tower Theatre sign at far right; small lettering not fully resolved."
       ]
     ],
-    "look": "Illuminated Palace blade · Haverty’s blade · Tower sign at edge, probable",
-    "caveat": "Use the photograph’s own date when reading signs and storefronts. The model represents March 2, 1947.",
-    "rights": "UNT provides research access. Check reproduction with the contributing collection.",
+    "look": "The rounded Palace blade and film bill belong to a later sign campaign. Dairy Queen stands at the earlier Cabell’s site; Lee Optical anchors the Elm–Live Oak wedge. Distant Haverty’s and Tower signs are probable.",
+    "caveat": "UNT catalogs Irby-055 in 1969, photographer unknown. The Palace bill names Barbara Ferris in A Nice Girl Like Me; Paula Bosse reports the September 19 Dallas opening and reproduces an October 2, 1969 job ad for Dairy Queen at 1621 Elm. Autumn 1969 is probable, not an exact exposure date. The AIA Dallas 1969 illustration and Flashback Dallas crop share the same bill, sign geometry, dark rectangular field and two distant lights as this print: one exposure, not independent corroboration. Looking east from west of Ervay, Dairy Queen corresponds to surveyed A8-P14, Cabell’s at 1621 Elm in the 1944–45 directory. LEE Optical identifies the Elm–Live Oak wedge (A9S-P01); a Dallas Municipal Archives catalog places the store there in August 1966. More distant signs are probably Haverty’s (A9S-P03) and the Tower Theatre (A10-P03), consistent with the archive caption and street order, but their small lettering is not independently resolved. The 1946 F001 view shows a pointed ornamental blade and crest over the marquee; F066 shows a rounded, banded blade head and a different marquee face. Normalizing the outer P and E centers leaves four inner centers within about 4.2 pixels vertically of F001 at F066 scale. Matching name spacing does not establish a shared cabinet, dimensions, colors or camera. Retain the earlier 1947 blade and marquee, surveyed sites and tenants; exclude the later bill, Dairy Queen, Lee Optical display and neon colors. Exact alteration date, later sign dimensions and distant lettering remain unresolved. Reproduction rights unverified; original private.",
+    "rights": "UNT provides research access; item-specific reproduction permission is unverified. Keep the original private.",
     "policy": "https://texashistory.unt.edu/about/portal/policies/",
     "ref": "ELM107",
     "dimensions": "700 × 899",
     "upgrade": false,
-    "kind": "Photograph"
+    "kind": "Photograph",
+    "related": "elm-f001",
+    "evidence": "https://flashbackdallas.com/2018/10/04/the-palace-1969/"
   },
   {
     "id": "elm-f067",

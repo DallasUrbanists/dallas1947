@@ -756,12 +756,17 @@
     },
     {
       "id": "elm-f066",
-      "status": "claimed",
+      "status": "reviewed",
       "priority": 20,
-      "claim": {
-        "owner": "photo-f066-20270102-0845",
-        "until": "2027-01-02T17:08:50.335Z"
-      }
+      "reason": "Distinct 1969 exterior; AIA and Flashback Dallas reproduce the same exposure. Later Palace blade and marquee, Dairy Queen at earlier Cabell’s site, Lee Optical wedge, probable distant Haverty’s/Tower. Held-out letter centers agree approximately with 1946 despite different cabinet profiles. No supported 1947 model or camera change.",
+      "runs": [
+        {
+          "date": "2027-01-02",
+          "base": "3ab5140607551b5155fe0fff5a9375c553b56a13",
+          "scope": "Five exterior sites; duplicate reproduction screen; compare later blade shell with earlier letter spacing. Source-only Atlas, no model/camera change.",
+          "evidence": "docs/photogrammetry-f066.md"
+        }
+      ]
     },
     {
       "id": "elm-f067",
