@@ -639,12 +639,17 @@
     },
     {
       "id": "elm-f057",
-      "status": "claimed",
+      "status": "reviewed",
       "priority": 20,
-      "claim": {
-        "owner": "pass39-f057-duplicate-b733ed6e-c39a-4de7-a7f9-a1e1f9826e6d",
-        "until": "2027-01-02T09:13:46.913Z"
-      }
+      "reason": "F057 and F070 are differently toned, cropped reproductions of one exposure, not independent photographs. A static-region affine fit on 18 control patches (all above the traffic) has maximum residual 1.6 px; held-out cars and pedestrians agree within 2.3 px after local refinement. F070 reads The True Story of Jesse James on the Majestic marquee (AFI release February 1957; 1957 caption consistent, exact exposure unknown). The view looks west along Elm toward Tower and the Titche sign. The documented 1948 Majestic marquee alteration and the later bill are excluded. Glare, print color and reproduction warp do not prove 1947 sign colors, dimensions or a surveyed camera. Retain existing earlier-evidence geometry and 26 comparisons; seek a dated March 1947 fixture view before modifying them.",
+      "runs": [
+        {
+          "date": "2027-01-02",
+          "base": "86ff697fe87a7563ab671adfc17f6cf532f3cf6d",
+          "evidence": "docs/photogrammetry-f057.md",
+          "scope": "Inspected full F057 and dependent F070; fitted static patches and withheld moving traffic; confirmed shared exposure and later marquee bill; corrected full-frame markers, added source-only comparison schematic and building links. No geometry or camera change."
+        }
+      ]
     },
     {
       "id": "elm-f058",
@@ -710,7 +715,7 @@
       "id": "elm-f070",
       "status": "reference",
       "priority": 20,
-      "reason": "Probable duplicate of elm-f057, compare before independent use"
+      "reason": "Confirmed dependent reproduction of elm-f057; held-out cars and pedestrians align. Preserve distinct credits and crop-specific markers; not independent evidence. See docs/photogrammetry-f057.md."
     },
     {
       "id": "elm-f071",

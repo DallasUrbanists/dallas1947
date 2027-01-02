@@ -1,6 +1,6 @@
 # Atlas Photographs 01–03
 
-The Elm inventory contains 105 files from 90 source records plus two existing Kirby photos. F040 was an exact duplicate and stays retired. F011 is a searchable detail of F010. The shop row in F074 continues in F075. These are adjacent photographs, not independent support for a date. F057 and F070 may reproduce one exposure.
+The Elm inventory contains 105 files from 90 source records plus two existing Kirby photos. F040 was an exact duplicate and stays retired. F011 is a searchable detail of F010. The shop row in F074 continues in F075. These are adjacent photographs, not independent support for a date. F057 and F070 reproduce one exposure; the shared-exposure diagnostic and distinct crop markers are documented in [F057](photogrammetry-f057.md).
 
 The views in atlas/comparisons/cameras.json list the Elm records with matched models. The model date remains March 2, 1947. A link can indicate an earlier or later use of a site. The evidence cue explains what is visible. F030 has disputed dating and F080 distinguishes a historic event from the date assigned to the copy. F087 is a provisional address supported by a later directory. Open the source and evidence links before using any of these to modify a facade.
 

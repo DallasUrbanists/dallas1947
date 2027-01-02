@@ -2130,36 +2130,43 @@
   },
   {
     "id": "elm-f057",
-    "title": "Later night exposure",
-    "date": "Undated",
-    "place": "Elm Street",
-    "credit": "Cinema Treasures · posted by Don Lewis",
+    "title": "Majestic and Tower at night · bordered print",
+    "date": "1957 attributed · shared exposure",
+    "place": "Looking west along Elm Street · Majestic foreground",
+    "credit": "Cinema Treasures · Don Lewis · Billy Holcomb collection link · photo 56721 · photographer unknown",
     "source": "https://cinematreasures.org/theaters/19850/photos/56721",
     "ratio": 1.5533980582524272,
     "light": "Night",
     "seen": [
       [
         "Majestic",
-        71,
-        33,
-        "Vertical blade"
+        71.0,
+        31.1,
+        "Majestic vertical blade above the later enclosed marquee."
       ],
       [
         "Petroleum",
-        47,
-        66,
-        "Tower blade"
+        47.3,
+        64.6,
+        "Tower illuminated blade farther west."
+      ],
+      [
+        "Titche",
+        14.1,
+        25.1,
+        "Dim distant Titche name, clearer in F070; sign attribution."
       ]
     ],
-    "look": "Vertical blade · Tower blade",
-    "caveat": "Compare F070. These appear to reproduce the same photograph.",
+    "look": "The foreground Majestic blade and deep enclosed marquee dominate the north side of Elm; Tower is farther west and the Titche name lies across Elm. The same cars and sidewalk figures match F070 after allowing for border, rotation, crop and contrast. F070 retains more shadow detail, including the film title.",
+    "caveat": "The F070 contributor dates the exposure to 1957; the Majestic bill names The True Story of Jesse James (AFI release February 1957). Both prints share one exposure. The 1948 marquee and later film bill are excluded from March 2, 1947. Print colors and glare differ and do not verify 1947 fixture color or size. No new calibrated camera.",
     "rights": "No explicit reuse license verified for this upload. Trace the photographer or underlying publication.",
     "policy": "https://cinematreasures.org/terms",
     "ref": "ELM097",
     "dimensions": "640 × 412",
     "upgrade": false,
     "kind": "Photograph",
-    "related": "elm-f070"
+    "related": "elm-f070",
+    "evidence": "https://catalog.afi.com/Catalog/moviedetails/52415"
   },
   {
     "id": "elm-f058",
@@ -2510,36 +2517,43 @@
   },
   {
     "id": "elm-f070",
-    "title": "Majestic and Tower — later color comparison",
-    "date": "1957 caption",
-    "place": "Elm Street",
-    "credit": "Cinema Treasures · posted by DavidZornig",
+    "title": "Majestic and Tower at night · brighter print",
+    "date": "1957 attributed · shared exposure",
+    "place": "Looking west along Elm Street · Majestic foreground",
+    "credit": "Cinema Treasures · DavidZornig · photo 304668 · photographer unknown",
     "source": "https://cinematreasures.org/theaters/227/photos/304668",
     "ratio": 1.5609756097560976,
     "light": "Night",
     "seen": [
       [
         "Majestic",
-        71,
-        33,
-        "Vertical blade"
+        71.7,
+        33.7,
+        "Majestic vertical blade over the post-1947 enclosed marquee."
       ],
       [
         "Petroleum",
-        47,
-        66,
-        "Tower blade"
+        46.9,
+        68.5,
+        "Tower illuminated blade farther west."
+      ],
+      [
+        "Titche",
+        13.8,
+        26.8,
+        "Distant Titche-Goettinger name; building mostly obscured."
       ]
     ],
-    "look": "Vertical blade · Tower blade",
-    "caveat": "Compare F057. Treat the repeated view as one source of visual evidence.",
+    "look": "Brighter, differently cropped reproduction of F057, with the Majestic film title and Titche name easier to read. The same cars and sidewalk figures remain in place; this is not independent coverage.",
+    "caveat": "The F070 contributor dates the exposure to 1957; the Majestic bill names The True Story of Jesse James (AFI release February 1957). Both prints share one exposure. The 1948 marquee and later film bill are excluded from March 2, 1947. Print colors and glare differ and do not verify 1947 fixture color or size. No new calibrated camera.",
     "rights": "No explicit reuse license verified for this upload. Trace the photographer or underlying publication.",
     "policy": "https://cinematreasures.org/terms",
     "ref": "ELM112",
     "dimensions": "640 × 410",
     "upgrade": false,
     "kind": "Photograph",
-    "related": "elm-f057"
+    "related": "elm-f057",
+    "evidence": "https://catalog.afi.com/Catalog/moviedetails/52415"
   },
   {
     "id": "elm-f071",
