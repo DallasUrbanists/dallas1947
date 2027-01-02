@@ -1,0 +1,28 @@
+{
+  "id": "CONT-05",
+  "owner": "Planning maintainer",
+  "branch": "planning/cont-05",
+  "testedRevision": "10f45ab18a89bf60b6cb711969997d472bf701b5",
+  "checks": [
+    {
+      "check": "node tools/planning.mjs check upstream/main",
+      "result": "passed",
+      "evidence": "67 planning records validated against 251fb95. CONT-05 remains active for the live rollout."
+    },
+    {
+      "check": "node tools/recovery.mjs check",
+      "result": "passed",
+      "evidence": "The shared entry points and prior handoffs validated before this checkpoint."
+    },
+    {
+      "check": "node --test tests/automations.mjs tests/recovery.mjs tests/planning.mjs tests/review-gate.mjs",
+      "result": "passed",
+      "evidence": "34 tests passed. A fresh clone recovered the pushed unfinished fixture. Synthetic owner and contributor decisions covered stale heads, descriptions, wrong actors, dismissed reviews, screenshots and scoped exceptions."
+    }
+  ],
+  "summary": "Added Hexel-only approval, exact head and description sign-off, visual declaration checks, a recovery drill, PR template and ruleset audit. Verified the initial live integrity rule. PRs #6 and #2 merged independently during implementation.",
+  "remaining": "Verify current live policy with the audit tool and inspect the PR head. Require the technical and review checks. Verify the first Actions review publisher after acceptance, pin it and test a real separate contributor. Keep human sign-off independent of the authoring session.",
+  "blockers": "No separate contributor identity was used. The owner workflow requires trusted main. The bootstrap check must use a verified operator copy until the workflow lands. No alternate reviewer is authorized.",
+  "nextAction": "Read governance/review.md, compare current rules to governance/main-rules.json, verify the exact approval and CI, then finish activation after acceptance. Do not bypass failing checks or impersonate the owner.",
+  "expected": "Only Hexel can authorize the reviewed head. Current checks and visual declarations apply to every PR. The live rules audit should report three matches after publisher pinning."
+}
