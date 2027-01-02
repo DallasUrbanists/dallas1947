@@ -686,8 +686,17 @@
     },
     {
       "id": "elm-f061",
-      "status": "awaiting",
-      "priority": 20
+      "status": "blocked",
+      "priority": 20,
+      "reason": "The selected 254 × 208 image shows a stair, open lower hall, railed upper return, pendant lights and flower stands; no recognizable seating rows or stage. A lobby or foyer with mezzanine is more plausible than the earlier auditorium label. Gallery 475548 attributes it to the June 24, 1922 Exhibitors Herald; the MHDL/Internet Archive volume ends on that date, but the exact plate and caption could not be retrieved and matched. Photographer, room tie and upload license remain unverified. The September 9, 1922 Billboard reports planned redecoration when the Hope reopened as Melba; it does not specify the stair or railing. THS Negative Collection p.143 lists later Melba lobby/stair views TX 2C-1-7 to -15; these are finding aids, not inspected images. Fit the left/right railing and lower fascia lines independently away from their corner. Their projected corner x values are 170.3 and 168.5 px; withhold the visible corner near x169. The agreement supports a turning mezzanine edge, not the floor plan, riser count, absolute height or a common surveyed camera. No documented March 1947 room tie or continuity. Retain surveyed A10-P04/P05/X01, exterior mesh, access, transit and all 26 cameras. Block interior reconstruction pending original caption, actual later lobby views and dated plans or 1946–47 evidence; tested source-only Atlas assessment is complete.",
+      "runs": [
+        {
+          "date": "2027-01-02",
+          "base": "89908d34b51836cefec5c7ce1280f529ed4ad358",
+          "evidence": "docs/photogrammetry-f061.md",
+          "scope": "Inspected full private photograph; located attributed trade volume and September redecoration account, identified later lobby negative finding aid, measured independent corner fits; corrected probable room, full-frame marker, original schematic/thumbnail and reciprocal exterior companion. Interior modeling remains blocked."
+        }
+      ]
     },
     {
       "id": "elm-f062",

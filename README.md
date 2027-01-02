@@ -4,6 +4,8 @@ An interactive historical reconstruction of Dallas in 1947, produced by Dallas U
 
 Play at [Dallas1947.com](https://dallas1947.com/). This repository contains the browser game and the source files required to rebuild the standalone static page. Research notes, archival comparison images, raw source scans, private validation artifacts, and internal source archives are maintained separately.
 
+See the [project plan](planning/README.md) for current decisions, Alpha exit criteria and how to resume work. The instructions below describe the existing build.
+
 ## Player Experience 11
 
 Choose **Start exploring** for a walk, transit or a suggested journey. **Continue** restores the saved game in this browser. Try **Suggested journeys → 1 Belmont**. At the open door press **E** to board, then **E** to sit. **X** steps off at a stop. Stay aboard for 6 Myrtle when the paired service is scheduled.
