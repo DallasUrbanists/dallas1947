@@ -34,6 +34,7 @@ For a fresh session, [start here](../START-HERE.md) and read the [handoff proced
 | DEC-009 | accepted | One custom application per review | Use shared Workshop tools with reusable tasks, revision-bound feedback and contributor credits. | Support volunteers without requiring a local developer toolchain. |
 | DEC-010 | accepted | Different approval paths hidden in individual task prompts | Use shared contributor policy, technical validation for everyone, and independent review for contributors with a personal owner exception. | Preserve independent checks and the owner’s editorial authority. |
 | DEC-011 | accepted | Implicit release readiness | Require all Closed Beta gates for the same candidate and keep unknowns open. | Make release readiness measurable without averaging away missing neighborhoods or unmet goals. |
+| DEC-012 | accepted | Screenshots and interactive previews at the contributor's discretion | Require current visual evidence in PRs for visible changes. Allow drafts and research to continue while evidence is pending. | Review visible results directly in GitHub and preserve the comparison that informed acceptance. |
 
 <!-- planning:end -->
 

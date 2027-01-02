@@ -10,6 +10,7 @@
     "planning/handoffs/README.md"
   ],
   "policy": [
+    "governance/visual-evidence.md",
     "governance/bootstrap.md",
     "planning/governance.md",
     "planning/products.md",
@@ -24,6 +25,15 @@
     ".agents/skills/reconstruct-atlas-photo/SKILL.md",
     "docs/skills/reconstruct-atlas-photo.md",
     "docs/skills/photo-lessons.md"
+  ],
+  "automation": [
+    "governance/run-history.md",
+    "governance/automations.md",
+    "docs/atlas-autonomy.md"
+  ],
+  "buildings": [
+    "governance/automations.md",
+    "docs/skills/building-sync.md"
   ],
   "release": [
     "docs/loading-pages.md",

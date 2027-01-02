@@ -7,4 +7,4 @@ description: Reconstruct a Dallas street end to end or by requested range for Ma
 
 Read and follow [the Dallas street reconstruction workflow](../../../docs/skills/reconstruct-atlas-street.md) before starting. Work from the repository containing this skill. Keep the modern observations, historical evidence and reconstruction decisions separate. Update Atlas and verify the delivered files.
 
-When asked to improve the process, edit the linked workflow and its repository tools. Keep this entry point stable unless discovery or invocation changes.
+For scheduled work use the [automation procedure](../../../governance/automations.md) and accepted street method on main. Reuse checked observations provisionally with run provenance. Submit binding changes separately. Keep this entry point stable unless discovery or invocation changes.

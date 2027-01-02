@@ -323,5 +323,18 @@
     "decisions": [
       "DEC-010"
     ]
+  },
+  {
+    "id": "REQ-GOV-003",
+    "status": "accepted",
+    "scope": "Governance",
+    "owner": "Project owner",
+    "outcome": "Embed representative revision-bound screenshots in visual PR descriptions with matched comparisons for existing content.",
+    "acceptance": "Test additions, edits, draft updates, freeze and nonvisual declarations. Missing or stale evidence permits drafts but prevents readiness and acceptance without an authorized documented exception.",
+    "decisions": [
+      "DEC-012",
+      "DEC-009",
+      "DEC-010"
+    ]
   }
 ]

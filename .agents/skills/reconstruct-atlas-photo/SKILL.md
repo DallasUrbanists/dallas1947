@@ -5,4 +5,4 @@ description: Identify buildings and surveyed sites from one or more Dallas photo
 
 # Reconstruct Dallas from photographs
 
-Read [the photograph workflow](../../../docs/skills/reconstruct-atlas-photo.md) and [accumulated lessons](../../../docs/skills/photo-lessons.md). Use the repository checkout and its register. Apply the user's date, publication and branch instructions. When invoked for the recurring job follow the unattended procedure in the workflow. Improve the workflow, lessons or tooling from each run, leaving this discovery file stable.
+Read [the photograph workflow](../../../docs/skills/reconstruct-atlas-photo.md) and [accumulated lessons](../../../docs/skills/photo-lessons.md). Use the repository checkout and its register. For scheduled work use the [automation procedure](../../../governance/automations.md) and the recurring photo method on accepted main. Reuse checked observations provisionally with run provenance. Submit binding changes separately.

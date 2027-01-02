@@ -1,0 +1,33 @@
+{
+  "id": "CONT-04",
+  "owner": "Planning maintainer",
+  "branch": "planning/cont-04",
+  "testedRevision": "444c22ead4557a8cda98a8ff00afb4dfb435766b",
+  "checks": [
+    {
+      "check": "node tools/planning.mjs check upstream/main",
+      "result": "passed",
+      "evidence": "66 records checked against 7c1b7a9. CONT-05 was ready in this proposal."
+    },
+    {
+      "check": "node tools/recovery.mjs check",
+      "result": "passed",
+      "evidence": "Shared entry points, guidance and both handoffs validated before refreshing this checkpoint."
+    },
+    {
+      "check": "node --test tests/automations.mjs tests/recovery.mjs tests/planning.mjs",
+      "result": "passed",
+      "evidence": "26 tests passed. Local Git and simulated PRs covered rolling delivery, review freeze, provenance and rejection recovery. Fixture manifests exercised inline images, stale revisions, uncleared links and nonvisual declarations. Local Git transport required running outside the Windows sandbox."
+    },
+    {
+      "check": "git diff --exit-code upstream/main HEAD -- research/runs",
+      "result": "passed",
+      "evidence": "No live run data in the change introducing the reader."
+    }
+  ],
+  "summary": "All three writer prompts were updated and read back. Rolling drafts now require revision-bound visual evidence under REQ-GOV-003. Missing evidence permits independent research and draft delivery only. Reviewed work stays frozen. Prior fixed reviews remain unchanged.",
+  "remaining": "Verify accepted main and private transition receipts. Inspect the next natural draft for inline matched screenshots, revision identity and clearance. Shorten transition prompts only after preserving private settings. Initialize building-sync on first eligible work.",
+  "blockers": "No live jobs were triggered. Private ledger ownership and actual image rendering remain unverified. The offline helper prepares Markdown. It cannot capture images, confirm remote content, lock refs or enforce GitHub rules.",
+  "nextAction": "Once accepted, use CONT-05 to verify reviewer and owner controls, recovery of pushed work, visual declarations, template checks, stale evidence and authorized exceptions. Inventory existing capture tools in CONT-06 before implementing shared infrastructure in CONT-07.",
+  "expected": "Independent work continues during review. Visual drafts show current comparisons or a pending notice. Reviewed heads and their evidence stay fixed. Nonvisual PRs explain the absence of screenshots."
+}
