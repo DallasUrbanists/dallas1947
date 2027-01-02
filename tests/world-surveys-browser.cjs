@@ -48,6 +48,11 @@ async function check(){
    assert.match(await p.innerText('#gmInfo'),/provisional/)
    await p.click(link)
    await p.waitForSelector('.rdProgress svg')
+   // Building locators also use the indexed World Map, including on reload.
+   await p.goto(atlas+'#buildings/Records')
+   await p.waitForSelector('#buildingDirectory .mainCard')
+   await p.reload({timeout:90000})
+   await p.waitForSelector('#buildingDirectory .mainCard .pictures')
    assert.deepEqual(errors,[])
    console.log(width,rows.length,'survey results, mapped blocks and visitor link passed')
    await p.close()

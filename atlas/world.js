@@ -156,7 +156,9 @@ function surveyedWorldStreets(city,inventory){
   aliases.add(f.name)
   return false
  })
- return {features:base.concat(features),search}
+ // Locators need the very same set of objects the map indexes and bounds.
+ city.worldFeatures=base.concat(features)
+ return {features:city.worldFeatures,search}
 }
 
 function createWorldMap(entries,card){

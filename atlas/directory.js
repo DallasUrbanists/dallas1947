@@ -159,7 +159,7 @@ function buildingMap(b){
  // Same north-up feet projection and survey paths as the Atlas map.
  const [lon,lat]=b.pin,x=(lon+96.7998)*93684/.3048,y=(32.7776-lat)*110906/.3048
  const paths=[],labels=new Map()
- for(const item of city.objects){
+ for(const item of city.worldFeatures){
   if(!['building','street','park','rail'].includes(item.type))continue
   const [l,t,r,d]=item.box
   if(l>x+1600||r<x-1600||d<y-1600||t>y+1600)continue
