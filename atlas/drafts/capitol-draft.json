@@ -1,0 +1,792 @@
+{
+  "review": [],
+  "unmatched": {
+    "pavement": [],
+    "ways": [],
+    "cbd": []
+  },
+  "target": "1947-03-02",
+  "status": "in-progress",
+  "direction": "Haskell northeast to Henderson",
+  "units": "Atlas feet for traces. Grid offsets in metres. Grid profiles are provisional.",
+  "history": [
+    {
+      "id": "capitol-peak",
+      "sheets": "Route 24 and Dallas ordinance index pp.34,49,54,57,122,156. 4306 in Federal Register Sept 3 1947 https://upload.wikimedia.org/wikipedia/commons/d/dc/Federal_Register_1947-09-03-_Vol_12_Iss_172_%28IA_sim_federal-register-find_1947-09-03_12_172%29.pdf#page=18",
+      "note": "Compare 1927 paving with the restored Peak diagonal. Bus 24 turns at Henderson. Exclude its later links. Verify State name and both faces of 4306 before assigning occupancy.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "capitol-carroll",
+      "sheets": "Route 24 and Dallas ordinance index pp.34,49,54,57,122,156. 4306 in Federal Register Sept 3 1947 https://upload.wikimedia.org/wikipedia/commons/d/dc/Federal_Register_1947-09-03-_Vol_12_Iss_172_%28IA_sim_federal-register-find_1947-09-03_12_172%29.pdf#page=18",
+      "note": "Compare 1927 paving with the restored Peak diagonal. Bus 24 turns at Henderson. Exclude its later links. Verify State name and both faces of 4306 before assigning occupancy.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "capitol-kirby",
+      "sheets": "Route 24 and Dallas ordinance index pp.34,49,54,57,122,156. 4306 in Federal Register Sept 3 1947 https://upload.wikimedia.org/wikipedia/commons/d/dc/Federal_Register_1947-09-03-_Vol_12_Iss_172_%28IA_sim_federal-register-find_1947-09-03_12_172%29.pdf#page=18",
+      "note": "Compare 1927 paving with the restored Peak diagonal. Bus 24 turns at Henderson. Exclude its later links. Verify State name and both faces of 4306 before assigning occupancy.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "capitol-grigsby",
+      "sheets": "Route 24 and Dallas ordinance index pp.34,49,54,57,122,156. 4306 in Federal Register Sept 3 1947 https://upload.wikimedia.org/wikipedia/commons/d/dc/Federal_Register_1947-09-03-_Vol_12_Iss_172_%28IA_sim_federal-register-find_1947-09-03_12_172%29.pdf#page=18",
+      "note": "Compare 1927 paving with the restored Peak diagonal. Bus 24 turns at Henderson. Exclude its later links. Verify State name and both faces of 4306 before assigning occupancy.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "capitol-prairie",
+      "sheets": "Route 24 and Dallas ordinance index pp.34,49,54,57,122,156. 4306 in Federal Register Sept 3 1947 https://upload.wikimedia.org/wikipedia/commons/d/dc/Federal_Register_1947-09-03-_Vol_12_Iss_172_%28IA_sim_federal-register-find_1947-09-03_12_172%29.pdf#page=18",
+      "note": "Compare 1927 paving with the restored Peak diagonal. Bus 24 turns at Henderson. Exclude its later links. Verify State name and both faces of 4306 before assigning occupancy.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "capitol-fitzhugh",
+      "sheets": "Route 24 and Dallas ordinance index pp.34,49,54,57,122,156. 4306 in Federal Register Sept 3 1947 https://upload.wikimedia.org/wikipedia/commons/d/dc/Federal_Register_1947-09-03-_Vol_12_Iss_172_%28IA_sim_federal-register-find_1947-09-03_12_172%29.pdf#page=18",
+      "note": "Compare 1927 paving with the restored Peak diagonal. Bus 24 turns at Henderson. Exclude its later links. Verify State name and both faces of 4306 before assigning occupancy.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "capitol-bennett",
+      "sheets": "Route 24 and Dallas ordinance index pp.34,49,54,57,122,156. 4306 in Federal Register Sept 3 1947 https://upload.wikimedia.org/wikipedia/commons/d/dc/Federal_Register_1947-09-03-_Vol_12_Iss_172_%28IA_sim_federal-register-find_1947-09-03_12_172%29.pdf#page=18",
+      "note": "Compare 1927 paving with the restored Peak diagonal. Bus 24 turns at Henderson. Exclude its later links. Verify State name and both faces of 4306 before assigning occupancy.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "capitol-garrett",
+      "sheets": "Route 24 and Dallas ordinance index pp.34,49,54,57,122,156. 4306 in Federal Register Sept 3 1947 https://upload.wikimedia.org/wikipedia/commons/d/dc/Federal_Register_1947-09-03-_Vol_12_Iss_172_%28IA_sim_federal-register-find_1947-09-03_12_172%29.pdf#page=18",
+      "note": "Compare 1927 paving with the restored Peak diagonal. Bus 24 turns at Henderson. Exclude its later links. Verify State name and both faces of 4306 before assigning occupancy.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "capitol-thatcher",
+      "sheets": "Route 24 and Dallas ordinance index pp.34,49,54,57,122,156. 4306 in Federal Register Sept 3 1947 https://upload.wikimedia.org/wikipedia/commons/d/dc/Federal_Register_1947-09-03-_Vol_12_Iss_172_%28IA_sim_federal-register-find_1947-09-03_12_172%29.pdf#page=18",
+      "note": "Compare 1927 paving with the restored Peak diagonal. Bus 24 turns at Henderson. Exclude its later links. Verify State name and both faces of 4306 before assigning occupancy.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "capitol-moser",
+      "sheets": "Route 24 and Dallas ordinance index pp.34,49,54,57,122,156. 4306 in Federal Register Sept 3 1947 https://upload.wikimedia.org/wikipedia/commons/d/dc/Federal_Register_1947-09-03-_Vol_12_Iss_172_%28IA_sim_federal-register-find_1947-09-03_12_172%29.pdf#page=18",
+      "note": "Compare 1927 paving with the restored Peak diagonal. Bus 24 turns at Henderson. Exclude its later links. Verify State name and both faces of 4306 before assigning occupancy.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "capitol-henderson",
+      "sheets": "Route 24 and Dallas ordinance index pp.34,49,54,57,122,156. 4306 in Federal Register Sept 3 1947 https://upload.wikimedia.org/wikipedia/commons/d/dc/Federal_Register_1947-09-03-_Vol_12_Iss_172_%28IA_sim_federal-register-find_1947-09-03_12_172%29.pdf#page=18",
+      "note": "Compare 1927 paving with the restored Peak diagonal. Bus 24 turns at Henderson. Exclude its later links. Verify State name and both faces of 4306 before assigning occupancy.",
+      "measured1947WidthFt": null
+    }
+  ],
+  "segments": [
+    {
+      "id": "capitol-peak",
+      "from": "capitol-peak-start",
+      "to": "capitol-peak-end",
+      "trace": [
+        [
+          3020,
+          -9922
+        ],
+        [
+          3473,
+          -10476
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "restore-39162ceab29026",
+          "restore-53ef30470f89bc"
+        ],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "Final 1927 pavement record per block. Verify curb position in 1947.",
+      "stationFt": [
+        0,
+        715.63
+      ],
+      "section": {
+        "block": "Haskell to Peak",
+        "provisionalFt": 36,
+        "readings": [
+          {
+            "id": 29945,
+            "year": null,
+            "widthFt": 37
+          },
+          {
+            "id": 29935,
+            "year": 2025,
+            "widthFt": 36
+          },
+          {
+            "id": 103778,
+            "year": 2025,
+            "widthFt": 36
+          }
+        ],
+        "access": [
+          {
+            "id": 1447859026,
+            "type": "residential"
+          },
+          {
+            "id": 599937498,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          29945,
+          29935,
+          103778
+        ],
+        "ways": [
+          1447859026,
+          599937498
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "capitol-carroll",
+      "from": "capitol-carroll-start",
+      "to": "capitol-carroll-end",
+      "trace": [
+        [
+          3473,
+          -10476
+        ],
+        [
+          3910.446,
+          -10792.304
+        ],
+        [
+          4151.48,
+          -11022.412
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "Final 1927 pavement record per block. Verify curb position in 1947.",
+      "stationFt": [
+        715.63,
+        1588.69
+      ],
+      "section": {
+        "block": "Peak to Carroll",
+        "provisionalFt": 36,
+        "readings": [
+          {
+            "id": 41783,
+            "year": 2025,
+            "widthFt": 36
+          },
+          {
+            "id": 41784,
+            "year": 2025,
+            "widthFt": 36
+          }
+        ],
+        "access": [
+          {
+            "id": 1447859026,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          41783,
+          41784
+        ],
+        "ways": [
+          1447859026
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "capitol-kirby",
+      "from": "capitol-kirby-start",
+      "to": "capitol-kirby-end",
+      "trace": [
+        [
+          4151.48,
+          -11022.412
+        ],
+        [
+          4549.729,
+          -11403.415
+        ],
+        [
+          4799.307,
+          -11642.728
+        ],
+        [
+          4824.603,
+          -11666.671
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "Final 1927 pavement record per block. Verify curb position in 1947.",
+      "stationFt": [
+        1588.69,
+        2520.44
+      ],
+      "section": {
+        "block": "Carroll to Kirby",
+        "provisionalFt": 36,
+        "readings": [
+          {
+            "id": 41409,
+            "year": 2025,
+            "widthFt": 36
+          },
+          {
+            "id": 41782,
+            "year": 2025,
+            "widthFt": 36
+          }
+        ],
+        "access": [
+          {
+            "id": 9974985,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          41409,
+          41782
+        ],
+        "ways": [
+          9974985
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "capitol-grigsby",
+      "from": "capitol-grigsby-start",
+      "to": "capitol-grigsby-end",
+      "trace": [
+        [
+          4824.603,
+          -11666.671
+        ],
+        [
+          4860.872,
+          -11701.493
+        ],
+        [
+          4969.555,
+          -11805.303
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "Final 1927 pavement record per block. Verify curb position in 1947.",
+      "stationFt": [
+        2520.44,
+        2721.02
+      ],
+      "section": {
+        "block": "Kirby to Grigsby",
+        "provisionalFt": 36,
+        "readings": [
+          {
+            "id": 29467,
+            "year": 2025,
+            "widthFt": 36
+          },
+          {
+            "id": 29427,
+            "year": 2025,
+            "widthFt": 36
+          }
+        ],
+        "access": [
+          {
+            "id": 9974985,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          29467,
+          29427
+        ],
+        "ways": [
+          9974985
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "capitol-prairie",
+      "from": "capitol-prairie-start",
+      "to": "capitol-prairie-end",
+      "trace": [
+        [
+          4969.555,
+          -11805.303
+        ],
+        [
+          5171,
+          -12000.771
+        ],
+        [
+          5197.341,
+          -12026.424
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "Final 1927 pavement record per block. Verify curb position in 1947.",
+      "stationFt": [
+        2721.02,
+        3038.48
+      ],
+      "section": {
+        "block": "Grigsby to Prairie",
+        "provisionalFt": 36,
+        "readings": [
+          {
+            "id": 29455,
+            "year": 2025,
+            "widthFt": 36
+          },
+          {
+            "id": 29130,
+            "year": 2025,
+            "widthFt": 36
+          }
+        ],
+        "access": [
+          {
+            "id": 9974985,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          29455,
+          29130
+        ],
+        "ways": [
+          9974985
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "capitol-fitzhugh",
+      "from": "capitol-fitzhugh-start",
+      "to": "capitol-fitzhugh-end",
+      "trace": [
+        [
+          5197.341,
+          -12026.424
+        ],
+        [
+          5411.327,
+          -12230.006
+        ],
+        [
+          5436.315,
+          -12235.974
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "Final 1927 pavement record per block. Verify curb position in 1947.",
+      "stationFt": [
+        3038.48,
+        3359.52
+      ],
+      "section": {
+        "block": "Prairie to Fitzhugh",
+        "provisionalFt": 36,
+        "readings": [
+          {
+            "id": 29410,
+            "year": 2025,
+            "widthFt": 36
+          }
+        ],
+        "access": [
+          {
+            "id": 9974985,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          29410
+        ],
+        "ways": [
+          9974985
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "capitol-bennett",
+      "from": "capitol-bennett-start",
+      "to": "capitol-bennett-end",
+      "trace": [
+        [
+          5436.315,
+          -12235.974
+        ],
+        [
+          5474.643,
+          -12267.63
+        ],
+        [
+          5583.542,
+          -12399.713
+        ],
+        [
+          5729.139,
+          -12576.296
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "Final 1927 pavement record per block. Verify curb position in 1947.",
+      "stationFt": [
+        3359.52,
+        3809.29
+      ],
+      "section": {
+        "block": "Fitzhugh to Bennett",
+        "provisionalFt": 34,
+        "readings": [
+          {
+            "id": 29405,
+            "year": 2025,
+            "widthFt": 34
+          },
+          {
+            "id": 90655,
+            "year": 2025,
+            "widthFt": 34
+          }
+        ],
+        "access": [
+          {
+            "id": 1447859025,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          29405,
+          90655
+        ],
+        "ways": [
+          1447859025
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "capitol-garrett",
+      "from": "capitol-garrett-start",
+      "to": "capitol-garrett-end",
+      "trace": [
+        [
+          5729.139,
+          -12576.296
+        ],
+        [
+          5872.401,
+          -12748.113
+        ],
+        [
+          6005.028,
+          -12907.159
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "Final 1927 pavement record per block. Verify curb position in 1947.",
+      "stationFt": [
+        3809.29,
+        4240.08
+      ],
+      "section": {
+        "block": "Bennett to Garrett",
+        "provisionalFt": 34,
+        "readings": [
+          {
+            "id": 90656,
+            "year": 2025,
+            "widthFt": 34
+          },
+          {
+            "id": 29158,
+            "year": 2025,
+            "widthFt": 34
+          }
+        ],
+        "access": [
+          {
+            "id": 1447859025,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          90656,
+          29158
+        ],
+        "ways": [
+          1447859025
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "capitol-thatcher",
+      "from": "capitol-thatcher-start",
+      "to": "capitol-thatcher-end",
+      "trace": [
+        [
+          6005.028,
+          -12907.159
+        ],
+        [
+          6141.804,
+          -13071.88
+        ],
+        [
+          6190.797,
+          -13130.899
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "Final 1927 pavement record per block. Verify curb position in 1947.",
+      "stationFt": [
+        4240.08,
+        4530.89
+      ],
+      "section": {
+        "block": "Garrett to Thatcher",
+        "provisionalFt": 34,
+        "readings": [
+          {
+            "id": 90657,
+            "year": 2025,
+            "widthFt": 34
+          },
+          {
+            "id": 28727,
+            "year": 2025,
+            "widthFt": 34
+          }
+        ],
+        "access": [
+          {
+            "id": 1447859023,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          90657,
+          28727
+        ],
+        "ways": [
+          1447859023
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "capitol-moser",
+      "from": "capitol-moser-start",
+      "to": "capitol-moser-end",
+      "trace": [
+        [
+          6190.797,
+          -13130.899
+        ],
+        [
+          6277.781,
+          -13235.692
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "Final 1927 pavement record per block. Verify curb position in 1947.",
+      "stationFt": [
+        4530.89,
+        4667.08
+      ],
+      "section": {
+        "block": "Thatcher to Moser",
+        "provisionalFt": 34,
+        "readings": [
+          {
+            "id": 108273,
+            "year": 2025,
+            "widthFt": 34
+          }
+        ],
+        "access": [
+          {
+            "id": 1447859023,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          108273
+        ],
+        "ways": [
+          1447859023
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "capitol-henderson",
+      "from": "capitol-henderson-start",
+      "to": "capitol-henderson-end",
+      "trace": [
+        [
+          6277.781,
+          -13235.692
+        ],
+        [
+          6359.969,
+          -13335.719
+        ],
+        [
+          6409.916,
+          -13396.448
+        ],
+        [
+          6425.1,
+          -13414.932
+        ],
+        [
+          6542.543,
+          -13557.858
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "Final 1927 pavement record per block. Verify curb position in 1947.",
+      "stationFt": [
+        4667.08,
+        5084.08
+      ],
+      "section": {
+        "block": "Moser to Henderson",
+        "provisionalFt": 34,
+        "readings": [
+          {
+            "id": 29041,
+            "year": 2025,
+            "widthFt": 34
+          },
+          {
+            "id": 114806,
+            "year": 2025,
+            "widthFt": 34
+          },
+          {
+            "id": 114807,
+            "year": 2025,
+            "widthFt": 34
+          },
+          {
+            "id": 87909,
+            "year": 2025,
+            "widthFt": 34
+          }
+        ],
+        "access": [
+          {
+            "id": 1447859023,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          29041,
+          114806,
+          114807,
+          87909
+        ],
+        "ways": [
+          1447859023
+        ],
+        "cbd": []
+      }
+    }
+  ],
+  "gaps": []
+}

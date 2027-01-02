@@ -9,6 +9,7 @@ import {compareStreet} from '../atlas/main-street.mjs'
 // Review only. Never allocate permanent IDs from a provisional graph limit.
 const [slug,dir='atlas/drafts']=process.argv.slice(2)
 const runs={
+ capitol:[null],
  canton:[null],
  oakland:[null],
  university:[null],
@@ -107,7 +108,7 @@ const city=read('dallas'),osm=read('osm')
 const feet=vm.runInNewContext(fs.readFileSync('roadmap/registration.js','utf8')+';surveyFeet')
 const input=streetInputs(),{junctions}=compileStreets(input),g=input.network.graph
 const surveys=input.observations.filter(o=>o.name.toLowerCase().replace(/[. ]/g,'')===slug).sort((a,b)=>a.points[0][1]-b.points[0][1])
-assert.equal(surveys.length,slug==='griffin'?1:slug==='liveoak'?1:slug==='olive'?1:slug==='browder'?3:slug==='murphy'?2:slug==='kendall'?1:slug==='prather'?1:['brooklyn','burlington','eighth','hillcrest','marlborough','tremont','tyler','brandon','cantegral','tate','waverly','lancaster','paulus','prescott','exline','forney','fairview','marsalis','viaduct','gaston','beckley','abrams','hawkins','preston','sixth','abramsparkway','ross','maple','peak','henderson','skillman','saner','bryanparkway','lemmon','douglas','latimer','mcmillan','swiss','good','prestonrd','university','oakland','canton','throckmorton','columbia','bishop','state','corinth','bryan','matilda','cedarsprings','colorado','colonial','lindsley','myrtle','seventh','cole','second','beacon','edgefield','jeffersonblvd','mckinney','exposition','parry','haskell','bowen','forest'].includes(slug)?0:slug==='stone'?1:slug==='lane'?1:slug==='parkavenue'?1:slug==='martin'?1:6)
+assert.equal(surveys.length,slug==='griffin'?1:slug==='liveoak'?1:slug==='olive'?1:slug==='browder'?3:slug==='murphy'?2:slug==='kendall'?1:slug==='prather'?1:['brooklyn','burlington','eighth','hillcrest','marlborough','tremont','tyler','brandon','cantegral','tate','waverly','lancaster','paulus','prescott','exline','forney','fairview','marsalis','viaduct','gaston','beckley','abrams','hawkins','preston','sixth','abramsparkway','ross','maple','peak','henderson','skillman','saner','bryanparkway','lemmon','douglas','latimer','mcmillan','swiss','good','prestonrd','university','oakland','canton','capitol','throckmorton','columbia','bishop','state','corinth','bryan','matilda','cedarsprings','colorado','colonial','lindsley','myrtle','seventh','cole','second','beacon','edgefield','jeffersonblvd','mckinney','exposition','parry','haskell','bowen','forest'].includes(slug)?0:slug==='stone'?1:slug==='lane'?1:slug==='parkavenue'?1:slug==='martin'?1:6)
 const segments=[],gaps=[],history=[]
 const distance=([x,y],[u,v])=>Math.hypot(x-u,y-v)
 const paulSource='1941 directory p. 1323 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1331/ . Compare 1944-45 p. 1436 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3209/ and 1955 p. 1609 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1603/'
@@ -2608,6 +2609,38 @@ if(slug==='canton'){
  }
  checkContinuousSpan('South return','Commerce',24)
  assert(distance(segments[16].trace.at(-1),[5523,-1955])>170,'Keep Clover Alley separate')
+}
+
+function checkStopDistances(route,checks){
+ const r=JSON.parse(fs.readFileSync('roadmap/route-stops.json','utf8'))[route]
+ for(const [stop,end,min,max] of checks){
+  const row=(r.rows||r.visits).find(x=>x[1]===stop)
+  assert(row,stop)
+  const point=r.rows?row[0].slice(1).split('_').map(Number):null
+  const s=segments.find(s=>s.block.endsWith(' to '+end))
+  const d=point?distance(point,s.trace.at(-1)):row[0]
+  assert(d>=min&&d<=max,stop+' '+d)
+ }
+}
+if(slug==='capitol'){
+ direction='Haskell northeast to Henderson'
+ checkRoadCoverage()
+ checkNamedWays(/^Capitol Avenue$/)
+ const src='Route 24 and Dallas ordinance index pp.34,49,54,57,122,156. 4306 in Federal Register Sept 3 1947 https://upload.wikimedia.org/wikipedia/commons/d/dc/Federal_Register_1947-09-03-_Vol_12_Iss_172_%28IA_sim_federal-register-find_1947-09-03_12_172%29.pdf#page=18'
+ pavementRun('Haskell',[['Peak',29945,29935,103778],['Carroll',41783,41784],['Kirby',41409,41782],['Grigsby',29467,29427],['Prairie',29455,29130],['Fitzhugh',29410],['Bennett',29405,90655],['Garrett',90656,29158],['Thatcher',90657,28727],['Moser',108273],['Henderson',29041,114806,114807,87909]],src,'Compare 1927 paving with the restored Peak diagonal. Bus 24 turns at Henderson. Exclude its later links. Verify State name and both faces of 4306 before assigning occupancy.',false,[3020,-9922])
+ pinDraftCorner('Peak',[3473,-10476],120)
+ segments[0].trace=[[3020,-9922],[3473,-10476]]
+ segments.at(-1).trace[segments.at(-1).trace.length-1]=[6542.543,-13557.858]
+ for(const s of segments){
+  const p=city.pavement.find(p=>p.sb_id===s.ids.at(-1))
+  assert.equal(p.cons_year,1927)
+  s.width=p.width_ft
+  s.basis='Final 1927 pavement record per block. Verify curb position in 1947.'
+ }
+ const even=city.city.find(r=>r.SEGMENT_ID===72098)
+ assert(even.R_F_ADD<=4306&&even.R_T_ADD>=4306)
+ checkStopDistances(24,[['Peak & Capitol','Peak',64,66],['Capitol & Kirby','Kirby',13,17],['Capitol & Fitzhugh','Fitzhugh',60,64],['Capitol & Garrett','Garrett',64,67],['Capitol & Henderson','Henderson',73,75]])
+ checkContinuousSpan('Haskell','Henderson',11)
 }
 
 if(slug==='seventh'){

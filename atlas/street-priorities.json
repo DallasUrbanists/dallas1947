@@ -4058,7 +4058,7 @@
       "rank": 91,
       "group": 3,
       "street": "Capitol",
-      "status": "available",
+      "status": "in-progress",
       "landmarks": [],
       "streetcars": [],
       "buses": [
@@ -4077,7 +4077,16 @@
         "Stop"
       ],
       "unconfirmed": [],
-      "jobStatus": "available"
+      "jobStatus": "complete",
+      "draft": "capitol",
+      "note": "Read the State renaming instrument p.34 and Haskell alley file p.156 before extending southwest. Check Kirby and Henderson assessments pp.49,54,57 against operating sheets for the Peak jog and Henderson turn. Compare block 663 and 664 plans p.122 and the March directory with 4306 on both faces. Verify 1927 paving widths and Moser and Thatcher names on plats.",
+      "visitor": {
+        "slug": "capitol",
+        "name": "Capitol Avenue",
+        "type": "Avenue",
+        "story": "Capitol Avenue ran from Haskell toward Henderson. Bus 24 served Peak, Kirby, Fitzhugh and Garrett along the way. In September 1947 the Federal Register listed the Dallas County Association for the Blind at 4306 Capitol. Today that number falls on the even side between Peak and Carroll.",
+        "limits": "The address comes from six months after the Atlas date. The exact doorway and March tenant remain uncertain. The line at Peak follows the older crossing. Several bus stops sit a short distance from the intersections. The change of name near Haskell needs a closer look."
+      }
     },
     {
       "rank": 92,

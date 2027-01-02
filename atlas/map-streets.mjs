@@ -3,6 +3,7 @@ import assert from 'node:assert/strict'
 // Reviewed World Map spellings only. Never strip arbitrary suffixes (Bryan
 // Parkway and Bryan Street, for example, are different alignments).
 const spellings={
+ capitol:["Capitol","Capitol Ave"],
  canton:["Canton","Canton St"],
  oakland:["Oakland","Oakland Ave","N Oakland Ave","S Oakland Ave"],
  university:["University","University Blvd","W University Blvd","E University Blvd"],

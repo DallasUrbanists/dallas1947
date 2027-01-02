@@ -543,3 +543,7 @@ Use pinDraftCorner on a shared seam and bound the move in feet. Check both appro
 ### Check the registered feature type before using a graph name
 
 AL-001 assigns trace-canton-east to Clover Alley. Compare both corners against the transverse road and use the southern crossing for Canton. Carry this check to bus links named for a route instead of its street.
+
+### Compare bus stops with the intended junction
+
+Use checkStopDistances with the printed label and section end. Route 24 has point IDs and measurable offsets at all five stops. Route 25 gives distances along the run instead. Compare differences between successive visits with the draft length before fitting a turn.
