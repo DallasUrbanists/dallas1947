@@ -5,6 +5,15 @@ module.exports=state=>{
  const data=state(`(()=>{
   const tiers=[],sites=prioritySites.filter(s=>['Volk','Capitol','Rialto','Palace','Titche','Liggett','Melba'].includes(s.name))
   const {p,c,uv,surveyMetres}=elmFrontages()
+  // F052. A rear photograph must not be fitted by stretching the
+  // registered Pacific edge or assuming a second entrance. Test the
+  // actual metric registration used by the renderer, not grid units.
+  const towerRear=SECTIONS.A10.find(r=>r.id==='A10-P02')
+  const [tr,tr2]=towerRear.p.slice(2,4).map(([x,z])=>metres({x,z}))
+  const span=Math.hypot(tr.x-tr2.x,tr.z-tr2.z)
+  if(Math.abs(span-16.870)>.003||towerRear.h!==10.973||Math.abs(tr2.z-tr.z)>.001)
+   throw Error('F052 Pacific edge changed; recheck the photo diagnostic')
+  if(611-344*span/towerRear.h<80)throw Error('F052 rejected frontal fit unexpectedly agrees')
   // F016. Check the upper Titche rails independently of the old crossbar.
   function crest(points,x,z,h){
    let n=0

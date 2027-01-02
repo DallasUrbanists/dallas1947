@@ -1987,29 +1987,31 @@
   },
   {
     "id": "elm-f052",
-    "title": "Tower — rear auditorium wall",
-    "date": "c. February 1937",
-    "place": "Elm Street",
-    "credit": "Cinema Treasures · posted by dallasmovietheaters",
+    "title": "Tower Theatre advertising wall on Pacific",
+    "date": "1937 attributed · February caption disputed",
+    "place": "Pacific Avenue · rear of Tower Theatre",
+    "credit": "Cinema Treasures · dallasmovietheaters · photo 197349 · photographer unknown",
     "source": "https://cinematreasures.org/theaters/19850/photos/197349",
     "ratio": 1.6284987277353689,
     "light": "Day",
     "seen": [
       [
         "Petroleum",
-        48,
-        46,
-        "Rear Tower Theatre wall"
+        76.4,
+        29.0,
+        "Right louver-like grille above the dark base; the TOWER advertising display identifies the rear auditorium."
       ]
     ],
-    "look": "Rear Tower Theatre wall",
-    "caveat": "Use the photograph’s own date when reading signs and storefronts. The model represents March 2, 1947.",
+    "look": "Two louver-like fields flank a projecting TOWER reader board and a large advertising display. The dark wall base and stepped cap continue beyond the central display. Compare the box-office view: the public entrance was on Elm, not Pacific.",
+    "caveat": "The board names the 1937 film A Star Is Born (AFI release April 30); the February attribution may be early advertising or an incorrect date. The cropped left wall and stepped edges do not register to the surveyed Pacific parcel. An indexed 1936 conversion plan has not been inspected, and the display and exact wall details on March 2, 1947 remain unverified.",
     "rights": "No explicit reuse license verified for this upload. Trace the photographer or underlying publication.",
     "policy": "https://cinematreasures.org/terms",
     "ref": "ELM092",
     "dimensions": "640 × 393",
     "upgrade": false,
-    "kind": "Photograph"
+    "kind": "Photograph",
+    "related": "elm-f053",
+    "evidence": "https://txarchives.org/dalpub/finding_aids/07701.xml"
   },
   {
     "id": "elm-f053",
@@ -2029,13 +2031,14 @@
       ]
     ],
     "look": "Tower box office and lights, gallery attribution",
-    "caveat": "Use the photograph’s own date when reading signs and storefronts. The model represents March 2, 1947.",
+    "caveat": "The gallery attributes this box office and soffit to February 1937. The public approach was through the Tower Petroleum building from Elm. The related Pacific advertising-wall view F052 is not a second entrance or another viewpoint of the same fixture. The specific finish on March 2, 1947 remains to be verified.",
     "rights": "No explicit reuse license verified for this upload. Trace the photographer or underlying publication.",
     "policy": "https://cinematreasures.org/terms",
     "ref": "ELM093",
     "dimensions": "469 × 640",
     "upgrade": false,
-    "kind": "Photograph"
+    "kind": "Photograph",
+    "related": "elm-f052"
   },
   {
     "id": "elm-f054",
