@@ -1,0 +1,748 @@
+{
+  "review": [
+    {
+      "id": "estimate-b2fe172b537ed7",
+      "name": "N GRIFFIN ST",
+      "ends": [
+        [
+          -1210,
+          -1667
+        ],
+        [
+          -1501,
+          -2067
+        ]
+      ],
+      "nearest": [
+        {
+          "end": "griffin-patterson-vicinity-end",
+          "ft": 69.53
+        },
+        {
+          "end": "griffin-hord-end",
+          "ft": 0
+        }
+      ]
+    },
+    {
+      "id": "estimate-dbe610db71031c",
+      "name": "N GRIFFIN ST",
+      "ends": [
+        [
+          -1291,
+          -1942
+        ],
+        [
+          -1333,
+          -2228
+        ]
+      ],
+      "nearest": [
+        {
+          "end": "griffin-ross-end",
+          "ft": 36.77
+        },
+        {
+          "end": "griffin-hord-end",
+          "ft": 232.69
+        }
+      ]
+    },
+    {
+      "id": "estimate-215b048dcd8475",
+      "name": "N GRIFFIN ST",
+      "ends": [
+        [
+          -1284,
+          -2289
+        ],
+        [
+          -1282,
+          -2885
+        ]
+      ],
+      "nearest": [
+        {
+          "end": "griffin-hord-end",
+          "ft": 310.44
+        },
+        {
+          "end": "griffin-caruth-vicinity-end",
+          "ft": 716.02
+        }
+      ]
+    }
+  ],
+  "unmatched": {
+    "pavement": [
+      65123,
+      65122,
+      48596,
+      63743,
+      48545,
+      63742,
+      47610,
+      48585,
+      47601,
+      98526,
+      48542,
+      48536,
+      63741,
+      63740,
+      82624,
+      82663,
+      82662,
+      82623,
+      62473,
+      65115,
+      65118,
+      65116,
+      83480,
+      83481,
+      82370,
+      83060,
+      59367,
+      83059,
+      58572,
+      48056,
+      58571,
+      58570,
+      48000,
+      48004,
+      48074,
+      47383,
+      47964,
+      47790,
+      47420,
+      47966,
+      47555,
+      47559,
+      82510,
+      83489,
+      47651,
+      47375,
+      47654,
+      47210,
+      47778,
+      62761,
+      47682,
+      47200,
+      47082,
+      68581,
+      47534,
+      62760,
+      63843,
+      47442,
+      106308,
+      47196,
+      47754,
+      47084,
+      47718,
+      47674,
+      47124
+    ],
+    "ways": [
+      10001590,
+      90960270,
+      25848183,
+      1029529622,
+      1029529624,
+      90960269,
+      104502369,
+      9988992,
+      1042823542,
+      1029529626,
+      104502360,
+      1042823541,
+      1042823539,
+      26477997,
+      9971587,
+      26477998,
+      918153607,
+      918153603,
+      1029620474,
+      53056504,
+      918153606,
+      918153602,
+      935247130,
+      1053347080,
+      935247129,
+      1137894691,
+      1036831383,
+      10001591,
+      1036831384,
+      1029582866,
+      1036831385,
+      599521239,
+      866255447,
+      1036831386,
+      918153604,
+      1037066651,
+      765145977,
+      599487828,
+      419045311,
+      419045310,
+      1032000265,
+      599564470,
+      765145976,
+      1052678423,
+      9959750,
+      1037060914,
+      1037060913,
+      9938030,
+      1032017013,
+      441530311,
+      1029584697,
+      819724105,
+      90990514
+    ],
+    "cbd": [
+      "1025.01",
+      "1025.02",
+      "1025.03",
+      "1025.04",
+      "1025.05",
+      "1025.06",
+      "1025.07",
+      "1025.08",
+      "1025.09",
+      "1025.10",
+      "1025.16",
+      "1025.15"
+    ]
+  },
+  "target": "1947-03-02",
+  "status": "in-progress",
+  "direction": "Elm northwest toward the Katy freight yard",
+  "units": "Atlas feet for traces. Grid offsets in metres. Grid profiles are provisional.",
+  "history": [
+    {
+      "id": "dt-griffin-elm-pacific",
+      "sheets": [
+        "3",
+        "4"
+      ],
+      "note": "Elm to Pacific. Survey A5, A6. This is the older Griffin corridor. It is offset from Murphy across Elm. 1937 https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1611/ and 1938 https://texashistory.unt.edu/ark:/67531/metapth806911/m1/1760/ . Ordinance index pp.31,36,46,64,77,156,195. D35 routes 26 and 27. D290 sheet 8 and D301. Exclude both later arms west of this line and the south extension.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "griffin-camp-vicinity",
+      "sheets": "1937 https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1611/ and 1938 https://texashistory.unt.edu/ark:/67531/metapth806911/m1/1760/ . Ordinance index pp.31,36,46,64,77,156,195. D35 routes 26 and 27. D290 sheet 8 and D301.",
+      "note": "Approximate the freight block corners in directory order along the approach to Ross. Check the Times Herald abandonment plat for both faces and the bus turn.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "griffin-patterson-vicinity",
+      "sheets": "1937 https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1611/ and 1938 https://texashistory.unt.edu/ark:/67531/metapth806911/m1/1760/ . Ordinance index pp.31,36,46,64,77,156,195. D35 routes 26 and 27. D290 sheet 8 and D301.",
+      "note": "Approximate the freight block corners in directory order along the approach to Ross. Check the Times Herald abandonment plat for both faces and the bus turn.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "griffin-ross",
+      "sheets": "1937 https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1611/ and 1938 https://texashistory.unt.edu/ark:/67531/metapth806911/m1/1760/ . Ordinance index pp.31,36,46,64,77,156,195. D35 routes 26 and 27. D290 sheet 8 and D301.",
+      "note": "Approximate the freight block corners in directory order along the approach to Ross. Check the Times Herald abandonment plat for both faces and the bus turn.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "griffin-hord",
+      "sheets": "1937 https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1611/ and 1938 https://texashistory.unt.edu/ark:/67531/metapth806911/m1/1760/ . Ordinance index pp.31,36,46,64,77,156,195. D35 routes 26 and 27. D290 sheet 8 and D301.",
+      "note": "Fit the unnamed trace-griffin-north to the Hord and Corbin corners and McKinney draft. The route 26 fit bends toward Field instead. Check both faces and spur rights against Katy plans.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "griffin-corbin",
+      "sheets": "1937 https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1611/ and 1938 https://texashistory.unt.edu/ark:/67531/metapth806911/m1/1760/ . Ordinance index pp.31,36,46,64,77,156,195. D35 routes 26 and 27. D290 sheet 8 and D301.",
+      "note": "Fit the unnamed trace-griffin-north to the Hord and Corbin corners and McKinney draft. The route 26 fit bends toward Field instead. Check both faces and spur rights against Katy plans.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "griffin-caruth-vicinity",
+      "sheets": "1937 https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1611/ and 1938 https://texashistory.unt.edu/ark:/67531/metapth806911/m1/1760/ . Ordinance index pp.31,36,46,64,77,156,195. D35 routes 26 and 27. D290 sheet 8 and D301.",
+      "note": "Fit the unnamed trace-griffin-north to the Hord and Corbin corners and McKinney draft. The route 26 fit bends toward Field instead. Check both faces and spur rights against Katy plans.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "griffin-mckinney",
+      "sheets": "1937 https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1611/ and 1938 https://texashistory.unt.edu/ark:/67531/metapth806911/m1/1760/ . Ordinance index pp.31,36,46,64,77,156,195. D35 routes 26 and 27. D290 sheet 8 and D301.",
+      "note": "Fit the unnamed trace-griffin-north to the Hord and Corbin corners and McKinney draft. The route 26 fit bends toward Field instead. Check both faces and spur rights against Katy plans.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "griffin-broom-approach",
+      "sheets": "1937 https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1611/ and 1938 https://texashistory.unt.edu/ark:/67531/metapth806911/m1/1760/ . Ordinance index pp.31,36,46,64,77,156,195. D35 routes 26 and 27. D290 sheet 8 and D301.",
+      "note": "Fit the unnamed trace-griffin-north to the Hord and Corbin corners and McKinney draft. The route 26 fit bends toward Field instead. Check both faces and spur rights against Katy plans.",
+      "measured1947WidthFt": null
+    }
+  ],
+  "segments": [
+    {
+      "id": "dt-griffin-elm-pacific",
+      "from": "dt-griffin-elm-pacific-start",
+      "to": "dt-griffin-elm-pacific-end",
+      "trace": [
+        [
+          -833.536,
+          -1144.573
+        ],
+        [
+          -900.725,
+          -1411.832
+        ]
+      ],
+      "ties": [
+        "IN-042",
+        "IN-205"
+      ],
+      "grid": [],
+      "basis": "44 ft analogue from the route 26 Griffin fit link-38. Verify curbs and walks on plats. Rail access and traffic direction unknown.",
+      "stationFt": [
+        0,
+        275.58
+      ],
+      "section": {
+        "block": "Elm to Pacific",
+        "provisionalFt": 44,
+        "readings": [],
+        "access": []
+      },
+      "comparison": {
+        "pavement": [],
+        "ways": [],
+        "cbd": []
+      }
+    },
+    {
+      "id": "griffin-camp-vicinity",
+      "from": "griffin-camp-vicinity-start",
+      "to": "griffin-camp-vicinity-end",
+      "trace": [
+        [
+          -900.725,
+          -1411.832
+        ],
+        [
+          -1040,
+          -1550
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "dt-griffin-elm-pacific",
+          "dt-pacific-griffin-field",
+          "dt-pacific-poydras-griffin"
+        ],
+        []
+      ],
+      "basis": "44 ft analogue from the route 26 Griffin fit link-38. Verify curbs and walks on plats. Rail access and traffic direction unknown.",
+      "stationFt": [
+        275.58,
+        471.76
+      ],
+      "section": {
+        "block": "Pacific to Camp vicinity",
+        "provisionalFt": 44,
+        "readings": [],
+        "access": [
+          {
+            "id": 9937281,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [],
+        "ways": [
+          9937281
+        ],
+        "cbd": [
+          "1025.11"
+        ]
+      }
+    },
+    {
+      "id": "griffin-patterson-vicinity",
+      "from": "griffin-patterson-vicinity-start",
+      "to": "griffin-patterson-vicinity-end",
+      "trace": [
+        [
+          -1040,
+          -1550
+        ],
+        [
+          -1165,
+          -1720
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "44 ft analogue from the route 26 Griffin fit link-38. Verify curbs and walks on plats. Rail access and traffic direction unknown.",
+      "stationFt": [
+        471.76,
+        682.77
+      ],
+      "section": {
+        "block": "Camp vicinity to Patterson vicinity",
+        "provisionalFt": 44,
+        "readings": [],
+        "access": [
+          {
+            "id": 9937281,
+            "type": "secondary"
+          },
+          {
+            "id": 1144497136,
+            "type": "secondary"
+          },
+          {
+            "id": 1037060912,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [],
+        "ways": [
+          9937281,
+          1144497136,
+          1037060912
+        ],
+        "cbd": [
+          "1025.12"
+        ]
+      }
+    },
+    {
+      "id": "griffin-ross",
+      "from": "griffin-ross-start",
+      "to": "griffin-ross-end",
+      "trace": [
+        [
+          -1165,
+          -1720
+        ],
+        [
+          -1317,
+          -1916
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "44 ft analogue from the route 26 Griffin fit link-38. Verify curbs and walks on plats. Rail access and traffic direction unknown.",
+      "stationFt": [
+        682.77,
+        930.8
+      ],
+      "section": {
+        "block": "Patterson vicinity to Ross",
+        "provisionalFt": 44,
+        "readings": [],
+        "access": [
+          {
+            "id": 599521045,
+            "type": "secondary"
+          },
+          {
+            "id": 1032546207,
+            "type": "secondary"
+          },
+          {
+            "id": 441530306,
+            "type": "secondary"
+          },
+          {
+            "id": 1040732107,
+            "type": "secondary"
+          },
+          {
+            "id": 90307407,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [],
+        "ways": [
+          599521045,
+          1032546207,
+          441530306,
+          1040732107,
+          90307407
+        ],
+        "cbd": [
+          "1025.13"
+        ]
+      }
+    },
+    {
+      "id": "griffin-hord",
+      "from": "griffin-hord-start",
+      "to": "griffin-hord-end",
+      "trace": [
+        [
+          -1317,
+          -1916
+        ],
+        [
+          -1501,
+          -2067
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [
+          "estimate-b2fe172b537ed7",
+          "trace-griffin-north",
+          "trace-hord"
+        ]
+      ],
+      "basis": "44 ft analogue from the route 26 Griffin fit link-38. Verify curbs and walks on plats. Rail access and traffic direction unknown.",
+      "stationFt": [
+        930.8,
+        1168.83
+      ],
+      "section": {
+        "block": "Ross to Hord",
+        "provisionalFt": 44,
+        "readings": [],
+        "access": [
+          {
+            "id": 9976131,
+            "type": "secondary"
+          },
+          {
+            "id": 819724106,
+            "type": "secondary"
+          },
+          {
+            "id": 279273089,
+            "type": "unclassified"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [],
+        "ways": [
+          9976131,
+          819724106,
+          279273089
+        ],
+        "cbd": [
+          "1025.14"
+        ]
+      }
+    },
+    {
+      "id": "griffin-corbin",
+      "from": "griffin-corbin-start",
+      "to": "griffin-corbin-end",
+      "trace": [
+        [
+          -1501,
+          -2067
+        ],
+        [
+          -1630,
+          -2220
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "estimate-b2fe172b537ed7",
+          "trace-griffin-north",
+          "trace-hord"
+        ],
+        [
+          "return-corbin",
+          "trace-corbin-west",
+          "trace-griffin-north"
+        ]
+      ],
+      "basis": "44 ft analogue from the route 26 Griffin fit link-38. Verify curbs and walks on plats. Rail access and traffic direction unknown.",
+      "stationFt": [
+        1168.83,
+        1368.95
+      ],
+      "section": {
+        "block": "Hord to Corbin",
+        "provisionalFt": 44,
+        "readings": [],
+        "access": [
+          {
+            "id": 9976131,
+            "type": "secondary"
+          },
+          {
+            "id": 279273089,
+            "type": "unclassified"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [],
+        "ways": [
+          9976131,
+          279273089
+        ],
+        "cbd": [
+          "1025.14"
+        ]
+      }
+    },
+    {
+      "id": "griffin-caruth-vicinity",
+      "from": "griffin-caruth-vicinity-start",
+      "to": "griffin-caruth-vicinity-end",
+      "trace": [
+        [
+          -1630,
+          -2220
+        ],
+        [
+          -1816,
+          -2408
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "return-corbin",
+          "trace-corbin-west",
+          "trace-griffin-north"
+        ],
+        [
+          "return-munger",
+          "trace-griffin-north"
+        ]
+      ],
+      "basis": "44 ft analogue from the route 26 Griffin fit link-38. Verify curbs and walks on plats. Rail access and traffic direction unknown.",
+      "stationFt": [
+        1368.95,
+        1633.41
+      ],
+      "section": {
+        "block": "Corbin to Caruth vicinity",
+        "provisionalFt": 44,
+        "readings": [],
+        "access": [
+          {
+            "id": 279273089,
+            "type": "unclassified"
+          },
+          {
+            "id": 1554056559,
+            "type": "unclassified"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [],
+        "ways": [
+          279273089,
+          1554056559
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "griffin-mckinney",
+      "from": "griffin-mckinney-start",
+      "to": "griffin-mckinney-end",
+      "trace": [
+        [
+          -1816,
+          -2408
+        ],
+        [
+          -2033,
+          -2648
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "return-munger",
+          "trace-griffin-north"
+        ],
+        [
+          "return-mckinney",
+          "trace-griffin-north"
+        ]
+      ],
+      "basis": "44 ft analogue from the route 26 Griffin fit link-38. Verify curbs and walks on plats. Rail access and traffic direction unknown.",
+      "stationFt": [
+        1633.41,
+        1956.97
+      ],
+      "section": {
+        "block": "Caruth vicinity to McKinney",
+        "provisionalFt": 44,
+        "readings": [],
+        "access": [
+          {
+            "id": 1554056559,
+            "type": "unclassified"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [],
+        "ways": [
+          1554056559
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "griffin-broom-approach",
+      "from": "griffin-broom-approach-start",
+      "to": "griffin-broom-approach-end",
+      "trace": [
+        [
+          -2033,
+          -2648
+        ],
+        [
+          -2197,
+          -2827
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "return-mckinney",
+          "trace-griffin-north"
+        ],
+        [
+          "return-cochran",
+          "trace-griffin-north"
+        ]
+      ],
+      "basis": "44 ft analogue from the route 26 Griffin fit link-38. Verify curbs and walks on plats. Rail access and traffic direction unknown.",
+      "stationFt": [
+        1956.97,
+        2199.74
+      ],
+      "section": {
+        "block": "McKinney to Broom approach",
+        "provisionalFt": 44,
+        "readings": [],
+        "access": []
+      },
+      "comparison": {
+        "pavement": [],
+        "ways": [],
+        "cbd": []
+      }
+    }
+  ],
+  "gaps": []
+}

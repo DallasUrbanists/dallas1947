@@ -3492,7 +3492,7 @@
       "rank": 77,
       "group": 3,
       "street": "Griffin",
-      "status": "available",
+      "status": "in-progress",
       "landmarks": [],
       "streetcars": [],
       "buses": [
@@ -3513,7 +3513,20 @@
         "Stop"
       ],
       "unconfirmed": [],
-      "jobStatus": "available"
+      "jobStatus": "complete",
+      "draft": "griffin",
+      "note": "Use IN-042 to IN-205, then the Ross and McKinney controls. Check Camp and Patterson on the pre-abandonment Times Herald plat, the Hord to Broom name and River, Ashland, Munger and Katy end on MKT valuation plans, and the Field turn on the route 26 operating sheet. Exclude later divided Griffin and the extension south of Elm.",
+      "visitor": {
+        "slug": "griffin",
+        "name": "Griffin Street",
+        "type": "Street",
+        "story": "At Elm, old Griffin began west of Murphy and east of the wide road that now bears its name. Across Pacific stood the Texas and Pacific freight house. Beyond Ross, the addresses jumped from the 500s to the 1700s. The guide leads past Corbin and McKinney toward the Katy tracks.",
+        "limits": "The map follows the older blocks as far as the Broom area. Camp and Patterson are approximate. The guide continues past River and Ashland, but the freight tracks and the last open crossing still need to be located. The bus turn toward Field may follow a different line.",
+        "directory": {
+          "label": "1937 street guide, Griffin freight houses",
+          "url": "https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1611/"
+        }
+      }
     },
     {
       "rank": 78,

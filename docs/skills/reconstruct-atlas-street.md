@@ -475,3 +475,7 @@ Use checkCrossingControl when the saved cross street meets the interior of a sho
 
 Run checkTargetYear after assembling all sections, including the short pieces inside junctions. On Skillman, the record inside La Vista carries the same 1947 date as both approaches. Record all three IDs and seek the dated acceptance or traffic order before assigning March access. Pass an empty list when no selected record has that date.
 Compare both neighboring ties before moving a corner. Skillman agrees exactly with Gaston and Live Oak. The Bryan Parkway estimate differs by 40.7 ft. Keep the independent lines until the Bryan Parkway plat resolves that discrepancy.
+
+### Measure displacement before adopting a divided road
+
+Use checkDisplacedPair with two distinct survey IDs starting at the same crossing and a reviewed distance interval in feet. Check direction first. At Elm both current Griffin arms start more than 160 ft from IN-042. Compare the old faces independently and keep the displaced readings outside the block. For a close pair, test the chosen arm and its neighbor against the same control.

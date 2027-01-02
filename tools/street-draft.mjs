@@ -9,6 +9,7 @@ import {compareStreet} from '../atlas/main-street.mjs'
 // Review only. Never allocate permanent IDs from a provisional graph limit.
 const [slug,dir='atlas/drafts']=process.argv.slice(2)
 const runs={
+ griffin:[null],
  skillman:[null],
  henderson:[null],
  peak:[null],
@@ -93,7 +94,7 @@ const city=read('dallas'),osm=read('osm')
 const feet=vm.runInNewContext(fs.readFileSync('roadmap/registration.js','utf8')+';surveyFeet')
 const input=streetInputs(),{junctions}=compileStreets(input),g=input.network.graph
 const surveys=input.observations.filter(o=>o.name.toLowerCase().replace(/[. ]/g,'')===slug).sort((a,b)=>a.points[0][1]-b.points[0][1])
-assert.equal(surveys.length,slug==='liveoak'?1:slug==='olive'?1:slug==='browder'?3:slug==='murphy'?2:slug==='kendall'?1:slug==='prather'?1:['brooklyn','burlington','eighth','hillcrest','marlborough','tremont','tyler','brandon','cantegral','tate','waverly','lancaster','paulus','prescott','exline','forney','fairview','marsalis','viaduct','gaston','beckley','abrams','hawkins','preston','sixth','abramsparkway','ross','maple','peak','henderson','skillman','throckmorton','columbia','bishop','state','corinth','bryan','matilda','cedarsprings','colorado','colonial','lindsley','myrtle','seventh','cole','second','beacon','edgefield','jeffersonblvd','mckinney','exposition','parry','haskell','bowen','forest'].includes(slug)?0:slug==='stone'?1:slug==='lane'?1:slug==='parkavenue'?1:slug==='martin'?1:6)
+assert.equal(surveys.length,slug==='griffin'?1:slug==='liveoak'?1:slug==='olive'?1:slug==='browder'?3:slug==='murphy'?2:slug==='kendall'?1:slug==='prather'?1:['brooklyn','burlington','eighth','hillcrest','marlborough','tremont','tyler','brandon','cantegral','tate','waverly','lancaster','paulus','prescott','exline','forney','fairview','marsalis','viaduct','gaston','beckley','abrams','hawkins','preston','sixth','abramsparkway','ross','maple','peak','henderson','skillman','throckmorton','columbia','bishop','state','corinth','bryan','matilda','cedarsprings','colorado','colonial','lindsley','myrtle','seventh','cole','second','beacon','edgefield','jeffersonblvd','mckinney','exposition','parry','haskell','bowen','forest'].includes(slug)?0:slug==='stone'?1:slug==='lane'?1:slug==='parkavenue'?1:slug==='martin'?1:6)
 const segments=[],gaps=[],history=[]
 const distance=([x,y],[u,v])=>Math.hypot(x-u,y-v)
 const paulSource='1941 directory p. 1323 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1331/ . Compare 1944-45 p. 1436 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3209/ and 1955 p. 1609 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1603/'
@@ -2133,6 +2134,38 @@ if(slug==='skillman'){
   s.width=26
   s.basis='Use the 1925 Bryan Parkway approach as a local analogue. The 50 ft readings farther north may include later work. Walks and flow unknown.'
  }
+}
+
+function checkDisplacedPair(ids,point,low,high){
+ const offsets=ids.map(id=>distance(proxy(id)[0],point))
+ assert.equal(ids.length,2)
+ assert.notEqual(ids[0],ids[1])
+ assert(offsets.every(d=>d>low&&d<high),'Recheck the distance to each modern arm: '+offsets)
+}
+if(slug==='griffin'){
+ direction='Elm northwest toward the Katy freight yard'
+ checkSurveyNames(['GRIFFIN ST','N GRIFFIN ST','S GRIFFIN ST'],['North Griffin Street','South Griffin Street'])
+ const src='1937 https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1611/ and 1938 https://texashistory.unt.edu/ark:/67531/metapth806911/m1/1760/ . Ordinance index pp.31,36,46,64,77,156,195. D35 routes 26 and 27. D290 sheet 8 and D301.'
+ const first=segments[0]
+ assert.equal(first.id,'dt-griffin-elm-pacific')
+ assert.deepEqual(first.ties.sort(),['IN-042','IN-205'])
+ assert.deepEqual(first.grid,[])
+ Object.assign(first,{block:'Elm to Pacific',width:44,ids:[]})
+ history[0].note+=' '+src+' Exclude both later arms west of this line and the south extension.'
+ checkDisplacedPair([47555,47559],first.trace[0],160,230)
+ const north=input.names.find(x=>x.id==='trace-griffin-north').points
+ const ross=[-1317,-1916]
+ checkVertex('ross','griffin-vicinity',ross)
+ checkVertex('mckinney','griffin',north[3])
+ const to=chain('Pacific',first.trace.at(-1),src,'Approximate the freight block corners in directory order along the approach to Ross. Check the Times Herald abandonment plat for both faces and the bus turn.')
+ to('Camp vicinity',[-1040,-1550],[])
+ to('Patterson vicinity',[-1165,-1720],[])
+ to('Ross',ross,[])
+ const along=chain('Ross',ross,src,'Fit the unnamed trace-griffin-north to the Hord and Corbin corners and McKinney draft. The route 26 fit bends toward Field instead. Check both faces and spur rights against Katy plans.')
+ ;['Hord','Corbin','Caruth vicinity','McKinney','Broom approach'].forEach((label,i)=>along(label,north[i],[]))
+ checkContinuousSpan('Elm','Broom approach',9)
+ checkTargetYear([])
+ for(const s of segments)s.basis='44 ft analogue from the route 26 Griffin fit link-38. Verify curbs and walks on plats. Rail access and traffic direction unknown.'
 }
 
 if(slug==='seventh'){
