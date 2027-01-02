@@ -65,3 +65,5 @@ F045 and F048 compare the Palace lounge and colonnade at opening. The lounge mar
 [F046](photogrammetry-f046.md) compares two 1926 Palace displays. The nameplate survives the change of program. F029 uses a companion link back to F046 so the existing comparison with F017 stays available. The public sketch and thumbnail illustrate the campaign. Only the private photograph carries the plaque marker.
 
 [F048](photogrammetry-f048.md) links the Palace aisle to F043 while keeping the F045 lounge and F051 arch comparisons. A reciprocal companion link lets two records retain their existing related views. The public diagram and thumbnail illustrate the lamps. The private pin marks the nearest shade. No measured aisle or game camera is available.
+
+[F049](photogrammetry-f049.md) links the advertised Palace to the street banner and compares it with F046. Set advertised to true for a single named venue whose building cannot be confirmed in the frame. The marker locates the name in the private print. The public diagram and venue map do not locate the camera. Keep the location unresolved until a fixed corner is identified.

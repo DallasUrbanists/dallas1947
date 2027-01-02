@@ -536,12 +536,17 @@
     },
     {
       "id": "elm-f049",
-      "status": "claimed",
+      "status": "blocked",
       "priority": 20,
-      "claim": {
-        "owner": "palace-banner-16711f27-25d4-4be2-80ba-c8a9561a44ca",
-        "until": "2027-01-02T02:14:10.579Z"
-      }
+      "reason": "The banner identifies the advertiser. No fixed Palace facade or street corner can be located in this crop. Seek an uncropped print and a dated Dallas program, then check both streets against the survey and a 1947 line plan.",
+      "runs": [
+        {
+          "date": "2027-01-01",
+          "base": "a4dd6b75a3dd6389647f16eef0e9ee4dfee74602",
+          "evidence": "docs/photogrammetry-f049.md",
+          "scope": "Compared the banner with the fixed F046 plaque. Corrected the Palace marker and attribution, added a public diagram and reciprocal comparison. No measured site, camera or wire change. Original held privately."
+        }
+      ]
     },
     {
       "id": "elm-f050",
