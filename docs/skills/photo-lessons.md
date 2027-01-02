@@ -137,3 +137,7 @@ In [F058](../photogrammetry-f058.md), a horizontal mean-luma step of 89.75/255 a
 ### F059 · Use held-out letter centers when the board ends are cropped
 
 In [F059](../photogrammetry-f059.md), fit only the outer name letter centers against a later frontal image; three held-out middle centers agree within 2.8 px at the chosen scale. Compare the actual letter span rather than equating cropped frame width with a surveyed marquee. The earlier photograph was already cited by F030, so the diagnostic refines the same evidence. Do not fit multiple depths from one sign face or transfer the temporary booth decoration. Keep the earlier camera comparison and add the reciprocal lettering link separately.
+
+### F061 · Separate a turning mezzanine from a straight balcony
+
+In [F061](../photogrammetry-f061.md), fit the left and right edges separately for both railing and fascia, withholding the corner. Intersections project to x170.3 and x168.5 against observed x169, comparable to the manual pick uncertainty. A projected turn alone does not yield a floor plan. Inspect the lower hall for seats or stage before importing an auditorium label. Check a reopening period report for redecoration even when venue identity is stable, and keep a finding aid distinct from actual inspected negatives. Test the source-only schematic, marker and reciprocal links without inventing stairs, access or a 1947 room.
