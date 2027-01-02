@@ -1,0 +1,20 @@
+{
+  "id": "photo-f071-20270102",
+  "job": "photograph",
+  "entities": [
+    "elm-f071",
+    "Majestic",
+    "A10-P07",
+    "A10-P08",
+    "A10-X02"
+  ],
+  "governanceRevision": "8fb589f523a3d61f33dad3724e4da1d627f2b664",
+  "methodStatus": "accepted",
+  "methodRevision": "8fb589f523a3d61f33dad3724e4da1d627f2b664",
+  "dependsOn": [],
+  "lesson": {
+    "kind": "geometry",
+    "observation": "Fit straight marquee edges only to straight image regions, reserve a held-out interior point and test the curved return separately. Image-space residuals and one later close view cannot establish actual depth, supports or an earlier configuration.",
+    "check": "F071 upper/lower held-out residuals −0.4/+1.1 px; upper return +6.1 px, picks ±2 px. AFI release and 1969 campaign corroborate year; city dates enclosure to 1948. Retain March 1947 canopy and avoid metric inference."
+  }
+}

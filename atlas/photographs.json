@@ -2643,9 +2643,9 @@
   },
   {
     "id": "elm-f071",
-    "title": "Majestic — side of the later marquee",
-    "date": "1969 caption",
-    "place": "Elm Street",
+    "title": "Majestic Theatre · 1969 SAVE FREE TV marquee",
+    "date": "1969 caption · exact day unknown",
+    "place": "Elm Street · close exterior side view of the Majestic Theatre",
     "credit": "Cinema Treasures · posted by 50sSNIPES",
     "source": "https://cinematreasures.org/theaters/227/photos/300545",
     "ratio": 1.8028169014084507,
@@ -2653,19 +2653,21 @@
     "seen": [
       [
         "Majestic",
-        47,
-        44,
-        "Rounded marquee and lettering"
+        50,
+        44.2,
+        "Raised MAJESTIC name and geometric crest above the later projecting film bill and its curved side return."
       ]
     ],
-    "look": "Rounded marquee and lettering",
-    "caveat": "Use the photograph’s own date when reading signs and storefronts. The model represents March 2, 1947.",
-    "rights": "No explicit reuse license verified for this upload. Trace the photographer or underlying publication.",
+    "look": "The upward view shows the projecting, later marquee: its geometric crown, raised MAJESTIC lettering, parallel colored tubes and curved return. The bill combines the industry SAVE FREE TV message with the film title Support Your Local Sheriff! The close view does not establish a street direction or measured marquee depth.",
+    "caveat": "The contributor captions the image “1969 Exterior Side”; the film Support Your Local Sheriff! was released March 26, 1969, and a contemporary September 1969 report documents the industry campaign against pay television. These corroborate the year and campaign, not the exact Dallas engagement or exposure date. The name, crest, later projecting enclosure and rounded return are visible; no other building or adequate surveyed-depth control is visible. In the 640 × 355 image, the held-out x=300 top and bottom straight-edge positions differ from linear interpolation by about −0.4 and +1.1 pixels respectively. Near the rounded return at x=491, the top edge deviates by about +6.1 pixels. These are approximate image-space picks, not measured depths or camera calibration. The city records the canopy enclosure in 1948. Preserve the earlier open canopy and exclude the later sign, enclosure, bill and campaign from March 2, 1947. The photographer and reuse permission remain unverified; original withheld.",
+    "rights": "No explicit reuse license verified for this contributor upload or underlying photograph; photographer unknown. Original withheld.",
     "policy": "https://cinematreasures.org/terms",
     "ref": "ELM113",
     "dimensions": "640 × 355",
     "upgrade": false,
-    "kind": "Photograph"
+    "kind": "Photograph",
+    "related": "elm-f006",
+    "evidence": "https://catalog.afi.com/Film/21649-SUPPORT-YOUR-LOCAL-SHERIFF?cxt=filmography"
   },
   {
     "id": "elm-f072",

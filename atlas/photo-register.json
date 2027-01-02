@@ -818,12 +818,17 @@
     },
     {
       "id": "elm-f071",
-      "status": "claimed",
+      "status": "reviewed",
       "priority": 20,
-      "claim": {
-        "owner": "photo-f071-20270102-1341",
-        "until": "2027-01-02T21:41:50.068Z"
-      }
+      "reason": "Distinct exterior of Majestic, captioned 1969; film release and industry campaign support the year, not the exact exposure date. Later enclosed marquee and rounded return; image-space straight edge checks do not establish metric depth. Exclude 1948 and later changes from March 1947. Reuse permission unverified; no original or new model geometry.",
+      "runs": [
+        {
+          "date": "2027-01-02",
+          "base": "8fb589f523a3d61f33dad3724e4da1d627f2b664",
+          "scope": "Exterior identification, release/campaign chronology, held-out projected edge check, source-only Atlas and reciprocal F006 comparison; no geometry or camera change.",
+          "evidence": "docs/photogrammetry-f071.md"
+        }
+      ]
     },
     {
       "id": "elm-f072",
