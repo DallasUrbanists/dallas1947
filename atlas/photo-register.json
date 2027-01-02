@@ -611,8 +611,12 @@
     },
     {
       "id": "elm-f055",
-      "status": "awaiting",
-      "priority": 20
+      "status": "claimed",
+      "priority": 20,
+      "claim": {
+        "owner": "pass37-tower-auditorium-51f72244-0961-46f8-8ff8-de65cf7392c7",
+        "until": "2027-01-02T07:54:27.038Z"
+      }
     },
     {
       "id": "elm-f056",
