@@ -3870,7 +3870,7 @@
       "rank": 86,
       "group": 3,
       "street": "Good",
-      "status": "available",
+      "status": "in-progress",
       "landmarks": [],
       "streetcars": [],
       "buses": [
@@ -3892,7 +3892,20 @@
         "Stop"
       ],
       "unconfirmed": [],
-      "jobStatus": "available"
+      "jobStatus": "complete",
+      "draft": "good",
+      "note": "Compare the 1942–43 Cochran entry (806914/1093) with the 1944–45 Ross wording and listings to 1914. Check the renaming ordinance, Wade alley and Munger vacation plat and Woodall Rodgers takings. Verify both faces at 624, 902 and 1820 on fire sheets. Use assessments pp.44,54,57 for Bryan, San Jacinto and the 50 ft Gaston offset. Resolve D405 versus D406 on carrier plans. Check Commerce to Canton against route 31 before joining Latimer. Exclude unmatched Edgewood-area records from the trace.",
+      "visitor": {
+        "slug": "good",
+        "name": "Good Street",
+        "type": "Street",
+        "story": "South Good ran one block from Main to Commerce. North Good crossed the railway and Swiss, then continued beyond Ross. The 1944–45 directory puts St. Paul Methodist Church at 1820 North Good. Its front now faces Routh Street. The earlier guide names Cochran as the place where Good ended and Routh began.",
+        "limits": "The map follows the old crossings through Live Oak. The later expressway shifted the road near Gaston and Swiss. Beyond Bryan, modern Routh helps place the route. The corners near the church and the change of name at Cochran are estimates. The railroad crossing does not establish which turns were allowed.",
+        "directory": {
+          "label": "1944–45 directory for North and South Good",
+          "url": "https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3060/"
+        }
+      }
     },
     {
       "rank": 87,

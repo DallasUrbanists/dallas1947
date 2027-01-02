@@ -1,0 +1,1339 @@
+{
+  "review": [],
+  "unmatched": {
+    "pavement": [
+      63449,
+      63448,
+      90061,
+      64413,
+      44624,
+      88572,
+      44611,
+      83320,
+      44609,
+      44602,
+      45320,
+      44775,
+      112472,
+      112471,
+      112459,
+      112463,
+      43699,
+      82767,
+      44748,
+      64538,
+      88568,
+      44062,
+      88569,
+      44736,
+      44731,
+      104418,
+      45226,
+      45225,
+      44020,
+      44723,
+      44721,
+      44718,
+      44716,
+      44715,
+      44710,
+      88570,
+      88571,
+      43688,
+      44036,
+      44090,
+      44086,
+      43686,
+      44087,
+      44089,
+      44597,
+      44595,
+      45136,
+      45135,
+      45134,
+      45133,
+      44091,
+      44633,
+      45125,
+      42219,
+      45248,
+      45247,
+      44696,
+      44594,
+      44704,
+      44706,
+      64539,
+      44709,
+      64540,
+      44694,
+      44404,
+      43674,
+      44590,
+      118058,
+      44017,
+      84171,
+      84172,
+      44576,
+      88343,
+      44570,
+      83207,
+      83269,
+      83270,
+      84193,
+      84192,
+      84191,
+      84183,
+      84190,
+      83254,
+      84743,
+      83208,
+      87677,
+      87675,
+      87674,
+      62203,
+      62334,
+      62335,
+      61073,
+      62336,
+      61072,
+      61071,
+      62337,
+      62338,
+      61070,
+      62339,
+      60645,
+      60644,
+      60679,
+      60915,
+      60914,
+      88537,
+      61010,
+      90211,
+      60677,
+      90212,
+      60990,
+      90214,
+      60989,
+      60609,
+      61044,
+      61030,
+      108713,
+      108714,
+      61029,
+      61028,
+      61025,
+      116167,
+      60986,
+      60655,
+      60651,
+      90216
+    ],
+    "ways": [
+      1431401215,
+      717514413,
+      717514424,
+      561019193,
+      561019192,
+      1112818021,
+      561019194,
+      1468213700,
+      1112817016,
+      25849506,
+      1112817018,
+      72352670,
+      1112817019,
+      1112817020,
+      1112817021,
+      9954245,
+      10007269,
+      1029580409,
+      601405791,
+      90307398,
+      90307380,
+      573238332,
+      90307349,
+      922384366,
+      561013326,
+      1089198980,
+      9959670,
+      9959669
+    ],
+    "cbd": []
+  },
+  "target": "1947-03-02",
+  "status": "in-progress",
+  "direction": "Commerce northwest to the Cochran vicinity",
+  "units": "Atlas feet for traces. Grid offsets in metres. Grid profiles are provisional.",
+  "history": [
+    {
+      "id": "good-main",
+      "sheets": "1944-45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3060/ and /5290/. 1942-43 Cochran https://texashistory.unt.edu/ark:/67531/metapth806914/m1/1093/ . Compare 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/433/ . D290/8,14 D08/22,36 D405 p1106 D406 D35/27. Ordinance index pp.44,54,57. St Paul nomination https://atlas.thc.texas.gov/NR/pdfs/16000916/16000916.pdf#page=7 .",
+      "note": "Use trace-good and registered corners. Check both faces on assessment plats before adopting 1952 expressway widths. Exclude the Canton approach and Latimer.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "good-elm",
+      "sheets": "1944-45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3060/ and /5290/. 1942-43 Cochran https://texashistory.unt.edu/ark:/67531/metapth806914/m1/1093/ . Compare 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/433/ . D290/8,14 D08/22,36 D405 p1106 D406 D35/27. Ordinance index pp.44,54,57. St Paul nomination https://atlas.thc.texas.gov/NR/pdfs/16000916/16000916.pdf#page=7 .",
+      "note": "Use trace-good and registered corners. Check both faces on assessment plats before adopting 1952 expressway widths. Exclude the Canton approach and Latimer.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "good-pacific",
+      "sheets": "1944-45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3060/ and /5290/. 1942-43 Cochran https://texashistory.unt.edu/ark:/67531/metapth806914/m1/1093/ . Compare 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/433/ . D290/8,14 D08/22,36 D405 p1106 D406 D35/27. Ordinance index pp.44,54,57. St Paul nomination https://atlas.thc.texas.gov/NR/pdfs/16000916/16000916.pdf#page=7 .",
+      "note": "Use IN-216. The Gaston draft begins on another arm. Resolve on the Pacific-Gaston-Good assessment, index p.54.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "good-floyd-vicinity",
+      "sheets": "1944-45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3060/ and /5290/. 1942-43 Cochran https://texashistory.unt.edu/ark:/67531/metapth806914/m1/1093/ . Compare 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/433/ . D290/8,14 D08/22,36 D405 p1106 D406 D35/27. Ordinance index pp.44,54,57. St Paul nomination https://atlas.thc.texas.gov/NR/pdfs/16000916/16000916.pdf#page=7 .",
+      "note": "Use trace-good and registered corners. Check both faces on assessment plats before adopting 1952 expressway widths. Exclude the Canton approach and Latimer.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "good-miranda",
+      "sheets": "1944-45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3060/ and /5290/. 1942-43 Cochran https://texashistory.unt.edu/ark:/67531/metapth806914/m1/1093/ . Compare 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/433/ . D290/8,14 D08/22,36 D405 p1106 D406 D35/27. Ordinance index pp.44,54,57. St Paul nomination https://atlas.thc.texas.gov/NR/pdfs/16000916/16000916.pdf#page=7 .",
+      "note": "Use D08 crossing evidence, with carrier disputed in D406. No rail access or turn inferred.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "good-swiss",
+      "sheets": "1944-45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3060/ and /5290/. 1942-43 Cochran https://texashistory.unt.edu/ark:/67531/metapth806914/m1/1093/ . Compare 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/433/ . D290/8,14 D08/22,36 D405 p1106 D406 D35/27. Ordinance index pp.44,54,57. St Paul nomination https://atlas.thc.texas.gov/NR/pdfs/16000916/16000916.pdf#page=7 .",
+      "note": "Use trace-good and registered corners. Check both faces on assessment plats before adopting 1952 expressway widths. Exclude the Canton approach and Latimer.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "good-florence",
+      "sheets": "1944-45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3060/ and /5290/. 1942-43 Cochran https://texashistory.unt.edu/ark:/67531/metapth806914/m1/1093/ . Compare 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/433/ . D290/8,14 D08/22,36 D405 p1106 D406 D35/27. Ordinance index pp.44,54,57. St Paul nomination https://atlas.thc.texas.gov/NR/pdfs/16000916/16000916.pdf#page=7 .",
+      "note": "Use trace-good and registered corners. Check both faces on assessment plats before adopting 1952 expressway widths. Exclude the Canton approach and Latimer.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "good-live-oak",
+      "sheets": "1944-45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3060/ and /5290/. 1942-43 Cochran https://texashistory.unt.edu/ark:/67531/metapth806914/m1/1093/ . Compare 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/433/ . D290/8,14 D08/22,36 D405 p1106 D406 D35/27. Ordinance index pp.44,54,57. St Paul nomination https://atlas.thc.texas.gov/NR/pdfs/16000916/16000916.pdf#page=7 .",
+      "note": "Use trace-good and registered corners. Check both faces on assessment plats before adopting 1952 expressway widths. Exclude the Canton approach and Latimer.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "good-bryan-vicinity",
+      "sheets": "1944-45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3060/ and /5290/. 1942-43 Cochran https://texashistory.unt.edu/ark:/67531/metapth806914/m1/1093/ . Compare 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/433/ . D290/8,14 D08/22,36 D405 p1106 D406 D35/27. Ordinance index pp.44,54,57. St Paul nomination https://atlas.thc.texas.gov/NR/pdfs/16000916/16000916.pdf#page=7 .",
+      "note": "Use the recovered tip near the Bryan diagonal. Check the exact corner on the opening plat.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "good-san-jacinto",
+      "sheets": "1944-45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3060/ and /5290/. 1942-43 Cochran https://texashistory.unt.edu/ark:/67531/metapth806914/m1/1093/ . Compare 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/433/ . D290/8,14 D08/22,36 D405 p1106 D406 D35/27. Ordinance index pp.44,54,57. St Paul nomination https://atlas.thc.texas.gov/NR/pdfs/16000916/16000916.pdf#page=7 .",
+      "note": "Use the later Routh corridor as a proxy under the Good name. Check 624 and 902 and both faces against the San Jacinto assessment and fire sheets. No modern access assumed.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "good-ross",
+      "sheets": "1944-45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3060/ and /5290/. 1942-43 Cochran https://texashistory.unt.edu/ark:/67531/metapth806914/m1/1093/ . Compare 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/433/ . D290/8,14 D08/22,36 D405 p1106 D406 D35/27. Ordinance index pp.44,54,57. St Paul nomination https://atlas.thc.texas.gov/NR/pdfs/16000916/16000916.pdf#page=7 .",
+      "note": "Use the later Routh corridor as a proxy under the Good name. Check 624 and 902 and both faces against the San Jacinto assessment and fire sheets. No modern access assumed.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "good-flora",
+      "sheets": "1944-45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3060/ and /5290/. 1942-43 Cochran https://texashistory.unt.edu/ark:/67531/metapth806914/m1/1093/ . Compare 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/433/ . D290/8,14 D08/22,36 D405 p1106 D406 D35/27. Ordinance index pp.44,54,57. St Paul nomination https://atlas.thc.texas.gov/NR/pdfs/16000916/16000916.pdf#page=7 .",
+      "note": "Use the later Routh corridor as a proxy under the Good name. Check 624 and 902 and both faces against the San Jacinto assessment and fire sheets. No modern access assumed.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "good-wade-vicinity",
+      "sheets": "1944-45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3060/ and /5290/. 1942-43 Cochran https://texashistory.unt.edu/ark:/67531/metapth806914/m1/1093/ . Compare 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/433/ . D290/8,14 D08/22,36 D405 p1106 D406 D35/27. Ordinance index pp.44,54,57. St Paul nomination https://atlas.thc.texas.gov/NR/pdfs/16000916/16000916.pdf#page=7 .",
+      "note": "Estimate the alley from the first split northwest of Flora. Verify the church parcel and Wade on the Sanborn sheet.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "good-munger-vicinity",
+      "sheets": "1944-45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3060/ and /5290/. 1942-43 Cochran https://texashistory.unt.edu/ark:/67531/metapth806914/m1/1093/ . Compare 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/433/ . D290/8,14 D08/22,36 D405 p1106 D406 D35/27. Ordinance index pp.44,54,57. St Paul nomination https://atlas.thc.texas.gov/NR/pdfs/16000916/16000916.pdf#page=7 .",
+      "note": "Juliette or Munger along the church. Estimate the far side of 1820 from the next pavement seam. Check the vacation plat.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "good-cochran-vicinity",
+      "sheets": "1944-45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3060/ and /5290/. 1942-43 Cochran https://texashistory.unt.edu/ark:/67531/metapth806914/m1/1093/ . Compare 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/433/ . D290/8,14 D08/22,36 D405 p1106 D406 D35/27. Ordinance index pp.44,54,57. St Paul nomination https://atlas.thc.texas.gov/NR/pdfs/16000916/16000916.pdf#page=7 .",
+      "note": "Cochran lists the Good to Routh change. Project trace-cochran-east toward the south service road after 1914. Check the freeway taking map before extending.",
+      "measured1947WidthFt": null
+    }
+  ],
+  "segments": [
+    {
+      "id": "good-main",
+      "from": "good-main-start",
+      "to": "good-main-end",
+      "trace": [
+        [
+          4189,
+          -1818
+        ],
+        [
+          4086,
+          -2084
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "bus-hickory-2",
+          "return-commerce",
+          "trace-commerce-east",
+          "trace-good"
+        ],
+        [
+          "return-main",
+          "trace-good",
+          "trace-main-east"
+        ]
+      ],
+      "basis": "Later Dallas width on final piece, one side where divided. March curb lines, sidewalks, grade and access unknown.",
+      "stationFt": [
+        0,
+        285.25
+      ],
+      "section": {
+        "block": "Commerce to Main",
+        "provisionalFt": 30,
+        "readings": [
+          {
+            "id": 64541,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 601405788,
+            "type": "secondary"
+          },
+          {
+            "id": 599937570,
+            "type": "secondary"
+          },
+          {
+            "id": 1029547518,
+            "type": "secondary"
+          },
+          {
+            "id": 599487773,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          64541
+        ],
+        "ways": [
+          601405788,
+          599937570,
+          1029547518,
+          599487773
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "good-elm",
+      "from": "good-elm-start",
+      "to": "good-elm-end",
+      "trace": [
+        [
+          4086,
+          -2084
+        ],
+        [
+          4039,
+          -2349
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "return-main",
+          "trace-good",
+          "trace-main-east"
+        ],
+        [
+          "return-elm",
+          "trace-elm-east",
+          "trace-good",
+          "trace-monument"
+        ]
+      ],
+      "basis": "Later Dallas width on final piece, one side where divided. March curb lines, sidewalks, grade and access unknown.",
+      "stationFt": [
+        285.25,
+        554.38
+      ],
+      "section": {
+        "block": "Main to Elm",
+        "provisionalFt": 30,
+        "readings": [
+          {
+            "id": 44636,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 1029543643,
+            "type": "secondary"
+          },
+          {
+            "id": 441530295,
+            "type": "secondary"
+          },
+          {
+            "id": 569338595,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          44636
+        ],
+        "ways": [
+          1029543643,
+          441530295,
+          569338595
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "good-pacific",
+      "from": "good-pacific-start",
+      "to": "good-pacific-end",
+      "trace": [
+        [
+          4039,
+          -2349
+        ],
+        [
+          3880,
+          -2638
+        ],
+        [
+          3721.867,
+          -2771.202
+        ],
+        [
+          3658.971,
+          -2824.182
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "return-elm",
+          "trace-elm-east",
+          "trace-good",
+          "trace-monument"
+        ],
+        [],
+        [
+          "R8-208",
+          "trace-good"
+        ],
+        [
+          "estimate-578ce4515fc075",
+          "trace-good"
+        ]
+      ],
+      "basis": "Later Dallas width on final piece, one side where divided. March curb lines, sidewalks, grade and access unknown.",
+      "stationFt": [
+        554.38,
+        1173.23
+      ],
+      "section": {
+        "block": "Elm to Pacific",
+        "provisionalFt": 26,
+        "readings": [
+          {
+            "id": 44407,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 44587,
+            "year": 2025,
+            "widthFt": 26
+          }
+        ],
+        "access": [
+          {
+            "id": 599487774,
+            "type": "secondary"
+          },
+          {
+            "id": 9975590,
+            "type": "secondary"
+          },
+          {
+            "id": 1050207018,
+            "type": "secondary"
+          },
+          {
+            "id": 1029561693,
+            "type": "secondary"
+          },
+          {
+            "id": 1029561695,
+            "type": "secondary"
+          },
+          {
+            "id": 601405785,
+            "type": "secondary"
+          },
+          {
+            "id": 9975584,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          44407,
+          44587
+        ],
+        "ways": [
+          599487774,
+          9975590,
+          1050207018,
+          1029561693,
+          1029561695,
+          601405785,
+          9975584
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "good-floyd-vicinity",
+      "from": "good-floyd-vicinity-start",
+      "to": "good-floyd-vicinity-end",
+      "trace": [
+        [
+          3658.971,
+          -2824.182
+        ],
+        [
+          3587.347,
+          -2947.451
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "estimate-578ce4515fc075",
+          "trace-good"
+        ],
+        []
+      ],
+      "basis": "Later Dallas width on final piece, one side where divided. March curb lines, sidewalks, grade and access unknown.",
+      "stationFt": [
+        1173.23,
+        1315.79
+      ],
+      "section": {
+        "block": "Pacific to Floyd vicinity",
+        "provisionalFt": 27,
+        "readings": [
+          {
+            "id": 44016,
+            "year": 2025,
+            "widthFt": 27
+          }
+        ],
+        "access": [
+          {
+            "id": 601405785,
+            "type": "secondary"
+          },
+          {
+            "id": 1031923502,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          44016
+        ],
+        "ways": [
+          601405785,
+          1031923502
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "good-miranda",
+      "from": "good-miranda-start",
+      "to": "good-miranda-end",
+      "trace": [
+        [
+          3587.347,
+          -2947.451
+        ],
+        [
+          3442,
+          -3020
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "Later Dallas width on final piece, one side where divided. March curb lines, sidewalks, grade and access unknown.",
+      "stationFt": [
+        1315.79,
+        1478.24
+      ],
+      "section": {
+        "block": "Floyd vicinity to Miranda",
+        "provisionalFt": 27,
+        "readings": [
+          {
+            "id": 84174,
+            "year": 2025,
+            "widthFt": 27
+          }
+        ],
+        "access": [
+          {
+            "id": 601405785,
+            "type": "secondary"
+          },
+          {
+            "id": 1031923502,
+            "type": "secondary"
+          },
+          {
+            "id": 765383148,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          84174
+        ],
+        "ways": [
+          601405785,
+          1031923502,
+          765383148
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "good-swiss",
+      "from": "good-swiss-start",
+      "to": "good-swiss-end",
+      "trace": [
+        [
+          3442,
+          -3020
+        ],
+        [
+          3316,
+          -3137
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [
+          "trace-good",
+          "trace-swiss"
+        ]
+      ],
+      "basis": "Later Dallas width on final piece, one side where divided. March curb lines, sidewalks, grade and access unknown.",
+      "stationFt": [
+        1478.24,
+        1650.19
+      ],
+      "section": {
+        "block": "Miranda to Swiss",
+        "provisionalFt": 27,
+        "readings": [
+          {
+            "id": 84175,
+            "year": 2025,
+            "widthFt": 27
+          }
+        ],
+        "access": [
+          {
+            "id": 601405785,
+            "type": "secondary"
+          },
+          {
+            "id": 765383148,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          84175
+        ],
+        "ways": [
+          601405785,
+          765383148
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "good-florence",
+      "from": "good-florence-start",
+      "to": "good-florence-end",
+      "trace": [
+        [
+          3316,
+          -3137
+        ],
+        [
+          3035,
+          -3414
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "trace-good",
+          "trace-swiss"
+        ],
+        [
+          "trace-florence",
+          "trace-good"
+        ]
+      ],
+      "basis": "Later Dallas width on final piece, one side where divided. March curb lines, sidewalks, grade and access unknown.",
+      "stationFt": [
+        1650.19,
+        2044.76
+      ],
+      "section": {
+        "block": "Swiss to Florence",
+        "provisionalFt": 30,
+        "readings": [
+          {
+            "id": 44006,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 88342,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 765381574,
+            "type": "secondary"
+          },
+          {
+            "id": 625986223,
+            "type": "secondary"
+          },
+          {
+            "id": 765383148,
+            "type": "secondary"
+          },
+          {
+            "id": 765383147,
+            "type": "secondary"
+          },
+          {
+            "id": 601405784,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          44006,
+          88342
+        ],
+        "ways": [
+          765381574,
+          625986223,
+          765383148,
+          765383147,
+          601405784
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "good-live-oak",
+      "from": "good-live-oak-start",
+      "to": "good-live-oak-end",
+      "trace": [
+        [
+          3035,
+          -3414
+        ],
+        [
+          2834,
+          -3637
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "trace-florence",
+          "trace-good"
+        ],
+        [
+          "trace-good",
+          "trace-live-oak"
+        ]
+      ],
+      "basis": "Later Dallas width on final piece, one side where divided. March curb lines, sidewalks, grade and access unknown.",
+      "stationFt": [
+        2044.76,
+        2344.98
+      ],
+      "section": {
+        "block": "Florence to Live Oak",
+        "provisionalFt": 30,
+        "readings": [
+          {
+            "id": 44567,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 529671292,
+            "type": "secondary"
+          },
+          {
+            "id": 601405784,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          44567
+        ],
+        "ways": [
+          529671292,
+          601405784
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "good-bryan-vicinity",
+      "from": "good-bryan-vicinity-start",
+      "to": "good-bryan-vicinity-end",
+      "trace": [
+        [
+          2834,
+          -3637
+        ],
+        [
+          2580,
+          -3890
+        ],
+        [
+          2430,
+          -4000
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "trace-good",
+          "trace-live-oak"
+        ],
+        [],
+        [
+          "trace-good"
+        ]
+      ],
+      "basis": "Later Dallas width on final piece, one side where divided. March curb lines, sidewalks, grade and access unknown.",
+      "stationFt": [
+        2344.98,
+        2889.49
+      ],
+      "section": {
+        "block": "Live Oak to Bryan vicinity",
+        "provisionalFt": 30,
+        "readings": [
+          {
+            "id": 83569,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 84185,
+            "year": 2018,
+            "widthFt": 30
+          },
+          {
+            "id": 84184,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 441530301,
+            "type": "secondary"
+          },
+          {
+            "id": 921322431,
+            "type": "secondary"
+          },
+          {
+            "id": 90990613,
+            "type": "secondary"
+          },
+          {
+            "id": 844885075,
+            "type": "secondary"
+          },
+          {
+            "id": 1034380432,
+            "type": "secondary"
+          },
+          {
+            "id": 569341998,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          83569,
+          84185,
+          84184
+        ],
+        "ways": [
+          441530301,
+          921322431,
+          90990613,
+          844885075,
+          1034380432,
+          569341998
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "good-san-jacinto",
+      "from": "good-san-jacinto-start",
+      "to": "good-san-jacinto-end",
+      "trace": [
+        [
+          2430,
+          -4000
+        ],
+        [
+          2142,
+          -4099
+        ],
+        [
+          1823.211,
+          -4446.465
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "trace-good"
+        ],
+        [],
+        []
+      ],
+      "basis": "Later Dallas width on final piece, one side where divided. March curb lines, sidewalks, grade and access unknown.",
+      "stationFt": [
+        2889.49,
+        3665.58
+      ],
+      "section": {
+        "block": "Bryan vicinity to San Jacinto",
+        "provisionalFt": 30,
+        "readings": [
+          {
+            "id": 84182,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 44545,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 44540,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 1034380432,
+            "type": "secondary"
+          },
+          {
+            "id": 569341998,
+            "type": "secondary"
+          },
+          {
+            "id": 1088712348,
+            "type": "tertiary"
+          },
+          {
+            "id": 90990738,
+            "type": "tertiary"
+          },
+          {
+            "id": 143817910,
+            "type": "tertiary"
+          },
+          {
+            "id": 9959667,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          84182,
+          44545,
+          44540
+        ],
+        "ways": [
+          1034380432,
+          569341998,
+          1088712348,
+          90990738,
+          143817910,
+          9959667
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "good-ross",
+      "from": "good-ross-start",
+      "to": "good-ross-end",
+      "trace": [
+        [
+          1823.211,
+          -4446.465
+        ],
+        [
+          1530.91,
+          -4740.431
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "Later Dallas width on final piece, one side where divided. March curb lines, sidewalks, grade and access unknown.",
+      "stationFt": [
+        3665.58,
+        4080.14
+      ],
+      "section": {
+        "block": "San Jacinto to Ross",
+        "provisionalFt": 30,
+        "readings": [
+          {
+            "id": 44532,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 614138186,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          44532
+        ],
+        "ways": [
+          614138186
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "good-flora",
+      "from": "good-flora-start",
+      "to": "good-flora-end",
+      "trace": [
+        [
+          1530.91,
+          -4740.431
+        ],
+        [
+          1379.81,
+          -4891.435
+        ],
+        [
+          1230.094,
+          -5036.981
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "Later Dallas width on final piece, one side where divided. March curb lines, sidewalks, grade and access unknown.",
+      "stationFt": [
+        4080.14,
+        4502.56
+      ],
+      "section": {
+        "block": "Ross to Flora",
+        "provisionalFt": 28,
+        "readings": [
+          {
+            "id": 43857,
+            "year": 2025,
+            "widthFt": 28
+          },
+          {
+            "id": 88535,
+            "year": 2025,
+            "widthFt": 28
+          }
+        ],
+        "access": [
+          {
+            "id": 614276878,
+            "type": "tertiary"
+          },
+          {
+            "id": 72323777,
+            "type": "tertiary"
+          },
+          {
+            "id": 599521375,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          43857,
+          88535
+        ],
+        "ways": [
+          614276878,
+          72323777,
+          599521375
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "good-wade-vicinity",
+      "from": "good-wade-vicinity-start",
+      "to": "good-wade-vicinity-end",
+      "trace": [
+        [
+          1230.094,
+          -5036.981
+        ],
+        [
+          1100.418,
+          -5183.4
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "Later Dallas width on final piece, one side where divided. March curb lines, sidewalks, grade and access unknown.",
+      "stationFt": [
+        4502.56,
+        4698.15
+      ],
+      "section": {
+        "block": "Flora to Wade vicinity",
+        "provisionalFt": 36,
+        "readings": [
+          {
+            "id": 82682,
+            "year": 2025,
+            "widthFt": 36
+          }
+        ],
+        "access": [
+          {
+            "id": 90307406,
+            "type": "tertiary"
+          },
+          {
+            "id": 450893345,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          82682
+        ],
+        "ways": [
+          90307406,
+          450893345
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "good-munger-vicinity",
+      "from": "good-munger-vicinity-start",
+      "to": "good-munger-vicinity-end",
+      "trace": [
+        [
+          1100.418,
+          -5183.4
+        ],
+        [
+          942.834,
+          -5341.354
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "Later Dallas width on final piece, one side where divided. March curb lines, sidewalks, grade and access unknown.",
+      "stationFt": [
+        4698.15,
+        4921.27
+      ],
+      "section": {
+        "block": "Wade vicinity to Munger vicinity",
+        "provisionalFt": 36,
+        "readings": [
+          {
+            "id": 84294,
+            "year": 2025,
+            "widthFt": 36
+          }
+        ],
+        "access": [
+          {
+            "id": 90307406,
+            "type": "tertiary"
+          },
+          {
+            "id": 450893345,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          84294
+        ],
+        "ways": [
+          90307406,
+          450893345
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "good-cochran-vicinity",
+      "from": "good-cochran-vicinity-start",
+      "to": "good-cochran-vicinity-end",
+      "trace": [
+        [
+          942.834,
+          -5341.354
+        ],
+        [
+          810.914,
+          -5489.447
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "Later Dallas width on final piece, one side where divided. March curb lines, sidewalks, grade and access unknown.",
+      "stationFt": [
+        4921.27,
+        5119.59
+      ],
+      "section": {
+        "block": "Munger vicinity to Cochran vicinity",
+        "provisionalFt": 34,
+        "readings": [
+          {
+            "id": 82697,
+            "year": 2025,
+            "widthFt": 36
+          },
+          {
+            "id": 62333,
+            "year": 2025,
+            "widthFt": 34
+          }
+        ],
+        "access": [
+          {
+            "id": 90307406,
+            "type": "tertiary"
+          },
+          {
+            "id": 450893344,
+            "type": "secondary"
+          },
+          {
+            "id": 450893345,
+            "type": "tertiary"
+          },
+          {
+            "id": 144551093,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          82697,
+          62333
+        ],
+        "ways": [
+          90307406,
+          450893344,
+          450893345,
+          144551093
+        ],
+        "cbd": []
+      }
+    }
+  ],
+  "gaps": []
+}

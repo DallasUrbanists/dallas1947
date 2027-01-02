@@ -519,3 +519,7 @@ Check source capitalization as well as suffixes before building the map. McMilla
 ### Compare both ends of a displaced crossing
 
 Use checkOffsetPair on the original tips before adopting a shared corner. Swiss has an 83 ft separation across the later expressway at Good. The older diagonal crosses it. At La Vista the selected arm ends 263 ft from the Oram approach. Inspect the continuation page before adding a turn.
+
+### Check the name change inside a later through road
+
+Use checkSurveyLimit with the last selected ID and first excluded ID. At Good the Cochran reverse listing places the name change beyond the church. Test the shared end of 62333 and 62334 without assuming the freeway service road exactly follows Cochran. Compare both sides of a jurisdiction boundary in the same way.

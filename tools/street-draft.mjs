@@ -9,6 +9,7 @@ import {compareStreet} from '../atlas/main-street.mjs'
 // Review only. Never allocate permanent IDs from a provisional graph limit.
 const [slug,dir='atlas/drafts']=process.argv.slice(2)
 const runs={
+ good:[null],
  swiss:[null],
  mcmillan:[null],
  latimer:[null],
@@ -102,7 +103,7 @@ const city=read('dallas'),osm=read('osm')
 const feet=vm.runInNewContext(fs.readFileSync('roadmap/registration.js','utf8')+';surveyFeet')
 const input=streetInputs(),{junctions}=compileStreets(input),g=input.network.graph
 const surveys=input.observations.filter(o=>o.name.toLowerCase().replace(/[. ]/g,'')===slug).sort((a,b)=>a.points[0][1]-b.points[0][1])
-assert.equal(surveys.length,slug==='griffin'?1:slug==='liveoak'?1:slug==='olive'?1:slug==='browder'?3:slug==='murphy'?2:slug==='kendall'?1:slug==='prather'?1:['brooklyn','burlington','eighth','hillcrest','marlborough','tremont','tyler','brandon','cantegral','tate','waverly','lancaster','paulus','prescott','exline','forney','fairview','marsalis','viaduct','gaston','beckley','abrams','hawkins','preston','sixth','abramsparkway','ross','maple','peak','henderson','skillman','saner','bryanparkway','lemmon','douglas','latimer','mcmillan','swiss','throckmorton','columbia','bishop','state','corinth','bryan','matilda','cedarsprings','colorado','colonial','lindsley','myrtle','seventh','cole','second','beacon','edgefield','jeffersonblvd','mckinney','exposition','parry','haskell','bowen','forest'].includes(slug)?0:slug==='stone'?1:slug==='lane'?1:slug==='parkavenue'?1:slug==='martin'?1:6)
+assert.equal(surveys.length,slug==='griffin'?1:slug==='liveoak'?1:slug==='olive'?1:slug==='browder'?3:slug==='murphy'?2:slug==='kendall'?1:slug==='prather'?1:['brooklyn','burlington','eighth','hillcrest','marlborough','tremont','tyler','brandon','cantegral','tate','waverly','lancaster','paulus','prescott','exline','forney','fairview','marsalis','viaduct','gaston','beckley','abrams','hawkins','preston','sixth','abramsparkway','ross','maple','peak','henderson','skillman','saner','bryanparkway','lemmon','douglas','latimer','mcmillan','swiss','good','throckmorton','columbia','bishop','state','corinth','bryan','matilda','cedarsprings','colorado','colonial','lindsley','myrtle','seventh','cole','second','beacon','edgefield','jeffersonblvd','mckinney','exposition','parry','haskell','bowen','forest'].includes(slug)?0:slug==='stone'?1:slug==='lane'?1:slug==='parkavenue'?1:slug==='martin'?1:6)
 const segments=[],gaps=[],history=[]
 const distance=([x,y],[u,v])=>Math.hypot(x-u,y-v)
 const paulSource='1941 directory p. 1323 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1331/ . Compare 1944-45 p. 1436 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3209/ and 1955 p. 1609 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1603/'
@@ -2448,6 +2449,49 @@ if(slug==='swiss'){
  checkRouteOrder(['Preston at Pacific','Central vicinity','Hawkins','Good','Cantegral','Texas','Liberty','Oak','Skiles','Hall','Floride','Adair','Gordon','Washington','St Joseph','Apple','Haskell','Peak','Carroll','Moreland','Annex','Grigsby','Fitzhugh','Collett','Munger','Dumas','Parkmount','Bryan','Beacon','Glendale','Skillman','La Vista'])
  checkTargetYear([])
  checkTail([43226,29495,41697,41698,29917,29908,41694,29629,29534,29378,42283,42284,41801,64067,64066,104065,104064,29144,104067,92723,29046].sort((a,b)=>a-b))
+}
+
+function checkSurveyLimit(lastId,nextId){
+ const last=segments.at(-1)
+ assert.equal(last.ids.at(-1),lastId)
+ assert.deepEqual(last.trace.at(-1),proxy(lastId).at(-1))
+ assert.deepEqual(last.trace.at(-1),proxy(nextId)[0])
+ assert(!segments.some(s=>s.ids?.includes(nextId)),'Review the name or jurisdiction beyond the limit')
+}
+if(slug==='good'){
+ direction='Commerce northwest to the Cochran vicinity'
+ checkSurveyNames(['N GOOD LATIMER EXPY','ROUTH ST','S GOOD LATIMER EXPY'],['North Good-Latimer Expressway','Routh Street','South Good-Latimer Expressway'],[63448,63449,64413,90061])
+ const src='1944-45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3060/ and /5290/. 1942-43 Cochran https://texashistory.unt.edu/ark:/67531/metapth806914/m1/1093/ . Compare 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/433/ . D290/8,14 D08/22,36 D405 p1106 D406 D35/27. Ordinance index pp.44,54,57. St Paul nomination https://atlas.thc.texas.gov/NR/pdfs/16000916/16000916.pdf#page=7 .'
+ const to=chain('Commerce',[4189,-1818],src,'Use trace-good and registered corners. Check both faces on assessment plats before adopting 1952 expressway widths. Exclude the Canton approach and Latimer.')
+ to('Main',[4086,-2084],[64541])
+ to('Elm',[4039,-2349],[44636])
+ to('Pacific',[3658.971,-2824.182],[44407,44587],[[3880,-2638],[3721.867,-2771.202]],'Use IN-216. The Gaston draft begins on another arm. Resolve on the Pacific-Gaston-Good assessment, index p.54.')
+ to('Floyd vicinity',proxy(44016).at(-1),[44016])
+ to('Miranda',[3442,-3020],[84174],[],'Use D08 crossing evidence, with carrier disputed in D406. No rail access or turn inferred.')
+ to('Swiss',[3316,-3137],[84175])
+ to('Florence',[3035,-3414],[44006,88342])
+ to('Live Oak',[2834,-3637],[44567])
+ to('Bryan vicinity',[2430,-4000],[83569,84185,84184],[[2580,-3890]],'Use the recovered tip near the Bryan diagonal. Check the exact corner on the opening plat.')
+ const north='Use the later Routh corridor as a proxy under the Good name. Check 624 and 902 and both faces against the San Jacinto assessment and fire sheets. No modern access assumed.'
+ to('San Jacinto',proxy(44532)[0],[84182,44545,44540],[[2142,-4099]],north)
+ to('Ross',[1530.91,-4740.431],[44532],[],north)
+ to('Flora',proxy(88535).at(-1),[43857,88535],[proxy(43857).at(-1)],north)
+ to('Wade vicinity',proxy(82682).at(-1),[82682],[],'Estimate the alley from the first split northwest of Flora. Verify the church parcel and Wade on the Sanborn sheet.')
+ to('Munger vicinity',proxy(84294).at(-1),[84294],[],'Juliette or Munger along the church. Estimate the far side of 1820 from the next pavement seam. Check the vacation plat.')
+ to('Cochran vicinity',proxy(62333).at(-1),[82697,62333],[],'Cochran lists the Good to Routh change. Project trace-cochran-east toward the south service road after 1914. Check the freeway taking map before extending.')
+ for(const s of segments){
+  s.width=city.pavement.find(p=>p.sb_id===s.ids.at(-1)).width_ft
+  s.basis='Later Dallas width on final piece, one side where divided. March curb lines, sidewalks, grade and access unknown.'
+ }
+ checkRegisteredSequence([['RD-002','IN-149',0,true],['RD-001','IN-074',0],['RD-003','IN-092',1],['RD-007','IN-216',2]])
+ checkVertex('swiss','good',segments[5].trace.at(-1))
+ checkVertex('liveoak','good',segments[7].trace.at(-1))
+ checkVertex('ross','routh',segments[10].trace.at(-1))
+ checkOffsetPair(segments[2].trace.at(-1),[3702,-2850],50,51)
+ checkOffsetPair(proxy(84175).at(-1),proxy(84172).at(-1),82,84)
+ checkSurveyLimit(62333,62334)
+ checkTargetYear([])
+ checkRouteOrder(['Commerce','Main','Elm','Pacific','Floyd vicinity','Miranda','Swiss','Florence','Live Oak','Bryan vicinity','San Jacinto','Ross','Flora','Wade vicinity','Munger vicinity','Cochran vicinity'])
 }
 
 if(slug==='seventh'){
