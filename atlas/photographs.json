@@ -2224,7 +2224,8 @@
     "upgrade": false,
     "kind": "Photograph",
     "related": "elm-f030",
-    "evidence": "https://catalog.afi.com/Film/6351-LOCAL-BOY-MAKES-GOOD"
+    "evidence": "https://catalog.afi.com/Film/6351-LOCAL-BOY-MAKES-GOOD",
+    "companion": "elm-f061"
   },
   {
     "id": "elm-f060",
@@ -2247,29 +2248,31 @@
   },
   {
     "id": "elm-f061",
-    "title": "Hope/Melba — auditorium trade photograph",
-    "date": "Issue dated June 24, 1922. Exposure unknown",
-    "place": "Elm Street",
-    "credit": "Cinema Treasures · posted by dbellis54",
+    "title": "Hope Theatre · probable lobby stair and mezzanine",
+    "date": "June 24, 1922 issue attributed · exposure unknown",
+    "place": "1913 Elm Street · interior room unconfirmed",
+    "credit": "Cinema Treasures · dbellis54 · photo 475548 · Exhibitors Herald, June 24, 1922 attribution; photographer unknown",
     "source": "https://cinematreasures.org/theaters/7012/photos/475548",
     "ratio": 1.2211538461538463,
     "light": "Other",
     "seen": [
       [
         "Melba",
-        54,
-        47,
-        "Hope auditorium on the Melba site, trade publication attribution"
+        66.5,
+        48.1,
+        "Probable Hope lobby stair and upper return; room attribution and March 1947 continuity unverified."
       ]
     ],
-    "look": "Hope auditorium on the Melba site, trade publication attribution",
-    "caveat": "Use the photograph’s own date when reading signs and storefronts. The model represents March 2, 1947.",
-    "rights": "No explicit reuse license verified for this upload. Trace the photographer or underlying publication.",
+    "look": "A stair rises to an upper railed return above an open lower hall with flower stands; no identifiable auditorium seats or stage are visible. The upper railing and lower fascia independently meet near x169 in the full 254-pixel frame, consistent with a turning edge.",
+    "caveat": "The gallery attributes the photograph to the June 24, 1922 issue. The bound volume is located, but the plate and original caption were not matched. A September 1922 trade report announces redecoration before Melba reopened, so the early interior cannot be assumed to survive to March 2, 1947. No surveyed camera or measured stair, room or route.",
+    "rights": "Gallery license field blank. Underlying 1922 publication attributed but exact plate not verified; keep supplied copy private and link to the source.",
     "policy": "https://cinematreasures.org/terms",
     "ref": "ELM101",
     "dimensions": "254 × 208",
     "upgrade": false,
-    "kind": "Photograph"
+    "kind": "Photograph",
+    "related": "elm-f059",
+    "evidence": "https://archive.org/details/exhibitorsherald14exhi_0"
   },
   {
     "id": "elm-f062",
