@@ -34,8 +34,10 @@ export function audit(current) {
   })
 }
 
+export const endpoint = path => 'repos/'+repository+(path ? '/'+path : '')
+
 if (process.argv[1] && resolve(process.argv[1])===fileURLToPath(import.meta.url)) {
-  const api=path=>JSON.parse(execFileSync('gh',['api','--hostname','github.com','repos/'+repository+'/'+path],{encoding:'utf8'}))
+  const api=path=>JSON.parse(execFileSync('gh',['api','--hostname','github.com',endpoint(path)],{encoding:'utf8'}))
   assert(api('').permissions.admin,'administrator readback required')
   const rules=api('rulesets?per_page=100').filter(r=>expected.some(e=>r.name===e.name))
   const report=audit(rules.map(r=>api('rulesets/'+Number(r.id))))

@@ -6,7 +6,7 @@ import {join} from 'node:path'
 import {execFileSync} from 'node:child_process'
 import {context, evaluate, owner, repository} from '../tools/review-policy.mjs'
 import {inspect} from '../tools/review-gate.mjs'
-import {audit,expected} from '../tools/audit-main.mjs'
+import {audit,expected,endpoint} from '../tools/audit-main.mjs'
 import {visualEvidence} from '../tools/visual-evidence.mjs'
 
 const base = 'a'.repeat(40), head = 'b'.repeat(40), previous = 'c'.repeat(40)
@@ -123,6 +123,8 @@ test('trusted workflow checks out only main and technical check has no path filt
 })
 
 test('only the one-approval rule has a personal PR-only bypass, with drift reported separately',()=>{
+  assert.equal(endpoint(''),'repos/DallasUrbanists/dallas1947')
+  assert.equal(endpoint('rulesets'),'repos/DallasUrbanists/dallas1947/rulesets')
   const [core,approval,checks]=structuredClone(expected)
   assert.deepEqual(core.bypass_actors,[])
   assert.deepEqual(approval.bypass_actors,[{actor_id:owner,actor_type:'User',bypass_mode:'pull_request'}])
