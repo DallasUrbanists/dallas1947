@@ -4,7 +4,7 @@ An interactive historical reconstruction of Dallas in 1947, produced by Dallas U
 
 Play at [Dallas1947.com](https://dallas1947.com/). This repository contains the browser game and the source files required to rebuild the standalone static page. Research notes, archival comparison images, raw source scans, private validation artifacts, and internal source archives are maintained separately.
 
-See the [project plan](planning/README.md) for current decisions, Alpha exit criteria and how to resume work. The instructions below describe the existing build.
+**[Start here](START-HERE.md)** to recover work without chat history. See the [project plan](planning/README.md) for current decisions and Alpha exit criteria. The instructions below describe the existing build.
 
 ## Player Experience 11
 

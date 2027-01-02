@@ -1,0 +1,32 @@
+{
+  "planning": [
+    "planning/README.md",
+    "planning/records/README.md",
+    "planning/continuity.md"
+  ],
+  "recovery": [
+    "START-HERE.md",
+    "planning/recovery.md",
+    "planning/handoffs/README.md"
+  ],
+  "policy": [
+    "governance/bootstrap.md",
+    "planning/governance.md",
+    "planning/products.md",
+    "planning/knowledge.md",
+    "planning/closed-beta.md"
+  ],
+  "streets": [
+    ".agents/skills/reconstruct-atlas-street/SKILL.md",
+    "docs/skills/reconstruct-atlas-street.md"
+  ],
+  "photographs": [
+    ".agents/skills/reconstruct-atlas-photo/SKILL.md",
+    "docs/skills/reconstruct-atlas-photo.md",
+    "docs/skills/photo-lessons.md"
+  ],
+  "release": [
+    "docs/loading-pages.md",
+    "docs/atlas-release.md"
+  ]
+}

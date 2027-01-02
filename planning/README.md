@@ -2,7 +2,7 @@
 
 **Alpha · Project Continuity and Governance.** This is the consolidated planning baseline for contributors and maintainers. The goal is a playable, defensible representation of Dallas immediately before freeway construction. The primary historical date is March 2, 1947.
 
-Read this index first when resuming work. The plan records intended outcomes and their rationale. The [repository README](../README.md) and existing methods describe the implementation at their revisions. A planning change alone grants no permissions, changes no live behavior and certifies no release.
+For a fresh session, [start here](../START-HERE.md) and read the [handoff procedure](handoffs/README.md). The plan records intended outcomes and their rationale. The [repository README](../README.md) and existing methods describe the implementation at their revisions. A planning change alone grants no permissions, changes no live behavior and certifies no release.
 
 ## Find a decision
 
