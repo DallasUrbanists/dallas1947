@@ -597,8 +597,12 @@
     },
     {
       "id": "elm-f054",
-      "status": "awaiting",
-      "priority": 20
+      "status": "claimed",
+      "priority": 20,
+      "claim": {
+        "owner": "pass36-tower-passage-2640badf-acef-41c4-ab76-c5cfcad74474",
+        "until": "2027-01-02T06:39:52.359Z"
+      }
     },
     {
       "id": "elm-f055",
