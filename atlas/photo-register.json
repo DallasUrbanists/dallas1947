@@ -667,8 +667,17 @@
     },
     {
       "id": "elm-f059",
-      "status": "awaiting",
-      "priority": 20
+      "status": "reviewed",
+      "priority": 20,
+      "reason": "The frontal F059 campaign at Melba, 1913 Elm (A10-P05), names Local Boy Makes Good and its stars. AFI dates the film to November 28, 1931; the gallery attributes the front to Paul Short in 1932, but does not identify the photographer or the original publication. Exact Dallas engagement and exposure remain unverified. The title, portable display panels and booth decorations do not belong to March 1947. The upper crest and left/right board ends are cropped; no full-width or depth measurement. At native 640 × 347 versus the selected F030 at half resolution (1160 × 900), fit outer M and A centers; held-out E, L, B horizontal residuals +1.2, +2.8, +0.3 px, respectively. Outer letter span 216 px predicts 294.3 px versus 295 px observed. This supports the already modeled 5.03 m title layout (not absolute 1932 board width). F030 earlier already cited F059; this is a quantified rereading, not independent new corroboration. The same name arrangement and 1948 view bridge the marquee lettering, not the decoration or depth. No common surveyed multi-depth controls; no new camera or 1947 geometry change. Keep the earlier vertical blade, surveyed canopy, all 26 camera comparisons and access unchanged.",
+      "runs": [
+        {
+          "date": "2027-01-02",
+          "base": "f541febe2f5474552ffa8a06bae72ad2a0ae4d2a",
+          "evidence": "docs/photogrammetry-f059.md",
+          "scope": "Inspected full private image and F030 selected archive copy; verified film release and contributor attribution, fit outer and held out middle letter centers, updated full-frame marker, abstract proportion diagram, reciprocal comparison and Melba building references. No new model or camera."
+        }
+      ]
     },
     {
       "id": "elm-f060",
