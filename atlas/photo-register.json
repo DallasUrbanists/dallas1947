@@ -569,8 +569,17 @@
     },
     {
       "id": "elm-f052",
-      "status": "awaiting",
-      "priority": 20
+      "status": "blocked",
+      "priority": 20,
+      "reason": "Tower rear wall probably faces Pacific at A10-P02. The cropped, stepped wall fails the simple frontal fit against the surveyed 16.87 m edge and 10.973 m height; louver attachments, cabinet and March 1947 survival are unresolved. Seek the indexed August 10, 1936 W. Scott Dunne conversion plans (Tube 20) and dated pre-1952 Pacific elevation; do not alter footprint or add an entrance.",
+      "runs": [
+        {
+          "date": "2027-01-01",
+          "base": "43ace62c54906fad952f1c9a0cc72d1fd7c8cd3d",
+          "evidence": "docs/photogrammetry-f052.md",
+          "scope": "Compared full rear view, actual registered Pacific edge, F053 kiosk and F054 passage. Corrected place and film-date caveat, private grille marker, schematic card and reciprocal F053 link. Identified plan locator; no geometry or camera change."
+        }
+      ]
     },
     {
       "id": "elm-f053",
