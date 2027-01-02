@@ -49,6 +49,10 @@ export function photoCollection(buildings,survey){
   if(evidence)assert(evidence.startsWith('https://'))
   assert(rights&&policy.startsWith('https://')&&ref&&kind)
   const entry={id,title,date,place,source,credit,look,caveat,light,ratio,seen,rights,policy,ref,dimensions,upgrade,kind,related,companion,evidence}
+  if(row.advertised){
+   assert(row.advertised===true&&seen.length===1&&!Object.hasOwn(cameras,id),id)
+   entry.advertised=true
+  }
   if(!Object.hasOwn(cameras,id))return entry
   const read=size=>'data:image/jpeg;base64,'+fs.readFileSync(file('comparisons/'+id+size+'.jpg')).toString('base64')
   return {...entry,model:read(''),thumb:read('-small')}

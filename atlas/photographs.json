@@ -1858,7 +1858,8 @@
     "upgrade": false,
     "kind": "Photograph",
     "related": "elm-f029",
-    "evidence": "https://www.aiadallas.org/columns/the-bright-lights-of-elm-street/"
+    "evidence": "https://www.aiadallas.org/columns/the-bright-lights-of-elm-street/",
+    "companion": "elm-f049"
   },
   {
     "id": "elm-f047",
@@ -1910,29 +1911,32 @@
   },
   {
     "id": "elm-f049",
-    "title": "Palace — overhead banner and linework",
-    "date": "1922 caption",
-    "place": "Elm Street",
-    "credit": "Cinema Treasures · posted by dallasmovietheaters",
+    "title": "A Palace baby contest above the street",
+    "date": "1922 · contributor date",
+    "place": "Downtown Dallas · street unconfirmed",
+    "credit": "Cinema Treasures · dallasmovietheaters · photograph 167566 · photographer unknown",
     "source": "https://cinematreasures.org/theaters/14700/photos/167566",
     "ratio": 1.1408199643493762,
     "light": "Day",
     "seen": [
       [
         "Palace",
-        40,
-        70,
-        "Distant exterior under the Palace contest banner, probable"
+        47.2,
+        10.2,
+        "The name Palace appears on the contest banner. The map locates the theater on Elm. The corner building below remains unidentified."
       ]
     ],
-    "look": "Distant exterior under the Palace contest banner, probable",
-    "caveat": "Use the photograph’s own date when reading signs and storefronts. The model represents March 2, 1947.",
+    "look": "The banner invites families to enter a baby contest for The Child Thou Gavest Me. Follow its lower edge toward the right. Far below it, a rooftop billboard tilts the other way. Compare the 1926 display, where the Palace name sits directly on the marquee.",
+    "caveat": "AFI dates the film’s release to August 1921. The contributor dates the street view to 1922. Neither settles the day of the Dallas engagement. The poles carry crossarms, but the print does not show how the banner was hung or which wires served streetcars.",
     "rights": "No explicit reuse license verified for this upload. Trace the photographer or underlying publication.",
     "policy": "https://cinematreasures.org/terms",
     "ref": "ELM089",
     "dimensions": "640 × 561",
     "upgrade": false,
-    "kind": "Photograph"
+    "kind": "Photograph",
+    "advertised": true,
+    "companion": "elm-f046",
+    "evidence": "https://catalog.afi.com/Film/3289-THE-CHILD-THOU-GAVEST-ME"
   },
   {
     "id": "elm-f050",

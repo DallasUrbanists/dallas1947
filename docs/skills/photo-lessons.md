@@ -98,3 +98,7 @@ Fit a horizontal projection using two posts and one edge of a fixed nameplate. C
 ### F048 · Check pendant direction and spacing separately
 
 In [F048](../photogrammetry-f048.md) the lamp line passes within two pixels of the ceiling convergence. Withhold the third lamp and test equal spacing using reciprocal distances to that point. The predicted center is about eight pixels too low. Vary the ceiling picks before deciding whether to repeat a fixture. A common direction alone cannot fix the interval or the hanging height.
+
+### F049 · Locate the words before placing a building
+
+In [F049](../photogrammetry-f049.md) the old Palace pin landed on a roof below a contest banner. Check which surface actually carries the name. Compare a fixed plaque such as F046 and look for a physical connection to its posts. If only an advertisement identifies the venue, pin the lettering, label the link as advertising and keep the map tied to the venue. The photo tests check the distinction on the card and detail page, preserve both comparisons and exclude a camera match.
