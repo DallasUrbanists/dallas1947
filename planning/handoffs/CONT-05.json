@@ -2,7 +2,7 @@
   "id": "CONT-05",
   "owner": "Planning maintainer",
   "branch": "planning/cont-05",
-  "testedRevision": "10f45ab18a89bf60b6cb711969997d472bf701b5",
+  "testedRevision": "0903b2a5ad2b7b95fd5f04c25e1826f3470bf930",
   "checks": [
     {
       "check": "node tools/planning.mjs check upstream/main",
@@ -18,10 +18,15 @@
       "check": "node --test tests/automations.mjs tests/recovery.mjs tests/planning.mjs tests/review-gate.mjs",
       "result": "passed",
       "evidence": "34 tests passed. A fresh clone recovered the pushed unfinished fixture. Synthetic owner and contributor decisions covered stale heads, descriptions, wrong actors, dismissed reviews, screenshots and scoped exceptions."
+    },
+    {
+      "check": "node tools/audit-main.mjs",
+      "result": "failed",
+      "evidence": "After correcting the repository API path, main integrity and independent review matched. The mandatory checks layer is active but its review publisher is temporarily unpinned until the workflow lands."
     }
   ],
-  "summary": "Added Hexel-only approval, exact head and description sign-off, visual declaration checks, a recovery drill, PR template and ruleset audit. Verified the initial live integrity rule. PRs #6 and #2 merged independently during implementation.",
-  "remaining": "Verify current live policy with the audit tool and inspect the PR head. Require the technical and review checks. Verify the first Actions review publisher after acceptance, pin it and test a real separate contributor. Keep human sign-off independent of the authoring session.",
+  "summary": "All three GitHub rulesets are active. A live unsigned owner submission was blocked. Added the PR template, exact Hexel decision check, evidence validation and live audit. PRs #6 and #2 merged independently during implementation.",
+  "remaining": "Verify the latest head and human sign-off on PR #7. After acceptance confirm that GitHub Actions publishes the owner status, restrict its integration ID to 15368, rerun the rules audit and test a live separate contributor.",
   "blockers": "No separate contributor identity was used. The owner workflow requires trusted main. The bootstrap check must use a verified operator copy until the workflow lands. No alternate reviewer is authorized.",
   "nextAction": "Read governance/review.md, compare current rules to governance/main-rules.json, verify the exact approval and CI, then finish activation after acceptance. Do not bypass failing checks or impersonate the owner.",
   "expected": "Only Hexel can authorize the reviewed head. Current checks and visual declarations apply to every PR. The live rules audit should report three matches after publisher pinning."
