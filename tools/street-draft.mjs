@@ -9,6 +9,7 @@ import {compareStreet} from '../atlas/main-street.mjs'
 // Review only. Never allocate permanent IDs from a provisional graph limit.
 const [slug,dir='atlas/drafts']=process.argv.slice(2)
 const runs={
+ douglas:[null],
  lemmon:[null],
  bryanparkway:[null],
  saner:[null],
@@ -97,7 +98,7 @@ const city=read('dallas'),osm=read('osm')
 const feet=vm.runInNewContext(fs.readFileSync('roadmap/registration.js','utf8')+';surveyFeet')
 const input=streetInputs(),{junctions}=compileStreets(input),g=input.network.graph
 const surveys=input.observations.filter(o=>o.name.toLowerCase().replace(/[. ]/g,'')===slug).sort((a,b)=>a.points[0][1]-b.points[0][1])
-assert.equal(surveys.length,slug==='griffin'?1:slug==='liveoak'?1:slug==='olive'?1:slug==='browder'?3:slug==='murphy'?2:slug==='kendall'?1:slug==='prather'?1:['brooklyn','burlington','eighth','hillcrest','marlborough','tremont','tyler','brandon','cantegral','tate','waverly','lancaster','paulus','prescott','exline','forney','fairview','marsalis','viaduct','gaston','beckley','abrams','hawkins','preston','sixth','abramsparkway','ross','maple','peak','henderson','skillman','saner','bryanparkway','lemmon','throckmorton','columbia','bishop','state','corinth','bryan','matilda','cedarsprings','colorado','colonial','lindsley','myrtle','seventh','cole','second','beacon','edgefield','jeffersonblvd','mckinney','exposition','parry','haskell','bowen','forest'].includes(slug)?0:slug==='stone'?1:slug==='lane'?1:slug==='parkavenue'?1:slug==='martin'?1:6)
+assert.equal(surveys.length,slug==='griffin'?1:slug==='liveoak'?1:slug==='olive'?1:slug==='browder'?3:slug==='murphy'?2:slug==='kendall'?1:slug==='prather'?1:['brooklyn','burlington','eighth','hillcrest','marlborough','tremont','tyler','brandon','cantegral','tate','waverly','lancaster','paulus','prescott','exline','forney','fairview','marsalis','viaduct','gaston','beckley','abrams','hawkins','preston','sixth','abramsparkway','ross','maple','peak','henderson','skillman','saner','bryanparkway','lemmon','douglas','throckmorton','columbia','bishop','state','corinth','bryan','matilda','cedarsprings','colorado','colonial','lindsley','myrtle','seventh','cole','second','beacon','edgefield','jeffersonblvd','mckinney','exposition','parry','haskell','bowen','forest'].includes(slug)?0:slug==='stone'?1:slug==='lane'?1:slug==='parkavenue'?1:slug==='martin'?1:6)
 const segments=[],gaps=[],history=[]
 const distance=([x,y],[u,v])=>Math.hypot(x-u,y-v)
 const paulSource='1941 directory p. 1323 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1331/ . Compare 1944-45 p. 1436 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3209/ and 1955 p. 1609 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1603/'
@@ -2255,6 +2256,52 @@ if(slug==='lemmon'){
  for(const s of segments){
   s.width=40
   s.basis='Use the Howell approach as a temporary width. Later divided arms and zero-width median records do not establish old widths, walks or flow.'
+ }
+}
+
+function checkRoadSeam(id,first,last){
+ const r=city.city.find(p=>p.SEGMENT_ID===id)
+ const line=r.geometry.map(p=>feet(p).map(x=>+x.toFixed(3)))
+ assert.deepEqual(line[0],first,'Check the municipality boundary at '+id)
+ assert.deepEqual(line.at(-1),last,'Check the next street at '+id)
+}
+if(slug==='douglas'){
+ direction='Railway vicinity northeast to Cedar Springs and north to McFarlin'
+ checkSurveyNames(['DOUGLAS AVE'],['Douglas Avenue'])
+ const src='1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1239/ and 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1375/ . D35 route 25 and ordinance index pp.32,37,38,51,52,82.'
+ const note='Use the later pavement to locate both faces. Verify the railway start near 2219 against the Rock Island valuation plan. Do not infer one-way operation.'
+ pavementRun('Railway vicinity',[['Rosewood',46169],['Sylvester',46364],['Maple',46295,89205]],src,note)
+ checkVertex('maple','douglas',segments.at(-1).trace.at(-1))
+ checkPavementTransfer(89205,45732,390,400)
+ reach('fairmount','Maple to Fairmount',[proxy(89205).at(-1),proxy(45732)[0]],30,src,'Interpolate the directory crossing between OSM 9949415 and 9949425. The later tollway occupies the middle. Check the 2500 frontage against a pre-cut plat.',[])
+ pavementRun('Fairmount',[['Brown',45732],['Congress',45865],['Hartford',46093,89206,45924],['Dickason',46032,89207],['Cedar Springs',45992,45981,89208]],src,note)
+ checkVertex('cedarsprings','douglas',segments.at(-1).trace.at(-1))
+ reach('hall','Cedar Springs to Hall',[proxy(89208).at(-1),proxy(86464)[0],proxy(86464).at(-1)],30,src,'Project the original grid across Cedar Springs toward Hall. Reject the later Wycliff connector and offset 110938 and 45805. Verify against the assessment plat and D35.',[86464])
+ pavementRun('Hall',[['Rawlins',45528],['Lemmon',89209,45549],['Bowser',45589,89210,45605],['Holland',89211,45620],['Avondale',45562],['Gilbert',21529],['Newton',21474],['Wycliff',21502,89212],['Herschel',21510,89213],['Prescott',21489,89214],['Hawthorne',21435,89215],['Highland Park line',21321]],src,'Use D35 and later pavement. Verify the 1949 bend, median and curb positions with assessment plans before adopting the divided widths.')
+ checkSurveyCorner(45549,45589,[-3168.566,-13862.486],0)
+ checkVertex('lemmon','douglas',proxy(45549).at(-1))
+ checkVertex('prescott','douglas',proxy(89214).at(-1))
+ const rows=[['Westway',111080],['Armstrong',110447,110846],['Bordeaux',110778,110569],['Arcady',110346],['Lorraine',109976],['Belclaire',109770],['Versailles',109673],['Beverly',109338],['Fairfax',109471],['Edmondson',109280],['Livingston',109090],['Southern',147601,147602],['Mockingbird',108365],['Potomac',108045],['San Carlos',428016,428017],['Normandy',107410],['Shenandoah',107672],['Stanhope',107509],['Windsor',107299],['Larchmont',107008,105574],['McFarlin',106829,106940]]
+ let start='Highland Park line'
+ for(const [end,...ids] of rows){
+  let path=[]
+  for(const id of ids){
+   const line=city.city.find(r=>r.SEGMENT_ID===id).geometry.map(p=>feet(p).map(x=>+x.toFixed(3)))
+   const last=path.at(-1)||segments.at(-1).trace.at(-1)
+   assert.deepEqual(line[0],last)
+   path.push(...line.slice(path.length?1:0))
+  }
+  reach(end.toLowerCase(),start+' to '+end,path,30,src,'Dallas roads '+ids.join(', ')+'. Use bus 25 through the Park Cities and verify both faces on plats. Stop at McFarlin 302699. The 1955 list jumps from Larchmont to 8014 and cannot date northern continuity.',[])
+  start=end
+ }
+ checkRoadSeam(111080,proxy(21321).at(-1),segments[22].trace.at(-1))
+ checkRoadSeam(428017,segments[36].trace.find(p=>Math.abs(p[1]+21985)<2),segments[36].trace.at(-1))
+ checkContinuousSpan('Railway vicinity','McFarlin',43)
+ checkNarrowReadings([])
+ checkTargetYear([])
+ for(const s of segments){
+  s.width=30
+  s.basis='Carry the 30 ft Oak Lawn reading provisionally. No Dallas pavement widths in the Park Cities. Walks, grade and flow unknown.'
  }
 }
 

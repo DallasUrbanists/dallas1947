@@ -1,0 +1,2715 @@
+{
+  "review": [],
+  "unmatched": {
+    "pavement": [
+      19020,
+      18545,
+      19096,
+      19173,
+      18609,
+      88219,
+      19207,
+      18617,
+      88218,
+      19325,
+      23997,
+      19131,
+      24333,
+      19264,
+      24090,
+      19727,
+      19381,
+      19741,
+      88216,
+      88217,
+      19728,
+      19631,
+      88215,
+      19992,
+      19928,
+      28170,
+      19465,
+      20002,
+      87606,
+      82600,
+      28335,
+      19383,
+      87967,
+      19971,
+      19942,
+      87966,
+      19815,
+      19859,
+      45805,
+      110938,
+      58084
+    ],
+    "ways": [
+      1205686373,
+      1205686375,
+      444604775,
+      1569571356,
+      1156125685,
+      427316852,
+      627947307,
+      1323159373,
+      505611133,
+      1413073898,
+      1441849930,
+      1441849929,
+      942779039,
+      9949422,
+      9949417,
+      827985360,
+      827985362,
+      1413083715,
+      1413073897,
+      122860229,
+      122860232,
+      1156125684,
+      444157213,
+      9949452,
+      942779040,
+      942779041,
+      1413083714,
+      427316854
+    ],
+    "cbd": []
+  },
+  "target": "1947-03-02",
+  "status": "in-progress",
+  "direction": "Railway vicinity northeast to Cedar Springs and north to McFarlin",
+  "units": "Atlas feet for traces. Grid offsets in metres. Grid profiles are provisional.",
+  "history": [
+    {
+      "id": "douglas-rosewood",
+      "sheets": "1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1239/ and 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1375/ . D35 route 25 and ordinance index pp.32,37,38,51,52,82.",
+      "note": "Use the later pavement to locate both faces. Verify the railway start near 2219 against the Rock Island valuation plan. Do not infer one-way operation.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "douglas-sylvester",
+      "sheets": "1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1239/ and 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1375/ . D35 route 25 and ordinance index pp.32,37,38,51,52,82.",
+      "note": "Use the later pavement to locate both faces. Verify the railway start near 2219 against the Rock Island valuation plan. Do not infer one-way operation.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "douglas-maple",
+      "sheets": "1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1239/ and 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1375/ . D35 route 25 and ordinance index pp.32,37,38,51,52,82.",
+      "note": "Use the later pavement to locate both faces. Verify the railway start near 2219 against the Rock Island valuation plan. Do not infer one-way operation.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "douglas-fairmount",
+      "sheets": "1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1239/ and 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1375/ . D35 route 25 and ordinance index pp.32,37,38,51,52,82.",
+      "note": "Interpolate the directory crossing between OSM 9949415 and 9949425. The later tollway occupies the middle. Check the 2500 frontage against a pre-cut plat.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "douglas-brown",
+      "sheets": "1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1239/ and 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1375/ . D35 route 25 and ordinance index pp.32,37,38,51,52,82.",
+      "note": "Use the later pavement to locate both faces. Verify the railway start near 2219 against the Rock Island valuation plan. Do not infer one-way operation.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "douglas-congress",
+      "sheets": "1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1239/ and 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1375/ . D35 route 25 and ordinance index pp.32,37,38,51,52,82.",
+      "note": "Use the later pavement to locate both faces. Verify the railway start near 2219 against the Rock Island valuation plan. Do not infer one-way operation.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "douglas-hartford",
+      "sheets": "1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1239/ and 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1375/ . D35 route 25 and ordinance index pp.32,37,38,51,52,82.",
+      "note": "Use the later pavement to locate both faces. Verify the railway start near 2219 against the Rock Island valuation plan. Do not infer one-way operation.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "douglas-dickason",
+      "sheets": "1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1239/ and 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1375/ . D35 route 25 and ordinance index pp.32,37,38,51,52,82.",
+      "note": "Use the later pavement to locate both faces. Verify the railway start near 2219 against the Rock Island valuation plan. Do not infer one-way operation.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "douglas-cedar-springs",
+      "sheets": "1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1239/ and 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1375/ . D35 route 25 and ordinance index pp.32,37,38,51,52,82.",
+      "note": "Use the later pavement to locate both faces. Verify the railway start near 2219 against the Rock Island valuation plan. Do not infer one-way operation.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "douglas-hall",
+      "sheets": "1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1239/ and 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1375/ . D35 route 25 and ordinance index pp.32,37,38,51,52,82.",
+      "note": "Project the original grid across Cedar Springs toward Hall. Reject the later Wycliff connector and offset 110938 and 45805. Verify against the assessment plat and D35.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "douglas-rawlins",
+      "sheets": "1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1239/ and 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1375/ . D35 route 25 and ordinance index pp.32,37,38,51,52,82.",
+      "note": "Use D35 and later pavement. Verify the 1949 bend, median and curb positions with assessment plans before adopting the divided widths.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "douglas-lemmon",
+      "sheets": "1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1239/ and 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1375/ . D35 route 25 and ordinance index pp.32,37,38,51,52,82.",
+      "note": "Use D35 and later pavement. Verify the 1949 bend, median and curb positions with assessment plans before adopting the divided widths.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "douglas-bowser",
+      "sheets": "1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1239/ and 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1375/ . D35 route 25 and ordinance index pp.32,37,38,51,52,82.",
+      "note": "Use D35 and later pavement. Verify the 1949 bend, median and curb positions with assessment plans before adopting the divided widths.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "douglas-holland",
+      "sheets": "1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1239/ and 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1375/ . D35 route 25 and ordinance index pp.32,37,38,51,52,82.",
+      "note": "Use D35 and later pavement. Verify the 1949 bend, median and curb positions with assessment plans before adopting the divided widths.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "douglas-avondale",
+      "sheets": "1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1239/ and 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1375/ . D35 route 25 and ordinance index pp.32,37,38,51,52,82.",
+      "note": "Use D35 and later pavement. Verify the 1949 bend, median and curb positions with assessment plans before adopting the divided widths.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "douglas-gilbert",
+      "sheets": "1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1239/ and 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1375/ . D35 route 25 and ordinance index pp.32,37,38,51,52,82.",
+      "note": "Use D35 and later pavement. Verify the 1949 bend, median and curb positions with assessment plans before adopting the divided widths.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "douglas-newton",
+      "sheets": "1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1239/ and 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1375/ . D35 route 25 and ordinance index pp.32,37,38,51,52,82.",
+      "note": "Use D35 and later pavement. Verify the 1949 bend, median and curb positions with assessment plans before adopting the divided widths.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "douglas-wycliff",
+      "sheets": "1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1239/ and 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1375/ . D35 route 25 and ordinance index pp.32,37,38,51,52,82.",
+      "note": "Use D35 and later pavement. Verify the 1949 bend, median and curb positions with assessment plans before adopting the divided widths.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "douglas-herschel",
+      "sheets": "1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1239/ and 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1375/ . D35 route 25 and ordinance index pp.32,37,38,51,52,82.",
+      "note": "Use D35 and later pavement. Verify the 1949 bend, median and curb positions with assessment plans before adopting the divided widths.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "douglas-prescott",
+      "sheets": "1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1239/ and 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1375/ . D35 route 25 and ordinance index pp.32,37,38,51,52,82.",
+      "note": "Use D35 and later pavement. Verify the 1949 bend, median and curb positions with assessment plans before adopting the divided widths.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "douglas-hawthorne",
+      "sheets": "1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1239/ and 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1375/ . D35 route 25 and ordinance index pp.32,37,38,51,52,82.",
+      "note": "Use D35 and later pavement. Verify the 1949 bend, median and curb positions with assessment plans before adopting the divided widths.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "douglas-highland-park-line",
+      "sheets": "1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1239/ and 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1375/ . D35 route 25 and ordinance index pp.32,37,38,51,52,82.",
+      "note": "Use D35 and later pavement. Verify the 1949 bend, median and curb positions with assessment plans before adopting the divided widths.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "douglas-westway",
+      "sheets": "1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1239/ and 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1375/ . D35 route 25 and ordinance index pp.32,37,38,51,52,82.",
+      "note": "Dallas roads 111080. Use bus 25 through the Park Cities and verify both faces on plats. Stop at McFarlin 302699. The 1955 list jumps from Larchmont to 8014 and cannot date northern continuity.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "douglas-armstrong",
+      "sheets": "1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1239/ and 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1375/ . D35 route 25 and ordinance index pp.32,37,38,51,52,82.",
+      "note": "Dallas roads 110447, 110846. Use bus 25 through the Park Cities and verify both faces on plats. Stop at McFarlin 302699. The 1955 list jumps from Larchmont to 8014 and cannot date northern continuity.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "douglas-bordeaux",
+      "sheets": "1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1239/ and 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1375/ . D35 route 25 and ordinance index pp.32,37,38,51,52,82.",
+      "note": "Dallas roads 110778, 110569. Use bus 25 through the Park Cities and verify both faces on plats. Stop at McFarlin 302699. The 1955 list jumps from Larchmont to 8014 and cannot date northern continuity.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "douglas-arcady",
+      "sheets": "1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1239/ and 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1375/ . D35 route 25 and ordinance index pp.32,37,38,51,52,82.",
+      "note": "Dallas roads 110346. Use bus 25 through the Park Cities and verify both faces on plats. Stop at McFarlin 302699. The 1955 list jumps from Larchmont to 8014 and cannot date northern continuity.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "douglas-lorraine",
+      "sheets": "1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1239/ and 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1375/ . D35 route 25 and ordinance index pp.32,37,38,51,52,82.",
+      "note": "Dallas roads 109976. Use bus 25 through the Park Cities and verify both faces on plats. Stop at McFarlin 302699. The 1955 list jumps from Larchmont to 8014 and cannot date northern continuity.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "douglas-belclaire",
+      "sheets": "1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1239/ and 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1375/ . D35 route 25 and ordinance index pp.32,37,38,51,52,82.",
+      "note": "Dallas roads 109770. Use bus 25 through the Park Cities and verify both faces on plats. Stop at McFarlin 302699. The 1955 list jumps from Larchmont to 8014 and cannot date northern continuity.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "douglas-versailles",
+      "sheets": "1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1239/ and 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1375/ . D35 route 25 and ordinance index pp.32,37,38,51,52,82.",
+      "note": "Dallas roads 109673. Use bus 25 through the Park Cities and verify both faces on plats. Stop at McFarlin 302699. The 1955 list jumps from Larchmont to 8014 and cannot date northern continuity.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "douglas-beverly",
+      "sheets": "1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1239/ and 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1375/ . D35 route 25 and ordinance index pp.32,37,38,51,52,82.",
+      "note": "Dallas roads 109338. Use bus 25 through the Park Cities and verify both faces on plats. Stop at McFarlin 302699. The 1955 list jumps from Larchmont to 8014 and cannot date northern continuity.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "douglas-fairfax",
+      "sheets": "1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1239/ and 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1375/ . D35 route 25 and ordinance index pp.32,37,38,51,52,82.",
+      "note": "Dallas roads 109471. Use bus 25 through the Park Cities and verify both faces on plats. Stop at McFarlin 302699. The 1955 list jumps from Larchmont to 8014 and cannot date northern continuity.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "douglas-edmondson",
+      "sheets": "1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1239/ and 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1375/ . D35 route 25 and ordinance index pp.32,37,38,51,52,82.",
+      "note": "Dallas roads 109280. Use bus 25 through the Park Cities and verify both faces on plats. Stop at McFarlin 302699. The 1955 list jumps from Larchmont to 8014 and cannot date northern continuity.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "douglas-livingston",
+      "sheets": "1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1239/ and 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1375/ . D35 route 25 and ordinance index pp.32,37,38,51,52,82.",
+      "note": "Dallas roads 109090. Use bus 25 through the Park Cities and verify both faces on plats. Stop at McFarlin 302699. The 1955 list jumps from Larchmont to 8014 and cannot date northern continuity.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "douglas-southern",
+      "sheets": "1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1239/ and 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1375/ . D35 route 25 and ordinance index pp.32,37,38,51,52,82.",
+      "note": "Dallas roads 147601, 147602. Use bus 25 through the Park Cities and verify both faces on plats. Stop at McFarlin 302699. The 1955 list jumps from Larchmont to 8014 and cannot date northern continuity.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "douglas-mockingbird",
+      "sheets": "1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1239/ and 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1375/ . D35 route 25 and ordinance index pp.32,37,38,51,52,82.",
+      "note": "Dallas roads 108365. Use bus 25 through the Park Cities and verify both faces on plats. Stop at McFarlin 302699. The 1955 list jumps from Larchmont to 8014 and cannot date northern continuity.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "douglas-potomac",
+      "sheets": "1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1239/ and 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1375/ . D35 route 25 and ordinance index pp.32,37,38,51,52,82.",
+      "note": "Dallas roads 108045. Use bus 25 through the Park Cities and verify both faces on plats. Stop at McFarlin 302699. The 1955 list jumps from Larchmont to 8014 and cannot date northern continuity.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "douglas-san carlos",
+      "sheets": "1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1239/ and 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1375/ . D35 route 25 and ordinance index pp.32,37,38,51,52,82.",
+      "note": "Dallas roads 428016, 428017. Use bus 25 through the Park Cities and verify both faces on plats. Stop at McFarlin 302699. The 1955 list jumps from Larchmont to 8014 and cannot date northern continuity.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "douglas-normandy",
+      "sheets": "1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1239/ and 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1375/ . D35 route 25 and ordinance index pp.32,37,38,51,52,82.",
+      "note": "Dallas roads 107410. Use bus 25 through the Park Cities and verify both faces on plats. Stop at McFarlin 302699. The 1955 list jumps from Larchmont to 8014 and cannot date northern continuity.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "douglas-shenandoah",
+      "sheets": "1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1239/ and 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1375/ . D35 route 25 and ordinance index pp.32,37,38,51,52,82.",
+      "note": "Dallas roads 107672. Use bus 25 through the Park Cities and verify both faces on plats. Stop at McFarlin 302699. The 1955 list jumps from Larchmont to 8014 and cannot date northern continuity.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "douglas-stanhope",
+      "sheets": "1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1239/ and 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1375/ . D35 route 25 and ordinance index pp.32,37,38,51,52,82.",
+      "note": "Dallas roads 107509. Use bus 25 through the Park Cities and verify both faces on plats. Stop at McFarlin 302699. The 1955 list jumps from Larchmont to 8014 and cannot date northern continuity.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "douglas-windsor",
+      "sheets": "1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1239/ and 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1375/ . D35 route 25 and ordinance index pp.32,37,38,51,52,82.",
+      "note": "Dallas roads 107299. Use bus 25 through the Park Cities and verify both faces on plats. Stop at McFarlin 302699. The 1955 list jumps from Larchmont to 8014 and cannot date northern continuity.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "douglas-larchmont",
+      "sheets": "1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1239/ and 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1375/ . D35 route 25 and ordinance index pp.32,37,38,51,52,82.",
+      "note": "Dallas roads 107008, 105574. Use bus 25 through the Park Cities and verify both faces on plats. Stop at McFarlin 302699. The 1955 list jumps from Larchmont to 8014 and cannot date northern continuity.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "douglas-mcfarlin",
+      "sheets": "1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1239/ and 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1375/ . D35 route 25 and ordinance index pp.32,37,38,51,52,82.",
+      "note": "Dallas roads 106829, 106940. Use bus 25 through the Park Cities and verify both faces on plats. Stop at McFarlin 302699. The 1955 list jumps from Larchmont to 8014 and cannot date northern continuity.",
+      "measured1947WidthFt": null
+    }
+  ],
+  "segments": [
+    {
+      "id": "douglas-rosewood",
+      "from": "douglas-rosewood-start",
+      "to": "douglas-rosewood-end",
+      "trace": [
+        [
+          -6975.247,
+          -9898.324
+        ],
+        [
+          -6785.482,
+          -10087.643
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "Carry the 30 ft Oak Lawn reading provisionally. No Dallas pavement widths in the Park Cities. Walks, grade and flow unknown.",
+      "stationFt": [
+        0,
+        268.05
+      ],
+      "section": {
+        "block": "Railway vicinity to Rosewood",
+        "provisionalFt": 30,
+        "readings": [
+          {
+            "id": 46169,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 9949415,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          46169
+        ],
+        "ways": [
+          9949415
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "douglas-sylvester",
+      "from": "douglas-sylvester-start",
+      "to": "douglas-sylvester-end",
+      "trace": [
+        [
+          -6785.482,
+          -10087.643
+        ],
+        [
+          -6417.385,
+          -10459.404
+        ],
+        [
+          -6291.919,
+          -10587.084
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "Carry the 30 ft Oak Lawn reading provisionally. No Dallas pavement widths in the Park Cities. Walks, grade and flow unknown.",
+      "stationFt": [
+        268.05,
+        970.23
+      ],
+      "section": {
+        "block": "Rosewood to Sylvester",
+        "provisionalFt": 30,
+        "readings": [
+          {
+            "id": 46364,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 9949415,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          46364
+        ],
+        "ways": [
+          9949415
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "douglas-maple",
+      "from": "douglas-maple-start",
+      "to": "douglas-maple-end",
+      "trace": [
+        [
+          -6291.919,
+          -10587.084
+        ],
+        [
+          -5917.767,
+          -10963.72
+        ],
+        [
+          -5784.126,
+          -11097.623
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "Carry the 30 ft Oak Lawn reading provisionally. No Dallas pavement widths in the Park Cities. Walks, grade and flow unknown.",
+      "stationFt": [
+        970.23,
+        1690.3
+      ],
+      "section": {
+        "block": "Sylvester to Maple",
+        "provisionalFt": 30,
+        "readings": [
+          {
+            "id": 46295,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 89205,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 9949415,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          46295,
+          89205
+        ],
+        "ways": [
+          9949415
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "douglas-fairmount",
+      "from": "douglas-fairmount-start",
+      "to": "douglas-fairmount-end",
+      "trace": [
+        [
+          -5784.126,
+          -11097.623
+        ],
+        [
+          -5515.768,
+          -11386.313
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "Carry the 30 ft Oak Lawn reading provisionally. No Dallas pavement widths in the Park Cities. Walks, grade and flow unknown.",
+      "stationFt": [
+        1690.3,
+        2084.45
+      ],
+      "section": {
+        "block": "Maple to Fairmount",
+        "provisionalFt": 30,
+        "readings": [],
+        "access": []
+      },
+      "comparison": {
+        "pavement": [],
+        "ways": [],
+        "cbd": []
+      }
+    },
+    {
+      "id": "douglas-brown",
+      "from": "douglas-brown-start",
+      "to": "douglas-brown-end",
+      "trace": [
+        [
+          -5515.768,
+          -11386.313
+        ],
+        [
+          -5505.042,
+          -11406.762
+        ],
+        [
+          -5487.245,
+          -11424.592
+        ],
+        [
+          -5188.182,
+          -11711.062
+        ],
+        [
+          -5171.984,
+          -11730.202
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "Carry the 30 ft Oak Lawn reading provisionally. No Dallas pavement widths in the Park Cities. Walks, grade and flow unknown.",
+      "stationFt": [
+        2084.45,
+        2571.94
+      ],
+      "section": {
+        "block": "Fairmount to Brown",
+        "provisionalFt": 30,
+        "readings": [
+          {
+            "id": 45732,
+            "year": 2025,
+            "widthFt": 26
+          }
+        ],
+        "access": [
+          {
+            "id": 9949425,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          45732
+        ],
+        "ways": [
+          9949425
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "douglas-congress",
+      "from": "douglas-congress-start",
+      "to": "douglas-congress-end",
+      "trace": [
+        [
+          -5171.984,
+          -11730.202
+        ],
+        [
+          -5150.376,
+          -11753.453
+        ],
+        [
+          -4921.146,
+          -11971.735
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "Carry the 30 ft Oak Lawn reading provisionally. No Dallas pavement widths in the Park Cities. Walks, grade and flow unknown.",
+      "stationFt": [
+        2571.94,
+        2920.22
+      ],
+      "section": {
+        "block": "Brown to Congress",
+        "provisionalFt": 30,
+        "readings": [
+          {
+            "id": 45865,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 9949425,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          45865
+        ],
+        "ways": [
+          9949425
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "douglas-hartford",
+      "from": "douglas-hartford-start",
+      "to": "douglas-hartford-end",
+      "trace": [
+        [
+          -4921.146,
+          -11971.735
+        ],
+        [
+          -4843.106,
+          -12046.837
+        ],
+        [
+          -4784.185,
+          -12102.945
+        ],
+        [
+          -4657.121,
+          -12223.893
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "Carry the 30 ft Oak Lawn reading provisionally. No Dallas pavement widths in the Park Cities. Walks, grade and flow unknown.",
+      "stationFt": [
+        2920.22,
+        3285.31
+      ],
+      "section": {
+        "block": "Congress to Hartford",
+        "provisionalFt": 30,
+        "readings": [
+          {
+            "id": 46093,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 89206,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 45924,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 9949425,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          46093,
+          89206,
+          45924
+        ],
+        "ways": [
+          9949425
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "douglas-dickason",
+      "from": "douglas-dickason-start",
+      "to": "douglas-dickason-end",
+      "trace": [
+        [
+          -4657.121,
+          -12223.893
+        ],
+        [
+          -4585.721,
+          -12291.791
+        ],
+        [
+          -4522.189,
+          -12352.192
+        ],
+        [
+          -4519.085,
+          -12355.139
+        ],
+        [
+          -4473.565,
+          -12398.403
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "Carry the 30 ft Oak Lawn reading provisionally. No Dallas pavement widths in the Park Cities. Walks, grade and flow unknown.",
+      "stationFt": [
+        3285.31,
+        3538.58
+      ],
+      "section": {
+        "block": "Hartford to Dickason",
+        "provisionalFt": 30,
+        "readings": [
+          {
+            "id": 46032,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 89207,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 9949425,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          46032,
+          89207
+        ],
+        "ways": [
+          9949425
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "douglas-cedar-springs",
+      "from": "douglas-cedar-springs-start",
+      "to": "douglas-cedar-springs-end",
+      "trace": [
+        [
+          -4473.565,
+          -12398.403
+        ],
+        [
+          -4420.268,
+          -12450.254
+        ],
+        [
+          -4392.052,
+          -12477.689
+        ],
+        [
+          -4262.929,
+          -12601.294
+        ],
+        [
+          -4129.165,
+          -12729.374
+        ],
+        [
+          -4126.737,
+          -12730.866
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "Carry the 30 ft Oak Lawn reading provisionally. No Dallas pavement widths in the Park Cities. Walks, grade and flow unknown.",
+      "stationFt": [
+        3538.58,
+        4019.09
+      ],
+      "section": {
+        "block": "Dickason to Cedar Springs",
+        "provisionalFt": 30,
+        "readings": [
+          {
+            "id": 45992,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 45981,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 89208,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 9949425,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          45992,
+          45981,
+          89208
+        ],
+        "ways": [
+          9949425
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "douglas-hall",
+      "from": "douglas-hall-start",
+      "to": "douglas-hall-end",
+      "trace": [
+        [
+          -4126.737,
+          -12730.866
+        ],
+        [
+          -4010.093,
+          -13043.826
+        ],
+        [
+          -3817.93,
+          -13228.67
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "Carry the 30 ft Oak Lawn reading provisionally. No Dallas pavement widths in the Park Cities. Walks, grade and flow unknown.",
+      "stationFt": [
+        4019.09,
+        4619.71
+      ],
+      "section": {
+        "block": "Cedar Springs to Hall",
+        "provisionalFt": 30,
+        "readings": [
+          {
+            "id": 86464,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 427316853,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          86464
+        ],
+        "ways": [
+          427316853
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "douglas-rawlins",
+      "from": "douglas-rawlins-start",
+      "to": "douglas-rawlins-end",
+      "trace": [
+        [
+          -3817.93,
+          -13228.67
+        ],
+        [
+          -3487.547,
+          -13549.999
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "Carry the 30 ft Oak Lawn reading provisionally. No Dallas pavement widths in the Park Cities. Walks, grade and flow unknown.",
+      "stationFt": [
+        4619.71,
+        5080.59
+      ],
+      "section": {
+        "block": "Hall to Rawlins",
+        "provisionalFt": 30,
+        "readings": [
+          {
+            "id": 45528,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 427316853,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          45528
+        ],
+        "ways": [
+          427316853
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "douglas-lemmon",
+      "from": "douglas-lemmon-start",
+      "to": "douglas-lemmon-end",
+      "trace": [
+        [
+          -3487.547,
+          -13549.999
+        ],
+        [
+          -3330.3,
+          -13704.059
+        ],
+        [
+          -3168.566,
+          -13862.486
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "Carry the 30 ft Oak Lawn reading provisionally. No Dallas pavement widths in the Park Cities. Walks, grade and flow unknown.",
+      "stationFt": [
+        5080.59,
+        5527.13
+      ],
+      "section": {
+        "block": "Rawlins to Lemmon",
+        "provisionalFt": 30,
+        "readings": [
+          {
+            "id": 89209,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 45549,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 560693751,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          89209,
+          45549
+        ],
+        "ways": [
+          560693751
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "douglas-bowser",
+      "from": "douglas-bowser-start",
+      "to": "douglas-bowser-end",
+      "trace": [
+        [
+          -3168.566,
+          -13862.486
+        ],
+        [
+          -3138.26,
+          -13895.197
+        ],
+        [
+          -3006.156,
+          -14025.934
+        ],
+        [
+          -2861.696,
+          -14168.605
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "Carry the 30 ft Oak Lawn reading provisionally. No Dallas pavement widths in the Park Cities. Walks, grade and flow unknown.",
+      "stationFt": [
+        5527.13,
+        5960.61
+      ],
+      "section": {
+        "block": "Lemmon to Bowser",
+        "provisionalFt": 30,
+        "readings": [
+          {
+            "id": 45589,
+            "year": 2009,
+            "widthFt": null
+          },
+          {
+            "id": 89210,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 45605,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 199133539,
+            "type": "secondary"
+          },
+          {
+            "id": 560693749,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          45589,
+          89210,
+          45605
+        ],
+        "ways": [
+          199133539,
+          560693749
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "douglas-holland",
+      "from": "douglas-holland-start",
+      "to": "douglas-holland-end",
+      "trace": [
+        [
+          -2861.696,
+          -14168.605
+        ],
+        [
+          -2716.406,
+          -14310.367
+        ],
+        [
+          -2577.324,
+          -14446.416
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "Carry the 30 ft Oak Lawn reading provisionally. No Dallas pavement widths in the Park Cities. Walks, grade and flow unknown.",
+      "stationFt": [
+        5960.61,
+        6358.16
+      ],
+      "section": {
+        "block": "Bowser to Holland",
+        "provisionalFt": 30,
+        "readings": [
+          {
+            "id": 89211,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 45620,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 1039317365,
+            "type": "secondary"
+          },
+          {
+            "id": 753416931,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          89211,
+          45620
+        ],
+        "ways": [
+          1039317365,
+          753416931
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "douglas-avondale",
+      "from": "douglas-avondale-start",
+      "to": "douglas-avondale-end",
+      "trace": [
+        [
+          -2577.324,
+          -14446.416
+        ],
+        [
+          -2520.493,
+          -14495.247
+        ],
+        [
+          -2499.93,
+          -14511.694
+        ],
+        [
+          -2485.054,
+          -14522.646
+        ],
+        [
+          -2468.088,
+          -14533.562
+        ],
+        [
+          -2452.535,
+          -14543.131
+        ],
+        [
+          -2427.362,
+          -14557.322
+        ],
+        [
+          -2411.748,
+          -14565.072
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "Carry the 30 ft Oak Lawn reading provisionally. No Dallas pavement widths in the Park Cities. Walks, grade and flow unknown.",
+      "stationFt": [
+        6358.16,
+        6562.66
+      ],
+      "section": {
+        "block": "Holland to Avondale",
+        "provisionalFt": 30,
+        "readings": [
+          {
+            "id": 45562,
+            "year": 2025,
+            "widthFt": 44
+          }
+        ],
+        "access": [
+          {
+            "id": 91242473,
+            "type": "residential"
+          },
+          {
+            "id": 1039317364,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          45562
+        ],
+        "ways": [
+          91242473,
+          1039317364
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "douglas-gilbert",
+      "from": "douglas-gilbert-start",
+      "to": "douglas-gilbert-end",
+      "trace": [
+        [
+          -2411.748,
+          -14565.072
+        ],
+        [
+          -2411.625,
+          -14575.952
+        ],
+        [
+          -2408.951,
+          -14582.502
+        ],
+        [
+          -2288.312,
+          -14721.243
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "Carry the 30 ft Oak Lawn reading provisionally. No Dallas pavement widths in the Park Cities. Walks, grade and flow unknown.",
+      "stationFt": [
+        6562.66,
+        6764.47
+      ],
+      "section": {
+        "block": "Avondale to Gilbert",
+        "provisionalFt": 30,
+        "readings": [
+          {
+            "id": 21529,
+            "year": 2025,
+            "widthFt": 22
+          }
+        ],
+        "access": [
+          {
+            "id": 91242473,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          21529
+        ],
+        "ways": [
+          91242473
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "douglas-newton",
+      "from": "douglas-newton-start",
+      "to": "douglas-newton-end",
+      "trace": [
+        [
+          -2288.312,
+          -14721.243
+        ],
+        [
+          -2259.85,
+          -14753.009
+        ],
+        [
+          -2242.638,
+          -14775.969
+        ],
+        [
+          -2227.177,
+          -14797.182
+        ],
+        [
+          -2220.569,
+          -14812.755
+        ],
+        [
+          -2219.309,
+          -14834.66
+        ],
+        [
+          -2217.034,
+          -14919.077
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "Carry the 30 ft Oak Lawn reading provisionally. No Dallas pavement widths in the Park Cities. Walks, grade and flow unknown.",
+      "stationFt": [
+        6764.47,
+        6985.37
+      ],
+      "section": {
+        "block": "Gilbert to Newton",
+        "provisionalFt": 30,
+        "readings": [
+          {
+            "id": 21474,
+            "year": 2025,
+            "widthFt": 22
+          }
+        ],
+        "access": [
+          {
+            "id": 176242918,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          21474
+        ],
+        "ways": [
+          176242918
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "douglas-wycliff",
+      "from": "douglas-wycliff-start",
+      "to": "douglas-wycliff-end",
+      "trace": [
+        [
+          -2217.034,
+          -14919.077
+        ],
+        [
+          -2216.297,
+          -15145.037
+        ],
+        [
+          -2215.682,
+          -15322.785
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "Carry the 30 ft Oak Lawn reading provisionally. No Dallas pavement widths in the Park Cities. Walks, grade and flow unknown.",
+      "stationFt": [
+        6985.37,
+        7389.08
+      ],
+      "section": {
+        "block": "Newton to Wycliff",
+        "provisionalFt": 30,
+        "readings": [
+          {
+            "id": 21502,
+            "year": 2025,
+            "widthFt": 22
+          },
+          {
+            "id": 89212,
+            "year": 2025,
+            "widthFt": 22
+          }
+        ],
+        "access": [
+          {
+            "id": 1554056612,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          21502,
+          89212
+        ],
+        "ways": [
+          1554056612
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "douglas-herschel",
+      "from": "douglas-herschel-start",
+      "to": "douglas-herschel-end",
+      "trace": [
+        [
+          -2215.682,
+          -15322.785
+        ],
+        [
+          -2215.252,
+          -15508.137
+        ],
+        [
+          -2214.852,
+          -15683.484
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "Carry the 30 ft Oak Lawn reading provisionally. No Dallas pavement widths in the Park Cities. Walks, grade and flow unknown.",
+      "stationFt": [
+        7389.08,
+        7749.78
+      ],
+      "section": {
+        "block": "Wycliff to Herschel",
+        "provisionalFt": 30,
+        "readings": [
+          {
+            "id": 21510,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 89213,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 444604773,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          21510,
+          89213
+        ],
+        "ways": [
+          444604773
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "douglas-prescott",
+      "from": "douglas-prescott-start",
+      "to": "douglas-prescott-end",
+      "trace": [
+        [
+          -2214.852,
+          -15683.484
+        ],
+        [
+          -2214.514,
+          -15865.744
+        ],
+        [
+          -2213.746,
+          -16046.184
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "Carry the 30 ft Oak Lawn reading provisionally. No Dallas pavement widths in the Park Cities. Walks, grade and flow unknown.",
+      "stationFt": [
+        7749.78,
+        8112.49
+      ],
+      "section": {
+        "block": "Herschel to Prescott",
+        "provisionalFt": 30,
+        "readings": [
+          {
+            "id": 21489,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 89214,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 444604773,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          21489,
+          89214
+        ],
+        "ways": [
+          444604773
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "douglas-hawthorne",
+      "from": "douglas-hawthorne-start",
+      "to": "douglas-hawthorne-end",
+      "trace": [
+        [
+          -2213.746,
+          -16046.184
+        ],
+        [
+          -2214.668,
+          -16227.353
+        ],
+        [
+          -2215.375,
+          -16409.503
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "Carry the 30 ft Oak Lawn reading provisionally. No Dallas pavement widths in the Park Cities. Walks, grade and flow unknown.",
+      "stationFt": [
+        8112.49,
+        8475.81
+      ],
+      "section": {
+        "block": "Prescott to Hawthorne",
+        "provisionalFt": 30,
+        "readings": [
+          {
+            "id": 21435,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 89215,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 444604773,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          21435,
+          89215
+        ],
+        "ways": [
+          444604773
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "douglas-highland-park-line",
+      "from": "douglas-highland-park-line-start",
+      "to": "douglas-highland-park-line-end",
+      "trace": [
+        [
+          -2215.375,
+          -16409.503
+        ],
+        [
+          -2209.32,
+          -16585.104
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "Carry the 30 ft Oak Lawn reading provisionally. No Dallas pavement widths in the Park Cities. Walks, grade and flow unknown.",
+      "stationFt": [
+        8475.81,
+        8651.51
+      ],
+      "section": {
+        "block": "Hawthorne to Highland Park line",
+        "provisionalFt": 30,
+        "readings": [
+          {
+            "id": 21321,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 444604773,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          21321
+        ],
+        "ways": [
+          444604773
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "douglas-westway",
+      "from": "douglas-westway-start",
+      "to": "douglas-westway-end",
+      "trace": [
+        [
+          -2209.32,
+          -16585.104
+        ],
+        [
+          -2212.639,
+          -16792.944
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "Carry the 30 ft Oak Lawn reading provisionally. No Dallas pavement widths in the Park Cities. Walks, grade and flow unknown.",
+      "stationFt": [
+        8651.51,
+        8859.38
+      ],
+      "section": {
+        "block": "Highland Park line to Westway",
+        "provisionalFt": 30,
+        "readings": [],
+        "access": [
+          {
+            "id": 1355732443,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [],
+        "ways": [
+          1355732443
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "douglas-armstrong",
+      "from": "douglas-armstrong-start",
+      "to": "douglas-armstrong-end",
+      "trace": [
+        [
+          -2212.639,
+          -16792.944
+        ],
+        [
+          -2209.473,
+          -17211.789
+        ],
+        [
+          -2210.149,
+          -17308.14
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "Carry the 30 ft Oak Lawn reading provisionally. No Dallas pavement widths in the Park Cities. Walks, grade and flow unknown.",
+      "stationFt": [
+        8859.38,
+        9374.59
+      ],
+      "section": {
+        "block": "Westway to Armstrong",
+        "provisionalFt": 30,
+        "readings": [],
+        "access": [
+          {
+            "id": 444604774,
+            "type": "tertiary"
+          },
+          {
+            "id": 1355732443,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [],
+        "ways": [
+          444604774,
+          1355732443
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "douglas-bordeaux",
+      "from": "douglas-bordeaux-start",
+      "to": "douglas-bordeaux-end",
+      "trace": [
+        [
+          -2210.149,
+          -17308.14
+        ],
+        [
+          -2209.719,
+          -17658.469
+        ],
+        [
+          -2212.086,
+          -17936.644
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "Carry the 30 ft Oak Lawn reading provisionally. No Dallas pavement widths in the Park Cities. Walks, grade and flow unknown.",
+      "stationFt": [
+        9374.59,
+        10003.11
+      ],
+      "section": {
+        "block": "Armstrong to Bordeaux",
+        "provisionalFt": 30,
+        "readings": [],
+        "access": [
+          {
+            "id": 91242644,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [],
+        "ways": [
+          91242644
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "douglas-arcady",
+      "from": "douglas-arcady-start",
+      "to": "douglas-arcady-end",
+      "trace": [
+        [
+          -2212.086,
+          -17936.644
+        ],
+        [
+          -2208.858,
+          -18359.419
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "Carry the 30 ft Oak Lawn reading provisionally. No Dallas pavement widths in the Park Cities. Walks, grade and flow unknown.",
+      "stationFt": [
+        10003.11,
+        10425.89
+      ],
+      "section": {
+        "block": "Bordeaux to Arcady",
+        "provisionalFt": 30,
+        "readings": [],
+        "access": [
+          {
+            "id": 91242644,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [],
+        "ways": [
+          91242644
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "douglas-lorraine",
+      "from": "douglas-lorraine-start",
+      "to": "douglas-lorraine-end",
+      "trace": [
+        [
+          -2208.858,
+          -18359.419
+        ],
+        [
+          -2207.936,
+          -18749.118
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "Carry the 30 ft Oak Lawn reading provisionally. No Dallas pavement widths in the Park Cities. Walks, grade and flow unknown.",
+      "stationFt": [
+        10425.89,
+        10815.59
+      ],
+      "section": {
+        "block": "Arcady to Lorraine",
+        "provisionalFt": 30,
+        "readings": [],
+        "access": [
+          {
+            "id": 91242644,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [],
+        "ways": [
+          91242644
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "douglas-belclaire",
+      "from": "douglas-belclaire-start",
+      "to": "douglas-belclaire-end",
+      "trace": [
+        [
+          -2207.936,
+          -18749.118
+        ],
+        [
+          -2205.939,
+          -19137.434
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "Carry the 30 ft Oak Lawn reading provisionally. No Dallas pavement widths in the Park Cities. Walks, grade and flow unknown.",
+      "stationFt": [
+        10815.59,
+        11203.91
+      ],
+      "section": {
+        "block": "Lorraine to Belclaire",
+        "provisionalFt": 30,
+        "readings": [],
+        "access": [
+          {
+            "id": 91242644,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [],
+        "ways": [
+          91242644
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "douglas-versailles",
+      "from": "douglas-versailles-start",
+      "to": "douglas-versailles-end",
+      "trace": [
+        [
+          -2205.939,
+          -19137.434
+        ],
+        [
+          -2207.66,
+          -19499.735
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "Carry the 30 ft Oak Lawn reading provisionally. No Dallas pavement widths in the Park Cities. Walks, grade and flow unknown.",
+      "stationFt": [
+        11203.91,
+        11566.22
+      ],
+      "section": {
+        "block": "Belclaire to Versailles",
+        "provisionalFt": 30,
+        "readings": [],
+        "access": [
+          {
+            "id": 91242644,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [],
+        "ways": [
+          91242644
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "douglas-beverly",
+      "from": "douglas-beverly-start",
+      "to": "douglas-beverly-end",
+      "trace": [
+        [
+          -2207.66,
+          -19499.735
+        ],
+        [
+          -2208.244,
+          -19849.154
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "Carry the 30 ft Oak Lawn reading provisionally. No Dallas pavement widths in the Park Cities. Walks, grade and flow unknown.",
+      "stationFt": [
+        11566.22,
+        11915.64
+      ],
+      "section": {
+        "block": "Versailles to Beverly",
+        "provisionalFt": 30,
+        "readings": [],
+        "access": [
+          {
+            "id": 91242644,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [],
+        "ways": [
+          91242644
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "douglas-fairfax",
+      "from": "douglas-fairfax-start",
+      "to": "douglas-fairfax-end",
+      "trace": [
+        [
+          -2208.244,
+          -19849.154
+        ],
+        [
+          -2206.799,
+          -20202.576
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "Carry the 30 ft Oak Lawn reading provisionally. No Dallas pavement widths in the Park Cities. Walks, grade and flow unknown.",
+      "stationFt": [
+        11915.64,
+        12269.06
+      ],
+      "section": {
+        "block": "Beverly to Fairfax",
+        "provisionalFt": 30,
+        "readings": [],
+        "access": [
+          {
+            "id": 91242644,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [],
+        "ways": [
+          91242644
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "douglas-edmondson",
+      "from": "douglas-edmondson-start",
+      "to": "douglas-edmondson-end",
+      "trace": [
+        [
+          -2206.799,
+          -20202.576
+        ],
+        [
+          -2207.137,
+          -20531.801
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "Carry the 30 ft Oak Lawn reading provisionally. No Dallas pavement widths in the Park Cities. Walks, grade and flow unknown.",
+      "stationFt": [
+        12269.06,
+        12598.29
+      ],
+      "section": {
+        "block": "Fairfax to Edmondson",
+        "provisionalFt": 30,
+        "readings": [],
+        "access": [
+          {
+            "id": 91242644,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [],
+        "ways": [
+          91242644
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "douglas-livingston",
+      "from": "douglas-livingston-start",
+      "to": "douglas-livingston-end",
+      "trace": [
+        [
+          -2207.137,
+          -20531.801
+        ],
+        [
+          -2202.097,
+          -20863.536
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "Carry the 30 ft Oak Lawn reading provisionally. No Dallas pavement widths in the Park Cities. Walks, grade and flow unknown.",
+      "stationFt": [
+        12598.29,
+        12930.06
+      ],
+      "section": {
+        "block": "Edmondson to Livingston",
+        "provisionalFt": 30,
+        "readings": [],
+        "access": [
+          {
+            "id": 91242644,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [],
+        "ways": [
+          91242644
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "douglas-southern",
+      "from": "douglas-southern-start",
+      "to": "douglas-southern-end",
+      "trace": [
+        [
+          -2202.097,
+          -20863.536
+        ],
+        [
+          -2202.312,
+          -20893.119
+        ],
+        [
+          -2204.248,
+          -21193.562
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "Carry the 30 ft Oak Lawn reading provisionally. No Dallas pavement widths in the Park Cities. Walks, grade and flow unknown.",
+      "stationFt": [
+        12930.06,
+        13260.1
+      ],
+      "section": {
+        "block": "Livingston to Southern",
+        "provisionalFt": 30,
+        "readings": [],
+        "access": [
+          {
+            "id": 91242644,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [],
+        "ways": [
+          91242644
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "douglas-mockingbird",
+      "from": "douglas-mockingbird-start",
+      "to": "douglas-mockingbird-end",
+      "trace": [
+        [
+          -2204.248,
+          -21193.562
+        ],
+        [
+          -2195.949,
+          -21471.554
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "Carry the 30 ft Oak Lawn reading provisionally. No Dallas pavement widths in the Park Cities. Walks, grade and flow unknown.",
+      "stationFt": [
+        13260.1,
+        13538.21
+      ],
+      "section": {
+        "block": "Southern to Mockingbird",
+        "provisionalFt": 30,
+        "readings": [],
+        "access": [
+          {
+            "id": 91242644,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [],
+        "ways": [
+          91242644
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "douglas-potomac",
+      "from": "douglas-potomac-start",
+      "to": "douglas-potomac-end",
+      "trace": [
+        [
+          -2195.949,
+          -21471.554
+        ],
+        [
+          -2191.339,
+          -21815.807
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "Carry the 30 ft Oak Lawn reading provisionally. No Dallas pavement widths in the Park Cities. Walks, grade and flow unknown.",
+      "stationFt": [
+        13538.21,
+        13882.49
+      ],
+      "section": {
+        "block": "Mockingbird to Potomac",
+        "provisionalFt": 30,
+        "readings": [],
+        "access": [
+          {
+            "id": 91242644,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [],
+        "ways": [
+          91242644
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "douglas-san carlos",
+      "from": "douglas-san carlos-start",
+      "to": "douglas-san carlos-end",
+      "trace": [
+        [
+          -2191.339,
+          -21815.807
+        ],
+        [
+          -2192.261,
+          -21984.968
+        ],
+        [
+          -2192.599,
+          -22193.098
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "Carry the 30 ft Oak Lawn reading provisionally. No Dallas pavement widths in the Park Cities. Walks, grade and flow unknown.",
+      "stationFt": [
+        13882.49,
+        14259.79
+      ],
+      "section": {
+        "block": "Potomac to San Carlos",
+        "provisionalFt": 30,
+        "readings": [],
+        "access": [
+          {
+            "id": 680542463,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [],
+        "ways": [
+          680542463
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "douglas-normandy",
+      "from": "douglas-normandy-start",
+      "to": "douglas-normandy-end",
+      "trace": [
+        [
+          -2192.599,
+          -22193.098
+        ],
+        [
+          -2190.232,
+          -22558.128
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "Carry the 30 ft Oak Lawn reading provisionally. No Dallas pavement widths in the Park Cities. Walks, grade and flow unknown.",
+      "stationFt": [
+        14259.79,
+        14624.83
+      ],
+      "section": {
+        "block": "San Carlos to Normandy",
+        "provisionalFt": 30,
+        "readings": [],
+        "access": [
+          {
+            "id": 680542463,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [],
+        "ways": [
+          680542463
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "douglas-shenandoah",
+      "from": "douglas-shenandoah-start",
+      "to": "douglas-shenandoah-end",
+      "trace": [
+        [
+          -2190.232,
+          -22558.128
+        ],
+        [
+          -2187.589,
+          -22881.494
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "Carry the 30 ft Oak Lawn reading provisionally. No Dallas pavement widths in the Park Cities. Walks, grade and flow unknown.",
+      "stationFt": [
+        14624.83,
+        14948.2
+      ],
+      "section": {
+        "block": "Normandy to Shenandoah",
+        "provisionalFt": 30,
+        "readings": [],
+        "access": [
+          {
+            "id": 680542463,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [],
+        "ways": [
+          680542463
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "douglas-stanhope",
+      "from": "douglas-stanhope-start",
+      "to": "douglas-stanhope-end",
+      "trace": [
+        [
+          -2187.589,
+          -22881.494
+        ],
+        [
+          -2185.499,
+          -23171.895
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "Carry the 30 ft Oak Lawn reading provisionally. No Dallas pavement widths in the Park Cities. Walks, grade and flow unknown.",
+      "stationFt": [
+        14948.2,
+        15238.61
+      ],
+      "section": {
+        "block": "Shenandoah to Stanhope",
+        "provisionalFt": 30,
+        "readings": [],
+        "access": [
+          {
+            "id": 680542463,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [],
+        "ways": [
+          680542463
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "douglas-windsor",
+      "from": "douglas-windsor-start",
+      "to": "douglas-windsor-end",
+      "trace": [
+        [
+          -2185.499,
+          -23171.895
+        ],
+        [
+          -2185.806,
+          -23515.019
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "Carry the 30 ft Oak Lawn reading provisionally. No Dallas pavement widths in the Park Cities. Walks, grade and flow unknown.",
+      "stationFt": [
+        15238.61,
+        15581.74
+      ],
+      "section": {
+        "block": "Stanhope to Windsor",
+        "provisionalFt": 30,
+        "readings": [],
+        "access": [
+          {
+            "id": 680542463,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [],
+        "ways": [
+          680542463
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "douglas-larchmont",
+      "from": "douglas-larchmont-start",
+      "to": "douglas-larchmont-end",
+      "trace": [
+        [
+          -2185.806,
+          -23515.019
+        ],
+        [
+          -2193.49,
+          -23569.999
+        ],
+        [
+          -2221.399,
+          -23640.953
+        ],
+        [
+          -2269.409,
+          -23776.638
+        ],
+        [
+          -2307.214,
+          -23890.892
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "Carry the 30 ft Oak Lawn reading provisionally. No Dallas pavement widths in the Park Cities. Walks, grade and flow unknown.",
+      "stationFt": [
+        15581.74,
+        15977.77
+      ],
+      "section": {
+        "block": "Windsor to Larchmont",
+        "provisionalFt": 30,
+        "readings": [],
+        "access": [
+          {
+            "id": 680542463,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [],
+        "ways": [
+          680542463
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "douglas-mcfarlin",
+      "from": "douglas-mcfarlin-start",
+      "to": "douglas-mcfarlin-end",
+      "trace": [
+        [
+          -2307.214,
+          -23890.892
+        ],
+        [
+          -2337.951,
+          -24025.558
+        ],
+        [
+          -2353.933,
+          -24117.943
+        ],
+        [
+          -2387.528,
+          -24172.45
+        ],
+        [
+          -2404.31,
+          -24194.391
+        ],
+        [
+          -2423.52,
+          -24215.75
+        ],
+        [
+          -2447.525,
+          -24239.292
+        ],
+        [
+          -2467.75,
+          -24248.644
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "Carry the 30 ft Oak Lawn reading provisionally. No Dallas pavement widths in the Park Cities. Walks, grade and flow unknown.",
+      "stationFt": [
+        15977.77,
+        16385.94
+      ],
+      "section": {
+        "block": "Larchmont to McFarlin",
+        "provisionalFt": 30,
+        "readings": [],
+        "access": [
+          {
+            "id": 680542463,
+            "type": "tertiary"
+          },
+          {
+            "id": 9949440,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [],
+        "ways": [
+          680542463,
+          9949440
+        ],
+        "cbd": []
+      }
+    }
+  ],
+  "gaps": []
+}

@@ -491,3 +491,7 @@ Run checkNarrowReadings on the selected pavement IDs. Bryan Parkway 65823 reads 
 ### Verify the two ends of a short transfer
 
 Use checkSurveyCorner at both ends before fitting a transit chord. Lemmon 46299 meets 46077 and 45877 at different Cole turns. Preserve those two vertices within three and four feet respectively. A different street name beyond a highway needs its own name search and gap check.
+
+### Check the municipal boundary inside a block
+
+Retain road records from each municipality on the named route. Use checkRoadSeam at the end of Dallas pavement 21321 and again within the Potomac to San Carlos section. Road 428017 starts inside that block. Test the interior vertex and the next crossing independently before inferring a gap from the missing Dallas widths.

@@ -3656,7 +3656,7 @@
       "rank": 81,
       "group": 3,
       "street": "Douglas",
-      "status": "available",
+      "status": "in-progress",
       "landmarks": [],
       "streetcars": [],
       "buses": [
@@ -3683,7 +3683,20 @@
         "Stop"
       ],
       "unconfirmed": [],
-      "jobStatus": "available"
+      "jobStatus": "complete",
+      "draft": "douglas",
+      "note": "Locate the railway and the 2219 lot on valuation sheets. Check Maple–Fairmount and the old Hall approach against pre-tollway aerials and assessment plans (index pp.32,37,51). Verify both faces at the 1949 Avondale bend. Check the 1944–45 continuation and route 25 against Park Cities plats at Potomac and McFarlin. Date the northern run through Lovers to Northwest Highway with paving files and the 1955 guide before extending.",
+      "visitor": {
+        "slug": "douglas",
+        "name": "Douglas Avenue",
+        "type": "Avenue",
+        "story": "The 1944–45 directory starts Douglas at the Rock Island railway and lists homes before Rosewood. It puts Maple and Fairmount next to each other, across land now occupied by the tollway. The guide names Potomac as the far end. Bus 25 gives us a reason to follow Douglas farther, to McFarlin.",
+        "limits": "The map starts near Harry Hines. The railway tie, the missing block across the tollway and the bend at Cedar Springs are estimates. North of Hawthorne we follow later city surveys through Highland Park and University Park. McFarlin marks the limit of this evidence. The later northern blocks still need dating.",
+        "directory": {
+          "label": "1944–45 directory from the railway through Cedar Springs",
+          "url": "https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1239/"
+        }
+      }
     },
     {
       "rank": 82,
