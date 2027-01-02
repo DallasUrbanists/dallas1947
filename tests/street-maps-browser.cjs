@@ -17,7 +17,19 @@ async function check(){
    let withSanborn=0
    for(const id of [...ids,...drafts].concat(['RD-007/S002','RD-007'])){
     await page.goto(atlas+'#streets/'+id)
-    await page.waitForSelector('.smTile:not(:disabled)')
+    if(id==='progress-saner'){
+     // The two 1950 rasters end at y=23000 feet, north of every Saner vertex.
+     const route=require('../atlas/drafts/saner-draft.json').segments
+     assert(route.every(s=>s.trace.every(point=>point[1]>23000)))
+     await page.waitForSelector('.rdProgress svg')
+     assert.equal(await page.locator('.rdProgress svg path[stroke="#176951"]').count(),route.length)
+     assert.match(await page.innerText('.smGallery p'),/do not cover this stretch/)
+     assert.equal(await page.locator('.smTile:visible').count(),0)
+     assert.equal(await page.locator('.smTile.auditOnly').count(),1)
+     assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),id)
+     continue
+    }
+    await page.waitForSelector('.smTile:not(:disabled):visible')
     await page.waitForFunction(()=>!document.querySelector('.smTile:disabled'))
     const tiles=page.locator('.smTile:visible')
     assert(await tiles.count()>=2,id)
@@ -68,7 +80,8 @@ async function check(){
    await page.goto(atlas+'#streets')
    const picker=page.locator('#streets .pictureTools select')
    await picker.selectOption('print-city')
-   assert.equal(await page.locator('#rdCards [data-role="print-city"]').count(),ids.length+drafts.length)
+   assert.equal(await page.locator('#rdCards [data-role="print-city"]').count(),ids.length+drafts.length-1)
+   assert.equal(await page.locator('#rdCards [data-pictures="streets/progress-saner"][data-role="map"] .artwork svg path[stroke="#176951"]').count(),require('../atlas/drafts/saner-draft.json').segments.length)
    assert.equal(await picker.locator('option[value="modernMap"]').count(),0)
    await toggle(page)
    await picker.selectOption('modernMap')

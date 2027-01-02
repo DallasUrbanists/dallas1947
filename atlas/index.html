@@ -34973,7 +34973,10 @@ function streetMapGallery(root,road,block){
  const gallery=document.createElement('section')
  gallery.className='smGallery'
  gallery.innerHTML='<h2>Compare maps</h2><p>Red shows the Atlas path. Open a map to hide the line or zoom in. North is up. Map alignment is approximate.</p><div class="smGrid"></div>'
- if(!layers.some(l=>l.source.title.startsWith('Sanborn')))
+ if(layers.every(l=>l.audit)){
+  gallery.querySelector('h2').textContent='Map coverage'
+  gallery.querySelector('p').textContent='The historical maps aligned in the Atlas do not cover this stretch. The route diagram shows the current reconstruction.'
+ }else if(!layers.some(l=>l.source.title.startsWith('Sanborn')))
   gallery.querySelector('p').append(' No Sanborn sheet has been aligned for this stretch yet.')
  const grid=gallery.lastChild
  const before=root.querySelector('.rdSplit,.rdProgress')

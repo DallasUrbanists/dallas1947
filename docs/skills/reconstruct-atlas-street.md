@@ -495,3 +495,7 @@ Use checkSurveyCorner at both ends before fitting a transit chord. Lemmon 46299 
 ### Check the municipal boundary inside a block
 
 Retain road records from each municipality on the named route. Use checkRoadSeam at the end of Dallas pavement 21321 and again within the Potomac to San Carlos section. Road 428017 starts inside that block. Test the interior vertex and the next crossing independently before inferring a gap from the missing Dallas widths.
+
+### Check the edges of both city sheets
+
+Run the street maps browser test before releasing a new outer route. Saner lies entirely south of the aligned 1950 rasters (Y greater than 23000 feet). Check the diagram and map coverage notice on the page, the card after selecting City sheets and the hidden audit layer. A missing scan inside the mapped area still fails the image checks.
