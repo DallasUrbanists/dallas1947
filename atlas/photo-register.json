@@ -639,8 +639,12 @@
     },
     {
       "id": "elm-f057",
-      "status": "awaiting",
-      "priority": 20
+      "status": "claimed",
+      "priority": 20,
+      "claim": {
+        "owner": "pass39-f057-duplicate-b733ed6e-c39a-4de7-a7f9-a1e1f9826e6d",
+        "until": "2027-01-02T09:13:46.913Z"
+      }
     },
     {
       "id": "elm-f058",
